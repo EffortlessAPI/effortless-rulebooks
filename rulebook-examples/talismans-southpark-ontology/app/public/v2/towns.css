@@ -1,0 +1,136 @@
+/* The town through time (towns.html): a street of houses, one for each saved version, newest first. The houses are the street's own
+   (a coloured wall, a brown roof, a white gable with the number), with whoever was in town at the windows. */
+body.towns { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); --roof: #8a4b3a; --outline: #1c2a3a; --pane: #c9d6e2; --pane-lit: #ffe9a8; --lawn: #b9dca0; }
+@media (prefers-color-scheme: dark) { body.towns { --outline: #0b131c; --pane: #2a3a4c; --pane-lit: #ffd978; --lawn: #2f5a3a; } }
+.towns-head h1 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0; display: inline-block; }
+.towns-count { display: inline-block; margin: 0 0 0 12px; color: var(--quiet); font-weight: 600; }
+.towns-intro { max-width: 78ch; margin: 6px 0 0; color: var(--quiet); }
+.towns-locked { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--flare-soft); color: var(--ink); border: 1px solid var(--flare); }
+
+/* One street: the houses stand in a row that wraps, newest first, and a street sign stands where each day begins. */
+.street-of-houses { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.street-of-houses .house-card { flex: 0 1 264px; min-width: 216px; }
+.with-sign { display: flex; gap: 16px; align-items: stretch; flex: 0 1 auto; }
+.with-sign .house-card { flex: 0 0 264px; }
+.model-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 248px)); gap: 16px; align-items: start; }
+.day-sign { flex: 0 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; width: 92px; padding-top: 22px; }
+.day-sign .plate { font-family: var(--display); font-size: 0.82rem; line-height: 1.15; text-align: center; color: #fff; background: #1f6b4f; border: 2px solid #fff; outline: 2px solid #1f6b4f; border-radius: 6px; padding: 5px 8px; max-width: 92px; overflow-wrap: anywhere; }
+.day-sign .pole { flex: 1; width: 5px; min-height: 60px; margin-top: 2px; border-radius: 3px; background: linear-gradient(90deg, #8d99a6, #c4ccd4 45%, #8d99a6); }
+/* The rail: the same snapshots as a line of moments, newest first. */
+.rail { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin-top: 12px; }
+.rail .moment { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 0; border-radius: 999px; background: none; font-size: 0.82rem; font-weight: 600; color: var(--quiet); cursor: pointer; }
+.rail .moment:hover { background: var(--fx-soft); color: var(--ink); }
+.rail .moment + .moment::before { content: ""; width: 22px; height: 2px; margin: 0 8px 0 -4px; background: var(--line); }
+.rail .moment .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--outline); flex: none; }
+.rail .moment.here { color: var(--fx); }
+.rail .moment.here .dot { box-shadow: 0 0 0 3px var(--fx-soft), 0 0 0 4px var(--fx); }
+.rail .moment.pending .dot { background: repeating-linear-gradient(45deg, #f3d27a 0 3px, #fff 3px 6px); }
+#to-town { margin-left: 12px; vertical-align: 4px; }
+.house-card.flash { animation: flash 1.1s ease; }
+@keyframes flash { 0%, 60% { box-shadow: 0 0 0 4px var(--flare); } 100% { box-shadow: none; } }
+.house-card, .model-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.house-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 14%, transparent); }
+.house-card.here { border-color: var(--fx); box-shadow: 0 0 0 2px var(--fx-soft); }
+.house-card.in-mix { border-color: var(--flare); box-shadow: 0 0 0 2px var(--flare-soft); }
+.house-card.fresh { animation: built 0.7s ease; }
+@keyframes built { from { transform: translateY(18px) scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* The house itself is the way in: pressing it opens the town as it was. */
+.house-open { display: block; width: 100%; padding: 10px 10px 0; margin: 0; border: 0; border-radius: 0; background: linear-gradient(180deg, color-mix(in srgb, #a9d3ff 38%, var(--panel)) 0%, var(--panel) 78%); cursor: pointer; }
+.house-open:disabled, .house-open.still { cursor: default; opacity: 1; }
+.house-open:not(:disabled):not(.still):hover .roof { filter: brightness(1.12); }
+.house-open:focus-visible { outline: 3px solid var(--fx); outline-offset: -3px; }
+svg.house { display: block; width: 100%; height: auto; }
+svg.house .lawn { fill: var(--lawn); }
+svg.house .wall { stroke: var(--outline); stroke-width: 2; }
+svg.house .floor { stroke: var(--outline); stroke-opacity: 0.3; }
+svg.house .roof { fill: var(--roof); stroke: var(--outline); stroke-width: 2; stroke-linejoin: round; }
+svg.house .gable { fill: #fff; }
+svg.house .plate { fill: #fffdf5; stroke: var(--outline); stroke-width: 1.2; }
+svg.house .plate-text { font: 700 12px var(--body); text-anchor: middle; fill: #1c2a3a; }
+svg.house .door { fill: #7a4a2b; stroke: var(--outline); stroke-width: 1.5; }
+svg.house .knob { fill: #f3d27a; }
+svg.house .window .pane { fill: var(--pane); }
+svg.house .window .frame { fill: none; stroke: var(--outline); stroke-width: 1.6; }
+svg.house .initial, svg.house .more-count { font: 700 15px var(--body); text-anchor: middle; fill: #1c2a3a; }
+svg.house .chimney rect { fill: #9b5a47; stroke: var(--outline); stroke-width: 1.5; }
+svg.house .puff { fill: #fff; opacity: 0; }
+svg.house .scaffold line { stroke: #b07a2a; stroke-width: 3; stroke-linecap: round; }
+/* The house the town is on has its lights on and its fire lit. */
+.house-card.here svg.house .window.lit .pane, .house-card.here svg.house .window .pane { fill: var(--pane-lit); }
+.house-card.here svg.house .puff { opacity: 0.9; animation: puff 3.2s ease-in-out infinite; }
+.house-card.here svg.house .puff.p2 { animation-delay: 1.1s; }
+@keyframes puff { 0% { transform: translateY(6px) scale(0.6); opacity: 0; } 35% { opacity: 0.85; } 100% { transform: translateY(-12px) scale(1.15); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .house-card.here svg.house .puff { animation: none; } .house-card.fresh { animation: none; } .house-card:hover { transform: none; } }
+.house-card.pending { border-style: dashed; border-width: 2px; }
+.house-card.pending svg.house .wall, .house-card.pending svg.house .roof { stroke-dasharray: 6 4; }
+.model-card { padding-bottom: 12px; align-items: stretch; }
+.model-card h3, .model-card .says, .model-card button { margin-left: 14px; margin-right: 14px; }
+.model-card h3 { font-family: var(--display); font-size: 1rem; margin-top: 6px; margin-bottom: 2px; }
+.model-card button { align-self: flex-start; margin-top: 8px; }
+.model-card svg.house .wall, .model-card svg.house .roof { stroke-dasharray: 3 3; }
+.model-card svg.house .roof { fill: color-mix(in srgb, var(--roof) 45%, var(--panel)); }
+
+.house-body { position: relative; padding: 8px 14px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.house-name { font-family: var(--display); font-size: 1.02rem; margin: 0; line-height: 1.25; overflow-wrap: anywhere; }
+.house-name .when { display: block; font-family: var(--body); font-size: 0.8rem; font-weight: 600; color: var(--fx); letter-spacing: 0.01em; }
+.house-card.pending .house-name .when { color: var(--flare); }
+.here-mark { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--fx); }
+.here-mark::before { content: "● "; }
+.house-body .says { margin: 0; font-size: 0.85rem; color: var(--quiet); }
+.model-card .says { margin-top: 0; margin-bottom: 0; font-size: 0.85rem; color: var(--quiet); }
+.house-body .says[title] { cursor: help; }
+.house-body .since { margin: 2px 0 0; padding: 5px 8px; border-radius: 8px; background: var(--snow); font-size: 0.8rem; color: var(--ink); }
+.house-body .since b { font-weight: 600; color: var(--quiet); }
+.house-body input[type="text"] { width: 100%; margin-top: 4px; }
+.house-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; padding-top: 8px; }
+.house-body .mixed { margin: 0; display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 8px; background: var(--flare-soft); font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.towns button.small { padding: 4px 10px; font-size: 0.8rem; border-radius: 999px; white-space: nowrap; }
+.towns button.take { display: inline-flex; align-items: center; gap: 5px; }
+.towns button.take.on { background: var(--flare); border-color: var(--flare); color: #fff; }
+.take-icon { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+details.house-more { position: absolute; top: 6px; right: 8px; }
+.house-name { padding-right: 26px; }
+details.house-more > summary { list-style: none; cursor: pointer; font-size: 1.1rem; line-height: 1; color: var(--quiet); padding: 2px 8px 6px; border-radius: 8px; }
+details.house-more > summary::-webkit-details-marker { display: none; }
+details.house-more > summary:hover { color: var(--fx); }
+.house-more-body { position: absolute; right: 0; top: calc(100% + 2px); z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 18%, transparent); }
+.pull-slot:not(:empty) { margin-top: 8px; }
+
+.models h2 { font-family: var(--display); font-size: 1.1rem; margin: 18px 0 2px; }
+
+/* The mix: the rules of one house with the facts of another. It stays at the foot of the window while either is picked. */
+body.towns.mixing .wrap { padding-bottom: 150px; }
+.mix-bar[hidden] { display: none; }
+/* With one side picked, the other side's buttons ask to be pressed. */
+body.mix-wants-facts .take[data-take="facts"]:not(.on):not(:disabled), body.mix-wants-rules .take[data-take="rules"]:not(.on):not(:disabled) { border-color: var(--flare); color: var(--flare); animation: ask 1.4s ease-in-out infinite; }
+@keyframes ask { 50% { box-shadow: 0 0 0 4px var(--flare-soft); } }
+@media (prefers-reduced-motion: reduce) { body.mix-wants-facts .take, body.mix-wants-rules .take { animation: none !important; } }
+.mix-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; width: min(980px, calc(100vw - 24px)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 16px; border-radius: 18px; background: var(--panel); border: 2px solid var(--flare); box-shadow: 0 14px 40px color-mix(in srgb, var(--ink) 30%, transparent); }
+.mix-title { font-family: var(--display); }
+.mix-slot { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px dashed var(--line); font-size: 0.88rem; color: var(--quiet); }
+.mix-slot.filled { border-style: solid; border-color: var(--flare); background: var(--flare-soft); color: var(--ink); }
+.mix-slot .mix-label { font-weight: 600; }
+.mix-slot .when { color: var(--quiet); font-size: 0.8rem; }
+.mix-drop { border: 0; background: none; padding: 0 2px; font-size: 1.05rem; line-height: 1; cursor: pointer; color: var(--quiet); }
+.mix-drop:hover { color: var(--alarm); }
+.mix-plus { font-weight: 700; color: var(--quiet); }
+.mix-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
+.mix-hint { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--quiet); }
+@media (max-width: 560px) { .street-of-houses { gap: 10px; } .street-of-houses .house-card { flex: 1 1 160px; min-width: 150px; } .day-sign { width: 100%; flex-direction: row; padding-top: 6px; } .day-sign .plate { max-width: none; } .day-sign .pole { display: none; } .with-sign { flex-direction: column; gap: 6px; flex: 1 1 100%; } .with-sign .house-card { flex: 0 1 auto; max-width: 62%; } .house-body { padding: 6px 10px 10px; } .mix-actions { margin-left: 0; } .mix-hint, .mix-slot .when { display: none; } .mix-bar { padding: 10px 12px; gap: 6px; } .model-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* The last card on the street: a new town from a template. An empty lot, with a plus. */
+.add-town { flex: 0 1 264px; min-width: 216px; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; border: 2px dashed var(--line); border-radius: 16px; background: none; color: var(--quiet); font: 600 0.95rem var(--body); text-align: center; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
+.add-town:hover, .add-town[aria-expanded="true"] { border-color: var(--fx); color: var(--fx); background: var(--fx-soft); }
+.add-town .plus { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font: 400 2.2rem/1 var(--display); border: 2px solid currentColor; }
+.add-town[hidden] { display: none; }
+
+/* The engine a house runs on: a small switch on the house, and in the mix. */
+.runs-on { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 6px; font-size: 0.78rem; color: var(--quiet); }
+.mix-bar .runs-on { flex-direction: row; align-items: center; gap: 6px; }
+.runs-on .runs-label { font-weight: 600; white-space: nowrap; }
+.runs-on .engine-pick { display: inline-flex; padding: 2px; border-radius: 999px; background: var(--snow); border: 1px solid var(--line); }
+.runs-on .engine-pick > button { padding: 2px 8px; font-size: 0.74rem; border: 0; border-radius: 999px; background: none; color: var(--quiet); cursor: pointer; white-space: nowrap; }
+.runs-on .engine-pick > button[aria-pressed="true"] { background: var(--fx); color: var(--on-accent); }
+.runs-on .engine-pick > button:disabled { opacity: 0.45; cursor: default; }
+.mix-bar .runs-on { margin-top: 0; }

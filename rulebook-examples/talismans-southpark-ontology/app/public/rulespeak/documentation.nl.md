@@ -749,6 +749,7 @@ _ƒ markeert een berekende kolom._
 | Hash | Een gedefinieerd attribuut. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | Een gedefinieerd attribuut. | _When the version was saved._ |
 | Base Number | Een gedefinieerd attribuut. | _The version the rows were changed from when this one was saved._ |
+| Engine | Een gedefinieerd attribuut. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | Een gedefinieerd attribuut. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Een gedefinieerd attribuut. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Berekend als ‘v’, gevolgd door de number. | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ markeert een berekende kolom._
 - een **scenario rule setting** verwijst naar precies één **rule**
 - een **scenario pick** verwijst naar precies één **scenario**
 - een **scenario departure** verwijst naar precies één **scenario**
+- een **rulebook version** kan naar één **engine** verwijzen
 - een **ERB table** kan naar één **ERB table** verwijzen
 - een **ERB field** kan naar één **ERB table** verwijzen
 - een **ERB user** kan naar één **ERB role** verwijzen

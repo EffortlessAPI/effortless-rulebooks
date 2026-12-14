@@ -749,6 +749,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Hash | Ein definiertes Attribut. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | Ein definiertes Attribut. | _When the version was saved._ |
 | Base Number | Ein definiertes Attribut. | _The version the rows were changed from when this one was saved._ |
+| Engine | Ein definiertes Attribut. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | Ein definiertes Attribut. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Ein definiertes Attribut. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Berechnet als „v“, gefolgt von der Number. | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **Scenario Rule Setting** verweist auf genau ein **Rule**
 - ein **Scenario Pick** verweist auf genau ein **Scenario**
 - eine **Scenario Departure** verweist auf genau ein **Scenario**
+- eine **Rulebook Version** kann auf ein **Engine** verweisen
 - eine **ERB Table** kann auf ein **ERB Table** verweisen
 - ein **ERB Field** kann auf ein **ERB Table** verweisen
 - ein **ERB User** kann auf ein **ERB Role** verweisen

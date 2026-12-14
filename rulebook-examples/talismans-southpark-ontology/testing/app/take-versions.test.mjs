@@ -7,13 +7,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43253;
 const env = () => {
-  const dir = tempDir('southpark-take-'), file = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), file);
+  const dir = tempDir('southpark-take-'), file = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), file);
   return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
 };
 const facts = async (app) => (await app.api('GET', '/api/rows')).Statements.filter((r) => r.IsStated).map((r) => r.StatementId).sort();

@@ -748,6 +748,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Hash | 정의된 속성입니다. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | 정의된 속성입니다. | _When the version was saved._ |
 | Base Number | 정의된 속성입니다. | _The version the rows were changed from when this one was saved._ |
+| Engine | 정의된 속성입니다. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | 정의된 속성입니다. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | 정의된 속성입니다. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. | _Order 1. The version as the Versions page names it._ |
@@ -1127,6 +1128,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **scenario rule setting** 레코드는 **rule** 레코드를 정확히 하나 참조합니다
 - **scenario pick** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **scenario departure** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
+- **rulebook version** 레코드는 **engine** 레코드를 하나 참조할 수 있습니다
 - **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB user** 레코드는 **ERB role** 레코드를 하나 참조할 수 있습니다

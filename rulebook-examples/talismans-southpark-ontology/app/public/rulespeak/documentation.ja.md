@@ -748,6 +748,7 @@ _ƒ は計算列を示します。_
 | Hash | 定義済みの属性。 | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | 定義済みの属性。 | _When the version was saved._ |
 | Base Number | 定義済みの属性。 | _The version the rows were changed from when this one was saved._ |
+| Engine | 定義済みの属性。 | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | 定義済みの属性。 | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | 定義済みの属性。 | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | 「v」、続いて number として計算。 | _Order 1. The version as the Versions page names it._ |
@@ -1127,6 +1128,7 @@ _ƒ は計算列を示します。_
 - **scenario rule setting**は**rule**をちょうど 1 件参照します
 - **scenario pick**は**scenario**をちょうど 1 件参照します
 - **scenario departure**は**scenario**をちょうど 1 件参照します
+- **rulebook version**は**engine**を 1 件参照できます
 - **ERB table**は**ERB table**を 1 件参照できます
 - **ERB field**は**ERB table**を 1 件参照できます
 - **ERB user**は**ERB role**を 1 件参照できます

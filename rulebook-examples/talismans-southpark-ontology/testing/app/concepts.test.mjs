@@ -27,9 +27,9 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
-const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
+const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('southpark-concepts-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');

@@ -77,12 +77,25 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    note are fields of the one world row of both rulebooks (`Reasoning` in the town, `Graphs` in the ontology), carried
    by `app/lib/sdlaf.mjs`. They are unsaved changes, in every version, undone by Undo. `southpark.street` and
    `southpark.street.words` are gone from the browser. `testing/app/street-settings.test.mjs`.
-2. **Run as a town.** The switch; a copy takes a rulebook by one request and becomes that version; no version picker;
-   Save tells the page around it.
-3. **The front, on this machine.** The people, towns and town versions tables; sign-in (on this machine: pick a
+2. **Home: the town's saved versions as houses.** *Done 2026-12-14, for the one town the site has today.* The bare
+   address opens `/v2/towns.html`: every saved version is a house ("v2 · saved just now"), newest first, with who was
+   in town at its windows and what changed since the version before; the last card adds a new town from a template.
+   A house is opened (the town is that version again, in the line of stops), or the rules of one are mixed with the
+   facts of another into a town that is not saved yet (`POST /api/versions/mix`). The logo ("Effortless Towns") is
+   the way home. `testing/app/towns-page.test.mjs`.
+3. **Each version has its engine.** *Done 2026-12-14.* A saved version records the engine it was computed by
+   (`RulebookVersions.Engine`) and opens on it, unless another is picked on its house. The engine is the running
+   app's (`POST /api/engine`), never the browser's; the header's band no longer has a Computed by row (it is in More).
+4. **A town laid over a build.** *Done 2026-12-14.* `app/lib/laytown.mjs` lays a town (a version's facts and rules)
+   over a build's rulebook files as their version 1. The tests start from a town of their own this way
+   (`testing/fixtures/full-town.json`), so a new version 1 no longer breaks them; a copy will be handed its town the
+   same way (`tools/lay-town.mjs`).
+5. **Run as a town.** The switch; a copy takes a rulebook by one request and becomes that version; no version picker;
+   Save tells the page around it. A container image of the whole site is being proved in `town-copy/`.
+6. **The front, on this machine.** The people, towns and town versions tables; sign-in (on this machine: pick a
    person, as the sign-in seed does in development); a new person's starter town from a template; the houses page;
    marking a version as a template.
-4. **Opening a house, on this machine.** The front starts a copy (a container), posts the version, frames it, pulls a
+7. **Opening a house, on this machine.** The front starts a copy (a container), posts the version, frames it, pulls a
    Save, and deletes the copy after ten idle minutes.
-5. **Published.** The emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
+8. **Published.** The emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
    key as a secret, and a publish. Each of these is the owner's yes.

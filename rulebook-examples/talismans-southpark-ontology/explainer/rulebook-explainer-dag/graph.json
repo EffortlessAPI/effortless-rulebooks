@@ -124,7 +124,7 @@
         "MetaKey": "version-rule-tables",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]",
+        "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\", \"CompetencyQuestions\"]",
         "Name": "version-rule-tables"
       },
       {
@@ -50708,7 +50708,7 @@
       },
       {
         "PageTextId": "brand",
-        "Text": "Effortless",
+        "Text": "Effortless Towns",
         "Name": "brand"
       },
       {
@@ -50990,6 +50990,361 @@
         "PageTextId": "versions-pull-kinds-hint",
         "Text": "Only the kinds ticked are taken: those facts of v{number} replace today's facts of the same kind; everything else stays. The ticks are remembered.",
         "Name": "versions-pull-kinds-hint"
+      },
+      {
+        "PageTextId": "towns-title",
+        "Text": "{town}: your town through time",
+        "Name": "towns-title"
+      },
+      {
+        "PageTextId": "towns-intro",
+        "Text": "Every Save is a house on this street: the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.",
+        "Name": "towns-intro"
+      },
+      {
+        "PageTextId": "towns-count",
+        "Text": "{count} snapshots",
+        "Name": "towns-count"
+      },
+      {
+        "PageTextId": "towns-count-one",
+        "Text": "1 snapshot",
+        "Name": "towns-count-one"
+      },
+      {
+        "PageTextId": "towns-open",
+        "Text": "Open",
+        "Name": "towns-open"
+      },
+      {
+        "PageTextId": "towns-open-hint",
+        "Text": "Open the town exactly as it was here: its people, facts, rules and settings.",
+        "Name": "towns-open-hint"
+      },
+      {
+        "PageTextId": "towns-here",
+        "Text": "You are here",
+        "Name": "towns-here"
+      },
+      {
+        "PageTextId": "towns-here-hint",
+        "Text": "The town is on this snapshot now.",
+        "Name": "towns-here-hint"
+      },
+      {
+        "PageTextId": "towns-original",
+        "Text": "The starting point",
+        "Name": "towns-original"
+      },
+      {
+        "PageTextId": "towns-unnamed",
+        "Text": "No name",
+        "Name": "towns-unnamed"
+      },
+      {
+        "PageTextId": "towns-ago-now",
+        "Text": "just now",
+        "Name": "towns-ago-now"
+      },
+      {
+        "PageTextId": "towns-ago-minutes",
+        "Text": "{n}m ago",
+        "Name": "towns-ago-minutes"
+      },
+      {
+        "PageTextId": "towns-ago-hours",
+        "Text": "{n}h ago",
+        "Name": "towns-ago-hours"
+      },
+      {
+        "PageTextId": "towns-ago-yesterday",
+        "Text": "yesterday",
+        "Name": "towns-ago-yesterday"
+      },
+      {
+        "PageTextId": "towns-ago-days",
+        "Text": "{n} days ago",
+        "Name": "towns-ago-days"
+      },
+      {
+        "PageTextId": "towns-day-today",
+        "Text": "Today",
+        "Name": "towns-day-today"
+      },
+      {
+        "PageTextId": "towns-day-yesterday",
+        "Text": "Yesterday",
+        "Name": "towns-day-yesterday"
+      },
+      {
+        "PageTextId": "towns-day-start",
+        "Text": "Where it started",
+        "Name": "towns-day-start"
+      },
+      {
+        "PageTextId": "towns-people",
+        "Text": "{count} in town",
+        "Name": "towns-people"
+      },
+      {
+        "PageTextId": "towns-people-one",
+        "Text": "1 in town",
+        "Name": "towns-people-one"
+      },
+      {
+        "PageTextId": "towns-people-none",
+        "Text": "Nobody in town",
+        "Name": "towns-people-none"
+      },
+      {
+        "PageTextId": "towns-facts",
+        "Text": "{stated} facts stated",
+        "Name": "towns-facts"
+      },
+      {
+        "PageTextId": "towns-facts-one",
+        "Text": "1 fact stated",
+        "Name": "towns-facts-one"
+      },
+      {
+        "PageTextId": "towns-follow",
+        "Text": "{count} more follow",
+        "Name": "towns-follow"
+      },
+      {
+        "PageTextId": "towns-follow-one",
+        "Text": "1 more follows",
+        "Name": "towns-follow-one"
+      },
+      {
+        "PageTextId": "towns-rules",
+        "Text": "{on} of {count} rules on",
+        "Name": "towns-rules"
+      },
+      {
+        "PageTextId": "towns-big",
+        "Text": "big school: {count}+",
+        "Name": "towns-big"
+      },
+      {
+        "PageTextId": "towns-since",
+        "Text": "Since v{number}:",
+        "Name": "towns-since"
+      },
+      {
+        "PageTextId": "towns-since-came",
+        "Text": "{names} came",
+        "Name": "towns-since-came"
+      },
+      {
+        "PageTextId": "towns-since-left",
+        "Text": "{names} left",
+        "Name": "towns-since-left"
+      },
+      {
+        "PageTextId": "towns-since-rules-on",
+        "Text": "{names} switched on",
+        "Name": "towns-since-rules-on"
+      },
+      {
+        "PageTextId": "towns-since-rules-off",
+        "Text": "{names} switched off",
+        "Name": "towns-since-rules-off"
+      },
+      {
+        "PageTextId": "towns-since-facts-more",
+        "Text": "{count} more facts",
+        "Name": "towns-since-facts-more"
+      },
+      {
+        "PageTextId": "towns-since-facts-fewer",
+        "Text": "{count} fewer facts",
+        "Name": "towns-since-facts-fewer"
+      },
+      {
+        "PageTextId": "towns-since-big",
+        "Text": "big school now {count}+",
+        "Name": "towns-since-big"
+      },
+      {
+        "PageTextId": "towns-since-quiet",
+        "Text": "the same people, rules and number of facts",
+        "Name": "towns-since-quiet"
+      },
+      {
+        "PageTextId": "towns-more-people",
+        "Text": "and {count} more",
+        "Name": "towns-more-people"
+      },
+      {
+        "PageTextId": "towns-take-rules",
+        "Text": "Rules",
+        "Name": "towns-take-rules"
+      },
+      {
+        "PageTextId": "towns-take-rules-hint",
+        "Text": "Put this snapshot's rules in the mix: which rules are on, the relationships and the settings.",
+        "Name": "towns-take-rules-hint"
+      },
+      {
+        "PageTextId": "towns-take-facts",
+        "Text": "Facts",
+        "Name": "towns-take-facts"
+      },
+      {
+        "PageTextId": "towns-take-facts-hint",
+        "Text": "Put this snapshot's facts in the mix: who is in town and what is stated about them.",
+        "Name": "towns-take-facts-hint"
+      },
+      {
+        "PageTextId": "towns-mix-title",
+        "Text": "Mix two snapshots",
+        "Name": "towns-mix-title"
+      },
+      {
+        "PageTextId": "towns-mix-rules-slot",
+        "Text": "Rules from",
+        "Name": "towns-mix-rules-slot"
+      },
+      {
+        "PageTextId": "towns-mix-facts-slot",
+        "Text": "Facts from",
+        "Name": "towns-mix-facts-slot"
+      },
+      {
+        "PageTextId": "towns-mix-now",
+        "Text": "the town as it is now",
+        "Name": "towns-mix-now"
+      },
+      {
+        "PageTextId": "towns-mix-go",
+        "Text": "Open this mix",
+        "Name": "towns-mix-go"
+      },
+      {
+        "PageTextId": "towns-mix-clear",
+        "Text": "Clear",
+        "Name": "towns-mix-clear"
+      },
+      {
+        "PageTextId": "towns-mix-hint",
+        "Text": "Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house.",
+        "Name": "towns-mix-hint"
+      },
+      {
+        "PageTextId": "towns-mix-nothing",
+        "Text": "Pick a snapshot's rules, its facts, or both, to mix.",
+        "Name": "towns-mix-nothing"
+      },
+      {
+        "PageTextId": "towns-mix-done",
+        "Text": "The mix is open and not saved yet: name it and save it to keep it, or discard it.",
+        "Name": "towns-mix-done"
+      },
+      {
+        "PageTextId": "towns-mix-same",
+        "Text": "Nothing changes: the town already says exactly that.",
+        "Name": "towns-mix-same"
+      },
+      {
+        "PageTextId": "towns-pending-title",
+        "Text": "Not saved yet",
+        "Name": "towns-pending-title"
+      },
+      {
+        "PageTextId": "towns-pending-hint",
+        "Text": "{count} changes since v{number}. Name this town and save it: it becomes the next house.",
+        "Name": "towns-pending-hint"
+      },
+      {
+        "PageTextId": "towns-locked",
+        "Text": "Save or discard the town that is not saved yet. Then any house can be opened or mixed.",
+        "Name": "towns-locked"
+      },
+      {
+        "PageTextId": "towns-models-title",
+        "Text": "A new town, from a template",
+        "Name": "towns-models-title"
+      },
+      {
+        "PageTextId": "towns-models-hint",
+        "Text": "A template replaces the people, the facts and the rules with its own. It is not saved until you save it, so Undo takes it back.",
+        "Name": "towns-models-hint"
+      },
+      {
+        "PageTextId": "towns-model-go",
+        "Text": "Start from this",
+        "Name": "towns-model-go"
+      },
+      {
+        "PageTextId": "towns-more",
+        "Text": "More",
+        "Name": "towns-more"
+      },
+      {
+        "PageTextId": "towns-see-town",
+        "Text": "Back to the town",
+        "Name": "towns-see-town"
+      },
+      {
+        "PageTextId": "towns-link",
+        "Text": "Every snapshot",
+        "Name": "towns-link"
+      },
+      {
+        "PageTextId": "towns-empty-window",
+        "Text": "Nobody is at this window",
+        "Name": "towns-empty-window"
+      },
+      {
+        "PageTextId": "towns-mix-of",
+        "Text": "The rules of v{rules} with the facts of v{facts}",
+        "Name": "towns-mix-of"
+      },
+      {
+        "PageTextId": "towns-mix-of-rules",
+        "Text": "The rules of v{rules} with the facts as they were",
+        "Name": "towns-mix-of-rules"
+      },
+      {
+        "PageTextId": "towns-mix-of-facts",
+        "Text": "The facts of v{facts} under the rules as they were",
+        "Name": "towns-mix-of-facts"
+      },
+      {
+        "PageTextId": "towns-saved",
+        "Text": "saved {ago}",
+        "Name": "towns-saved"
+      },
+      {
+        "PageTextId": "towns-add",
+        "Text": "Add a new town from a template",
+        "Name": "towns-add"
+      },
+      {
+        "PageTextId": "brand-home-towns",
+        "Text": "Back to your town's saved versions, to open another or to mix two",
+        "Name": "brand-home-towns"
+      },
+      {
+        "PageTextId": "towns-engine",
+        "Text": "Runs on",
+        "Name": "towns-engine"
+      },
+      {
+        "PageTextId": "towns-engine-hint",
+        "Text": "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.",
+        "Name": "towns-engine-hint"
+      },
+      {
+        "PageTextId": "towns-engine-now",
+        "Text": "Computed by",
+        "Name": "towns-engine-now"
+      },
+      {
+        "PageTextId": "settings-engine-hint",
+        "Text": "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.",
+        "Name": "settings-engine-hint"
       }
     ]
   },
@@ -51680,6 +52035,14 @@
         "type": "raw",
         "nullable": true,
         "Description": "The version the rows were changed from when this one was saved."
+      },
+      {
+        "name": "Engine",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "Description": "The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.",
+        "RelatedTo": "Engines"
       },
       {
         "name": "SetAsideAt",

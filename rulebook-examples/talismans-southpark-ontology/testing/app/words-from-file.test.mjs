@@ -7,16 +7,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const MODEL = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 
 test('a word the rulebook file has and the running app lacks reaches the page without a restart; the words the app has stay', async () => {
   const dir = tempDir('southpark-words-');
-  const hub = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), hub);
+  const hub = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), hub);
   const town = path.join(dir, 'town.json');
-  fs.copyFileSync(committed(MODEL), town);
+  fs.copyFileSync(townModel(), town);
   const app = await startApp({ engine: 'typescript', port: 43393, env: { RULEBOOK_PATH: hub, SDLAF_RULEBOOK_PATH: town } });
   try {
     // The reader has unsaved changes, so the app does not take a changed file in (it never takes one over unsaved changes): the case in which it stays as it started.

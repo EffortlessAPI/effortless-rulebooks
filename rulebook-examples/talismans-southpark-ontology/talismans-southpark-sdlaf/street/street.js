@@ -7,7 +7,8 @@
   const $ = (id) => document.getElementById(id);
   const mk = (name, attrs = {}, parent) => { const e = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.append(e); return e; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const engine = () => localStorage.getItem('erb.backend') || '';
+  // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
+  const engine = () => new URLSearchParams(location.search).get('backend') || '';
   const say = (text) => { $('message').textContent = text || ''; };
 
   // ---------------------------------------------------------------------------------------------- the day

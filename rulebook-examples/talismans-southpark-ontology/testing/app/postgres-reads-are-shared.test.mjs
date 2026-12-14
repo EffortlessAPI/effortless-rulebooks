@@ -9,10 +9,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mirrorOf } from '../../app/lib/engines.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
-import { committedHub, freshDatabase } from '../her-app/lib.mjs';
+import { freshDatabase, townHub } from '../her-app/lib.mjs';
 
 test('six pages asking at once read the views once, and the next asking reads them again', async () => {
-  const ws = new Workspace(committedHub());
+  const ws = new Workspace(townHub());
   const engine = mirrorOf({ ws, databaseUrl: freshDatabase('erb_talismans_southpark_ontology_shared_reads'), slug: 'talismans-southpark-ontology' });
   try {
     await engine.answers();                                        // (the rows are mirrored and the names read: the next readings are views only)

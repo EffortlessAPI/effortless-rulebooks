@@ -2452,6 +2452,51 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- get_engines_label
+-- Helper function: Get Label from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_label(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_substrate
+-- Helper function: Get Substrate from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_substrate(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT substrate FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_is_default
+-- Helper function: Get IsDefault from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_is_default(p_engine_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_default FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_description
+-- Helper function: Get Description from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_description(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_sort_order
+-- Helper function: Get SortOrder from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_sort_order(p_engine_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_rulebook_versions_name
 -- Field: RulebookVersions.Name
 -- Type: calculated | DataType: string | Returns: TEXT

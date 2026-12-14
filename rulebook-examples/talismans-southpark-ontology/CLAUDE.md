@@ -367,6 +367,34 @@ boolean field on both world rows, and the builds. The layout of the screen (divi
 stays in the browser until the launcher can keep it for a signed-in person, and is never a row of the town. `?features=` still sets the street for a film or a
 test and writes nothing. `node --test testing/app/street-settings.test.mjs`.
 
+## Home is the town's saved versions, as houses; each has its engine (2026-12-14)
+
+Owner, 2026-12-14: "The landing page should show a single town version for the connected user. And when they click it THEN and only then would it show
+this full page ... [ v2 - saved just now ] [ v1 - saved 10m ago ] [ + add a new town from a template ]", and "each version having an associated (default)
+runtime - so that we can reclaim that whole top computed by section".
+
+- **The bare address is home**: `/` goes to `/v2/towns.html` (`app/public/v2/towns.*`). Every saved version is a house, newest first (by number), with its
+  number and how long ago it was saved, who was in town at its windows, what it says, and what changed since the version it was saved from; the last card
+  adds a new town from a template (the `Scenarios` rows of `ButtonGroup reset`, until templates are marked versions). The page decides nothing: every figure
+  is `GET /api/versions` (`versionsView`: `saysOfSchools` per version, kept by the hash of what the version says; `since`; `engine`; `engines`; `town`).
+  Its words are `towns-*` in `PageTexts`. The logo (the name is **Effortless Towns**; "One model, ten forms" is its subtitle) is the way home from the town.
+- **A mix** is the rules of one version with the facts of another, laid at once (`takeParts`, `POST /api/versions/mix {rules, facts, engine}`): unsaved, so
+  it is the next house once named and saved, and it says what it is a mix of until then. Refused over unsaved changes, as a switch is. Which tables are a
+  version's facts and rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (the competency questions are with the rules).
+- **The engine is the running app's, and a version remembers its own.** `runningEngine()` in `server.js` answers every request that names no engine;
+  `POST /api/engine {id}` changes it (a house's switch, or More); a Save records it (`RulebookVersions.Engine`), and a version is opened on the engine it was
+  saved with unless the request names another. Nothing about the engine is kept in the browser (`erb.backend` is gone). The header's band has no Computed by
+  row: the switch, Compare and Ask HermiT are in More, with the same ids. A request may still name an engine (`X-ERB-Backend`, `?backend=`): tests, Compare.
+- `node --test testing/app/towns-page.test.mjs` holds all of it.
+
+## The tests have a town of their own (2026-12-14)
+
+Version 1 is whatever town was last made the starting point (on 2026-12-14 the owner made a six-individual town version 1, and about thirty tests that
+expected Marvin failed). A test of how the app BEHAVES starts from `townHub()` / `townModel()` (`testing/her-app/lib.mjs`): `testing/fixtures/full-town.json`
+(her eight individuals, every rule on) laid over the COMMITTED build's two rulebook files by `app/lib/laytown.mjs`, the same function a copy of the site is
+handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
+the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
+
 ## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
 
 Owner, 2026-12-08: "The line of ten stops is where the app opens"; the four tabs, the coin and Flip stay as the
@@ -377,7 +405,7 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   **`/v1/` is the previous app**: the pages of `app/public/` itself (the four tabs, versions, a file, starting an
   editor), which also answer at the addresses they always had (`/index.html`, `/admin.html`, `/?step=1`,
   `/?embed=1`), so a link of before and a film's address still work. A reader who came in under `/v1/` stays there
-  (`V1` in `admin-shared.js` prefixes the header's links to pages of the previous app). A bare `/` goes to `/v2/`.
+  (`V1` in `admin-shared.js` prefixes the header's links to pages of the previous app). A bare `/` goes home, `/v2/towns.html` (since 2026-12-14; see "Home is the town's saved versions").
   `admin-shared.js` and `style.css` are shared by both and stay at the root. A new page of the line goes in `v2/`;
   never add one to the root.
 

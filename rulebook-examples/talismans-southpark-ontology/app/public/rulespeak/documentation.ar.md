@@ -748,6 +748,7 @@ _ƒ تدل على عمود محسوب._
 | Hash | سمة معرّفة. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | سمة معرّفة. | _When the version was saved._ |
 | Base Number | سمة معرّفة. | _The version the rows were changed from when this one was saved._ |
+| Engine | سمة معرّفة. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | سمة معرّفة. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | سمة معرّفة. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | يُحسب على النحو الآتي: «v»، ثم حقل «number». | _Order 1. The version as the Versions page names it._ |
@@ -1127,6 +1128,7 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**rule**» واحد فقط
 - كل سجل «**scenario pick**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario departure**» يشير إلى سجل «**scenario**» واحد فقط
+- كل سجل «**rulebook version**» يجوز أن يشير إلى سجل «**engine**» واحد
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB user**» يجوز أن يشير إلى سجل «**ERB role**» واحد

@@ -749,6 +749,7 @@ _ƒ menandai kolom terhitung._
 | Hash | Atribut terdefinisi. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | Atribut terdefinisi. | _When the version was saved._ |
 | Base Number | Atribut terdefinisi. | _The version the rows were changed from when this one was saved._ |
+| Engine | Atribut terdefinisi. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | Atribut terdefinisi. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Atribut terdefinisi. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Dihitung sebagai “v”, diikuti number. | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ menandai kolom terhitung._
 - Setiap **scenario rule setting** merujuk pada tepat satu **rule**
 - Setiap **scenario pick** merujuk pada tepat satu **scenario**
 - Setiap **scenario departure** merujuk pada tepat satu **scenario**
+- Setiap **rulebook version** dapat merujuk pada satu **engine**
 - Setiap **ERB table** dapat merujuk pada satu **ERB table**
 - Setiap **ERB field** dapat merujuk pada satu **ERB table**
 - Setiap **ERB user** dapat merujuk pada satu **ERB role**

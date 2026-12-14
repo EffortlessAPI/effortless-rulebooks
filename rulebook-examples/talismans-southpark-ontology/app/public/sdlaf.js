@@ -1007,7 +1007,7 @@
       }).join('');
       const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('town-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
       versions = pending + rows + (templates ? `<div class="vhead">${esc(T('town-resets-title'))}</div>${templates}` : '') +
-        `<div class="vfoot"><a href="/versions.html?return=${encodeURIComponent(location.pathname + location.search)}" target="_top" data-kind="page">${esc(T('town-all-versions').replace(/\s*→\s*$/, ''))}</a>` +
+        `<div class="vfoot"><a href="/v2/towns.html" target="_top" data-kind="page" id="town-through-time">${esc(H.T('towns-link'))}</a>` +
         `<span><button type="button" class="small" id="town-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="town-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
     } else versions = `<span class="off">…</span>`;
     const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('town-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('town-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';

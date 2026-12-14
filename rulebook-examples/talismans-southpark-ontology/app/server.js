@@ -72,13 +72,15 @@ const ws = new Workspace(HUB);
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
 function remember() {
-  first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null };
+  first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
+// When version 1 was made the starting point: when its file was last written (a Make v1, a build, a release). The houses page says how long ago.
+const writtenAt = () => fs.statSync(HUB).mtime.toISOString();
 // The rulebook file as the version 1 of a file taken in with the rows here kept (a conflict kept as mine).
 function rememberFile(hub) {
   const rows = storedRows(hub);
   rows.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = '1';
-  first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null };
+  first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 // (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
@@ -171,14 +173,25 @@ function startFromFiles() {
 startFromFiles();
 // The versions there are: 1 (the file) and those kept in the database. The version that says what
 // a hash says, if one does.
-const versionList = async () => [{ number: 1, name: first.name, hash: first.hash, savedAt: null, isOriginal: true },
-  ...(await versions.list()).map((v) => ({ number: v.number, name: v.name, hash: v.hash, savedAt: v.savedAt, isOriginal: false }))];
+const versionList = async () => [{ number: 1, name: first.name, hash: first.hash, savedAt: first.savedAt, engine: engines.defaultId(), isOriginal: true },
+  ...(await versions.list()).map((v) => ({ number: v.number, name: v.name, hash: v.hash, savedAt: v.savedAt, baseNumber: v.baseNumber, engine: v.engine ?? engines.defaultId(), isOriginal: false }))];
 const versionOfHash = async (hash) => (await versionList()).find((v) => v.hash === hash) ?? null;
 
 // Tables whose rows decide which candidate facts exist.
 const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'FiringKinds', 'Statements']);
 
-const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
+// The engine the town runs on (owner, 2026-12-14: "each version having an associated (default) runtime ... so that we can reclaim that whole top computed by
+// section"). It is the running app's, never the browser's: every page that names no engine is answered by it, a version is opened on the engine it was saved
+// with (or on one picked on its house), and a Save records it with the version. A request may still name an engine itself (Compare, a test, a film's address).
+let running = null;
+const runningEngine = () => running ?? engines.defaultId();
+function runOn(id) {
+  if (id === null || id === undefined || id === '') return runningEngine();
+  engines.get(String(id));                      // refuses an engine the rulebook does not have, by name
+  running = String(id);
+  return running;
+}
+const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || runningEngine());
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
 // Writes run one at a time, and a write that fails is undone. A write that changed the rows is an edit, recorded so
@@ -242,7 +255,14 @@ const action = (fn) => route((req) => write(async () => {
 app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list() })));
 app.get('/api/page', route(async (req) => { await takeFiles(engineOf(req)); return explainer.page(engineOf(req)); }));
 app.get('/api/rows', route(async () => ws.data));        // stored rows, for the explainer's witness
-app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId() })));
+app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId(), engine: runningEngine() })));
+// The engine the town runs on from now on (the header's settings, a house's own pick). An engine that is not available is refused, with its reason.
+app.post('/api/engine', route(async (req) => {
+  const id = String(req.body?.id ?? ''), mine = (await engines.list()).find((e) => e.id === id);
+  if (!mine) throw new Error(`The rulebook has no engine ${JSON.stringify(id)}`);
+  if (!mine.ok) throw new Error(fill(explainer.text('engine-unavailable'), { engine: mine.label, reason: mine.reason }));
+  return { engine: runOn(id) };
+}));
 app.post('/api/facts/:id/switch', action((req, engine) => explainer.switchFact(engine, req.params.id, !!req.body.on)));
 app.post('/api/facts/:id/remove', action((req, engine) => explainer.removeFact(engine, req.params.id)));
 app.post('/api/facts', action((req, engine) => explainer.addFact(engine, req.body)));
@@ -270,7 +290,7 @@ const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key
 // ontology's changed rows and the model's that follow them (one Save keeps both, in the database).
 const fileState = () => {
   const changes = ws.changes(), model = modelFileState();
-  return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news };
+  return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news, engine: runningEngine() };
 };
 // The model's rows (which follow the ontology's) against the version they are at: how many differ, and the version.
 const modelFileName = path.relative(PROJECT, SDLAF_FILE);
@@ -400,7 +420,7 @@ async function saveAll(req, { force = false } = {}) {
   if (!same) {
     const kept = structuredClone(ws.data);
     kept.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = String(number);
-    await versions.record({ number, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, hash, baseNumber: was, rows: kept });
+    await versions.record({ number, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, hash, baseNumber: was, engine: runningEngine(), rows: kept });
   }
   const modelRows = town.level().changes().total;
   ws.settle(number);
@@ -892,7 +912,7 @@ const modelText = (key) => {
   if (text == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
   return text;
 };
-const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
+const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || runningEngine());
 const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
 async function townView(req) {
   const engine = modelEngineOf(req);
@@ -922,7 +942,7 @@ async function townView(req) {
       }) };
   }
   const said = outcome(s, raw);
-  const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
+  const id = req.get('X-ERB-Backend') || req.query.backend || runningEngine();
   return {
     texts: textsOf(s, SDLAF_FILE),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
@@ -1199,22 +1219,28 @@ async function becomeVersion(n, engine) {
 // the new combination's, and Save names it as the next version (or goes to the version that already says the same).
 const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
 // part: data, rules, or both (a reset of the town: both at once, so neither is laid over the other's leftovers).
-async function takeFromVersion(n, part, engine) {
-  const parts = part === 'both' ? Object.keys(PARTS) : [part];
-  const taken = new Set();
-  for (const one of parts) {
+const takeFromVersion = (n, part, engine) => takeParts(part === 'both' ? { data: n, rules: n } : { [part]: n }, engine);
+// The facts of one version and the rules of another, laid at once (owner, 2026-12-14: "take the rules from 42 minutes ago, and then the facts from 2 days
+// ago, and see what happens"): from says which version each part comes from; a part it does not name stays as it is now. Laid together, so a fact of one
+// is never refused for a property only the other's rules bring.
+async function takeParts(from, engine) {
+  const sources = new Map();          // table -> the rows it takes
+  for (const [one, n] of Object.entries(from)) {
     const key = PARTS[one];
     if (!key) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
     const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
     if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${one} a version holds`);
-    for (const t of JSON.parse(declared.JsonValue)) taken.add(t);
+    const theirs = n === 1 ? first.rows : await versions.read(n);
+    for (const t of JSON.parse(declared.JsonValue)) {
+      if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
+      if (theirs[t]) sources.set(t, theirs[t]);
+    }
   }
-  for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
-  const theirs = n === 1 ? first.rows : await versions.read(n);
-  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)])));
   const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
   if (lostStated.length) {
-    throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text(`versions-part-${part}`), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
+    const parts = Object.keys(from);
+    throw new Error(fill(explainer.text('versions-take-lost'), { part: parts.map((one) => explainer.text(`versions-part-${one}`)).join(' and '), number: [...new Set(Object.values(from))].join(' and v'), count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
   }
   engines.forgetSchema();
   town.forget();
@@ -1226,10 +1252,22 @@ async function takeFromVersion(n, part, engine) {
 const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
 const versionsView = async () => {
   const list = await versionList(), pending = await pendingVersion();
-  for (const v of list) Object.assign(v, await saysOfSchools(v.number === 1 ? first.rows : await versions.read(v.number)));
-  if (pending) Object.assign(pending, await saysOfSchools(ws.data));
+  for (const v of list) Object.assign(v, await saysOfSchools(() => (v.number === 1 ? first.rows : versions.read(v.number)), v.hash));
+  if (pending) Object.assign(pending, await saysOfSchools(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion(), mix: mixed && mixed.baseline === ws.baseline ? { rules: mixed.rules, facts: mixed.facts } : null });
+  // What each version changed since the one it was saved from (its BaseNumber): who came and went, which rules were switched, how many more facts.
+  // The houses page says it under each house. Both sides are what the engine said of each version; nothing is worked out about the town here.
+  for (const v of [...list, ...(pending ? [pending] : [])]) {
+    const was = list.find((o) => o.number === v.baseNumber && o !== v);
+    if (!was) continue;
+    const ids = (side) => new Set(side.data.people.map((x) => x.id)), before = ids(was), after = ids(v), wasOn = new Set(was.rules.on), nowOn = new Set(v.rules.on);
+    v.since = { number: was.number,
+      came: v.data.people.filter((x) => !before.has(x.id)).map((x) => x.label), left: was.data.people.filter((x) => !after.has(x.id)).map((x) => x.label),
+      rulesOn: v.rules.all.filter((r) => r.on && !wasOn.has(r.id)).map((r) => r.label), rulesOff: v.rules.all.filter((r) => !r.on && wasOn.has(r.id)).map((r) => r.label),
+      facts: v.data.facts - was.data.facts, bigSchoolMinSize: v.rules.bigSchoolMinSize !== was.rules.bigSchoolMinSize ? v.rules.bigSchoolMinSize : null };
+  }
   return { current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-    unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending };
+    unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending, town: ws.rows('Graphs')[0]?.Label ?? null,
+    engine: runningEngine(), engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
 };
 // What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
 // of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolMinSize; Graphs is one of the
@@ -1240,7 +1278,17 @@ const versionsView = async () => {
 // Since 2026-12-13 it also says the whole of what a version picks (the town's one pop-up shows it beside each version, and Pull facts
 // offers its kinds): the rules on, the relationships in the ontology, the defined classes on (the switches the town's defined patterns
 // name), who is in the town, how many facts are stated, and the kinds of stated facts (a property each, with its count).
-async function saysOfSchools(rows) {
+// What a version says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list
+// of versions, every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
+const said = new Map();
+async function saysOfSchools(rows, hash) {
+  const key = hash ? `${ws.hub.hash}:${hash}` : null;
+  if (key && said.has(key)) return said.get(key);
+  const says = await computeSays(typeof rows === 'function' ? await rows() : rows);
+  if (key) { said.set(key, says); if (said.size > 300) said.delete(said.keys().next().value); }
+  return says;
+}
+async function computeSays(rows) {
   const engine = engines.get(engines.defaultId());
   if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
@@ -1253,9 +1301,10 @@ async function saysOfSchools(rows) {
   for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
   return {
     rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
+      all: rules.map((r) => ({ id: r.RuleId, label: r.Label, on: !!r.IsEnabled })),
       properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
     data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
-      people: people.map((t) => ({ id: t.ThingId, label: t.Label })), facts: stated.length,
+      people: people.map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })), facts: stated.length, concluded: world.CountOfConclusions ?? null,
       kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
   };
 }
@@ -1313,8 +1362,30 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   const n = Number(req.params.number);
   await needVersion(n, req.params.number);
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
-  await becomeVersion(n, engineOf(req));
+  // A version is opened on the engine picked on its house, or else on the one it was saved with.
+  const picked = req.body?.engine ?? (await versionList()).find((v) => v.number === n).engine;
+  if (!(await engines.list()).some((e) => e.id === picked && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine: picked, reason: (await engines.list()).find((e) => e.id === picked)?.reason ?? 'the rulebook has no such engine' }));
+  await becomeVersion(n, engines.get(runOn(picked)));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
+})));
+// (an unsaved town that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
+let mixed = null;
+// A mix: the rules of one version with the facts of another (either may be left out: that part stays as it is now). Unsaved, like any change: it is the
+// next version once it is named and saved, and Discard or Undo takes it back. Refused over unsaved changes, as a switch is.
+app.post('/api/versions/mix', route((req) => write(async () => {
+  const from = {};
+  for (const [part, given] of [['rules', req.body?.rules], ['data', req.body?.facts]]) {
+    if (given === null || given === undefined || given === '') continue;
+    const n = Number(given);
+    await needVersion(n, given);
+    from[part] = n;
+  }
+  if (!Object.keys(from).length) throw new Error(explainer.text('towns-mix-nothing'));
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  if (req.body?.engine) runOn(req.body.engine);
+  const changed = await takeParts(from, engineOf(req));
+  mixed = changed ? { rules: from.rules ?? null, facts: from.data ?? null, baseline: ws.baseline } : null;
+  return { ...(await versionsView()), changed, message: changed ? explainer.text('towns-mix-done') : explainer.text('towns-mix-same') };
 })));
 // Just Rules and Just Data are gone (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"): Pull facts is what is left.
 app.post('/api/versions/:number/pull', route((req) => write(async () => {
@@ -1521,8 +1592,12 @@ for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/s
 // pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
 // the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
 // anything after it: /?step=1, /?embed=1), so a link of before and a film's address still answer.
-app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/')));
+// The bare address is home (owner, 2026-12-14: "The landing page should show a single town version ... when they click it THEN and only then would it show
+// this full page"): the town's saved versions as houses, and a new town from a template. A house opens the line of stops.
+app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/towns.html')));
 app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
-app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));
+// The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
+// outside the container, so it is started with HOST=0.0.0.0.
+app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));

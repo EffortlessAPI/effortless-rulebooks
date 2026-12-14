@@ -749,6 +749,7 @@ _ƒ signale une colonne calculée._
 | Hash | Un attribut défini. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | Un attribut défini. | _When the version was saved._ |
 | Base Number | Un attribut défini. | _The version the rows were changed from when this one was saved._ |
+| Engine | Un attribut défini. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | Un attribut défini. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Un attribut défini. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Calculé comme « v », suivi de le number. | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ signale une colonne calculée._
 - un **scenario rule setting** référence exactement un **rule**
 - un **scenario pick** référence exactement un **scenario**
 - une **scenario departure** référence exactement un **scenario**
+- une **rulebook version** peut référencer un **engine**
 - un **ERB table** peut référencer un **ERB table**
 - un **ERB field** peut référencer un **ERB table**
 - un **ERB user** peut référencer un **ERB role**

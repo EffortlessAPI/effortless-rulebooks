@@ -634,6 +634,7 @@ SELECT
   t.hash,                                                                       -- SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.
   t.saved_at,                                                                   -- When the version was saved.
   t.base_number,                                                                -- The version the rows were changed from when this one was saved.
+  t.engine,                                                                     -- The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.
   t.set_aside_at,                                                               -- Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.
   t.rows_json,                                                                  -- The version's stored rows as JSON text: each table's name and its rows, stored fields only.
   calc_rulebook_versions_name(t.rulebook_version_id) AS name                    -- Order 1. The version as the Versions page names it.

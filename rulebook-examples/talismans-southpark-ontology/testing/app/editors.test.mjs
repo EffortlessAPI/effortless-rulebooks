@@ -24,10 +24,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committed, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
-const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
+const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('southpark-editors-');
   const file = path.join(dir, 'effortless-rulebook.json');
@@ -563,7 +563,7 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
 // Excel import's (stated back as her facts) and kept as the next version; never over unsaved changes.
 test('the model rulebook saved from its editor is taken in as the next version, and never over unsaved changes', async () => {
   const hub = copyOfHub(), modelFile = path.join(path.dirname(hub), path.basename(SDLAF_FILE));
-  fs.copyFileSync(committed(SDLAF_FILE), modelFile);
+  fs.copyFileSync(townModel(), modelFile);
   const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
   try {
     const { api } = app;
@@ -695,7 +695,7 @@ test('the model rulebook saved from the editor that follows the town is taken in
   psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`);
   execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' });
   const hub = copyOfHub(), modelFile = path.join(path.dirname(hub), path.basename(SDLAF_FILE));
-  fs.copyFileSync(committed(SDLAF_FILE), modelFile);
+  fs.copyFileSync(townModel(), modelFile);
   const editor = await standIn(43294);
   const app = await startApp({ engine: 'typescript', port: 43293, env: { RULEBOOK_PATH: hub, SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_UI_PORT: '43294' } });
   try {

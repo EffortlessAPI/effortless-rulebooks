@@ -18,12 +18,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const PORT = 43266, BASE = `http://127.0.0.1:${PORT}`, ENGINE = 'typescript';
 function copyOfHub() {
-  const file = path.join(tempDir('southpark-lap-'), path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), file);
+  const file = path.join(tempDir('southpark-lap-'), path.basename(townHub()));
+  fs.copyFileSync(townHub(), file);
   return file;
 }
 const asked = { 'X-ERB-Backend': ENGINE };

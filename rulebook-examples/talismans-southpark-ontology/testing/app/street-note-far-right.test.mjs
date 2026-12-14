@@ -8,15 +8,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43268, BASE = `http://127.0.0.1:${PORT}`;
 const inFrame = (expression) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
 
 test('the street\'s note about the stop is at the far right, after the houses and the park, with its x', async () => {
-  const dir = tempDir('southpark-note-'), hub = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), hub);
+  const dir = tempDir('southpark-note-'), hub = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {

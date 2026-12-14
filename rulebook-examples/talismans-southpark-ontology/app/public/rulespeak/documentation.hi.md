@@ -749,6 +749,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Hash | एक परिभाषित विशेषता। | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | एक परिभाषित विशेषता। | _When the version was saved._ |
 | Base Number | एक परिभाषित विशेषता। | _The version the rows were changed from when this one was saved._ |
+| Engine | एक परिभाषित विशेषता। | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | एक परिभाषित विशेषता। | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | एक परिभाषित विशेषता। | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | “v”, उसके बाद number के रूप में गणना किया जाता है। | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **scenario rule setting** ठीक एक **rule** का संदर्भ देता है
 - **scenario pick** ठीक एक **scenario** का संदर्भ देता है
 - **scenario departure** ठीक एक **scenario** का संदर्भ देता है
+- **rulebook version** एक **engine** का संदर्भ दे सकता है
 - **ERB table** एक **ERB table** का संदर्भ दे सकता है
 - **ERB field** एक **ERB table** का संदर्भ दे सकता है
 - **ERB user** एक **ERB role** का संदर्भ दे सकता है

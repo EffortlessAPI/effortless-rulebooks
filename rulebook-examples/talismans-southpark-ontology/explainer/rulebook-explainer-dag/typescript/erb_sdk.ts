@@ -2414,6 +2414,8 @@ export interface RulebookVersionsRow {
   saved_at: string | null;
   /** The version the rows were changed from when this one was saved. */
   base_number: number | null;
+  /** The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine. */
+  engine: string | null;
   /** Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them. */
   set_aside_at: string | null;
   /** The version's stored rows as JSON text: each table's name and its rows, stored fields only. */
@@ -2430,6 +2432,7 @@ const rulebookVersionsFieldTypes: Record<string, FieldType> = {
   hash: "*string",
   saved_at: "*string",
   base_number: "*int",
+  engine: "*string",
   set_aside_at: "*string",
   rows_json: "*string",
   name: "*string",
@@ -3761,7 +3764,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 437, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 508, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3794,8 +3797,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,
-    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
-    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "set_aside_at", "rows_json"],
+    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
+    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "set_aside_at", "rows_json"],
     compute: (row: any) => computeRulebookVersions(row as RulebookVersionsRow),
     calcs: [
       { field: "name", deps: ["number"], run: (tc: any) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc as RulebookVersionsRow); }) },],

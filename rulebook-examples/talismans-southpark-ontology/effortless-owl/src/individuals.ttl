@@ -8596,7 +8596,7 @@ talismans-south-park-ontology-explainer:line-label a talismans-south-park-ontolo
 talismans-south-park-ontology-explainer:brand a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "brand" ;
     talismans-south-park-ontology-explainer:pageTextId "brand" ;
-    talismans-south-park-ontology-explainer:text "Effortless" .
+    talismans-south-park-ontology-explainer:text "Effortless Towns" .
 
 talismans-south-park-ontology-explainer:brand-v2 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "brand-v2" ;
@@ -8877,6 +8877,361 @@ talismans-south-park-ontology-explainer:versions-pull-kinds-hint a talismans-sou
     erb:key "versions-pull-kinds-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "versions-pull-kinds-hint" ;
     talismans-south-park-ontology-explainer:text "Only the kinds ticked are taken: those facts of v{number} replace today's facts of the same kind; everything else stays. The ticks are remembered." .
+
+talismans-south-park-ontology-explainer:towns-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-title" ;
+    talismans-south-park-ontology-explainer:text "{town}: your town through time" .
+
+talismans-south-park-ontology-explainer:towns-intro a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-intro" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-intro" ;
+    talismans-south-park-ontology-explainer:text "Every Save is a house on this street: the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens." .
+
+talismans-south-park-ontology-explainer:towns-count a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-count" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-count" ;
+    talismans-south-park-ontology-explainer:text "{count} snapshots" .
+
+talismans-south-park-ontology-explainer:towns-count-one a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-count-one" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-count-one" ;
+    talismans-south-park-ontology-explainer:text "1 snapshot" .
+
+talismans-south-park-ontology-explainer:towns-open a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-open" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-open" ;
+    talismans-south-park-ontology-explainer:text "Open" .
+
+talismans-south-park-ontology-explainer:towns-open-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-open-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-open-hint" ;
+    talismans-south-park-ontology-explainer:text "Open the town exactly as it was here: its people, facts, rules and settings." .
+
+talismans-south-park-ontology-explainer:towns-here a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-here" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-here" ;
+    talismans-south-park-ontology-explainer:text "You are here" .
+
+talismans-south-park-ontology-explainer:towns-here-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-here-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-here-hint" ;
+    talismans-south-park-ontology-explainer:text "The town is on this snapshot now." .
+
+talismans-south-park-ontology-explainer:towns-original a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-original" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-original" ;
+    talismans-south-park-ontology-explainer:text "The starting point" .
+
+talismans-south-park-ontology-explainer:towns-unnamed a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-unnamed" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-unnamed" ;
+    talismans-south-park-ontology-explainer:text "No name" .
+
+talismans-south-park-ontology-explainer:towns-ago-now a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-ago-now" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-ago-now" ;
+    talismans-south-park-ontology-explainer:text "just now" .
+
+talismans-south-park-ontology-explainer:towns-ago-minutes a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-ago-minutes" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-ago-minutes" ;
+    talismans-south-park-ontology-explainer:text "{n}m ago" .
+
+talismans-south-park-ontology-explainer:towns-ago-hours a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-ago-hours" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-ago-hours" ;
+    talismans-south-park-ontology-explainer:text "{n}h ago" .
+
+talismans-south-park-ontology-explainer:towns-ago-yesterday a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-ago-yesterday" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-ago-yesterday" ;
+    talismans-south-park-ontology-explainer:text "yesterday" .
+
+talismans-south-park-ontology-explainer:towns-ago-days a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-ago-days" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-ago-days" ;
+    talismans-south-park-ontology-explainer:text "{n} days ago" .
+
+talismans-south-park-ontology-explainer:towns-day-today a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-day-today" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-day-today" ;
+    talismans-south-park-ontology-explainer:text "Today" .
+
+talismans-south-park-ontology-explainer:towns-day-yesterday a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-day-yesterday" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-day-yesterday" ;
+    talismans-south-park-ontology-explainer:text "Yesterday" .
+
+talismans-south-park-ontology-explainer:towns-day-start a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-day-start" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-day-start" ;
+    talismans-south-park-ontology-explainer:text "Where it started" .
+
+talismans-south-park-ontology-explainer:towns-people a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-people" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-people" ;
+    talismans-south-park-ontology-explainer:text "{count} in town" .
+
+talismans-south-park-ontology-explainer:towns-people-one a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-people-one" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-people-one" ;
+    talismans-south-park-ontology-explainer:text "1 in town" .
+
+talismans-south-park-ontology-explainer:towns-people-none a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-people-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-people-none" ;
+    talismans-south-park-ontology-explainer:text "Nobody in town" .
+
+talismans-south-park-ontology-explainer:towns-facts a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-facts" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-facts" ;
+    talismans-south-park-ontology-explainer:text "{stated} facts stated" .
+
+talismans-south-park-ontology-explainer:towns-facts-one a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-facts-one" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-facts-one" ;
+    talismans-south-park-ontology-explainer:text "1 fact stated" .
+
+talismans-south-park-ontology-explainer:towns-follow a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-follow" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-follow" ;
+    talismans-south-park-ontology-explainer:text "{count} more follow" .
+
+talismans-south-park-ontology-explainer:towns-follow-one a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-follow-one" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-follow-one" ;
+    talismans-south-park-ontology-explainer:text "1 more follows" .
+
+talismans-south-park-ontology-explainer:towns-rules a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-rules" ;
+    talismans-south-park-ontology-explainer:text "{on} of {count} rules on" .
+
+talismans-south-park-ontology-explainer:towns-big a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-big" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-big" ;
+    talismans-south-park-ontology-explainer:text "big school: {count}+" .
+
+talismans-south-park-ontology-explainer:towns-since a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since" ;
+    talismans-south-park-ontology-explainer:text "Since v{number}:" .
+
+talismans-south-park-ontology-explainer:towns-since-came a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-came" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-came" ;
+    talismans-south-park-ontology-explainer:text "{names} came" .
+
+talismans-south-park-ontology-explainer:towns-since-left a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-left" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-left" ;
+    talismans-south-park-ontology-explainer:text "{names} left" .
+
+talismans-south-park-ontology-explainer:towns-since-rules-on a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-rules-on" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-rules-on" ;
+    talismans-south-park-ontology-explainer:text "{names} switched on" .
+
+talismans-south-park-ontology-explainer:towns-since-rules-off a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-rules-off" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-rules-off" ;
+    talismans-south-park-ontology-explainer:text "{names} switched off" .
+
+talismans-south-park-ontology-explainer:towns-since-facts-more a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-facts-more" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-facts-more" ;
+    talismans-south-park-ontology-explainer:text "{count} more facts" .
+
+talismans-south-park-ontology-explainer:towns-since-facts-fewer a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-facts-fewer" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-facts-fewer" ;
+    talismans-south-park-ontology-explainer:text "{count} fewer facts" .
+
+talismans-south-park-ontology-explainer:towns-since-big a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-big" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-big" ;
+    talismans-south-park-ontology-explainer:text "big school now {count}+" .
+
+talismans-south-park-ontology-explainer:towns-since-quiet a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-since-quiet" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-since-quiet" ;
+    talismans-south-park-ontology-explainer:text "the same people, rules and number of facts" .
+
+talismans-south-park-ontology-explainer:towns-more-people a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-more-people" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-more-people" ;
+    talismans-south-park-ontology-explainer:text "and {count} more" .
+
+talismans-south-park-ontology-explainer:towns-take-rules a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-take-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-take-rules" ;
+    talismans-south-park-ontology-explainer:text "Rules" .
+
+talismans-south-park-ontology-explainer:towns-take-rules-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-take-rules-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-take-rules-hint" ;
+    talismans-south-park-ontology-explainer:text "Put this snapshot's rules in the mix: which rules are on, the relationships and the settings." .
+
+talismans-south-park-ontology-explainer:towns-take-facts a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-take-facts" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-take-facts" ;
+    talismans-south-park-ontology-explainer:text "Facts" .
+
+talismans-south-park-ontology-explainer:towns-take-facts-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-take-facts-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-take-facts-hint" ;
+    talismans-south-park-ontology-explainer:text "Put this snapshot's facts in the mix: who is in town and what is stated about them." .
+
+talismans-south-park-ontology-explainer:towns-mix-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-title" ;
+    talismans-south-park-ontology-explainer:text "Mix two snapshots" .
+
+talismans-south-park-ontology-explainer:towns-mix-rules-slot a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-rules-slot" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-rules-slot" ;
+    talismans-south-park-ontology-explainer:text "Rules from" .
+
+talismans-south-park-ontology-explainer:towns-mix-facts-slot a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-facts-slot" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-facts-slot" ;
+    talismans-south-park-ontology-explainer:text "Facts from" .
+
+talismans-south-park-ontology-explainer:towns-mix-now a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-now" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-now" ;
+    talismans-south-park-ontology-explainer:text "the town as it is now" .
+
+talismans-south-park-ontology-explainer:towns-mix-go a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-go" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-go" ;
+    talismans-south-park-ontology-explainer:text "Open this mix" .
+
+talismans-south-park-ontology-explainer:towns-mix-clear a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-clear" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-clear" ;
+    talismans-south-park-ontology-explainer:text "Clear" .
+
+talismans-south-park-ontology-explainer:towns-mix-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-hint" ;
+    talismans-south-park-ontology-explainer:text "Press Rules on one house and Facts on another. The mix opens as a town that is not saved yet: name it and save it, and it is the next house." .
+
+talismans-south-park-ontology-explainer:towns-mix-nothing a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-nothing" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-nothing" ;
+    talismans-south-park-ontology-explainer:text "Pick a snapshot's rules, its facts, or both, to mix." .
+
+talismans-south-park-ontology-explainer:towns-mix-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-done" ;
+    talismans-south-park-ontology-explainer:text "The mix is open and not saved yet: name it and save it to keep it, or discard it." .
+
+talismans-south-park-ontology-explainer:towns-mix-same a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-same" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-same" ;
+    talismans-south-park-ontology-explainer:text "Nothing changes: the town already says exactly that." .
+
+talismans-south-park-ontology-explainer:towns-pending-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-pending-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-pending-title" ;
+    talismans-south-park-ontology-explainer:text "Not saved yet" .
+
+talismans-south-park-ontology-explainer:towns-pending-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-pending-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-pending-hint" ;
+    talismans-south-park-ontology-explainer:text "{count} changes since v{number}. Name this town and save it: it becomes the next house." .
+
+talismans-south-park-ontology-explainer:towns-locked a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-locked" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-locked" ;
+    talismans-south-park-ontology-explainer:text "Save or discard the town that is not saved yet. Then any house can be opened or mixed." .
+
+talismans-south-park-ontology-explainer:towns-models-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-models-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-models-title" ;
+    talismans-south-park-ontology-explainer:text "A new town, from a template" .
+
+talismans-south-park-ontology-explainer:towns-models-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-models-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-models-hint" ;
+    talismans-south-park-ontology-explainer:text "A template replaces the people, the facts and the rules with its own. It is not saved until you save it, so Undo takes it back." .
+
+talismans-south-park-ontology-explainer:towns-model-go a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-model-go" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-model-go" ;
+    talismans-south-park-ontology-explainer:text "Start from this" .
+
+talismans-south-park-ontology-explainer:towns-more a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-more" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-more" ;
+    talismans-south-park-ontology-explainer:text "More" .
+
+talismans-south-park-ontology-explainer:towns-see-town a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-see-town" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-see-town" ;
+    talismans-south-park-ontology-explainer:text "Back to the town" .
+
+talismans-south-park-ontology-explainer:towns-link a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-link" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-link" ;
+    talismans-south-park-ontology-explainer:text "Every snapshot" .
+
+talismans-south-park-ontology-explainer:towns-empty-window a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-empty-window" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-empty-window" ;
+    talismans-south-park-ontology-explainer:text "Nobody is at this window" .
+
+talismans-south-park-ontology-explainer:towns-mix-of a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-of" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-of" ;
+    talismans-south-park-ontology-explainer:text "The rules of v{rules} with the facts of v{facts}" .
+
+talismans-south-park-ontology-explainer:towns-mix-of-rules a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-of-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-of-rules" ;
+    talismans-south-park-ontology-explainer:text "The rules of v{rules} with the facts as they were" .
+
+talismans-south-park-ontology-explainer:towns-mix-of-facts a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-mix-of-facts" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-mix-of-facts" ;
+    talismans-south-park-ontology-explainer:text "The facts of v{facts} under the rules as they were" .
+
+talismans-south-park-ontology-explainer:towns-saved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-saved" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-saved" ;
+    talismans-south-park-ontology-explainer:text "saved {ago}" .
+
+talismans-south-park-ontology-explainer:towns-add a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-add" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-add" ;
+    talismans-south-park-ontology-explainer:text "Add a new town from a template" .
+
+talismans-south-park-ontology-explainer:brand-home-towns a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-home-towns" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-home-towns" ;
+    talismans-south-park-ontology-explainer:text "Back to your town's saved versions, to open another or to mix two" .
+
+talismans-south-park-ontology-explainer:towns-engine a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-engine" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-engine" ;
+    talismans-south-park-ontology-explainer:text "Runs on" .
+
+talismans-south-park-ontology-explainer:towns-engine-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-engine-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-engine-hint" ;
+    talismans-south-park-ontology-explainer:text "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one." .
+
+talismans-south-park-ontology-explainer:towns-engine-now a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-engine-now" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-engine-now" ;
+    talismans-south-park-ontology-explainer:text "Computed by" .
+
+talismans-south-park-ontology-explainer:settings-engine-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "settings-engine-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "settings-engine-hint" ;
+    talismans-south-park-ontology-explainer:text "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other." .
 
 # === Individuals: PortraitAliases ===
 

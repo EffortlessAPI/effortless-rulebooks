@@ -150,6 +150,11 @@ ALTER TABLE scenario_departures DROP CONSTRAINT IF EXISTS fk_scenario_departures
 ALTER TABLE scenario_departures ADD CONSTRAINT fk_scenario_departures_scenario
   FOREIGN KEY (scenario) REFERENCES scenarios (scenario_id);
 
+-- RulebookVersions
+ALTER TABLE rulebook_versions DROP CONSTRAINT IF EXISTS fk_rulebook_versions_engine;
+ALTER TABLE rulebook_versions ADD CONSTRAINT fk_rulebook_versions_engine
+  FOREIGN KEY (engine) REFERENCES engines (engine_id);
+
 -- ERBTables
 ALTER TABLE erb_tables DROP CONSTRAINT IF EXISTS fk_erb_tables_tenant_parent_table;
 ALTER TABLE erb_tables ADD CONSTRAINT fk_erb_tables_tenant_parent_table
@@ -237,4 +242,4 @@ ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_depend
 ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
   FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
 
--- 57 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 58 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

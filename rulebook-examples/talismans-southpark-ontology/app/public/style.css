@@ -416,11 +416,23 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .app-header .brand { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand-mark { width: 26px; height: 26px; color: var(--spark); flex: none; }
 .brand-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; }
-.brand-app { padding-left: 10px; border-left: 1px solid var(--edge); font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: rgb(255 255 255 / 0.88); }
+/* The name is Effortless Towns; what this town shows (one model, ten forms) is its subtitle, smaller, under it. */
+.app-header .brand { display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 9px; align-items: center; }
+.app-header .brand .brand-mark { grid-row: 1 / span 2; width: 30px; height: 30px; }
+.app-header .brand .brand-name { line-height: 1.1; }
+.brand-app { font-family: var(--body); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.02em; line-height: 1.1; color: rgb(255 255 255 / 0.8); }
+.more-engine .bar-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0; }
+.more-engine .hint { margin: 4px 0 0; }
 .brand:hover .brand-app { color: #fff; text-decoration: underline; }
 /* On the previous app: the way to the line of stops, where the app opens. */
 .app-header .to-v2 { padding: 3px 12px; border-radius: 999px; background: var(--spark); color: #1d1670; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
 .to-v2:hover { background: #fff; }
+/* Home, in the line of stops: the town's saved versions as houses (v2/towns.html). */
+.app-header .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
+.app-header .home-link svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-header .home-link:hover { background: rgba(255, 255, 255, 0.16); }
+.app-header .home-link::after { content: none; }
+@media (max-width: 1500px) { .app-header .home-link { padding: 5px 7px; } .app-header .home-link .home-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 
 .hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
 .band .steps { flex: 1 1 100%; }

@@ -13,9 +13,9 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, loadDatabase, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, loadDatabase, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
-const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
+const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('southpark-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');

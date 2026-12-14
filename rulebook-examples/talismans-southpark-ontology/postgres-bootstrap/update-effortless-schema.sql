@@ -591,6 +591,7 @@ ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS version_name TEXT;       
 ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS hash TEXT;                                   -- SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.
 ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS saved_at TIMESTAMPTZ;                        -- When the version was saved.
 ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS base_number INTEGER;                         -- The version the rows were changed from when this one was saved.
+ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS engine TEXT;                                 -- The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.
 ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS set_aside_at TIMESTAMPTZ;                    -- Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.
 ALTER TABLE rulebook_versions ADD COLUMN IF NOT EXISTS rows_json TEXT;                              -- The version's stored rows as JSON text: each table's name and its rows, stored fields only.
 COMMENT ON TABLE rulebook_versions IS 'The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app''s own database, and never in this file. A database the build loads again from this file has none (Dev''s versions go with it); a published stage''s database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.';
@@ -600,6 +601,7 @@ COMMENT ON COLUMN rulebook_versions.version_name IS 'The name the version was sa
 COMMENT ON COLUMN rulebook_versions.hash IS 'SHA-256 of what the version says: every table''s fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.';
 COMMENT ON COLUMN rulebook_versions.saved_at IS 'When the version was saved.';
 COMMENT ON COLUMN rulebook_versions.base_number IS 'The version the rows were changed from when this one was saved.';
+COMMENT ON COLUMN rulebook_versions.engine IS 'The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.';
 COMMENT ON COLUMN rulebook_versions.set_aside_at IS 'Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.';
 COMMENT ON COLUMN rulebook_versions.rows_json IS 'The version''s stored rows as JSON text: each table''s name and its rows, stored fields only.';
 
@@ -1152,6 +1154,9 @@ CREATE INDEX IF NOT EXISTS idx_scenario_picks_scenario ON scenario_picks (scenar
 -- ScenarioDepartures
 CREATE INDEX IF NOT EXISTS idx_scenario_departures_scenario ON scenario_departures (scenario);
 
+-- RulebookVersions
+CREATE INDEX IF NOT EXISTS idx_rulebook_versions_engine ON rulebook_versions (engine);
+
 -- ERBTables
 CREATE INDEX IF NOT EXISTS idx_erb_tables_tenant_parent_table ON erb_tables (tenant_parent_table);
 
@@ -1197,7 +1202,7 @@ CREATE INDEX IF NOT EXISTS idx_erb_status_snapshots_erb_build_phase ON erb_statu
 CREATE INDEX IF NOT EXISTS idx_erb_story_dependencies_erb_user_story ON erb_story_dependencies (erb_user_story);
 CREATE INDEX IF NOT EXISTS idx_erb_story_dependencies_depends_on_story ON erb_story_dependencies (depends_on_story);
 
--- 57 FK index(es) declared.
+-- 58 FK index(es) declared.
 
 
 -- === 2/3. Drop the derived layer ==========================================
@@ -3708,6 +3713,51 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- get_engines_label
+-- Helper function: Get Label from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_label(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_substrate
+-- Helper function: Get Substrate from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_substrate(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT substrate FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_is_default
+-- Helper function: Get IsDefault from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_is_default(p_engine_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_default FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_description
+-- Helper function: Get Description from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_description(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_sort_order
+-- Helper function: Get SortOrder from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_sort_order(p_engine_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_rulebook_versions_name
 -- Field: RulebookVersions.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -4929,6 +4979,7 @@ SELECT
   t.hash,                                                                       -- SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.
   t.saved_at,                                                                   -- When the version was saved.
   t.base_number,                                                                -- The version the rows were changed from when this one was saved.
+  t.engine,                                                                     -- The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.
   t.set_aside_at,                                                               -- Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.
   t.rows_json,                                                                  -- The version's stored rows as JSON text: each table's name and its rows, stored fields only.
   calc_rulebook_versions_name(t.rulebook_version_id) AS name                    -- Order 1. The version as the Versions page names it.

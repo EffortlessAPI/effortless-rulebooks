@@ -3492,6 +3492,10 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxiomsCardinality a sh:No
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:second ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:RulebookVersionsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:RulebookVersions ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:engine ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:ScenarioDeparturesCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .

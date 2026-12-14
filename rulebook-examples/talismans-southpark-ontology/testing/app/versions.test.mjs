@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { committed, committedHub, startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs, tempDir } from '../her-app/lib.mjs';
+import { committed, startApp, loadDatabase, downloadHerPage, herPage, readHer, ourApp, readOurs, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const HUB_NAME = 'effortless-rulebook.json';
 const MODEL_NAME = 'talismans-southpark-sdlaf-rulebook.json';
@@ -28,7 +28,7 @@ const PORT = 43299;
 async function app({ dir, hubText, modelText, env = {} } = {}) {
   dir ??= tempDir('southpark-versions-');
   const hub = path.join(dir, HUB_NAME);
-  if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(committedHub(), 'utf8'));
+  if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(townHub(), 'utf8'));
   if (modelText && !fs.existsSync(path.join(dir, MODEL_NAME))) fs.writeFileSync(path.join(dir, MODEL_NAME), modelText);
   for (const [name, source] of [[MODEL_NAME, `talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`], [CONCEPT_NAME, `concept-rulebook/${CONCEPT_NAME}`]]) {
     if (!fs.existsSync(path.join(dir, name))) fs.copyFileSync(committed(source), path.join(dir, name));
@@ -328,10 +328,10 @@ test('a cell changed a to b to c and back to a is version 1 again; the next chan
 // Version 1 is the files the app finds, the town's with the ontology's: the town's file is where the facts and the rule
 // switches come from (its first look lays them over the ontology's rows), so the switch is on in both, as Make v1 writes it.
 test('the file the app finds is version 1, whatever number it carries; reset as the first thing leaves only version 1', async () => {
-  const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
+  const doc = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
   doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '7';
   doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
-  const model = JSON.parse(fs.readFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`), 'utf8'));
+  const model = JSON.parse(fs.readFileSync(townModel(), 'utf8'));
   model.Reasoning.data[0].ChainIsOn = true;
   const a = await app({ hubText: JSON.stringify(doc), modelText: JSON.stringify(model) });
   try {

@@ -2074,6 +2074,9 @@ classes:
       BaseNumber:
         description: The version the rows were changed from when this one was saved.
         range: integer
+      Engine:
+        description: 'The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.'
+        range: Engines
       SetAsideAt:
         description: 'Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.'
         range: datetime

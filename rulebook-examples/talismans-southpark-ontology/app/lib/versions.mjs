@@ -23,7 +23,7 @@ import { openTable } from './dbtable.mjs';
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
 const TABLE = 'RulebookVersions';
-const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'SetAsideAt', 'RowsJson'];
+const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'SetAsideAt', 'RowsJson'];
 
 // The hash of what a rulebook says. hub: the parsed file (its tables); rows: the stored rows by
 // table, the file's own or rows not written yet (a Save asks what it is about to keep).
@@ -40,10 +40,10 @@ export function createVersions({ databaseUrl }) {
   // The versions that are versions (not set aside by Make v1), by number.
   async function list() {
     const { view, col } = await mapping();
-    const r = await pool.query(`SELECT ${col.RulebookVersionId} AS id, ${col.Number} AS number, ${col.VersionName} AS name, ${col.Hash} AS hash, ${col.SavedAt} AS saved_at, ${col.BaseNumber} AS base
+    const r = await pool.query(`SELECT ${col.RulebookVersionId} AS id, ${col.Number} AS number, ${col.VersionName} AS name, ${col.Hash} AS hash, ${col.SavedAt} AS saved_at, ${col.BaseNumber} AS base, ${col.Engine} AS engine
       FROM ${view} WHERE ${col.SetAsideAt} IS NULL ORDER BY ${col.Number}`);
     return r.rows.map((row) => ({ id: row.id, number: Number(row.number), name: row.name || null, hash: row.hash,
-      savedAt: row.saved_at ? new Date(row.saved_at).toISOString() : null, baseNumber: row.base === null ? null : Number(row.base) }));
+      savedAt: row.saved_at ? new Date(row.saved_at).toISOString() : null, baseNumber: row.base === null ? null : Number(row.base), engine: row.engine || null }));
   }
 
   return {
@@ -58,12 +58,13 @@ export function createVersions({ databaseUrl }) {
     // The number a new version takes: one more than any version there is, or than the one the rows are at.
     async next(current) { return Math.max(1, current, ...(await list()).map((v) => v.number)) + 1; },
     // A Save: the rows as a version of their own. A number already kept is refused.
-    async record({ number, name, hash, baseNumber, rows }) {
+    // engine: the engine the town was computed by when it was saved (what it runs on when it is opened again).
+    async record({ number, name, hash, baseNumber, engine = null, rows }) {
       if (!Number.isInteger(number) || number < 2) throw new Error(`A version kept in the database is 2 or more, not ${number}: version 1 is the rulebook file`);
       const { base, col } = await mapping();
       if ((await list()).some((v) => v.number === number)) throw new Error(`Version ${number} is already kept in this app's database`);
-      await pool.query(`INSERT INTO ${base} (${['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'RowsJson'].map((f) => col[f]).join(', ')})
-        VALUES ($1, $2, $3, $4, now(), $5, $6)`, [crypto.randomUUID(), number, name || null, hash, baseNumber, JSON.stringify(rows)]);
+      await pool.query(`INSERT INTO ${base} (${['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'RowsJson'].map((f) => col[f]).join(', ')})
+        VALUES ($1, $2, $3, $4, now(), $5, $6, $7)`, [crypto.randomUUID(), number, name || null, hash, baseNumber, engine, JSON.stringify(rows)]);
     },
     // Back to only version 1: every version is deleted (those set aside by Make v1 stay set aside).
     async forgetAll() {

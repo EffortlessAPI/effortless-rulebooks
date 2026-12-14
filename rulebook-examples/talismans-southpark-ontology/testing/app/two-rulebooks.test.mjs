@@ -24,12 +24,12 @@ import { createExplainer } from '../../app/lib/explainer.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 import { project, stated, state, outcome, createSdlaf, patterns } from '../../app/lib/sdlaf.mjs';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
-const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : townHub();
+const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : townModel();
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
 // by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
 function appFolder(name) {

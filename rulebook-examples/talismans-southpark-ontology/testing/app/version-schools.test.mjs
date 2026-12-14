@@ -9,14 +9,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43313;
 const SCHOOL = 'SouthParkElementary';
 const env = () => {
-  const dir = tempDir('southpark-version-schools-'), file = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), file);
+  const dir = tempDir('southpark-version-schools-'), file = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), file);
   return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
 };
 // What a row of the versions answer says: [the setting, [school, students]...].

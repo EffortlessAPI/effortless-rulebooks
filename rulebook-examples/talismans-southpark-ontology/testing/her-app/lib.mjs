@@ -9,6 +9,7 @@ import path from 'node:path';
 import net from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { layTown } from '../../app/lib/laytown.mjs';
 
 export const APP_URL = 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/';
 export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -194,13 +195,14 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   // The app's own database, as the build loads it (one per port, made again each time), unless the test names one.
   const databaseUrl = env.DATABASE_URL || freshDatabase(`${TEST_DB}_${port}`);
   const base = `http://127.0.0.1:${port}`;
-  // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
-  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
+  // The app runs on a copy of the tests' own town (townHub) unless the test names a rulebook: never on the project's own file.
+  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(townHub()) };
   // And on the committed model beside it. The server copies the project's own model file beside a hub
   // named by RULEBOOK_PATH when none is there, and that file holds whatever the running app last saved
   // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
   const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
-  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(committed(SDLAF_RULEBOOK), besideHub);
+  // The model beside it is the tests' town too: the town's file is where the facts come from, so the committed one would lay version 1's facts over the hub's.
+  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(fullTown().sdlaf, besideHub);
   const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
@@ -258,8 +260,30 @@ export function committed(relative) {
   }
   return committedFiles[relative];
 }
-export const committedHub = () => committed('effortless-rulebook/effortless-rulebook.json');
+const HUB_RULEBOOK = 'effortless-rulebook/effortless-rulebook.json';
+// The committed rulebook file itself: version 1 as it is today. Only for a test that is ABOUT the committed files (the README's counts, the files being
+// level, what is published). A test of how the app behaves starts from townHub().
+export const committedHub = () => committed(HUB_RULEBOOK);
 const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+// The town the tests start from (owner, 2026-12-14, after making a six-person town the new version 1: thirty tests that expected Marvin failed). Version 1
+// is whatever town was last made the starting point, and it will change again; what a test checks is how the app behaves on a town it knows. So the tests
+// have a town of their own, testing/fixtures/full-town.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was
+// until that day), laid over the COMMITTED build's rulebook files by the app's own layTown (the fields, the words and the pages are today's; a field added
+// since keeps the build's value). Made once for a test's process: the two files, the ontology's and the model's beside it.
+let town = null;
+export function fullTown() {
+  if (!town) {
+    const dir = tempDir('southpark-town-');
+    const hub = path.join(dir, path.basename(HUB_RULEBOOK)), sdlaf = path.join(dir, path.basename(SDLAF_RULEBOOK));
+    fs.copyFileSync(committed(HUB_RULEBOOK), hub);
+    fs.copyFileSync(committed(SDLAF_RULEBOOK), sdlaf);
+    layTown({ hubPath: hub, sdlafPath: sdlaf, town: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8')) });
+    town = { hub, sdlaf };
+  }
+  return town;
+}
+export const townHub = () => fullTown().hub;
+export const townModel = () => fullTown().sdlaf;
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
   const copy = path.join(tempDir('southpark-app-'), path.basename(file));

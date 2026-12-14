@@ -749,6 +749,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Hash | Tanımlı bir öznitelik. | _SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash._ |
 | Saved At | Tanımlı bir öznitelik. | _When the version was saved._ |
 | Base Number | Tanımlı bir öznitelik. | _The version the rows were changed from when this one was saved._ |
+| Engine | Tanımlı bir öznitelik. | _The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine._ |
 | Set Aside At | Tanımlı bir öznitelik. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | Tanımlı bir öznitelik. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | Hesaplanan değer: “v”, ardından “number” alanı. | _Order 1. The version as the Versions page names it._ |
@@ -1128,6 +1129,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **scenario rule setting** kaydı tam olarak bir **rule** kaydına referans verir
 - Her **scenario pick** kaydı tam olarak bir **scenario** kaydına referans verir
 - Her **scenario departure** kaydı tam olarak bir **scenario** kaydına referans verir
+- Her **rulebook version** kaydı bir **engine** kaydına referans verebilir
 - Her **ERB table** kaydı bir **ERB table** kaydına referans verebilir
 - Her **ERB field** kaydı bir **ERB table** kaydına referans verebilir
 - Her **ERB user** kaydı bir **ERB role** kaydına referans verebilir
