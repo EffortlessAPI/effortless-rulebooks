@@ -60,11 +60,12 @@ svg#graph { display: block; width: 100%; height: auto; touch-action: pan-y; user
 .town-pop .town-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; font-size: 0.95rem; }
 .town-pop .town-head .x { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 1.1rem; line-height: 1; color: var(--quiet); cursor: pointer; }
 .town-pop .town-head .x:hover { background: var(--line); color: var(--ink); }
-.town-setting { margin: 2px 0 8px; padding: 8px 10px 6px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); }
-.town-setting label { display: block; font-weight: 700; font-size: 0.95rem; margin: 0 0 4px; }
-.town-setting input[type="range"] { width: 100%; accent-color: var(--fx); height: 28px; cursor: pointer; }
-.town-setting .ticks { display: flex; justify-content: space-between; padding: 0 6px; font-size: 0.72rem; color: var(--quiet); }
-.town-setting .ticks .on { color: var(--fx); font-weight: 800; }
+.town-setting { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 6px; padding: 4px 10px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 10%, var(--panel)); border: 1px solid color-mix(in srgb, var(--fx) 35%, var(--line)); }
+.town-setting-label { font-weight: 700; font-size: 0.9rem; min-width: 0; }
+.town-setting-choices { display: inline-flex; gap: 4px; flex: none; }
+.town-num { width: 38px; height: 34px; padding: 0; border-radius: 10px; border: 1.5px solid var(--line); background: var(--panel); font: 800 1.2rem/1 Figtree, system-ui, sans-serif; color: var(--quiet); cursor: pointer; }
+.town-num:hover { border-color: var(--fx); color: var(--fx); }
+.town-num.on { background: var(--fx); border-color: var(--fx); color: var(--on-accent, #fff); }
 details.town-sec { border-top: 1px solid var(--line); padding: 4px 0 6px; }
 details.town-sec summary { display: flex; align-items: baseline; gap: 8px; cursor: pointer; list-style: none; font-size: 0.86rem; padding: 4px 0; }
 details.town-sec summary::-webkit-details-marker { display: none; }

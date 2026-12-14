@@ -744,7 +744,7 @@
   // from a template), the avatars (click one to add that person), the picks (defined classes, her rules and ours, the relationships and
   // values a fact can be stated with), and what the street draws. Every pick is a row of a rulebook, read here, never a list in code; every
   // chip's hover is its definition, built from the rows that define it (ERBTables axioms, ERBFields OWL definition, the formula).
-  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('southpark.town.open') || '["versions","avatars","rules"]'));
+  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('southpark.town.open') || '["rules","avatars","versions"]'));
   const panelWords = (key, values) => T(key, values);
   const pickText = (key, values) => (V.texts && V.texts[key] != null ? T(key, values) : null);
   // The ERBTables row of a town table, and the ERBFields row of a field: the OWL meaning of a relationship and of a defined class.
@@ -835,8 +835,9 @@
     // ① the one big setting: a slider from 1 to 5 (a value the rules read; the street's own input is the same cell)
     const settings = kind('setting').map((p) => {
       const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
-      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><label for="town-setting-${esc(p.ObjectField)}">${esc(T('town-setting-title', { count: value }))}</label>` +
-        `<input type="range" min="1" max="5" step="1" id="town-setting-${esc(p.ObjectField)}" data-setting="${esc(p.ObjectField)}" value="${esc(value)}"><div class="ticks">${[1, 2, 3, 4, 5].map((n) => `<span${n === value ? ' class="on"' : ''}>${n}</span>`).join('')}</div></div>`;
+      // One line: the words, then the choices as big numbers to press (owner, 2026-12-13: "on a single line ... make the numbers bigger").
+      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
+        `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
     }).join('');
     // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
     let versions = '';
@@ -892,9 +893,9 @@
     const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
     pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
       settings +
-      townSection('versions', T('town-versions-title'), vsum, versions) +
+      townSection('rules', T('town-rules-title'), esc(rsum), picks) +
       townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
-      townSection('rules', T('town-rules-title'), esc(rsum), picks);
+      townSection('versions', T('town-versions-title'), vsum, versions);
     const name = document.getElementById('town-save-name');
     if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
     if (openPull) openPullChooser(Number(openPull));
@@ -959,6 +960,8 @@
     if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/admin/discard'));
     if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
     if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
+    const num = t.closest('.town-num');
+    if (num) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [num.dataset.setting]: Number(num.dataset.value) } }]);
     const bulk = t.closest('[data-group-all], [data-group-none]');
     if (bulk) { e.preventDefault(); return switchGroup(bulk.dataset.groupAll ?? bulk.dataset.groupNone, bulk.dataset.groupAll !== undefined); }
     const item = t.closest('[data-join]');

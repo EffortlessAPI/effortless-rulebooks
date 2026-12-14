@@ -105,11 +105,14 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     assert.match(big, /Formula:/);
     assert.match(await page.run(`document.querySelector('#town-pop input[data-rule="EmptyBuildingIsOn"]').closest('li').textContent`), /town only/, 'Empty building is the town\'s alone');
 
-    // the slider is the one big setting
-    assert.equal(await page.run(`document.querySelector('#town-pop input[type="range"]').value`), '2');
-    await page.run(`(() => { const r = document.querySelector('#town-pop input[type="range"]'); r.value = 4; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-    await page.until(`document.querySelector('#town-pop .town-setting label').textContent.includes('4')`, 'the slider says 4');
+    // the one big setting is five big numbers on a single line
+    assert.equal(await page.run(`document.querySelectorAll('#town-pop .town-num').length`), 5);
+    assert.equal(await page.run(`document.querySelector('#town-pop .town-num.on').textContent`), '2');
+    assert.ok(await page.run(`document.querySelector('#town-pop .town-setting').getBoundingClientRect().height < 60`), 'on a single line: little vertical space');
+    await page.run(`document.querySelector('#town-pop .town-num[data-value="4"]').click()`);
+    await page.until(`document.querySelector('#town-pop .town-num.on')?.textContent === '4' && document.querySelector('#town-pop .town-setting-label').textContent.includes('4')`, 'the setting says 4');
     assert.equal((await town(app)).tables.Reasoning.rows[0].BigSchoolMinSize, 4);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop details.town-sec')].map((d) => d.dataset.sec)`), ['rules', 'avatars', 'versions'], 'the picks first, then the avatars, then the versions');
 
     // an avatar: hover says add; a click adds that person and the cell goes grey
     const free = await page.run(`document.querySelector('#town-pop .avatar-cell:not([disabled])').dataset.join`);
