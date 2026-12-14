@@ -19,7 +19,10 @@ async function startOneSchool(options) {
   const app = await startApp(options);
   const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
   // ... and with a school that is big from three students: these days are told with that setting (the seed's own is 2).
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }, { op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } }] });
+  // ... and with physical addresses and juggling out of the town's ontology (version 1 says both; the facts are kept, none in effect): the houses
+  // and the afternoons are the street's own. A test that is about one of them puts it back.
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }, { op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } },
+    ...['hasAddress', 'isJuggler'].map((id) => ({ op: 'patch', table: 'PropertyDefinitions', key: id, values: { IsDefined: false } }))] });
   return app;
 }
 
@@ -154,8 +157,8 @@ test('every afternoon the friends play at the park and the juggler juggles besid
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
-    // Stan and Kyle are friends and neither goes to a school here: both still go to the park. Shelly is a juggler (version 1 says so), and Randy's friend.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Friendships', values: { FriendshipId: 'Shelly|isFriendOf|Randy', Reasoning: 'south-park', FriendA: 'Shelly', FriendB: 'Randy' } }] });
+    // Stan and Kyle are friends and neither goes to a school here: both still go to the park. Shelly is a juggler, and Randy's friend.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isJuggler', values: { IsDefined: true } }, { op: 'insert', table: 'Friendships', values: { FriendshipId: 'Shelly|isFriendOf|Randy', Reasoning: 'south-park', FriendA: 'Shelly', FriendB: 'Randy' } }] });
     await page.until(`window.street && street.layout().players.size >= 3`, 'the ones who go to the park');
     const players = await page.run(`[...street.layout().players].map(([id, g]) => [id, g.juggle]).sort()`);
     assert.deepEqual(players, [['Kyle', false], ['Shelly', true], ['Stan', false]], 'Stan and Kyle are friends; Shelly juggles, and Randy (her friend) does not go: she ignores her friends, and he has no friend left to play with');
@@ -173,7 +176,7 @@ test('every afternoon the friends play at the park and the juggler juggles besid
     await page.until(`document.querySelector('.person[data-person="Shelly"] .clown')?.getAttribute('display') === 'inline'`, 'the clown hat is on');
     assert.equal(await page.run(`document.querySelectorAll('.person .clown[display="inline"]').length`), 1, 'on one only');
     assert.equal(await page.run(`document.querySelector('.person[data-person="Shelly"] .balls').getAttribute('display')`), 'inline', 'and the balls');
-    // Siblings fight at night: Stan and Shelly (Randy's children) are at home and fighting, and not in the day.
+    // Siblings fight at night: Stan and Shelly (version 1 says Stan is sibling of Shelly) are at home and fighting, and not in the day.
     await page.run(`street.setTime(0.95)`);
     await page.until(`street.fights().length === 1`, 'a fight at night');
     assert.deepEqual(await page.run(`street.fights()`), ['Shelly|Stan']);
@@ -729,6 +732,7 @@ test('a favorite color colours the outside of a picture, and a house is added fo
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     // Version 1 says colours and addresses for the cast: they are taken back first, so the street starts as it is with nobody saying either.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'hasAddress', values: { IsDefined: true } }] });
     const others = (await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.filter((r) => ['hasFavoriteColor', 'hasAddress'].includes(r.Property));
     await app.api('POST', '/api/sdlaf/edit', { edits: others.map((r) => ({ op: 'remove', table: 'OtherFacts', key: r.OtherFactId })) });
     await page.until(`window.street && street.plan()?.households.length >= 3 && !document.querySelector('.address-plate')`, 'the street');
