@@ -2231,6 +2231,56 @@ export function loadPickGroupsRows(file: string): PickGroupsRow[] {
 }
 
 // =============================================================================
+// PICKLINKS TABLE
+// Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.
+// =============================================================================
+
+/** A row in the PickLinks table. */
+export interface PickLinksRow {
+  /** The key: FromPick|Relation|ToPick. */
+  pick_link_id: string;
+  /** The connection's key. */
+  name: string | null;
+  /** A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School). */
+  from_pick: string;
+  /** produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on). */
+  relation: string;
+  /** The other end of the connection. */
+  to_pick: string;
+  /** True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on. */
+  is_required: boolean;
+  _erb_errors?: Record<string, string>;
+}
+
+const pickLinksFieldTypes: Record<string, FieldType> = {
+  pick_link_id: "string",
+  name: "*string",
+  from_pick: "string",
+  relation: "string",
+  to_pick: "string",
+  is_required: "bool",
+};
+
+/** Computes the Name calculated field.
+ *  The connection's key.
+ *  Formula: ={{PickLinkId}} */
+export function calcPickLinksName(tc: PickLinksRow): string | null {
+  return toStringPtr(vStrPlain(tc.pick_link_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePickLinks(tc: PickLinksRow): PickLinksRow {
+  // Level 1
+  calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc); });
+  return tc;
+}
+
+/** Reads PickLinks rows from a JSON array file. */
+export function loadPickLinksRows(file: string): PickLinksRow[] {
+  return loadRows(file, { fields: pickLinksFieldTypes }) as unknown as PickLinksRow[];
+}
+
+// =============================================================================
 // STREETFEATURES TABLE
 // Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
 // =============================================================================
@@ -2247,8 +2297,8 @@ export interface StreetFeaturesRow {
   label: string;
   /** What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch. */
   description: string;
-  /** The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it. */
-  is_on: boolean;
+  /** The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other. */
+  street_feature_group: string | null;
   /** Position in the list. */
   sort_order: number;
   _erb_errors?: Record<string, string>;
@@ -2260,7 +2310,7 @@ const streetFeaturesFieldTypes: Record<string, FieldType> = {
   reasoning: "string",
   label: "string",
   description: "string",
-  is_on: "bool",
+  street_feature_group: "*string",
   sort_order: "int",
 };
 
@@ -2281,6 +2331,53 @@ export function computeStreetFeatures(tc: StreetFeaturesRow): StreetFeaturesRow 
 /** Reads StreetFeatures rows from a JSON array file. */
 export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
   return loadRows(file, { fields: streetFeaturesFieldTypes }) as unknown as StreetFeaturesRow[];
+}
+
+// =============================================================================
+// STREETFEATUREGROUPS TABLE
+// The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.
+// =============================================================================
+
+/** A row in the StreetFeatureGroups table. */
+export interface StreetFeatureGroupsRow {
+  /** The key of a group of street features (outAndAbout...). */
+  street_feature_group_id: string;
+  /** The group's name. */
+  name: string | null;
+  /** The group's heading in the street's settings. */
+  label: string;
+  /** What the group's features have in common: the hover of its heading. */
+  description: string;
+  /** Order of the groups in the street's settings. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const streetFeatureGroupsFieldTypes: Record<string, FieldType> = {
+  street_feature_group_id: "string",
+  name: "*string",
+  label: "string",
+  description: "string",
+  sort_order: "int",
+};
+
+/** Computes the Name calculated field.
+ *  The group's name.
+ *  Formula: ={{Label}} */
+export function calcStreetFeatureGroupsName(tc: StreetFeatureGroupsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatureGroups(tc: StreetFeatureGroupsRow): StreetFeatureGroupsRow {
+  // Level 1
+  calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc); });
+  return tc;
+}
+
+/** Reads StreetFeatureGroups rows from a JSON array file. */
+export function loadStreetFeatureGroupsRows(file: string): StreetFeatureGroupsRow[] {
+  return loadRows(file, { fields: streetFeatureGroupsFieldTypes }) as unknown as StreetFeatureGroupsRow[];
 }
 
 // =============================================================================
@@ -2338,6 +2435,8 @@ export interface FactPatternsRow {
   axiom_column: string | null;
   /** For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required. */
   is_required: boolean | null;
+  /** For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own. */
+  rule_glyph: string | null;
   /** The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other. */
   pick_group: string | null;
   /** For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE. */
@@ -2372,6 +2471,7 @@ const factPatternsFieldTypes: Record<string, FieldType> = {
   switch_field: "*string",
   axiom_column: "*string",
   is_required: "*bool",
+  rule_glyph: "*string",
   pick_group: "*string",
   is_addition: "bool",
   sort_order: "int",
@@ -2745,7 +2845,7 @@ export function loadWorldCasesRows(file: string): WorldCasesRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 96;
+export const calculatedFieldCount = 98;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3082,23 +3182,39 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, pickGroupsFieldTypes, "name", () => { tc.name = calcPickGroupsName(tc as PickGroupsRow); }) },],
     lookups: [],
     aggregations: [] },
+  { name: "PickLinks", file: "pick_links", rulebookRows: 8, fields: pickLinksFieldTypes,
+    columns: { pick_link_id: "PickLinkId", name: "Name", from_pick: "FromPick", relation: "Relation", to_pick: "ToPick", is_required: "IsRequired" },
+    stored: ["pick_link_id", "from_pick", "relation", "to_pick", "is_required"],
+    compute: (row: any) => computePickLinks(row as PickLinksRow),
+    calcs: [
+      { field: "name", deps: ["pick_link_id"], run: (tc: any) => calcGuard(tc, pickLinksFieldTypes, "name", () => { tc.name = calcPickLinksName(tc as PickLinksRow); }) },],
+    lookups: [],
+    aggregations: [] },
   { name: "StreetFeatures", file: "street_features", rulebookRows: 9, fields: streetFeaturesFieldTypes,
-    columns: { street_feature_id: "StreetFeatureId", name: "Name", reasoning: "Reasoning", label: "Label", description: "Description", is_on: "IsOn", sort_order: "SortOrder" },
-    stored: ["street_feature_id", "reasoning", "label", "description", "is_on", "sort_order"],
+    columns: { street_feature_id: "StreetFeatureId", name: "Name", reasoning: "Reasoning", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", sort_order: "SortOrder" },
+    stored: ["street_feature_id", "reasoning", "label", "description", "street_feature_group", "sort_order"],
     compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 51, fields: factPatternsFieldTypes,
-    columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", badge: "Badge", switch_field: "SwitchField", axiom_column: "AxiomColumn", is_required: "IsRequired", pick_group: "PickGroup", is_addition: "IsAddition", sort_order: "SortOrder" },
-    stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "badge", "switch_field", "axiom_column", "is_required", "pick_group", "is_addition", "sort_order"],
+  { name: "StreetFeatureGroups", file: "street_feature_groups", rulebookRows: 3, fields: streetFeatureGroupsFieldTypes,
+    columns: { street_feature_group_id: "StreetFeatureGroupId", name: "Name", label: "Label", description: "Description", sort_order: "SortOrder" },
+    stored: ["street_feature_group_id", "label", "description", "sort_order"],
+    compute: (row: any) => computeStreetFeatureGroups(row as StreetFeatureGroupsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc as StreetFeatureGroupsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 53, fields: factPatternsFieldTypes,
+    columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", badge: "Badge", switch_field: "SwitchField", axiom_column: "AxiomColumn", is_required: "IsRequired", rule_glyph: "RuleGlyph", pick_group: "PickGroup", is_addition: "IsAddition", sort_order: "SortOrder" },
+    stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "badge", "switch_field", "axiom_column", "is_required", "rule_glyph", "pick_group", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
     calcs: [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 307, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 335, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3106,7 +3222,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 20, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 22, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", pick_kind: "PickKind", ontology_label: "OntologyLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", current_by: "CurrentBy", inverse_label: "InverseLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", rows_are_distinct: "RowsAreDistinct" },
     stored: ["erb_table_id", "table_name", "ontology_role", "pick_kind", "ontology_label", "subject_field", "object_field", "value_field", "stated_field", "current_by", "inverse_label", "inverse_stated_field", "is_symmetric", "is_transitive", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class", "is_irreflexive", "is_asymmetric", "rows_are_distinct"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),

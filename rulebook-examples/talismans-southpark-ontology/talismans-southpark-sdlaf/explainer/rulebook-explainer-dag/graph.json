@@ -6392,6 +6392,112 @@
       }
     ]
   },
+  "PickLinks": {
+    "Description": "Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.",
+    "schema": [
+      {
+        "name": "PickLinkId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The key: FromPick|Relation|ToPick."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The connection's key.",
+        "formula": "={{PickLinkId}}"
+      },
+      {
+        "name": "FromPick",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)."
+      },
+      {
+        "name": "Relation",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)."
+      },
+      {
+        "name": "ToPick",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The other end of the connection."
+      },
+      {
+        "name": "IsRequired",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on."
+      }
+    ],
+    "data": [
+      {
+        "PickLinkId": "rule:domain|produces|Student",
+        "FromPick": "rule:domain",
+        "Relation": "produces",
+        "ToPick": "Student",
+        "IsRequired": false
+      },
+      {
+        "PickLinkId": "rule:domain|produces|School",
+        "FromPick": "rule:domain",
+        "Relation": "produces",
+        "ToPick": "School",
+        "IsRequired": false
+      },
+      {
+        "PickLinkId": "defined:isA:EmptyBuilding|counts|attends",
+        "FromPick": "defined:isA:EmptyBuilding",
+        "Relation": "counts",
+        "ToPick": "attends",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "defined:isA:EmptyBuilding|needs|rule:domain",
+        "FromPick": "defined:isA:EmptyBuilding",
+        "Relation": "needs",
+        "ToPick": "rule:domain",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "defined:isA:BigSchool|counts|attends",
+        "FromPick": "defined:isA:BigSchool",
+        "Relation": "counts",
+        "ToPick": "attends",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "defined:isA:BigSchool|needs|rule:domain",
+        "FromPick": "defined:isA:BigSchool",
+        "Relation": "needs",
+        "ToPick": "rule:domain",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool",
+        "FromPick": "defined:isA:BigSchoolStudent",
+        "Relation": "reads",
+        "ToPick": "defined:isA:BigSchool",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool",
+        "FromPick": "defined:isA:BigSchoolStudent",
+        "Relation": "needs",
+        "ToPick": "defined:isA:BigSchool",
+        "IsRequired": true
+      }
+    ]
+  },
   "StreetFeatures": {
     "Description": "Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.",
     "schema": [
@@ -6433,11 +6539,12 @@
         "Description": "What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch."
       },
       {
-        "name": "IsOn",
-        "datatype": "boolean",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it."
+        "name": "StreetFeatureGroup",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "Description": "The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other.",
+        "RelatedTo": "StreetFeatureGroups"
       },
       {
         "name": "SortOrder",
@@ -6453,7 +6560,7 @@
         "Reasoning": "south-park",
         "Label": "Friends play at the park",
         "Description": "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.",
-        "IsOn": true,
+        "StreetFeatureGroup": "outAndAbout",
         "SortOrder": 1
       },
       {
@@ -6461,7 +6568,7 @@
         "Reasoning": "south-park",
         "Label": "A juggler juggles",
         "Description": "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.",
-        "IsOn": true,
+        "StreetFeatureGroup": "outAndAbout",
         "SortOrder": 2
       },
       {
@@ -6469,7 +6576,7 @@
         "Reasoning": "south-park",
         "Label": "Siblings fight at night",
         "Description": "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.",
-        "IsOn": true,
+        "StreetFeatureGroup": "outAndAbout",
         "SortOrder": 3
       },
       {
@@ -6477,7 +6584,7 @@
         "Reasoning": "south-park",
         "Label": "A favorite color rings a picture",
         "Description": "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.",
-        "IsOn": true,
+        "StreetFeatureGroup": "whoTheyAre",
         "SortOrder": 4
       },
       {
@@ -6485,7 +6592,7 @@
         "Reasoning": "south-park",
         "Label": "A physical address is a house plate",
         "Description": "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.",
-        "IsOn": true,
+        "StreetFeatureGroup": "whoTheyAre",
         "SortOrder": 5
       },
       {
@@ -6493,7 +6600,7 @@
         "Reasoning": "south-park",
         "Label": "A student wears a graduation cap",
         "Description": "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.",
-        "IsOn": true,
+        "StreetFeatureGroup": "whoTheyAre",
         "SortOrder": 6
       },
       {
@@ -6501,7 +6608,7 @@
         "Reasoning": "south-park",
         "Label": "A big school is drawn big, with the BIG sign",
         "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.",
-        "IsOn": true,
+        "StreetFeatureGroup": "schools",
         "SortOrder": 7
       },
       {
@@ -6509,7 +6616,7 @@
         "Reasoning": "south-park",
         "Label": "The big school's bus",
         "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.",
-        "IsOn": true,
+        "StreetFeatureGroup": "schools",
         "SortOrder": 8
       },
       {
@@ -6517,8 +6624,69 @@
         "Reasoning": "south-park",
         "Label": "The EMPTY sign",
         "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.",
-        "IsOn": true,
+        "StreetFeatureGroup": "schools",
         "SortOrder": 9
+      }
+    ]
+  },
+  "StreetFeatureGroups": {
+    "Description": "The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.",
+    "schema": [
+      {
+        "name": "StreetFeatureGroupId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The key of a group of street features (outAndAbout...)."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The group's name.",
+        "formula": "={{Label}}"
+      },
+      {
+        "name": "Label",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The group's heading in the street's settings."
+      },
+      {
+        "name": "Description",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "What the group's features have in common: the hover of its heading."
+      },
+      {
+        "name": "SortOrder",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Order of the groups in the street's settings."
+      }
+    ],
+    "data": [
+      {
+        "StreetFeatureGroupId": "outAndAbout",
+        "Label": "Out and about",
+        "Description": "What people do on the street: play, juggle, fight.",
+        "SortOrder": 1
+      },
+      {
+        "StreetFeatureGroupId": "whoTheyAre",
+        "Label": "Who they are",
+        "Description": "What a person's picture and house say about them: a color, an address, a cap.",
+        "SortOrder": 2
+      },
+      {
+        "StreetFeatureGroupId": "schools",
+        "Label": "Schools",
+        "Description": "How schools are drawn: big, with a bus, or empty.",
+        "SortOrder": 3
       }
     ]
   },
@@ -6695,6 +6863,13 @@
         "Description": "For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required."
       },
       {
+        "name": "RuleGlyph",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own."
+      },
+      {
         "name": "PickGroup",
         "datatype": "string",
         "type": "raw",
@@ -6743,7 +6918,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "portraits",
@@ -6771,7 +6947,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isA:Person",
@@ -6799,7 +6976,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isA:Student",
@@ -6827,7 +7005,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isA:School",
@@ -6855,7 +7034,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "hasAge",
@@ -6883,7 +7063,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "hasGradeLevel",
@@ -6911,7 +7092,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "hasRole",
@@ -6939,7 +7121,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isParentOf",
@@ -6967,7 +7150,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isChildOf",
@@ -6995,7 +7179,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isAncestorOf",
@@ -7023,7 +7208,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isSpouseOf",
@@ -7051,7 +7237,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "isFriendOf",
@@ -7079,7 +7266,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "attends",
@@ -7107,7 +7295,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "other",
@@ -7135,7 +7324,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "paths:isGrandparentOf",
@@ -7163,7 +7353,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "pairs:isAncestorOf",
@@ -7191,7 +7382,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "paths:isAncestorOf",
@@ -7219,7 +7411,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "lineage:isParentOf",
@@ -7247,7 +7440,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isChildOf",
@@ -7275,7 +7469,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isParentOf",
@@ -7303,7 +7498,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isSpouseOf",
@@ -7331,7 +7527,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isFriendOf",
@@ -7359,7 +7556,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isGrandparentOf",
@@ -7387,7 +7585,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:subproperty",
@@ -7415,7 +7614,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:transitive",
@@ -7443,7 +7643,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isA:Person",
@@ -7471,7 +7672,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isA:Student",
@@ -7499,7 +7701,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:isA:School",
@@ -7527,7 +7730,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "contradiction:isParentOf~isSpouseOf",
@@ -7555,7 +7759,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "pending:isAncestorOf",
@@ -7583,7 +7788,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "rule:inverse",
@@ -7611,7 +7817,8 @@
         "SwitchField": null,
         "AxiomColumn": "InverseLabel",
         "PickGroup": "family",
-        "IsRequired": true
+        "IsRequired": true,
+        "RuleGlyph": "⇄"
       },
       {
         "FactPatternId": "rule:symmetric",
@@ -7639,7 +7846,8 @@
         "SwitchField": null,
         "AxiomColumn": "IsSymmetric",
         "PickGroup": "friends",
-        "IsRequired": true
+        "IsRequired": true,
+        "RuleGlyph": "↔"
       },
       {
         "FactPatternId": "rule:domain",
@@ -7667,7 +7875,8 @@
         "SwitchField": null,
         "AxiomColumn": "DomainClass, RangeClass",
         "PickGroup": "school",
-        "IsRequired": true
+        "IsRequired": true,
+        "RuleGlyph": "⇥"
       },
       {
         "FactPatternId": "rule:chain",
@@ -7695,7 +7904,8 @@
         "SwitchField": null,
         "AxiomColumn": "ChainOf",
         "PickGroup": "family",
-        "IsRequired": false
+        "IsRequired": false,
+        "RuleGlyph": "∘"
       },
       {
         "FactPatternId": "rule:disjoint",
@@ -7723,7 +7933,8 @@
         "SwitchField": null,
         "AxiomColumn": "DisjointWith",
         "PickGroup": "family",
-        "IsRequired": false
+        "IsRequired": false,
+        "RuleGlyph": "⊥"
       },
       {
         "FactPatternId": "rule:subproperty",
@@ -7751,7 +7962,8 @@
         "SwitchField": null,
         "AxiomColumn": "SubPropertyOf",
         "PickGroup": "family",
-        "IsRequired": false
+        "IsRequired": false,
+        "RuleGlyph": "⊂"
       },
       {
         "FactPatternId": "rule:transitive",
@@ -7779,7 +7991,8 @@
         "SwitchField": null,
         "AxiomColumn": "IsTransitive",
         "PickGroup": "family",
-        "IsRequired": false
+        "IsRequired": false,
+        "RuleGlyph": "⁺"
       },
       {
         "FactPatternId": "rule:subclass",
@@ -7807,7 +8020,8 @@
         "SwitchField": null,
         "AxiomColumn": "SubClassOf",
         "PickGroup": "school",
-        "IsRequired": false
+        "IsRequired": false,
+        "RuleGlyph": "⊑"
       },
       {
         "FactPatternId": "total:stated",
@@ -7835,7 +8049,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "total:concluded",
@@ -7863,7 +8078,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "total:contradiction",
@@ -7891,7 +8107,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "properties",
@@ -7919,7 +8136,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "defined:isA:BigSchool",
@@ -7947,7 +8165,8 @@
         "SwitchField": "BigSchoolIsOn",
         "AxiomColumn": null,
         "PickGroup": "school",
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "defined:isA:BigSchoolStudent",
@@ -7975,7 +8194,8 @@
         "SwitchField": "BigSchoolStudentIsOn",
         "AxiomColumn": null,
         "PickGroup": "school",
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "defined:isA:EmptyBuilding",
@@ -8003,7 +8223,8 @@
         "SwitchField": "EmptyBuildingIsOn",
         "AxiomColumn": null,
         "PickGroup": "school",
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "setting:BigSchoolMinSize",
@@ -8031,7 +8252,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "concluded:other:symmetric",
@@ -8059,7 +8281,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "definitions",
@@ -8088,7 +8311,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "features",
@@ -8101,7 +8325,7 @@
         "TableName": "StreetFeatures",
         "SubjectField": "Description",
         "ObjectField": "Label",
-        "FlagField": "IsOn",
+        "FlagField": null,
         "InEffectField": null,
         "SeqField": null,
         "PropertyField": null,
@@ -8117,7 +8341,8 @@
         "SwitchField": null,
         "AxiomColumn": null,
         "PickGroup": null,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
       },
       {
         "FactPatternId": "groups",
@@ -8146,7 +8371,68 @@
         "PickGroup": null,
         "IsAddition": true,
         "SortOrder": 51,
-        "IsRequired": null
+        "IsRequired": null,
+        "RuleGlyph": null
+      },
+      {
+        "FactPatternId": "featureGroups",
+        "Name": null,
+        "Kind": "featureGroups",
+        "Property": null,
+        "ObjectClass": null,
+        "Wording": null,
+        "InverseWording": null,
+        "TableName": "StreetFeatureGroups",
+        "SubjectField": "Description",
+        "ObjectField": "Label",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "Badge": null,
+        "SwitchField": null,
+        "AxiomColumn": null,
+        "IsRequired": null,
+        "PickGroup": null,
+        "IsAddition": true,
+        "SortOrder": 52,
+        "RuleGlyph": null
+      },
+      {
+        "FactPatternId": "pickLinks",
+        "Name": null,
+        "Kind": "pickLinks",
+        "Property": null,
+        "ObjectClass": null,
+        "Wording": null,
+        "InverseWording": null,
+        "TableName": "PickLinks",
+        "SubjectField": "FromPick",
+        "ObjectField": "ToPick",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": "Relation",
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "Badge": null,
+        "SwitchField": null,
+        "AxiomColumn": null,
+        "IsRequired": null,
+        "RuleGlyph": null,
+        "PickGroup": null,
+        "IsAddition": true,
+        "SortOrder": 53
       }
     ]
   },
@@ -9404,6 +9690,118 @@
       {
         "PageTextId": "town-needs-hover",
         "Text": "This relationship is incomplete without {rules}: ticking it switches {rules} on too."
+      },
+      {
+        "PageTextId": "street-settings-title",
+        "Text": "Street settings"
+      },
+      {
+        "PageTextId": "street-settings-open",
+        "Text": "Street settings: {on} of {count} things shown. Switch some off for a plainer street."
+      },
+      {
+        "PageTextId": "street-settings-open-partial",
+        "Text": "Street settings: {on} of {count} things shown. Your choice is kept on this device."
+      },
+      {
+        "PageTextId": "street-settings-group-hint",
+        "Text": "{description} Use the box to switch the whole group."
+      },
+      {
+        "PageTextId": "street-settings-all",
+        "Text": "Show everything the street can draw"
+      },
+      {
+        "PageTextId": "street-settings-none",
+        "Text": "Show none of it: the plainest street"
+      },
+      {
+        "PageTextId": "street-settings-reset",
+        "Text": "Back to everything shown, and forget the choice"
+      },
+      {
+        "PageTextId": "street-settings-footer",
+        "Text": "Kept on this device only. Not part of the town, a version or Undo."
+      },
+      {
+        "PageTextId": "street-settings-from-address",
+        "Text": "Set by the address of this page. Use my saved setting"
+      },
+      {
+        "PageTextId": "street-settings-other",
+        "Text": "Other"
+      },
+      {
+        "PageTextId": "pick-band-links",
+        "Text": "Links"
+      },
+      {
+        "PageTextId": "pick-band-rules",
+        "Text": "Rules"
+      },
+      {
+        "PageTextId": "pick-band-classes",
+        "Text": "Works out"
+      },
+      {
+        "PageTextId": "pick-locked",
+        "Text": "Needed by {links}: switch those off first."
+      },
+      {
+        "PageTextId": "pick-ghost",
+        "Text": "{rule} also acts on {links} here; it is switched in {group}. Click to go to it."
+      },
+      {
+        "PageTextId": "pick-rule-acts",
+        "Text": "{rule}: {sentence}"
+      },
+      {
+        "PageTextId": "pick-class-reads",
+        "Text": "{class} reads {inputs}."
+      },
+      {
+        "PageTextId": "pick-class-setting",
+        "Text": "at least {count} students attend"
+      },
+      {
+        "PageTextId": "pick-sentence-inverse",
+        "Text": "{from} ⇄ {to}"
+      },
+      {
+        "PageTextId": "pick-sentence-symmetric",
+        "Text": "{links}: true for both"
+      },
+      {
+        "PageTextId": "pick-sentence-subproperty",
+        "Text": "{from} ⊂ {to}"
+      },
+      {
+        "PageTextId": "pick-sentence-chain",
+        "Text": "{from} ∘ {from} = {to}"
+      },
+      {
+        "PageTextId": "pick-sentence-disjoint",
+        "Text": "{a} and {b} never both"
+      },
+      {
+        "PageTextId": "pick-sentence-transitive",
+        "Text": "{links} carry along themselves"
+      },
+      {
+        "PageTextId": "pick-sentence-domain",
+        "Text": "{links}: the one who has it is a Student, the place a School"
+      },
+      {
+        "PageTextId": "pick-sentence-subclass",
+        "Text": "{sub} is a kind of {super}"
+      },
+      {
+        "PageTextId": "town-button",
+        "Text": "Town v{number}"
+      },
+      {
+        "PageTextId": "town-button-open",
+        "Text": "Close the Town panel"
       }
     ]
   },
@@ -10025,6 +10423,54 @@
       {
         "ERBTableId": "PickGroups",
         "TableName": "PickGroups",
+        "OntologyRole": "none",
+        "PickKind": null,
+        "OntologyLabel": null,
+        "SubjectField": null,
+        "ObjectField": null,
+        "ValueField": null,
+        "StatedField": null,
+        "CurrentBy": null,
+        "InverseLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
+      },
+      {
+        "ERBTableId": "StreetFeatureGroups",
+        "TableName": "StreetFeatureGroups",
+        "OntologyRole": "none",
+        "PickKind": null,
+        "OntologyLabel": null,
+        "SubjectField": null,
+        "ObjectField": null,
+        "ValueField": null,
+        "StatedField": null,
+        "CurrentBy": null,
+        "InverseLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
+      },
+      {
+        "ERBTableId": "PickLinks",
+        "TableName": "PickLinks",
         "OntologyRole": "none",
         "PickKind": null,
         "OntologyLabel": null,

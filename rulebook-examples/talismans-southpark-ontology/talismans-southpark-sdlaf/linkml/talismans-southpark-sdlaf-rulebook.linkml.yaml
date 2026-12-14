@@ -91,8 +91,16 @@ classes:
         range: PickGroups
         multivalued: true
         inlined_as_list: true
+      PickLinks:
+        range: PickLinks
+        multivalued: true
+        inlined_as_list: true
       StreetFeatures:
         range: StreetFeatures
+        multivalued: true
+        inlined_as_list: true
+      StreetFeatureGroups:
+        range: StreetFeatureGroups
         multivalued: true
         inlined_as_list: true
       FactPatterns:
@@ -1950,6 +1958,35 @@ classes:
         description: Position of the group in the pop-up.
         range: integer
         required: true
+  PickLinks:
+    description: Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.
+    attributes:
+      PickLinkId:
+        description: 'The key: FromPick|Relation|ToPick.'
+        range: string
+        identifier: true
+      Name:
+        description: The connection's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{PickLinkId}}
+      FromPick:
+        description: A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School).
+        range: string
+        required: true
+      Relation:
+        description: 'produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on).'
+        range: string
+        required: true
+      ToPick:
+        description: The other end of the connection.
+        range: string
+        required: true
+      IsRequired:
+        description: 'True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on.'
+        range: boolean
+        required: true
   StreetFeatures:
     description: 'Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student''s cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.'
     attributes:
@@ -1975,12 +2012,36 @@ classes:
         description: 'What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing''s switch.'
         range: string
         required: true
-      IsOn:
-        description: The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it.
-        range: boolean
-        required: true
+      StreetFeatureGroup:
+        description: 'The heading this feature is listed under in the street''s settings (a StreetFeatureGroups row). Blank: listed under Other.'
+        range: StreetFeatureGroups
       SortOrder:
         description: Position in the list.
+        range: integer
+        required: true
+  StreetFeatureGroups:
+    description: 'The headings the street''s settings group its features under. A catalog: which features are on is the street view''s own, remembered in the browser, never a row.'
+    attributes:
+      StreetFeatureGroupId:
+        description: The key of a group of street features (outAndAbout...).
+        range: string
+        identifier: true
+      Name:
+        description: The group's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Label:
+        description: The group's heading in the street's settings.
+        range: string
+        required: true
+      Description:
+        description: 'What the group''s features have in common: the hover of its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Order of the groups in the street's settings.
         range: integer
         required: true
   FactPatterns:
@@ -2064,6 +2125,9 @@ classes:
       IsRequired:
         description: 'For a switch (a rule): a relationship whose axiom this rule''s AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required.'
         range: boolean
+      RuleGlyph:
+        description: 'For a switch (a rule): the one character drawn in front of the rule''s line in the town''s panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own.'
+        range: string
       PickGroup:
         description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
         range: string

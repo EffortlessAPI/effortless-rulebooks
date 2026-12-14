@@ -569,22 +569,65 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | The same as its pick link ID. | _The connection's key._ |
+| From Pick | A defined attribute. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | A defined attribute. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | A defined attribute. | _The other end of the connection._ |
+| Is Required | True when an empty string. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
+|---|---|---|---|---|
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
 | Name | The same as its label. | _The drawing, as the page words it._ |
 | Reasoning | A defined attribute. | _The world this row belongs to._ |
 | Label | A defined attribute. | _How the page words the drawing._ |
 | Description | A defined attribute. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | True when an empty string. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
+| Street Feature Group | A defined attribute. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
 | Sort Order | A defined attribute. | _Position in the list._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
-|---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row. | — |
+| Name | The same as its label. | _The group's name._ |
+| Label | A defined attribute. | _The group's heading in the street's settings._ |
+| Description | A defined attribute. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | A defined attribute. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
 
 _ƒ marks a computed column._
 
@@ -616,6 +659,7 @@ _ƒ marks a computed column._
 | Switch Field | A defined attribute. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | A defined attribute. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | True when an empty string. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | A defined attribute. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | A defined attribute. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | True when an empty string. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | A defined attribute. | _Order of the patterns._ |
@@ -623,11 +667,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ marks a computed column._
 
@@ -798,6 +842,7 @@ _ƒ marks a computed column._
 - an **ancestry path** references exactly one **ancestry**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
+- a **street feature** may reference one **street feature group**
 - a **vocabulary link** references exactly one **vocabulary**
 
 ## 3 Operative Rules
@@ -852,8 +897,10 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A property definition **must** reference exactly one reasoning.
 - A property definition **must** have a label and a sort order, and record whether it is defined.
 - A pick group **must** have a label; a description; and a sort order.
+- A pick link **must** have a from pick; a relation; and a to pick, and record whether it is required.
 - A street feature **must** reference exactly one reasoning.
-- A street feature **must** have a label; a description; and a sort order, and record whether it is on.
+- A street feature **must** have a label; a description; and a sort order.
+- A street feature group **must** have a label; a description; and a sort order.
 - A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
 - A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations.
@@ -1083,9 +1130,11 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-211 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
 | **DR-212 Name** | A property definition's name is the same as its label. |
 | **DR-213 Name** | A pick group's name is the same as its label. |
-| **DR-214 Name** | A street feature's name is the same as its label. |
-| **DR-215 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-216 Name** | A page text's name is the same as its page text ID. |
+| **DR-214 Name** | A pick link's name is the same as its pick link ID. |
+| **DR-215 Name** | A street feature's name is the same as its label. |
+| **DR-216 Name** | A street feature group's name is the same as its label. |
+| **DR-217 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-218 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -1307,7 +1356,9 @@ the same logic the rulebook stores, written for a business reader._
 | **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formula | `Label` |
 | **PickGroups.Name** | formula | `Label` |
+| **PickLinks.Name** | formula | `PickLinkId` |
 | **StreetFeatures.Name** | formula | `Label` |
+| **StreetFeatureGroups.Name** | formula | `Label` |
 | **FactPatterns.Name** | formula | `FactPatternId` |
 | **PageTexts.Name** | formula | `PageTextId` |
 

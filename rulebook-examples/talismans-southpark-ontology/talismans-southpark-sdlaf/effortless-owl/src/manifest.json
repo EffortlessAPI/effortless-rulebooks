@@ -432,6 +432,18 @@
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },
+    "PickLinks": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#PickLinks",
+      "keyField": "PickLinkId",
+      "fields": {
+        "PickLinkId": "https://example.org/south-park-ontology-in-sdlaf#pickLinkId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "FromPick": "https://example.org/south-park-ontology-in-sdlaf#fromPick",
+        "Relation": "https://example.org/south-park-ontology-in-sdlaf#relation",
+        "ToPick": "https://example.org/south-park-ontology-in-sdlaf#toPick",
+        "IsRequired": "https://example.org/south-park-ontology-in-sdlaf#isRequired"
+      }
+    },
     "StreetFeatures": {
       "class": "https://example.org/south-park-ontology-in-sdlaf#StreetFeatures",
       "keyField": "StreetFeatureId",
@@ -441,7 +453,18 @@
         "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
         "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
-        "IsOn": "https://example.org/south-park-ontology-in-sdlaf#isOn",
+        "StreetFeatureGroup": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureGroup",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "StreetFeatureGroups": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#StreetFeatureGroups",
+      "keyField": "StreetFeatureGroupId",
+      "fields": {
+        "StreetFeatureGroupId": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureGroupId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },
@@ -473,6 +496,7 @@
         "SwitchField": "https://example.org/south-park-ontology-in-sdlaf#switchField",
         "AxiomColumn": "https://example.org/south-park-ontology-in-sdlaf#axiomColumn",
         "IsRequired": "https://example.org/south-park-ontology-in-sdlaf#isRequired",
+        "RuleGlyph": "https://example.org/south-park-ontology-in-sdlaf#ruleGlyph",
         "PickGroup": "https://example.org/south-park-ontology-in-sdlaf#pickGroup",
         "IsAddition": "https://example.org/south-park-ontology-in-sdlaf#isAddition",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
@@ -584,9 +608,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 216,
+    "derivedFields": 218,
     "fromAbsence": 132,
-    "neverFromAbsence": 84,
+    "neverFromAbsence": 86,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

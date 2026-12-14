@@ -3587,6 +3587,26 @@ south-park-ontology-in-sdlaf-shapes:PickGroups_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for PickLinks ===
+south-park-ontology-in-sdlaf-shapes:PickLinks_Name a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:PickLinks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PickLinks_Name" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:name ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:PickLinks .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:pickLinkId ?pick_link_id . }
+                BIND(?pick_link_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Portraits ===
 south-park-ontology-in-sdlaf-shapes:Portraits_Name a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Portraits ;
@@ -4689,6 +4709,26 @@ south-park-ontology-in-sdlaf-shapes:RoleRecords_IsCurrent a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for StreetFeatureGroups ===
+south-park-ontology-in-sdlaf-shapes:StreetFeatureGroups_Name a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:StreetFeatureGroups ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StreetFeatureGroups_Name" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:name ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:StreetFeatureGroups .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for StreetFeatures ===
 south-park-ontology-in-sdlaf-shapes:StreetFeatures_Name a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -4758,8 +4798,12 @@ south-park-ontology-in-sdlaf-shapes:RoleRecordsCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:RoleRecords ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:individual ; sh:maxCount 1 ] .
 
+south-park-ontology-in-sdlaf-shapes:StreetFeaturesCardinality a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:StreetFeatures ;
+    sh:property [ sh:path south-park-ontology-in-sdlaf:streetFeatureGroup ; sh:maxCount 1 ] .
+
 south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 216 SHACL rules
+# Generated 218 SHACL rules

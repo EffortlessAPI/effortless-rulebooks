@@ -3903,6 +3903,18 @@ south-park-ontology-in-sdlaf:PickGroups a south-park-ontology-in-sdlaf:ERBTables
     south-park-ontology-in-sdlaf:tableName "PickGroups" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
+south-park-ontology-in-sdlaf:StreetFeatureGroups a south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "StreetFeatureGroups" ;
+    south-park-ontology-in-sdlaf:eRBTableId "StreetFeatureGroups" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatureGroups" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
+south-park-ontology-in-sdlaf:PickLinks a south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "PickLinks" ;
+    south-park-ontology-in-sdlaf:eRBTableId "PickLinks" ;
+    south-park-ontology-in-sdlaf:tableName "PickLinks" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
 # === Individuals: Enrollments ===
 
 south-park-ontology-in-sdlaf:Stan-attends-SouthParkElementary a south-park-ontology-in-sdlaf:Enrollments ;
@@ -4341,6 +4353,7 @@ south-park-ontology-in-sdlaf:rule-inverse a south-park-ontology-in-sdlaf:FactPat
     south-park-ontology-in-sdlaf:objectField "InverseIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "InverseLabel" ;
     south-park-ontology-in-sdlaf:isRequired true ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⇄" ;
     south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 32 .
@@ -4355,6 +4368,7 @@ south-park-ontology-in-sdlaf:rule-symmetric a south-park-ontology-in-sdlaf:FactP
     south-park-ontology-in-sdlaf:objectField "SymmetricIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "IsSymmetric" ;
     south-park-ontology-in-sdlaf:isRequired true ;
+    south-park-ontology-in-sdlaf:ruleGlyph "↔" ;
     south-park-ontology-in-sdlaf:pickGroup "friends" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 33 .
@@ -4369,6 +4383,7 @@ south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "DomainClass, RangeClass" ;
     south-park-ontology-in-sdlaf:isRequired true ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⇥" ;
     south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 34 .
@@ -4383,6 +4398,7 @@ south-park-ontology-in-sdlaf:rule-chain a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "ChainOf" ;
     south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:ruleGlyph "∘" ;
     south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 35 .
@@ -4397,6 +4413,7 @@ south-park-ontology-in-sdlaf:rule-disjoint a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:objectField "DisjointIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "DisjointWith" ;
     south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⊥" ;
     south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 36 .
@@ -4411,6 +4428,7 @@ south-park-ontology-in-sdlaf:rule-subproperty a south-park-ontology-in-sdlaf:Fac
     south-park-ontology-in-sdlaf:objectField "SubpropertyIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "SubPropertyOf" ;
     south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⊂" ;
     south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 37 .
@@ -4425,6 +4443,7 @@ south-park-ontology-in-sdlaf:rule-transitive a south-park-ontology-in-sdlaf:Fact
     south-park-ontology-in-sdlaf:objectField "TransitiveIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "IsTransitive" ;
     south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⁺" ;
     south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 38 .
@@ -4439,6 +4458,7 @@ south-park-ontology-in-sdlaf:rule-subclass a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:objectField "SubclassIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "SubClassOf" ;
     south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:ruleGlyph "⊑" ;
     south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 39 .
@@ -4579,7 +4599,6 @@ south-park-ontology-in-sdlaf:features a south-park-ontology-in-sdlaf:FactPattern
     south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
     south-park-ontology-in-sdlaf:subjectField "Description" ;
     south-park-ontology-in-sdlaf:objectField "Label" ;
-    south-park-ontology-in-sdlaf:flagField "IsOn" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 50 .
 
@@ -4592,6 +4611,27 @@ south-park-ontology-in-sdlaf:groups a south-park-ontology-in-sdlaf:FactPatterns 
     south-park-ontology-in-sdlaf:objectField "Label" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 51 .
+
+south-park-ontology-in-sdlaf:featureGroups a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "featureGroups" ;
+    south-park-ontology-in-sdlaf:factPatternId "featureGroups" ;
+    south-park-ontology-in-sdlaf:kind "featureGroups" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatureGroups" ;
+    south-park-ontology-in-sdlaf:subjectField "Description" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 52 .
+
+south-park-ontology-in-sdlaf:pickLinks a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "pickLinks" ;
+    south-park-ontology-in-sdlaf:factPatternId "pickLinks" ;
+    south-park-ontology-in-sdlaf:kind "pickLinks" ;
+    south-park-ontology-in-sdlaf:tableName "PickLinks" ;
+    south-park-ontology-in-sdlaf:subjectField "FromPick" ;
+    south-park-ontology-in-sdlaf:objectField "ToPick" ;
+    south-park-ontology-in-sdlaf:propertyField "Relation" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 53 .
 
 # === Individuals: Friendships ===
 
@@ -6450,6 +6490,146 @@ south-park-ontology-in-sdlaf:town-needs-hover a south-park-ontology-in-sdlaf:Pag
     south-park-ontology-in-sdlaf:pageTextId "town-needs-hover" ;
     south-park-ontology-in-sdlaf:text "This relationship is incomplete without {rules}: ticking it switches {rules} on too." .
 
+south-park-ontology-in-sdlaf:street-settings-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-title" ;
+    south-park-ontology-in-sdlaf:text "Street settings" .
+
+south-park-ontology-in-sdlaf:street-settings-open a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-open" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-open" ;
+    south-park-ontology-in-sdlaf:text "Street settings: {on} of {count} things shown. Switch some off for a plainer street." .
+
+south-park-ontology-in-sdlaf:street-settings-open-partial a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-open-partial" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-open-partial" ;
+    south-park-ontology-in-sdlaf:text "Street settings: {on} of {count} things shown. Your choice is kept on this device." .
+
+south-park-ontology-in-sdlaf:street-settings-group-hint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-group-hint" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-group-hint" ;
+    south-park-ontology-in-sdlaf:text "{description} Use the box to switch the whole group." .
+
+south-park-ontology-in-sdlaf:street-settings-all a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-all" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-all" ;
+    south-park-ontology-in-sdlaf:text "Show everything the street can draw" .
+
+south-park-ontology-in-sdlaf:street-settings-none a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-none" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-none" ;
+    south-park-ontology-in-sdlaf:text "Show none of it: the plainest street" .
+
+south-park-ontology-in-sdlaf:street-settings-reset a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-reset" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-reset" ;
+    south-park-ontology-in-sdlaf:text "Back to everything shown, and forget the choice" .
+
+south-park-ontology-in-sdlaf:street-settings-footer a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-footer" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-footer" ;
+    south-park-ontology-in-sdlaf:text "Kept on this device only. Not part of the town, a version or Undo." .
+
+south-park-ontology-in-sdlaf:street-settings-from-address a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-from-address" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-from-address" ;
+    south-park-ontology-in-sdlaf:text "Set by the address of this page. Use my saved setting" .
+
+south-park-ontology-in-sdlaf:street-settings-other a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-other" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-other" ;
+    south-park-ontology-in-sdlaf:text "Other" .
+
+south-park-ontology-in-sdlaf:pick-band-links a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-band-links" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-band-links" ;
+    south-park-ontology-in-sdlaf:text "Links" .
+
+south-park-ontology-in-sdlaf:pick-band-rules a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-band-rules" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-band-rules" ;
+    south-park-ontology-in-sdlaf:text "Rules" .
+
+south-park-ontology-in-sdlaf:pick-band-classes a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-band-classes" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-band-classes" ;
+    south-park-ontology-in-sdlaf:text "Works out" .
+
+south-park-ontology-in-sdlaf:pick-locked a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-locked" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-locked" ;
+    south-park-ontology-in-sdlaf:text "Needed by {links}: switch those off first." .
+
+south-park-ontology-in-sdlaf:pick-ghost a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-ghost" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-ghost" ;
+    south-park-ontology-in-sdlaf:text "{rule} also acts on {links} here; it is switched in {group}. Click to go to it." .
+
+south-park-ontology-in-sdlaf:pick-rule-acts a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-rule-acts" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-rule-acts" ;
+    south-park-ontology-in-sdlaf:text "{rule}: {sentence}" .
+
+south-park-ontology-in-sdlaf:pick-class-reads a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-class-reads" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-class-reads" ;
+    south-park-ontology-in-sdlaf:text "{class} reads {inputs}." .
+
+south-park-ontology-in-sdlaf:pick-class-setting a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-class-setting" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-class-setting" ;
+    south-park-ontology-in-sdlaf:text "at least {count} students attend" .
+
+south-park-ontology-in-sdlaf:pick-sentence-inverse a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-inverse" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-inverse" ;
+    south-park-ontology-in-sdlaf:text "{from} ⇄ {to}" .
+
+south-park-ontology-in-sdlaf:pick-sentence-symmetric a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-symmetric" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-symmetric" ;
+    south-park-ontology-in-sdlaf:text "{links}: true for both" .
+
+south-park-ontology-in-sdlaf:pick-sentence-subproperty a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-subproperty" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-subproperty" ;
+    south-park-ontology-in-sdlaf:text "{from} ⊂ {to}" .
+
+south-park-ontology-in-sdlaf:pick-sentence-chain a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-chain" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-chain" ;
+    south-park-ontology-in-sdlaf:text "{from} ∘ {from} = {to}" .
+
+south-park-ontology-in-sdlaf:pick-sentence-disjoint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-disjoint" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-disjoint" ;
+    south-park-ontology-in-sdlaf:text "{a} and {b} never both" .
+
+south-park-ontology-in-sdlaf:pick-sentence-transitive a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-transitive" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-transitive" ;
+    south-park-ontology-in-sdlaf:text "{links} carry along themselves" .
+
+south-park-ontology-in-sdlaf:pick-sentence-domain a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-domain" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-domain" ;
+    south-park-ontology-in-sdlaf:text "{links}: the one who has it is a Student, the place a School" .
+
+south-park-ontology-in-sdlaf:pick-sentence-subclass a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-sentence-subclass" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-sentence-subclass" ;
+    south-park-ontology-in-sdlaf:text "{sub} is a kind of {super}" .
+
+south-park-ontology-in-sdlaf:town-button a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-button" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-button" ;
+    south-park-ontology-in-sdlaf:text "Town v{number}" .
+
+south-park-ontology-in-sdlaf:town-button-open a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-button-open" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-button-open" ;
+    south-park-ontology-in-sdlaf:text "Close the Town panel" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;
@@ -6508,6 +6688,72 @@ south-park-ontology-in-sdlaf:person a south-park-ontology-in-sdlaf:PickGroups ;
     south-park-ontology-in-sdlaf:label "About a person" ;
     south-park-ontology-in-sdlaf:description "What a person says about themselves: an age, a color, an address, whether they juggle." ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
+
+# === Individuals: PickLinks ===
+
+south-park-ontology-in-sdlaf:rule-domain-produces-Student a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "rule:domain|produces|Student" ;
+    south-park-ontology-in-sdlaf:pickLinkId "rule:domain|produces|Student" ;
+    south-park-ontology-in-sdlaf:fromPick "rule:domain" ;
+    south-park-ontology-in-sdlaf:relation "produces" ;
+    south-park-ontology-in-sdlaf:toPick "Student" ;
+    south-park-ontology-in-sdlaf:isRequired false .
+
+south-park-ontology-in-sdlaf:rule-domain-produces-School a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "rule:domain|produces|School" ;
+    south-park-ontology-in-sdlaf:pickLinkId "rule:domain|produces|School" ;
+    south-park-ontology-in-sdlaf:fromPick "rule:domain" ;
+    south-park-ontology-in-sdlaf:relation "produces" ;
+    south-park-ontology-in-sdlaf:toPick "School" ;
+    south-park-ontology-in-sdlaf:isRequired false .
+
+south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-counts-attends a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:EmptyBuilding|counts|attends" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:EmptyBuilding|counts|attends" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:relation "counts" ;
+    south-park-ontology-in-sdlaf:toPick "attends" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding-needs-rule-domain a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:EmptyBuilding|needs|rule:domain" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:EmptyBuilding|needs|rule:domain" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "rule:domain" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchool-counts-attends a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchool|counts|attends" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchool|counts|attends" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:relation "counts" ;
+    south-park-ontology-in-sdlaf:toPick "attends" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchool-needs-rule-domain a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchool|needs|rule:domain" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchool|needs|rule:domain" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "rule:domain" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-reads-defined-isA-BigSchool a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:relation "reads" ;
+    south-park-ontology-in-sdlaf:toPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-needs-defined-isA-BigSchool a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:pickLinkId "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchoolStudent" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:isRequired true .
 
 # === Individuals: Portraits ===
 
@@ -6789,6 +7035,29 @@ south-park-ontology-in-sdlaf:Stan-hasRole-9 a south-park-ontology-in-sdlaf:RoleR
     south-park-ontology-in-sdlaf:statedSeq 9 ;
     south-park-ontology-in-sdlaf:isOn true .
 
+# === Individuals: StreetFeatureGroups ===
+
+south-park-ontology-in-sdlaf:outAndAbout a south-park-ontology-in-sdlaf:StreetFeatureGroups ;
+    erb:key "outAndAbout" ;
+    south-park-ontology-in-sdlaf:streetFeatureGroupId "outAndAbout" ;
+    south-park-ontology-in-sdlaf:label "Out and about" ;
+    south-park-ontology-in-sdlaf:description "What people do on the street: play, juggle, fight." ;
+    south-park-ontology-in-sdlaf:sortOrder 1 .
+
+south-park-ontology-in-sdlaf:whoTheyAre a south-park-ontology-in-sdlaf:StreetFeatureGroups ;
+    erb:key "whoTheyAre" ;
+    south-park-ontology-in-sdlaf:streetFeatureGroupId "whoTheyAre" ;
+    south-park-ontology-in-sdlaf:label "Who they are" ;
+    south-park-ontology-in-sdlaf:description "What a person's picture and house say about them: a color, an address, a cap." ;
+    south-park-ontology-in-sdlaf:sortOrder 2 .
+
+south-park-ontology-in-sdlaf:schools a south-park-ontology-in-sdlaf:StreetFeatureGroups ;
+    erb:key "schools" ;
+    south-park-ontology-in-sdlaf:streetFeatureGroupId "schools" ;
+    south-park-ontology-in-sdlaf:label "Schools" ;
+    south-park-ontology-in-sdlaf:description "How schools are drawn: big, with a bus, or empty." ;
+    south-park-ontology-in-sdlaf:sortOrder 3 .
+
 # === Individuals: StreetFeatures ===
 
 south-park-ontology-in-sdlaf:friendsPlay a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6797,7 +7066,7 @@ south-park-ontology-in-sdlaf:friendsPlay a south-park-ontology-in-sdlaf:StreetFe
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "Friends play at the park" ;
     south-park-ontology-in-sdlaf:description "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:outAndAbout ;
     south-park-ontology-in-sdlaf:sortOrder 1 .
 
 south-park-ontology-in-sdlaf:juggler a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6806,7 +7075,7 @@ south-park-ontology-in-sdlaf:juggler a south-park-ontology-in-sdlaf:StreetFeatur
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "A juggler juggles" ;
     south-park-ontology-in-sdlaf:description "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:outAndAbout ;
     south-park-ontology-in-sdlaf:sortOrder 2 .
 
 south-park-ontology-in-sdlaf:siblingFights a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6815,7 +7084,7 @@ south-park-ontology-in-sdlaf:siblingFights a south-park-ontology-in-sdlaf:Street
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "Siblings fight at night" ;
     south-park-ontology-in-sdlaf:description "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:outAndAbout ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 south-park-ontology-in-sdlaf:favoriteColor a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6824,7 +7093,7 @@ south-park-ontology-in-sdlaf:favoriteColor a south-park-ontology-in-sdlaf:Street
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "A favorite color rings a picture" ;
     south-park-ontology-in-sdlaf:description "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:whoTheyAre ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
 
 south-park-ontology-in-sdlaf:address a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6833,7 +7102,7 @@ south-park-ontology-in-sdlaf:address a south-park-ontology-in-sdlaf:StreetFeatur
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "A physical address is a house plate" ;
     south-park-ontology-in-sdlaf:description "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:whoTheyAre ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
 south-park-ontology-in-sdlaf:studentCap a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6842,7 +7111,7 @@ south-park-ontology-in-sdlaf:studentCap a south-park-ontology-in-sdlaf:StreetFea
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "A student wears a graduation cap" ;
     south-park-ontology-in-sdlaf:description "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:whoTheyAre ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 south-park-ontology-in-sdlaf:bigSchool a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6851,7 +7120,7 @@ south-park-ontology-in-sdlaf:bigSchool a south-park-ontology-in-sdlaf:StreetFeat
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "A big school is drawn big, with the BIG sign" ;
     south-park-ontology-in-sdlaf:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:sortOrder 7 .
 
 south-park-ontology-in-sdlaf:schoolBus a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6860,7 +7129,7 @@ south-park-ontology-in-sdlaf:schoolBus a south-park-ontology-in-sdlaf:StreetFeat
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "The big school's bus" ;
     south-park-ontology-in-sdlaf:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
 south-park-ontology-in-sdlaf:emptySchool a south-park-ontology-in-sdlaf:StreetFeatures ;
@@ -6869,7 +7138,7 @@ south-park-ontology-in-sdlaf:emptySchool a south-park-ontology-in-sdlaf:StreetFe
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "The EMPTY sign" ;
     south-park-ontology-in-sdlaf:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
-    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:sortOrder 9 .
 
 # === Individuals: Vocabularies ===

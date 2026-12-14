@@ -2709,6 +2709,43 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM pick_groups WHERE pick_group_id = p_pick_group_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_pick_links_name
+-- Field: PickLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_links_name(p_pick_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(pick_link_id, '') FROM pick_links WHERE pick_link_id = p_pick_link_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_label
+-- Helper function: Get Label from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_label(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_description
+-- Helper function: Get Description from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_description(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_sort_order
+-- Helper function: Get SortOrder from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_sort_order(p_street_feature_group_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_street_features_name
 -- Field: StreetFeatures.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2717,6 +2754,16 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_street_features_name(p_street_feature_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM street_features WHERE street_feature_id = p_street_feature_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_street_feature_groups_name
+-- Field: StreetFeatureGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_street_feature_groups_name(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_fact_patterns_name
@@ -2902,7 +2949,9 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_definitions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_feature_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
