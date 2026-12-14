@@ -118,18 +118,16 @@ html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .stop-words-text { position: relative; box-sizing: border-box; height: 100%; padding: 8px 26px 8px 10px; overflow: hidden; border-radius: 12px; background: #fff3a8; border: 1.5px solid #e0b92e; box-shadow: 0 2px 6px rgb(0 0 0 / 0.18); font: 12px/1.3 Figtree, system-ui, sans-serif; color: #4a4320; }
 .words-toggle { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; padding: 0; line-height: 18px; border: 0; border-radius: 50%; background: #e0b92e33; color: #4a4320; font: 700 14px/18px Figtree, system-ui, sans-serif; cursor: pointer; }
 .words-toggle:hover { background: #e0b92e88; }
-.words-open { position: absolute; top: 12px; right: 58px; z-index: 3; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: #ffe066; border: 1.5px solid #e0b92e; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); color: #4a4320; font: 700 18px/32px Figtree, system-ui, sans-serif; cursor: pointer; }
+.words-open { flex: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; background: #ffe066; border: 1.5px solid #e0b92e; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); color: #4a4320; font: 700 18px/32px Figtree, system-ui, sans-serif; cursor: pointer; }
 .words-open[hidden] { display: none; }
 .words-open:hover { background: #ffd633; }
-html.in-frame .words-open { right: 102px; }
 .stop-words-text b { display: block; font-size: 14px; color: #3a3210; margin-bottom: 2px; }
 
 /* The day's clock: a small physical one in the top right corner of the scene (beside the stop's own full-screen button, which floats over the corner of the frame). */
 .scene { position: relative; }
-.wall-clock { position: absolute; top: 8px; right: 10px; z-index: 3; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
+.wall-clock { flex: none; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3)); }
 .wall-clock:hover svg { transform: scale(1.06); }
 .wall-clock svg { display: block; margin: 2px; transition: transform .12s; }
-html.in-frame .wall-clock { right: 54px; }
 .school .pencil, .building .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
 .school:hover .pencil, .building:hover .pencil, .school .pencil:hover, .building .pencil:hover { opacity: 1; }
 .fight { pointer-events: none; }
@@ -141,3 +139,31 @@ html.in-frame .rules-row { margin: 8px 12px 0; }
 .rules-row label.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
 .rules-row label.added { border-style: dashed; }
 .rules-row input { margin: 0; accent-color: #17635a; }
+
+/* The scene's tools, top right: the gear, the ? (while the note is closed) and the clock. The clock keeps its place; the others take the room to its left. */
+.scene-tools { position: absolute; top: 8px; right: 10px; z-index: 5; display: flex; align-items: center; gap: 8px; }
+html.in-frame .scene-tools { right: 54px; }
+.gear { position: relative; flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid #1c2a3a; color: #1c2a3a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); cursor: pointer; }
+.gear[hidden] { display: none; }
+.gear:hover, .gear[aria-expanded="true"] { background: #1c2a3a; color: #fff; }
+.gear-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #e0a100; border: 1.5px solid #fff; }
+.gear-dot[hidden] { display: none; }
+.street-settings { position: absolute; z-index: 6; top: 52px; right: 54px; width: min(320px, calc(100% - 64px)); max-height: calc(100% - 64px); overflow: auto; padding: 10px 12px 10px; border-radius: 14px; background: #fff; color: #1c2a3a; border: 1px solid #c9d3dc; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); font: 13px/1.35 Figtree, system-ui, sans-serif; }
+html:not(.in-frame) .street-settings { right: 10px; }
+.street-settings[hidden] { display: none; }
+.street-settings .ss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
+.street-settings .ss-head b { font-size: 14px; }
+.street-settings .ss-count { color: #62707d; font-size: 12px; }
+.street-settings .ss-bulk { display: inline-flex; gap: 8px; }
+.street-settings button.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: #62707d; text-decoration: underline; cursor: pointer; }
+.street-settings button.linkish:hover { color: #0f4f46; }
+.street-settings section { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid #e3e9ee; }
+.street-settings section .ss-group { display: flex; align-items: center; gap: 6px; }
+.street-settings section .ss-group label { flex: 1; font-weight: 700; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.street-settings section .ss-group .ss-count { font-weight: 400; }
+.street-settings ul { list-style: none; margin: 2px 0 0 22px; padding: 0; }
+.street-settings li label { display: flex; align-items: center; gap: 6px; padding: 2px 0; cursor: pointer; }
+.street-settings input[type="checkbox"] { accent-color: #17635a; width: 16px; height: 16px; margin: 0; }
+.street-settings .ss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e9ee; color: #62707d; font-size: 11px; }
+.street-settings.locked ul label, .street-settings.locked .ss-group label { opacity: 0.6; cursor: not-allowed; }
+@media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } .street-settings .ss-foot span { display: none; } }

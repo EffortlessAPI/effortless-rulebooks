@@ -183,9 +183,6 @@
   // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
   // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
   const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.PickGroup ?? null })); }).sort((a, b) => a.sort - b.sort);
-  // What the street can draw (FactPatterns kind features: a row per drawing, its ObjectField the label, its SubjectField the words of what it draws and
-  // reads, its flag the switch). It is the picture's, not the town's: switching one off changes what the street draws, and no fact.
-  const features = () => kind('features').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
@@ -1385,7 +1382,6 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
-    if (el.dataset.feature) { const d = features().find((x) => x.id === el.dataset.feature); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
     if (el.dataset.define) {
       const d = definitions().find((x) => x.id === el.dataset.define), edits = [{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }];
       // Ticking a relationship switches on the rules it needs (Inverse for a child link, Symmetric for a friend link): from rows, in the same change.

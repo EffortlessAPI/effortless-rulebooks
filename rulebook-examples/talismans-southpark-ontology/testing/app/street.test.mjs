@@ -192,14 +192,9 @@ test('every afternoon the friends play at the park and the juggler juggles besid
     assert.equal(await page.run(`document.querySelectorAll('.school .pencil').length`), 1, 'the school has a pencil');
     await page.run(`document.querySelector('.school .pencil').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))`);
     await page.until(`document.getElementById('card-pop') && !document.getElementById('card-pop').hidden`, 'the school\'s card opens');
-    // The rules are the graph's own switches: switching one under the street is the same edit of the town.
-    assert.equal(await page.run(`document.querySelectorAll('#rules input').length`), 8, 'the eight rules');
-    const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
-    await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
-    await page.until(`!document.querySelector('#rules input[data-rule="InverseIsOn"]').checked`, 'the rule is off');
-    // The box shows the change at once, the town when the edit has been made: wait for it (the edit is a request of its own).
-    for (let i = 0; i < 50 && (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].InverseIsOn === world.InverseIsOn; i++) await new Promise((r) => setTimeout(r, 100));
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].InverseIsOn, !world.InverseIsOn, 'in the town too');
+    // The rules are not drawn under the street any more (owner, 2026-12-13): they are in the Town panel, with the rest of what the town runs.
+    assert.equal(await page.run(`document.getElementById('rules')`), null, 'no rules under the street');
+    assert.equal(await page.run(`document.getElementById('big-school-min-size')`), null, 'and no school size in the street: the Town panel has it');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -535,7 +530,7 @@ test('a spouse dragged out of the house is no longer married and has a house of 
   } finally { await page.close(); app.stop(); }
 });
 
-test('the header of the street sets what a big school is; an avatar has the town\'s pencil and opens the same card on the graph beside it', async () => {
+test('an avatar has the town\'s pencil and opens the same card on the graph beside it', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43273 });
   const street = await openPage('http://127.0.0.1:43273/v2/?stop=southpark');
   const inStreet = (expression) => `(() => { const w = document.getElementById('stop-editor').contentWindow, d = w && w.document; return d && d.readyState === 'complete' && w.street && w.street.plan() ? (${expression}) : null; })()`;
@@ -545,23 +540,10 @@ test('the header of the street sets what a big school is; an avatar has the town
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await street.until(inStreet(`w.street.plan().schools.length === 1`), 'a street with a school');
-    // What it takes to be a big school: a setting in the page's header, the town's own.
-    assert.equal(await street.run(inStreet(`d.getElementById('big-school-min-size').value`)), '3', 'it shows what the town says');
-    // It lies in the field inside the U of the road (under the road along the houses, left of the road down the right), never over the sky.
-    const where = await street.run(inStreet(`(() => { const p = d.querySelector('.setting.in-scene').getBoundingClientRect(), s = d.getElementById('street'), m = s.getScreenCTM(), R = w.street.layout().RX; return [p.top, p.left, p.right, m.d * 352 + m.f, m.a * (R - 26) + m.e]; })()`));
-    assert.ok(where[0] >= where[3] - 1, `the setting is under the road along the houses, not in the sky (${where[0]} vs ${where[3]})`);
-    assert.ok(where[2] <= where[4], 'and left of the road down the right side');
+    // What it takes to be a big school is the town's own setting (in the Town panel, not here): the street follows it.
     assert.equal(await street.run(inStreet(`w.street.plan().schools[0].big`)), false, 'one student is not a big school');
-    await street.run(inStreet(`(() => { const box = d.getElementById('big-school-min-size'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId, values: { BigSchoolMinSize: 1 } }] });
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, 1, 'the town says so too');
-    // And the graph beside it shows it without anybody leaving the stop: the school is a Big school there.
-    // (at once: within a second, not at the next of the page's own looks every few seconds, which does not see a setting of the town change)
-    await new Promise((r) => setTimeout(r, 1000));
-    assert.ok(await street.run(inGraph(`/Big.{0,2}school/.test(d.querySelector('#defined')?.textContent || '')`)), 'the graph beside the street shows it');
-    await street.run(inStreet(`(() => { const box = d.getElementById('big-school-min-size'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
-    await street.until(inStreet(`d.getElementById('message').textContent.includes('at least 1')`), 'a minimum of nothing is refused, in words');
-    assert.equal(await street.run(inStreet(`d.getElementById('big-school-min-size').value`)), '1', 'and the box goes back to what the town says');
     // The pencil on an avatar: pointed at, that person's card opens right there beside them, in the street itself, and not on the graph.
     await street.until(inGraph(`!!d.querySelector('#graph [data-node="Kyle"]')`), 'the graph');
     await street.run(inStreet(`d.querySelector('.person[data-person="Kyle"] .pencil').dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }))`));
@@ -783,19 +765,17 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 });
 
 // What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
-// a juggler, or a bus rider." Each drawing the street can do is a row of the town's StreetFeatures (key, IsOn); a feature a row says is off is not drawn and
-// has no effect on the plan, while the fact is still in the model. A town with no such table, or no row for a feature, draws everything: the rows made for the
-// purpose above carry none (that is the contract, not a fallback hiding a failure: the table is the town's own switch, and absent means nobody switched it off).
+// a juggler, or a bus rider." Each drawing the street can do is a feature of the town's StreetFeatures catalog (key); which are off is the street view's own,
+// remembered in the browser (the gear): plan(view, { off }) takes the ids. An off feature is not drawn and has no effect on the plan, while the fact is still in the model.
 const FEATURES = ['friendsPlay', 'juggler', 'siblingFights', 'favoriteColor', 'address', 'studentCap', 'bigSchool', 'schoolBus', 'emptySchool'];
-function featureTown(off = [], all = true) {
+function featureTown() {
   const view = town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle', 'Gerald'], schools: ['Elementary', 'NorthPark'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']],
     attends: [['Stan', 'Elementary'], ['Shelly', 'Elementary'], ['Kyle', 'Elementary']], big: ['Elementary'], friends: [['Stan', 'Kyle'], ['Kyle', 'Stan']],
     said: [['Shelly', 'isJuggler', 'true'], ['Stan', 'isSiblingOf', 'Shelly'], ['Stan', 'hasFavoriteColor', 'teal'], ['Gerald', 'hasAddress', '1 A St']] });
   view.tables.Individuals.rows.find((r) => r.IndividualId === 'NorthPark').IsEmptyBuilding = true;
-  if (all) view.tables.StreetFeatures = { rows: FEATURES.map((id) => ({ StreetFeatureId: id, IsOn: !off.includes(id) })) };
   return view;
 }
-test('a street feature a row says is off is not drawn and has no effect on the plan; with no row, or no table, everything is drawn', () => {
+test('a street feature that is switched off is not drawn and has no effect on the plan; with nothing off, everything is drawn', () => {
   const on = plan(featureTown());
   assert.deepEqual(on.friends.Stan, ['Kyle'], 'friends');
   assert.deepEqual(on.people.filter((x) => x.juggler).map((x) => x.id), ['Shelly'], 'the juggler');
@@ -807,12 +787,11 @@ test('a street feature a row says is off is not drawn and has no effect on the p
   const el = on.schools.find((s) => s.id === 'Elementary'), np = on.schools.find((s) => s.id === 'NorthPark');
   assert.deepEqual([el.big, el.bus, np.empty], [true, true, true], 'a big school with a bus, and an empty one');
   assert.ok(on.people.find((x) => x.id === 'Stan').bigSchool, 'the bus badge');
-  // Nothing but the table's absence, or a row that says nothing, is the same.
-  assert.deepEqual(plan(featureTown([], false)), on, 'no table: everything is drawn');
-  const sparse = featureTown(); sparse.tables.StreetFeatures.rows = [{ StreetFeatureId: 'juggler', IsOn: null }, { StreetFeatureId: 'noSuchFeature', IsOn: false }];
-  assert.deepEqual(plan(sparse), on, 'a row that does not say it is off, and a row of a drawing the street does not have, change nothing');
+  // Nothing off, or an id the street does not have, changes nothing.
+  assert.deepEqual(plan(featureTown(), { off: new Set() }), on, 'nothing off: everything is drawn');
+  assert.deepEqual(plan(featureTown(), { off: new Set(['noSuchFeature']) }), on, 'a drawing the street does not have changes nothing');
 
-  const off = (...ids) => plan(featureTown(ids));
+  const off = (...ids) => plan(featureTown(), { off: new Set(ids) });
   assert.deepEqual(off('friendsPlay').friends, { Randy: [], Stan: [], Shelly: [], Kyle: [], Gerald: [] });
   assert.deepEqual(off('juggler').people.filter((x) => x.juggler), [], 'a juggler is a person like any other');
   assert.deepEqual(off('siblingFights').siblings, { Randy: [], Stan: [], Shelly: [], Kyle: [], Gerald: [] });

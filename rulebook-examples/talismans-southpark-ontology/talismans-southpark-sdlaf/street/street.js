@@ -1163,36 +1163,15 @@
   let signature = '';
   function apply(view) {
     lastView = view;
-    rulesRow(view);
     const sig = JSON.stringify(view.tables);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
-    const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
+    const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
     if (key === seen) return;
     seen = key; plan = next;
-    // The setting shows what the town says (unless it is being typed).
-    if (document.activeElement !== $('big-school-min-size')) $('big-school-min-size').value = view.tables.Reasoning.rows[0].BigSchoolMinSize;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
-    layout(); drawStatic(); syncPeople(); notes(); rulesRow(view);
+    layout(); drawStatic(); syncPeople(); notes();
+    renderSettings();
     say('');
-  }
-  // The town's rules as switches under the street, the graph's own (FactPatterns kind switch: the name, and the field of the world row that is on or off).
-  // A switch is one edit of the town, and the street looks again at once.
-  function rulesRow(view) {
-    const world = view.tables.Reasoning.rows[0], rules = view.tables.FactPatterns.rows.filter((p) => p.Kind === 'switch');
-    const key = JSON.stringify(rules.map((p) => [p.ObjectField, p.Wording, !!world[p.ObjectField]]));
-    const row = $('rules');
-    if (row.dataset.shown === key) return;
-    row.dataset.shown = key;
-    row.innerHTML = rules.map((p) => `<label class="${world[p.ObjectField] ? 'on' : ''}${p.IsAddition === true ? ' added' : ''}" title="${esc(p.Wording)}${p.IsAddition === true ? ' (added by this rebuild)' : ''}"><input type="checkbox" data-rule="${esc(p.ObjectField)}"${world[p.ObjectField] ? ' checked' : ''}>${esc(p.Wording)}</label>`).join('');
-    for (const box of row.querySelectorAll('input')) box.addEventListener('change', async () => {
-      try {
-        const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { [box.dataset.rule]: box.checked } }] }) });
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
-        await refresh();
-        if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
-      } catch (err) { console.error(err); say(err.message); box.checked = !box.checked; }
-    });
   }
   async function refresh() {
     const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
@@ -1200,19 +1179,74 @@
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
     apply(view);
   }
-  // What a big school is: how many students make one, the town's own setting, changed here and in the town's graph alike.
-  $('big-school-min-size').addEventListener('change', async (e) => {
-    const n = Number(e.target.value);
-    try {
-      if (!Number.isInteger(n) || n < 1) throw new Error('A big school needs at least 1 student: a whole number');
-      const world = lastView.tables.Reasoning.rows[0].ReasoningId;
-      const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: n } }] }) });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
-      await refresh();
-      if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
-    } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolMinSize; }
+  // ---------------------------------------------------------------------------------------------- the street's settings (the gear)
+  // What the street can draw (the town's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off HERE, remembered in this browser (localStorage
+  // southpark.street: { v: 1, off: [ids] }) and nothing else: not a row, not a version, not an unsaved change, not undoable (owner, 2026-12-13). No key means everything
+  // on; a feature the catalog gains later is on; an id the catalog lacks is ignored. `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it
+  // is never written to storage, and the panel is read-only while it is in force, but for "Use my saved setting".
+  const SETTINGS_KEY = 'southpark.street';
+  const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (v && v.v === 1 && Array.isArray(v.off)) return new Set(v.off.map(String)); } catch { /* a private window, or not JSON: a preference is not data */ } return new Set(); };
+  const asked = (() => { for (const w of [window, window.top]) { try { const q = new URLSearchParams(w.location.search).get('features'); if (q !== null) return q; } catch { /* another origin */ } } return null; })();
+  let fromAddress = asked !== null;
+  const catalog = () => { const t = lastView?.tables; if (!t || !t.StreetFeatures) return { groups: [], features: [] }; return { groups: [...(t.StreetFeatureGroups?.rows || [])].sort((a, b) => a.SortOrder - b.SortOrder), features: [...t.StreetFeatures.rows].sort((a, b) => a.SortOrder - b.SortOrder) }; };
+  const overrideOff = (q) => {
+    const ids = catalog().features.map((f) => f.StreetFeatureId), words = q.split(',').map((x) => x.trim()).filter(Boolean);
+    if (q === 'all' || q === '') return new Set();
+    if (q === 'none') return new Set(ids);
+    for (const w of words) if (!ids.includes(w.replace(/^-/, ''))) console.warn(`?features names ${w}, which the street cannot draw`);
+    if (words.every((w) => w.startsWith('-'))) return new Set(words.map((w) => w.slice(1)));
+    return new Set(ids.filter((id) => !words.includes(id)));
+  };
+  let off = fromAddress ? new Set() : readSaved();
+  const save = () => { if (fromAddress) return; try { const keep = [...off].filter((id) => catalog().features.some((f) => f.StreetFeatureId === id)); if (keep.length) localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: 1, off: keep })); else localStorage.removeItem(SETTINGS_KEY); } catch { /* not kept */ } };
+  const setOff = (next) => { if (fromAddress) return; off = new Set(next); save(); apply(lastView); renderSettings(); };
+  let settingsOpen = false;
+  const words = (key, values) => { const t = (lastView?.tables.PageTexts?.rows || []).find((r) => r.PageTextId === key); if (!t) throw new Error(`The town has no page text ${key}`); return values ? t.Text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t.Text; };
+  function renderSettings() {
+    const gear = $('street-gear'), panel = $('street-settings'), { groups, features } = catalog();
+    if (!features.length) { gear.hidden = true; panel.hidden = true; return; }
+    if (fromAddress && !renderSettings.applied) { renderSettings.applied = true; off = overrideOff(asked); apply(lastView); }
+    gear.hidden = false;
+    const on = features.filter((f) => !off.has(f.StreetFeatureId)).length, count = features.length;
+    gear.querySelector('.gear-dot').hidden = on === count;
+    gear.title = fromAddress ? words('street-settings-from-address') : words(on === count ? 'street-settings-open' : 'street-settings-open-partial', { on, count });
+    gear.setAttribute('aria-label', `${words('street-settings-title')}, ${on} of ${count}`);
+    gear.setAttribute('aria-expanded', String(settingsOpen));
+    panel.hidden = !settingsOpen; panel.classList.toggle('locked', fromAddress);
+    if (!settingsOpen) return;
+    const known = new Set(groups.map((g) => g.StreetFeatureGroupId));
+    const sections = [...groups.map((g) => ({ id: g.StreetFeatureGroupId, label: g.Label, about: g.Description })), ...(features.some((f) => !known.has(f.StreetFeatureGroup)) ? [{ id: '', label: words('street-settings-other'), about: '' }] : [])]
+      .map((g) => ({ ...g, items: features.filter((f) => (g.id === '' ? !known.has(f.StreetFeatureGroup) : f.StreetFeatureGroup === g.id)) })).filter((g) => g.items.length);
+    panel.innerHTML = `<div class="ss-head"><b>${esc(words('street-settings-title'))} <span class="ss-count">${on} of ${count}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-all title="${esc(words('street-settings-all'))}">All</button><button type="button" class="linkish" data-none title="${esc(words('street-settings-none'))}">None</button></span></div>` +
+      sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
+        return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
+          `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
+      `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<button type="button" class="linkish" data-reset title="${esc(words('street-settings-reset'))}">Reset</button><span>${esc(words('street-settings-footer'))}</span>`}</div>`;
+    for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
+    for (const b of panel.querySelectorAll('input')) b.disabled = fromAddress;
+  }
+  function openSettings(open) { settingsOpen = open; renderSettings(); if (!open) $('street-gear').focus?.(); }
+  $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
+  $('street-settings').addEventListener('click', (e) => {
+    const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
+    if (t.closest('[data-saved]')) { fromAddress = false; off = readSaved(); const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
+    if (fromAddress) return;
+    if (t.closest('[data-all]')) return setOff([]);
+    if (t.closest('[data-none]')) return setOff(ids);
+    if (t.closest('[data-reset]')) { try { localStorage.removeItem(SETTINGS_KEY); } catch { /* nothing to forget */ } return setOff([]); }
+    const ga = t.closest('[data-group-all]'); if (ga) return setOff([...off].filter((id) => !inGroup(ga.dataset.groupAll).includes(id)));
+    const gn = t.closest('[data-group-none]'); if (gn) return setOff([...new Set([...off, ...inGroup(gn.dataset.groupNone)])]);
+    const gb = t.closest('[data-group-box]'); if (gb) { const mine = inGroup(gb.dataset.groupBox), allOn = mine.every((id) => !off.has(id)); return setOff(allOn ? [...new Set([...off, ...mine])] : [...off].filter((id) => !mine.includes(id))); }
+    const fb = t.closest('[data-feature]'); if (fb) { const next = new Set(off); if (next.has(fb.dataset.feature)) next.delete(fb.dataset.feature); else next.add(fb.dataset.feature); return setOff(next); }
+    return undefined;
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
+  document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
+  window.southparkStreet = {
+    features: () => { const ids = catalog().features.map((f) => f.StreetFeatureId); return { on: ids.filter((id) => !off.has(id)), off: ids.filter((id) => off.has(id)) }; },
+    setFeatures: ({ off: next = [] } = {}) => setOff(next),
+    openSettings: (open = true) => openSettings(open),
+  };
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   // The day goes at one of three speeds (2x, 4x, 10x), kept in this browser. The clock in the corner of the scene is the control: each press slows the day down one
   // step, and after the slowest it is the fastest again.

@@ -22,10 +22,14 @@
 </header>
 <main>
   <div class="scene">
-    <!-- The day's clock, a small physical one in the corner of the scene: it tells the time of the day, and pressing it slows the day down (and back to the fastest after the slowest). -->
-    <!-- The stop's note, closed: a yellow question mark beside the clock that opens it again. -->
-    <button type="button" id="words-open" class="words-open" aria-label="What this page is" hidden>?</button>
-    <button type="button" id="wall-clock" class="wall-clock" aria-label="The time of day">
+    <!-- The scene's tools, top right: the street's settings (a gear), the stop's note when it is closed (a yellow ?), and the day's clock (a small physical one: it tells the time
+         of the day, and pressing it slows the day down, and back to the fastest after the slowest). -->
+    <div id="scene-tools" class="scene-tools">
+      <button type="button" id="street-gear" class="gear" aria-label="Street settings" aria-expanded="false" aria-controls="street-settings" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM19.4 13.5l1.6 1.2-1.6 2.8-1.9-.6a7 7 0 0 1-1.6 1l-.4 2h-3.2l-.4-2a7 7 0 0 1-1.6-1l-1.9.6-1.6-2.8 1.6-1.2a7 7 0 0 1 0-1.9L4.6 10.4l1.6-2.8 1.9.6a7 7 0 0 1 1.6-1l.4-2h3.2l.4 2a7 7 0 0 1 1.6 1l1.9-.6 1.6 2.8-1.6 1.2a7 7 0 0 1 0 1.9z"/></svg><i class="gear-dot" hidden></i>
+      </button>
+      <button type="button" id="words-open" class="words-open" aria-label="What this page is" hidden>?</button>
+      <button type="button" id="wall-clock" class="wall-clock" aria-label="The time of day">
       <svg viewBox="-20 -20 40 40" width="38" height="38" aria-hidden="true">
         <circle r="18" fill="#fffdf5" stroke="#1c2a3a" stroke-width="2.4"/>
         <g stroke="#1c2a3a" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="-12.5" stroke-width="2"/><line x1="15" y1="0" x2="12.5" y2="0" stroke-width="2"/><line x1="0" y1="15" x2="0" y2="12.5" stroke-width="2"/><line x1="-15" y1="0" x2="-12.5" y2="0" stroke-width="2"/></g>
@@ -34,12 +38,10 @@
         <circle r="1.8" fill="#1c2a3a"/>
       </svg>
     </button>
+    </div>
+    <div id="street-settings" class="street-settings" role="dialog" aria-label="Street settings" hidden></div>
     <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
-    <!-- What it takes to be a big school, in the scene itself (the town's own setting, the same as in its graph). -->
-  <label class="setting in-scene" title="What it takes to be a big school: a school with at least this many students is big, and gets a bus. The same setting as in the town's graph.">Big School Min Size: <input type="number" id="big-school-min-size" min="1" step="1" value="3" aria-label="Big School Min Size"></label>
   </div>
-  <!-- The town's rules, switched on and off here as in the town's graph (the same switches: a rule of the town model, a field of its world row). -->
-  <div id="rules" class="rules-row" role="group" aria-label="The rules"></div>
   <div class="notes">
     <section><h2>Who lives where</h2><ul id="lives"></ul></section>
     <section><h2>Schools and buildings</h2><ul id="schools"></ul></section>
