@@ -661,9 +661,30 @@
     const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
       const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o), f.s, !isBlank(f.p.ObjectClass) ? null : f.o);
       return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
-    }).sort(alpha).map((x) => x.html);
-    $('stated-title').hidden = $('stated').hidden = !stated.length;
-    $('stated').innerHTML = stated.join('');
+    });
+    // And every other stated fact, not only the links (owner, 2026-12-13: Stan stated a Student was counted and not listed): a class stated of
+    // somebody, a value of theirs (an age; a grade level or a role in effect), and a value of a property the model has no column for (the latest one).
+    const said = (sid, wording, value, key) => stated.push({ sort: `${nameOf(sid)} ${wording} ${value}`, html: `<li data-light="${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, String(value), sid, null)}</li>` });
+    for (const r of things().rows) {
+      const sid = String(r[things().key]);
+      for (const c of kind('class')) if (r[c.FlagField] === true) said(sid, c.Wording, c.ObjectClass, `who:${sid}`);
+      for (const a of kind('attribute')) if (!isBlank(r[a.ObjectField])) said(sid, a.Wording, r[a.ObjectField], `who:${sid}`);
+    }
+    for (const p of kind('record')) for (const r of table(p.TableName).rows) if (r[p.InEffectField] === true) said(String(r[p.SubjectField]), p.Wording, r[p.ObjectField], `who:${r[p.SubjectField]}`);
+    const values = new Map(otherProps().filter((op) => !op.individuals).map((op) => [op.id, op]));
+    for (const o of kind('other')) {
+      const latest = new Map();
+      for (const r of table(o.TableName).rows) {
+        if (!values.has(r[o.PropertyField])) continue;
+        const k = `${r[o.SubjectField]}|${r[o.PropertyField]}`;
+        if (!latest.has(k) || Number(r[o.SeqField]) >= Number(latest.get(k)[o.SeqField])) latest.set(k, r);
+      }
+      for (const r of latest.values()) said(String(r[o.SubjectField]), values.get(r[o.PropertyField]).wording, r[o.ObjectField], `who:${r[o.SubjectField]}`);
+    }
+    stated.sort(alpha);
+    const statedHtml = stated.map((x) => x.html);
+    $('stated-title').hidden = $('stated').hidden = !statedHtml.length;
+    $('stated').innerHTML = statedHtml.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
     // by a rule): each individual that is one now, as a sentence of its own, under What follows.

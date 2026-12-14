@@ -91,3 +91,24 @@ test('the pop-up: the rules moved into it, a property ticked off and on, Leave t
     assert.ok((await app.api('GET', '/api/sdlaf')).tables.PropertyDefinitions.rows.every((r) => r.IsDefined === true));
   } finally { await page.close(); app.stop(); }
 });
+
+// Found by the owner (2026-12-13): Stan stated a Student was counted in "Stated facts 3" and not listed under What is stated, which
+// listed only the links. Every stated fact is listed: a class stated of somebody, a value (an age, a grade level, a role), and a value
+// of a property the model has no column for (a favorite color); the list is as long as the town's own count of stated facts.
+test('What is stated lists every stated fact, not only the links: as many lines as the count says', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1300, 1000);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.querySelectorAll('#stated li').length`, 'the graph and what is stated');
+    const lines = () => page.run(`[...document.querySelectorAll('#stated li')].map((li) => [...li.querySelectorAll('.triple > *')].map((e) => e.textContent.trim()).join(' '))`);
+    const said = await lines();
+    for (const line of ['Stan is a Person', 'Stan has age 10', 'Stan has grade level 4', 'Stan has role Student', 'Stan has favorite color royalblue', 'Shelly is juggler true', 'North Park High is a School']) assert.ok(said.includes(line), `${line}, in ${JSON.stringify(said)}`);
+    const count = Number((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].CountOfStatedFacts);
+    assert.equal(said.length, count, 'as many lines as the count of stated facts');
+    // Stated on Stan's card, Student is listed at once.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Individuals', key: 'Stan', values: { IsAssertedStudent: true } }] });
+    await page.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-look' }, origin: location.origin })); true`);
+    await page.until(`[...document.querySelectorAll('#stated li')].some((li) => [...li.querySelectorAll('.triple > *')].map((e) => e.textContent.trim()).join(' ') === 'Stan is a Student')`, 'Stan is a Student, listed');
+  } finally { await page.close(); app.stop(); }
+});
