@@ -304,8 +304,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Eight individuals are 420 candidate facts and 1075 rule applications; a
-  ninth adds 115 and 449. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Eight individuals are 486 candidate facts and 1197 rule applications; a
+  ninth adds 131 and 481. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
@@ -634,7 +634,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). A ninth name adds 115 candidate facts and 449 ways to conclude them; the count grows with
+does). A ninth name adds 131 candidate facts and 481 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## How the model works
@@ -648,8 +648,8 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 15, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 420 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 1075 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `Statements` | 486 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 1197 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 56 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioDepartures` | 10, 6, 32, 4, 1 | Her seven buttons, the header's Start blank, and the town's two resets: the full town (version 1, everything on) and the basic town (her family, with the properties, people and rules this rebuild added taken out) |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
