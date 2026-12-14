@@ -811,3 +811,36 @@ test('a street feature that is switched off is not drawn and has no effect on th
     assert.deepEqual(rest.households.map((h) => h.members), was.households.map((h) => h.members), `${id}: the houses are the same`);
   }
 });
+
+// Owner, 2026-12-13: "We should be able to drag the profile pictures around. It can forget when they go away - but we need to be able to move them out of the way if they are blocking
+// something." A drop on bare ground (where it changes nothing in the town) sets somebody aside there; the street forgets it when they go on to something else.
+test('somebody dragged onto bare ground stays where they were put, and the street forgets it when they go', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43279 });
+  const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
+  const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  try {
+    await page.size(1500, 1900);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await page.until(`window.street && street.plan()?.schools.length === 1`, 'the street');
+    await page.run(`street.setTime(0.05)`);
+    await page.until(`document.querySelector('.person[data-person="Kyle"]')?.dataset.mode === 'home'`, 'Kyle at home');
+    await new Promise((r) => setTimeout(r, 900));
+    const [kx, ky] = await centre('.person[data-person="Kyle"] .ring');
+    const spot = await page.run(`(() => { const r = document.getElementById('street').getBoundingClientRect(); return [r.x + r.width * 0.55, r.y + r.height * 0.5]; })()`);
+    const was = (await app.api('GET', '/api/sdlaf')).tables;
+    await page.drag(kx, ky, spot[0], spot[1]);
+    await page.until(`street.asides().some((a) => a.id === 'Kyle')`, 'Kyle is set aside');
+    const [px, py] = await centre('.person[data-person="Kyle"]');
+    assert.ok(Math.abs(px - spot[0]) < 40 && Math.abs(py - spot[1]) < 60, `Kyle stays where he was put (${px},${py} vs ${spot})`);
+    await new Promise((r) => setTimeout(r, 600));
+    const [qx, qy] = await centre('.person[data-person="Kyle"]');
+    assert.ok(Math.abs(qx - px) < 3 && Math.abs(qy - py) < 3, 'and does not drift back');
+    const now = (await app.api('GET', '/api/sdlaf')).tables;
+    assert.equal(JSON.stringify(now.Enrollments.rows) + JSON.stringify(now.Marriages.rows), JSON.stringify(was.Enrollments.rows) + JSON.stringify(was.Marriages.rows), 'the town is as it was: nothing was changed by moving him');
+    // the street forgets it when he goes on to something else
+    await page.run(`street.setTime(0.6)`);
+    await page.until(`street.asides().length === 0 || document.querySelector('.person[data-person="Kyle"]')?.dataset.mode !== 'home'`, 'he has gone on to something else');
+    await page.run(`street.resume(); street.jump(0.62)`);
+    await page.until(`street.asides().every((a) => a.id !== 'Kyle')`, 'and the street forgot');
+  } finally { await page.close(); app.stop(); }
+});

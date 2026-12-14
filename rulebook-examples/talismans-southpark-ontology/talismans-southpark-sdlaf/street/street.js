@@ -771,6 +771,7 @@
     return members.find((m) => m !== id && !(plan.spouseOf[m] || []).length && !related(id, m) && !(plan.parents[m] || []).some((q) => members.includes(q))) ?? null;
   };
   const canMarry = (id, house) => house !== null && house !== drag.home && !(plan.spouseOf[id] || []).length && partnerAt(id, house) !== null;
+  const aside = new Map();       // somebody set aside by hand: id -> { x, y, mode } (held while their mode stays the mode they were in)
   function startDrag(id, e) {
     if (e.button !== 0 || drag || !L || !plan) return;
     const p = people.get(id);
@@ -809,6 +810,9 @@
     // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or onto the house of
     // somebody they can be married to.
     const leaving = dropped && mode === 'home' && spousesHere(id).length > 0 && house !== home;
+    // Dropped on bare ground, where it changes nothing in the town: they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
+    // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing, and the street forgets it when they go.
+    if (dropped && !leaving && marry === null) aside.set(id, { x: drag.pos.x, y: drag.pos.y - 6, mode });
     if (!leaving && marry === null) return putBack();
     p.hold = true;                         // stays where it was dropped until the town has answered
     try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
@@ -1100,7 +1104,9 @@
       if (t.mode === 'park') goal = playAt(L.players.get(id).slot, performance.now() / 1000, L.park.x0, 252, L.park.k);
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
+      if (aside.has(id) && aside.get(id).mode !== t.mode) aside.delete(id);          // they have gone: the street forgets where they were put
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
+      else if (aside.has(id)) { p.cur = { x: aside.get(id).x, y: aside.get(id).y }; p.inside = false; }       // where they were put, out of the way
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
       const grown = drag?.id === id || sch || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
@@ -1270,6 +1276,7 @@
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {
     setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
+    asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
     speed: () => speed,
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
     resume() { playing = true; },
