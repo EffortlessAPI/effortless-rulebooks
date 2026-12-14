@@ -23,7 +23,7 @@ test('a property taken out of the ontology keeps its facts, none in effect; put 
     assert.equal(definition(out, 'isFriendOf'), false);
     assert.equal(out.tables.Friendships.rows.length, 0, 'the town holds no friendship');
     assert.equal((await statement(app, 'Stan|isFriendOf|Kyle')).IsStated, true, 'her ontology keeps the fact, stated');
-    assert.equal((await app.api('GET', '/api/admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf').IsDefined, false, 'and says the property is not in the ontology');
+    assert.equal((await app.api('GET', '/api/admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf').IsOutOfOntology, true, 'and says the property is not in the ontology');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isFriendOf', values: { IsDefined: true } }] });
     const back = await app.api('GET', '/api/sdlaf');
     assert.ok(back.tables.Friendships.rows.some((r) => r.FriendA === 'Stan' && r.FriendB === 'Kyle'), 'ticked again, the friendship is back');
