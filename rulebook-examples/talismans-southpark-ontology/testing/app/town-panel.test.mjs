@@ -158,6 +158,15 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs').textContent`), /needs Symmetric/);
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /incomplete without Symmetric/);
     assert.equal(await page.run(`!!document.querySelector('#town-pop li[data-light="rel:hasAge"] small.needs')`), false, 'has age needs nothing');
+    // attends (and has grade level, has role) need Domain and range: it is what makes the one who attends a Student and the place a School
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { DomainRangeIsOn: false } }] });
+    await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs')`, 'attends says it needs Domain and range');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs').textContent`), /needs Domain and range/);
+    await page.run(`document.querySelector('#town-pop input[data-define="attends"]').click()`);          // off
+    await page.until(`!document.querySelector('#town-pop input[data-define="attends"]').checked`, 'attends is off');
+    await page.run(`document.querySelector('#town-pop input[data-define="attends"]').click()`);          // on again: brings the rule
+    await page.until(`document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').checked`, 'ticking attends switched Domain and range on');
+    assert.equal((await town(app)).tables.Reasoning.rows[0].DomainRangeIsOn, true);
     // None of Friends and siblings, then ticking friend of alone switches Symmetric on with it
     await page.run(`document.querySelector('#town-pop [data-group-none="friends"]').click()`);
     await page.until(`!document.querySelector('#town-pop input[data-define="isFriendOf"]').checked`, 'the group is off');

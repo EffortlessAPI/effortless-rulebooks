@@ -4368,7 +4368,7 @@ south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "DomainClass, RangeClass" ;
-    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:isRequired true ;
     south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 34 .
