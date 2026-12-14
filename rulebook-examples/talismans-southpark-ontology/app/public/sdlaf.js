@@ -606,10 +606,14 @@
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
       // The graph's bar: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), and the how-to. The Town panel is over the street's side (owner, 2026-12-13).
-      bar.innerHTML = `<span class="join-wrap"><button type="button" id="props-open" class="pop-open quiet gear" aria-expanded="false" aria-controls="props-pop">⚙</button><div id="props-pop" class="join-pop props-pop" hidden></div></span>` +
-        `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+      bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
+      // The gear is down in the bottom right corner of the whole frame, and opens upward (owner, 2026-12-13).
+      const corner = document.createElement('div');
+      corner.id = 'props-corner'; corner.className = 'props-corner';
+      corner.innerHTML = `<div id="props-pop" class="join-pop props-pop" hidden></div><button type="button" id="props-open" class="props-gear" aria-expanded="false" aria-controls="props-pop">⚙</button>`;
+      document.body.append(corner);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
@@ -1107,24 +1111,25 @@
   }
   // The gear on the graph's bar: a THUMBNAIL of the town's configuration (owner, 2026-12-13): only the relationships and values that can be used, small, grouped, with the rules
   // they need switched on with them (is parent of needs nothing; is child of brings Inverse; a friend link brings Symmetric). The whole configuration is the Town panel's.
-  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || otherProps().some((op) => op.id === d.id);
+  // (a property with no table of its own counts whether or not it is switched on: the quick list must offer it to be switched on)
+  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || kind('properties').some((p) => table(p.TableName).rows.some((r) => String(r[table(p.TableName).key]) === d.id));
   function renderProps() {
     const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
     if (!list || !open) return;
-    const all = definitions().filter(usableRel), on = all.filter((d) => d.on).length;
-    open.title = open.ariaLabel = `${T('town-relationships-title')} (${on} of ${all.length})`;
+    const all = definitions().filter(usableRel), classes = kind('defined').filter((p) => !isBlank(p.SwitchField)), on = all.filter((d) => d.on).length + classes.filter((p) => world()[p.SwitchField]).length, total = all.length + classes.length;
+    open.title = open.ariaLabel = `${T('town-relationships-title')} (${on} of ${total})`;
     const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
     const known = new Set(groups.map((g) => g.id));
     const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
-      .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)) })).filter((g) => g.items.length);
-    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${all.length}</span></h3>` + sections.map((g) =>
-      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}</div>`).join('');
+      .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
+    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span></h3>` + sections.map((g) =>
+      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('');
   }
   if (GRAPH) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
       if (!list || !open) return;
-      if (e.target.closest('#props-open')) { list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (e.target.closest('#props-open')) { list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
       if (!list.hidden && !e.target.closest('#props-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('keydown', (e) => { const list = document.getElementById('props-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('props-open')?.setAttribute('aria-expanded', 'false'); } });
@@ -1145,27 +1150,30 @@
     document.addEventListener('click', (e) => {
       const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
       if (!list || !open) return;
-      if (e.target.closest('#join-open')) { list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (e.target.closest('#join-open')) { pendingJoin = null; list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
       const item = e.target.closest('[data-plus-join]');
-      if (item) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin); return; }
-      if (!list.hidden && !e.target.closest('#join-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+      if (item) { const pj = pendingJoin; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin, pj?.from ?? null, pj?.at ?? null); return; }
+      if (!list.hidden && !e.target.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
     });
-    document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { pendingJoin = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   }
-  // An arrow dropped on the empty canvas (the graph's frame): the stop's page opens the Town panel at the avatars, and when the one picked has joined it tells this frame,
-  // which then asks which link it is from where the arrow was drawn.
+  // An arrow dropped on the empty canvas (owner, 2026-12-13: "it should popup the people list like it does with the plus - not the one with the whole town"): the plus's list opens
+  // where the arrow was dropped, and the one picked joins and is asked which link it is from where the arrow was drawn.
   let pendingJoin = null;
   function offerJoin(from, e) {
     if (!joinable().length) return say(T('join-none'));
+    const list = document.getElementById('join-pop');
+    if (!list) return null;
     pendingJoin = { from, at: e };
-    parent.postMessage({ type: 'erb-town-open', section: 'avatars', from }, location.origin);
+    renderPlus();
+    list.hidden = false;
+    list.style.right = 'auto';
+    list.style.left = `${Math.max(8, Math.min(window.innerWidth - list.offsetWidth - 8, e.clientX - 20))}px`;
+    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
+    document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
+    joinOpenedAt = performance.now();
     return null;
   }
-  if (GRAPH) window.addEventListener('message', (e) => {
-    if (e.origin !== location.origin || e.data?.type !== 'erb-person-added' || !pendingJoin) return;
-    const { from, at } = pendingJoin; pendingJoin = null;
-    load().then(() => { if (person(e.data.id) && person(from)) linkMenu(from, e.data.id, at); });
-  });
   function everyoneLeaves() {
     const t = things();
     if (!t.rows.length) return null;
@@ -1610,6 +1618,7 @@
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
     // The thumbnail's relationship: ticking it switches on the rules it needs, in the same change.
     if (GRAPH && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
+    if (GRAPH && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
     // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
     if (TOWN && (el.dataset.define || el.dataset.rule) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);

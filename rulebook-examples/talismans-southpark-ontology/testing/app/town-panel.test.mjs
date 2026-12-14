@@ -206,7 +206,7 @@ test('a template lists only what differs from its default: a relationship an AI 
 
 // The Town panel is over the LEFT side of the stop (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen"): the stop's page draws its
 // button over the street's corner and shows the panel's frame over that side, so the graph and the facts on the right stay in sight; the panel tells the button what to say.
-test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has the gear, the + and the ?', async () => {
+test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has the + and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
   const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
   try {
@@ -217,7 +217,7 @@ test('the stop page has a Town button over the street; the panel opens over the 
     assert.ok(b[0] >= left[0] && b[1] <= left[1] && b[2] < left[2] + 80, `the button is over the street's top left (${b} in ${left})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['props-open', 'join-open', 'help'], 'the graph bar has a gear (the thumbnail), a plus (the portraits to add) and the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
     await page.run(`document.getElementById('town-button').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, right] = [await box('#stop-panel'), await box('#stop-right')];
@@ -297,6 +297,12 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     await page.until(`!document.getElementById('props-pop').hidden && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the thumbnail');
     const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop)`);
     assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasAge'), 'the relationships and values that can be used');
+    // what the town works out is in it too, and all of About a person
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop-pick]')].map((i) => i.dataset.propPick).sort()`), ['defined:isA:BigSchool', 'defined:isA:BigSchoolStudent', 'defined:isA:EmptyBuilding']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop).filter((id) => ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
+    // the gear is down in the bottom right corner of the frame
+    const corner = await page.run(`(() => { const r = document.getElementById('props-open').getBoundingClientRect(); return [r.right, r.bottom, innerWidth, innerHeight]; })()`);
+    assert.ok(corner[0] > corner[2] - 60 && corner[1] > corner[3] - 80, `the gear is in the bottom right corner (${corner})`);
     assert.ok(!props.includes('isGrandparentOf') && props.includes('isA'), 'is a can be stated, so it is in the list; what rules only conclude (is grandparent of) is not');
     const world = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
     await page.run(`document.querySelector('#props-pop input[data-prop="isParentOf"]').click()`);
