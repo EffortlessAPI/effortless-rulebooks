@@ -86,9 +86,9 @@ CREATE TABLE reasoning (
   reasoning_id                        TEXT                 PRIMARY KEY,         -- Key of the world.
   label                               TEXT                ,                     -- The name the page shows.
   big_school_min_size                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
-  big_school_is_on                    BOOLEAN             ,                     -- The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.
-  big_school_student_is_on            BOOLEAN             ,                     -- The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
-  empty_building_is_on                BOOLEAN             ,                     -- The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty.
+  big_school_is_on                    BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  big_school_student_is_on            BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  empty_building_is_on                BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
   inverse_is_on                       BOOLEAN             ,                     -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   symmetric_is_on                     BOOLEAN             ,                     -- Her Symmetric rule: a marriage or a friendship is true for both people.
   chain_is_on                         BOOLEAN             ,                     -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -102,9 +102,9 @@ COMMENT ON TABLE reasoning IS 'The one world the rules reason over, and the swit
 COMMENT ON COLUMN reasoning.reasoning_id IS 'Key of the world.';
 COMMENT ON COLUMN reasoning.label IS 'The name the page shows.';
 COMMENT ON COLUMN reasoning.big_school_min_size IS 'A setting of the town: a school with at least this many students is a big school.';
-COMMENT ON COLUMN reasoning.big_school_is_on IS 'The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.';
-COMMENT ON COLUMN reasoning.big_school_student_is_on IS 'The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.';
-COMMENT ON COLUMN reasoning.empty_building_is_on IS 'The switch of the defined class Empty building, the town''s own (closed world: a school nobody attends). Off, no building is empty.';
+COMMENT ON COLUMN reasoning.big_school_is_on IS 'A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
+COMMENT ON COLUMN reasoning.big_school_student_is_on IS 'A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
+COMMENT ON COLUMN reasoning.empty_building_is_on IS 'A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
 COMMENT ON COLUMN reasoning.inverse_is_on IS 'Her Inverse rule: a parenthood stated from one end is also true from the other.';
 COMMENT ON COLUMN reasoning.symmetric_is_on IS 'Her Symmetric rule: a marriage or a friendship is true for both people.';
 COMMENT ON COLUMN reasoning.chain_is_on IS 'Her Property chain rule: a parent of a parent is a grandparent.';
@@ -1294,7 +1294,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_big_schools(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_is_on(erb_r1.individual_id), FALSE) AND COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_consistent
@@ -1466,39 +1466,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_individuals_big_school_min_size(p_individual_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT big_school_min_size::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_big_school_is_on
--- Field: Individuals.BigSchoolIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: BigSchoolIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_big_school_is_on(p_individual_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT big_school_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_big_school_student_is_on
--- Field: Individuals.BigSchoolStudentIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: BigSchoolStudentIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_big_school_student_is_on(p_individual_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT big_school_student_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_empty_building_is_on
--- Field: Individuals.EmptyBuildingIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: EmptyBuildingIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_empty_building_is_on(p_individual_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT empty_building_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_label
@@ -2075,7 +2042,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_empty_building
@@ -2085,7 +2052,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_empty_building_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_big_school_enrollment_count
@@ -2105,7 +2072,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_student_is_on(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0 THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_and_school
@@ -3722,9 +3689,9 @@ SELECT
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
   t.big_school_min_size,                                                        -- A setting of the town: a school with at least this many students is a big school.
-  t.big_school_is_on,                                                           -- The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.
-  t.big_school_student_is_on,                                                   -- The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
-  t.empty_building_is_on,                                                       -- The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty.
+  t.big_school_is_on,                                                           -- A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  t.big_school_student_is_on,                                                   -- A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  t.empty_building_is_on,                                                       -- A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -3850,13 +3817,10 @@ SELECT
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
   calc_individuals_big_school_min_size(t.individual_id) AS big_school_min_size, -- The town's setting BigSchoolMinSize, from the one Reasoning row.
-  calc_individuals_big_school_is_on(t.individual_id) AS big_school_is_on,       -- Whether the class Big school is switched on, from the one Reasoning row.
-  calc_individuals_big_school_student_is_on(t.individual_id) AS big_school_student_is_on,-- Whether the class At a big school is switched on, from the one Reasoning row.
-  calc_individuals_empty_building_is_on(t.individual_id) AS empty_building_is_on,-- Whether the class Empty building is switched on, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.
-  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
-  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.
+  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
 FROM individuals t;
 

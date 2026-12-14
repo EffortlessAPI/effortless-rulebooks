@@ -34,9 +34,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The world's name.", "formula": "={{Label}}"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name the page shows."},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A setting of the town: a school with at least this many students is a big school."},
-      {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay."},
-      {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school."},
-      {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty."},
+      {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."},
+      {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."},
+      {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."},
       {"name": "InverseIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Inverse rule: a parenthood stated from one end is also true from the other."},
       {"name": "SymmetricIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Symmetric rule: a marriage or a friendship is true for both people."},
       {"name": "ChainIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Property chain rule: a parent of a parent is a grandparent."},
@@ -173,13 +173,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "MirroredFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships stated by the other friend that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "lookup", "nullable": true, "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Description": "The town's setting BigSchoolMinSize, from the one Reasoning row."},
-      {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Big school is switched on, from the one Reasoning row.", "formula": "=INDEX(Reasoning!{{BigSchoolIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class At a big school is switched on, from the one Reasoning row.", "formula": "=INDEX(Reasoning!{{BigSchoolStudentIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the class Empty building is switched on, from the one Reasoning row.", "formula": "=INDEX(Reasoning!{{EmptyBuildingIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())", "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE."},
-      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE())", "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE."},
+      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())", "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."},
+      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())", "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."},
       {"name": "BigSchoolEnrollmentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())", "Description": "How many big schools this individual attends."},
-      {"name": "AttendsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())", "Description": "Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE."},
+      {"name": "AttendsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())", "Description": "Attends at least one big school."},
       {"name": "IsPersonAndSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())", "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)."}
     ],
     "data": [
@@ -1352,7 +1349,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "pick-kind-relationship", "Text": "a relationship: a row of {table} per link, {subject} → {object}"},
       {"PageTextId": "pick-kind-values", "Text": "a property with a value: a row of {table} per statement, the one stated last current"},
       {"PageTextId": "pick-kind-rule", "Text": "a rule: {field}"},
-      {"PageTextId": "pick-kind-defined", "Text": "a defined class: {field}, switched by {switch}"},
+      {"PageTextId": "pick-kind-defined", "Text": "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on"},
       {"PageTextId": "pick-kind-setting", "Text": "a setting: {field}, a value the rules read, never a line of code"},
       {"PageTextId": "pick-kind-property", "Text": "a property of her ontology with no table of its own: its facts are other facts"},
       {"PageTextId": "axiom-IsSymmetric", "Text": "symmetric: true for both"},
@@ -3966,93 +3963,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.BigSchoolIsOn": {
-        "table": "Individuals",
-        "field": "BigSchoolIsOn",
-        "kind": "lookup",
-        "rule": "An individual's big school is on when the linked reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "BigSchoolIsOn",
-            "label": "big school is on"
-          },
-          {
-            "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.BigSchoolStudentIsOn": {
-        "table": "Individuals",
-        "field": "BigSchoolStudentIsOn",
-        "kind": "lookup",
-        "rule": "An individual's big school student is on when the linked reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "BigSchoolStudentIsOn",
-            "label": "big school student is on"
-          },
-          {
-            "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.EmptyBuildingIsOn": {
-        "table": "Individuals",
-        "field": "EmptyBuildingIsOn",
-        "kind": "lookup",
-        "rule": "An individual's empty building is on when the linked reasoning is on.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Reasoning",
-            "field": "EmptyBuildingIsOn",
-            "label": "empty building is on"
-          },
-          {
-            "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
-          }
-        ],
-        "structure": null
-      },
       "Individuals.IsBigSchool": {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered a big school if all of the following hold: the big school is on flag is set; the school flag is set; and the student count is at least the big school min size.",
+        "rule": "An individual is considered a big school if all of the following hold: the school flag is set and the student count is at least the big school min size.",
         "mechanical": false,
         "refs": [
-          {
-            "table": "Individuals",
-            "field": "BigSchoolIsOn",
-            "label": "big school is on"
-          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -4079,10 +3996,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
               "children": [
                 {
                   "kind": "leaf",
-                  "text": "the big school is on flag is set"
-                },
-                {
-                  "kind": "leaf",
                   "text": "the school flag is set"
                 },
                 {
@@ -4098,14 +4011,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsEmptyBuilding",
         "kind": "formula",
-        "rule": "An individual is considered empty-building if all of the following hold: the empty building is on flag is set; the school flag is set; and the student count is 0.",
+        "rule": "An individual is considered empty-building if all of the following hold: the school flag is set and the student count is 0.",
         "mechanical": false,
         "refs": [
-          {
-            "table": "Individuals",
-            "field": "EmptyBuildingIsOn",
-            "label": "empty building is on"
-          },
           {
             "table": "Individuals",
             "field": "IsSchool",
@@ -4125,10 +4033,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             {
               "kind": "all",
               "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the empty building is on flag is set"
-                },
                 {
                   "kind": "leaf",
                   "text": "the school flag is set"
@@ -4171,40 +4075,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "AttendsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered to attend a big school if all of the following hold: the big school student is on flag is set and the big school enrollment count is greater than 0.",
+        "rule": "An individual is considered to attend a big school if the big school enrollment count is greater than 0.",
         "mechanical": false,
         "refs": [
-          {
-            "table": "Individuals",
-            "field": "BigSchoolStudentIsOn",
-            "label": "big school student is on"
-          },
           {
             "table": "Individuals",
             "field": "BigSchoolEnrollmentCount",
             "label": "big school enrollment count"
           }
         ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An individual is considered to attend a big school if all of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "all",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the big school student is on flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the big school enrollment count is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
+        "structure": null
       },
       "Individuals.IsPersonAndSchool": {
         "table": "Individuals",
@@ -7894,4 +7774,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "902bdbdd8f0d0699" };
+}, stamp: "a0bc7104d5ad6662" };

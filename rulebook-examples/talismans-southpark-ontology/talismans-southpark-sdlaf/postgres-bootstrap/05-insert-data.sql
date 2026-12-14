@@ -2521,7 +2521,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('pick-kind-rule', 'a rule: {field}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('pick-kind-defined', 'a defined class: {field}, switched by {switch}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('pick-kind-defined', 'a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('pick-kind-setting', 'a setting: {field}, a value the rules read, never a line of code') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

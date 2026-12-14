@@ -152,9 +152,6 @@
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
         "BigSchoolMinSize": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMinSize",
-        "BigSchoolIsOn": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolIsOn",
-        "BigSchoolStudentIsOn": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolStudentIsOn",
-        "EmptyBuildingIsOn": "https://example.org/south-park-ontology-in-sdlaf#emptyBuildingIsOn",
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
         "IsEmptyBuilding": "https://example.org/south-park-ontology-in-sdlaf#isEmptyBuilding",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
@@ -608,9 +605,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 218,
+    "derivedFields": 215,
     "fromAbsence": 132,
-    "neverFromAbsence": 86,
+    "neverFromAbsence": 83,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

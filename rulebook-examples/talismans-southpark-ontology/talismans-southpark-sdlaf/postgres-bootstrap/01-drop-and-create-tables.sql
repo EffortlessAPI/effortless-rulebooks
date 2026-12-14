@@ -62,9 +62,9 @@ CREATE TABLE reasoning (
   reasoning_id                        TEXT                 PRIMARY KEY,         -- Key of the world.
   label                               TEXT                ,                     -- The name the page shows.
   big_school_min_size                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
-  big_school_is_on                    BOOLEAN             ,                     -- The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.
-  big_school_student_is_on            BOOLEAN             ,                     -- The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
-  empty_building_is_on                BOOLEAN             ,                     -- The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty.
+  big_school_is_on                    BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  big_school_student_is_on            BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  empty_building_is_on                BOOLEAN             ,                     -- A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
   inverse_is_on                       BOOLEAN             ,                     -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   symmetric_is_on                     BOOLEAN             ,                     -- Her Symmetric rule: a marriage or a friendship is true for both people.
   chain_is_on                         BOOLEAN             ,                     -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -78,9 +78,9 @@ COMMENT ON TABLE reasoning IS 'The one world the rules reason over, and the swit
 COMMENT ON COLUMN reasoning.reasoning_id IS 'Key of the world.';
 COMMENT ON COLUMN reasoning.label IS 'The name the page shows.';
 COMMENT ON COLUMN reasoning.big_school_min_size IS 'A setting of the town: a school with at least this many students is a big school.';
-COMMENT ON COLUMN reasoning.big_school_is_on IS 'The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.';
-COMMENT ON COLUMN reasoning.big_school_student_is_on IS 'The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.';
-COMMENT ON COLUMN reasoning.empty_building_is_on IS 'The switch of the defined class Empty building, the town''s own (closed world: a school nobody attends). Off, no building is empty.';
+COMMENT ON COLUMN reasoning.big_school_is_on IS 'A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
+COMMENT ON COLUMN reasoning.big_school_student_is_on IS 'A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
+COMMENT ON COLUMN reasoning.empty_building_is_on IS 'A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.';
 COMMENT ON COLUMN reasoning.inverse_is_on IS 'Her Inverse rule: a parenthood stated from one end is also true from the other.';
 COMMENT ON COLUMN reasoning.symmetric_is_on IS 'Her Symmetric rule: a marriage or a friendship is true for both people.';
 COMMENT ON COLUMN reasoning.chain_is_on IS 'Her Property chain rule: a parent of a parent is a grandparent.';

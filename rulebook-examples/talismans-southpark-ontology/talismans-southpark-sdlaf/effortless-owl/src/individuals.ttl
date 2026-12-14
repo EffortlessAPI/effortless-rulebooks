@@ -6363,7 +6363,7 @@ south-park-ontology-in-sdlaf:pick-kind-rule a south-park-ontology-in-sdlaf:PageT
 south-park-ontology-in-sdlaf:pick-kind-defined a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pick-kind-defined" ;
     south-park-ontology-in-sdlaf:pageTextId "pick-kind-defined" ;
-    south-park-ontology-in-sdlaf:text "a defined class: {field}, switched by {switch}" .
+    south-park-ontology-in-sdlaf:text "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on" .
 
 south-park-ontology-in-sdlaf:pick-kind-setting a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pick-kind-setting" ;

@@ -190,7 +190,7 @@ south-park-ontology-in-sdlaf:attendsBigSchool a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:boolean ;
     rdfs:label "AttendsBigSchool" ;
-    rdfs:comment "Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE." .
+    rdfs:comment "Attends at least one big school." .
 
 south-park-ontology-in-sdlaf:axiomColumn a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -211,16 +211,20 @@ south-park-ontology-in-sdlaf:bigSchoolEnrollmentCount a owl:DatatypeProperty ;
     rdfs:comment "How many big schools this individual attends." .
 
 south-park-ontology-in-sdlaf:bigSchoolIsOn a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
-    rdfs:label "BigSchoolIsOn" .
+    rdfs:label "BigSchoolIsOn" ;
+    rdfs:comment "A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version." .
 
 south-park-ontology-in-sdlaf:bigSchoolMinSize a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "BigSchoolMinSize" .
 
 south-park-ontology-in-sdlaf:bigSchoolStudentIsOn a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
-    rdfs:label "BigSchoolStudentIsOn" .
+    rdfs:label "BigSchoolStudentIsOn" ;
+    rdfs:comment "A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version." .
 
 south-park-ontology-in-sdlaf:chainIsOn a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -623,8 +627,10 @@ south-park-ontology-in-sdlaf:edits a owl:DatatypeProperty ;
     rdfs:comment "The change made to a copy of the town before both readings are taken, as JSON: [{op: insert | patch | remove, table, key, values}]. Empty: the town as it is." .
 
 south-park-ontology-in-sdlaf:emptyBuildingIsOn a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:boolean ;
-    rdfs:label "EmptyBuildingIsOn" .
+    rdfs:label "EmptyBuildingIsOn" ;
+    rdfs:comment "A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version." .
 
 south-park-ontology-in-sdlaf:endField a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -960,7 +966,7 @@ south-park-ontology-in-sdlaf:isBigSchool a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsBigSchool" ;
-    rdfs:comment "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE." .
+    rdfs:comment "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known." .
 
 south-park-ontology-in-sdlaf:isComplete a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
@@ -1010,7 +1016,7 @@ south-park-ontology-in-sdlaf:isEmptyBuilding a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsEmptyBuilding" ;
-    rdfs:comment "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE." .
+    rdfs:comment "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated." .
 
 south-park-ontology-in-sdlaf:isIrreflexive a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
@@ -8458,7 +8464,7 @@ south-park-ontology-in-sdlaf:pick-kind-rule a owl:NamedIndividual , south-park-o
 south-park-ontology-in-sdlaf:pick-kind-defined a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pick-kind-defined" ;
     south-park-ontology-in-sdlaf:pageTextId "pick-kind-defined" ;
-    south-park-ontology-in-sdlaf:text "a defined class: {field}, switched by {switch}" .
+    south-park-ontology-in-sdlaf:text "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on" .
 
 south-park-ontology-in-sdlaf:pick-kind-setting a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pick-kind-setting" ;

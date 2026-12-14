@@ -48,9 +48,9 @@ SELECT
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
   t.big_school_min_size,                                                        -- A setting of the town: a school with at least this many students is a big school.
-  t.big_school_is_on,                                                           -- The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.
-  t.big_school_student_is_on,                                                   -- The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
-  t.empty_building_is_on,                                                       -- The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty.
+  t.big_school_is_on,                                                           -- A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  t.big_school_student_is_on,                                                   -- A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
+  t.empty_building_is_on,                                                       -- A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -176,13 +176,10 @@ SELECT
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
   calc_individuals_big_school_min_size(t.individual_id) AS big_school_min_size, -- The town's setting BigSchoolMinSize, from the one Reasoning row.
-  calc_individuals_big_school_is_on(t.individual_id) AS big_school_is_on,       -- Whether the class Big school is switched on, from the one Reasoning row.
-  calc_individuals_big_school_student_is_on(t.individual_id) AS big_school_student_is_on,-- Whether the class At a big school is switched on, from the one Reasoning row.
-  calc_individuals_empty_building_is_on(t.individual_id) AS empty_building_is_on,-- Whether the class Empty building is switched on, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.
-  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
-  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.
+  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
 FROM individuals t;
 

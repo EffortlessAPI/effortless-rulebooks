@@ -164,11 +164,11 @@ export interface ReasoningRow {
   label: string;
   /** A setting of the town: a school with at least this many students is a big school. */
   big_school_min_size: number;
-  /** The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay. */
+  /** A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version. */
   big_school_is_on: boolean;
-  /** The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school. */
+  /** A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version. */
   big_school_student_is_on: boolean;
-  /** The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty. */
+  /** A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version. */
   empty_building_is_on: boolean;
   /** Her Inverse rule: a parenthood stated from one end is also true from the other. */
   inverse_is_on: boolean;
@@ -555,19 +555,13 @@ export interface IndividualsRow {
   friend_count: number | null;
   /** The town's setting BigSchoolMinSize, from the one Reasoning row. */
   big_school_min_size: number | null;
-  /** Whether the class Big school is switched on, from the one Reasoning row. */
-  big_school_is_on: boolean | null;
-  /** Whether the class At a big school is switched on, from the one Reasoning row. */
-  big_school_student_is_on: boolean | null;
-  /** Whether the class Empty building is switched on, from the one Reasoning row. */
-  empty_building_is_on: boolean | null;
-  /** A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE. */
+  /** A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. */
   is_big_school: boolean | null;
-  /** An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE. */
+  /** An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. */
   is_empty_building: boolean | null;
   /** How many big schools this individual attends. */
   big_school_enrollment_count: number | null;
-  /** Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE. */
+  /** Attends at least one big school. */
   attends_big_school: boolean | null;
   /** A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too). */
   is_person_and_school: boolean | null;
@@ -631,9 +625,6 @@ const individualsFieldTypes: Record<string, FieldType> = {
   mirrored_friend_count: "*int",
   friend_count: "*int",
   big_school_min_size: "*int",
-  big_school_is_on: "*bool",
-  big_school_student_is_on: "*bool",
-  empty_building_is_on: "*bool",
   is_big_school: "*bool",
   is_empty_building: "*bool",
   big_school_enrollment_count: "*int",
@@ -782,24 +773,24 @@ export function calcIndividualsFriendCount(tc: IndividualsRow): number | null {
 }
 
 /** Computes the IsBigSchool calculated field.
- *  A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.
- *  Formula: =IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE()) */
+ *  A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+ *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE()) */
 export function calcIndividualsIsBigSchool(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.big_school_is_on)), erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">=", vInt(tc.big_school_min_size))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">=", vInt(tc.big_school_min_size))))), () => vB(true), () => Null));
 }
 
 /** Computes the IsEmptyBuilding calculated field.
- *  An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.
- *  Formula: =IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE()) */
+ *  An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
+ *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE()) */
 export function calcIndividualsIsEmptyBuilding(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.empty_building_is_on)), erbBool3(vBool(tc.is_school)), erbBool3(erbEq(vInt(tc.student_count), vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbEq(vInt(tc.student_count), vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the AttendsBigSchool calculated field.
- *  Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.
- *  Formula: =IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE()) */
+ *  Attends at least one big school.
+ *  Formula: =IF({{BigSchoolEnrollmentCount}} > 0, TRUE()) */
 export function calcIndividualsAttendsBigSchool(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.big_school_student_is_on)), erbBool3(erbCmp(vInt(tc.big_school_enrollment_count), ">", vI(0))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbCmp(vInt(tc.big_school_enrollment_count), ">", vI(0))), () => vB(true), () => Null));
 }
 
 /** Computes the IsPersonAndSchool calculated field.
@@ -2911,7 +2902,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 8, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", is_big_school: "IsBigSchool", is_empty_building: "IsEmptyBuilding", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_min_size: "BigSchoolMinSize", is_big_school: "IsBigSchool", is_empty_building: "IsEmptyBuilding", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     calcs: [
@@ -2923,7 +2914,7 @@ export const erbTables: TableSpec[] = [
       { field: "is_school_by_range", deps: ["domain_range_is_on", "student_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_school_by_range", () => { tc.is_school_by_range = calcIndividualsIsSchoolByRange(tc as IndividualsRow); }) },
       { field: "spouse_count", deps: ["stated_spouse_count", "mirrored_spouse_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "spouse_count", () => { tc.spouse_count = calcIndividualsSpouseCount(tc as IndividualsRow); }) },
       { field: "friend_count", deps: ["stated_friend_count", "mirrored_friend_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "friend_count", () => { tc.friend_count = calcIndividualsFriendCount(tc as IndividualsRow); }) },
-      { field: "attends_big_school", deps: ["big_school_student_is_on", "big_school_enrollment_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "attends_big_school", () => { tc.attends_big_school = calcIndividualsAttendsBigSchool(tc as IndividualsRow); }) },
+      { field: "attends_big_school", deps: ["big_school_enrollment_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "attends_big_school", () => { tc.attends_big_school = calcIndividualsAttendsBigSchool(tc as IndividualsRow); }) },
       { field: "stated_fact_count", deps: ["is_asserted_person", "is_asserted_student", "is_asserted_school", "has_age"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "stated_fact_count", () => { tc.stated_fact_count = calcIndividualsStatedFactCount(tc as IndividualsRow); }) },
       { field: "current_grade_level_record", deps: ["has_grade_level", "latest_grade_level_record"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "current_grade_level_record", () => { tc.current_grade_level_record = calcIndividualsCurrentGradeLevelRecord(tc as IndividualsRow); }) },
       { field: "current_role_record", deps: ["has_role", "latest_role_record"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "current_role_record", () => { tc.current_role_record = calcIndividualsCurrentRoleRecord(tc as IndividualsRow); }) },
@@ -2932,8 +2923,8 @@ export const erbTables: TableSpec[] = [
       { field: "is_school_concluded", deps: ["is_school_by_range", "is_asserted_school"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_school_concluded", () => { tc.is_school_concluded = calcIndividualsIsSchoolConcluded(tc as IndividualsRow); }) },
       { field: "is_student", deps: ["is_asserted_student", "is_student_by_domain"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student", () => { tc.is_student = calcIndividualsIsStudent(tc as IndividualsRow); }) },
       { field: "is_student_concluded", deps: ["is_student_by_domain", "is_asserted_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student_concluded", () => { tc.is_student_concluded = calcIndividualsIsStudentConcluded(tc as IndividualsRow); }) },
-      { field: "is_big_school", deps: ["big_school_is_on", "is_school", "student_count", "big_school_min_size"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
-      { field: "is_empty_building", deps: ["empty_building_is_on", "is_school", "student_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_empty_building", () => { tc.is_empty_building = calcIndividualsIsEmptyBuilding(tc as IndividualsRow); }) },
+      { field: "is_big_school", deps: ["is_school", "student_count", "big_school_min_size"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
+      { field: "is_empty_building", deps: ["is_school", "student_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_empty_building", () => { tc.is_empty_building = calcIndividualsIsEmptyBuilding(tc as IndividualsRow); }) },
       { field: "is_person_by_subclass", deps: ["subclass_is_on", "is_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc as IndividualsRow); }) },
       { field: "is_person", deps: ["is_asserted_person", "is_person_by_subclass"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person", () => { tc.is_person = calcIndividualsIsPerson(tc as IndividualsRow); }) },
       { field: "is_person_concluded", deps: ["is_person_by_subclass", "is_asserted_person"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_concluded", () => { tc.is_person_concluded = calcIndividualsIsPersonConcluded(tc as IndividualsRow); }) },
@@ -2950,10 +2941,7 @@ export const erbTables: TableSpec[] = [
       { field: "grade_level", target: "grade_level_records", ret: "grade_level", key: "current_grade_level_record", match: "grade_level_record_id" },
       { field: "has_role", target: "role_records", ret: "is_on", key: "latest_role_record", match: "role_record_id" },
       { field: "role", target: "role_records", ret: "role", key: "current_role_record", match: "role_record_id" },
-      { field: "big_school_min_size", target: "reasoning", ret: "big_school_min_size", key: "reasoning", match: "reasoning_id" },
-      { field: "big_school_is_on", target: "reasoning", ret: "big_school_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "big_school_student_is_on", target: "reasoning", ret: "big_school_student_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "empty_building_is_on", target: "reasoning", ret: "empty_building_is_on", key: "reasoning", match: "reasoning_id" },],
+      { field: "big_school_min_size", target: "reasoning", ret: "big_school_min_size", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "count_of_grade_level_records", op: "COUNTIFS", table: "grade_level_records", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },
       { field: "latest_grade_level_seq", op: "MAX", table: "grade_level_records", target: "stated_seq", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },

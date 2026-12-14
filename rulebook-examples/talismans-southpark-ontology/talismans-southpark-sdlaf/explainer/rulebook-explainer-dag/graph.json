@@ -154,21 +154,21 @@
         "datatype": "boolean",
         "type": "raw",
         "nullable": false,
-        "Description": "The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay."
+        "Description": "A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."
       },
       {
         "name": "BigSchoolStudentIsOn",
         "datatype": "boolean",
         "type": "raw",
         "nullable": false,
-        "Description": "The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school."
+        "Description": "A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."
       },
       {
         "name": "EmptyBuildingIsOn",
         "datatype": "boolean",
         "type": "raw",
         "nullable": false,
-        "Description": "The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty."
+        "Description": "A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version."
       },
       {
         "name": "InverseIsOn",
@@ -1135,44 +1135,20 @@
         "Description": "The town's setting BigSchoolMinSize, from the one Reasoning row."
       },
       {
-        "name": "BigSchoolIsOn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the class Big school is switched on, from the one Reasoning row.",
-        "formula": "=INDEX(Reasoning!{{BigSchoolIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
-      },
-      {
-        "name": "BigSchoolStudentIsOn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the class At a big school is switched on, from the one Reasoning row.",
-        "formula": "=INDEX(Reasoning!{{BigSchoolStudentIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
-      },
-      {
-        "name": "EmptyBuildingIsOn",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the class Empty building is switched on, from the one Reasoning row.",
-        "formula": "=INDEX(Reasoning!{{EmptyBuildingIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
-      },
-      {
         "name": "IsBigSchool",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())",
-        "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE."
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())",
+        "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
       },
       {
         "name": "IsEmptyBuilding",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE())",
-        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE."
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())",
+        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."
       },
       {
         "name": "BigSchoolEnrollmentCount",
@@ -1187,8 +1163,8 @@
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())",
-        "Description": "Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE."
+        "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())",
+        "Description": "Attends at least one big school."
       },
       {
         "name": "IsPersonAndSchool",
@@ -9589,7 +9565,7 @@
       },
       {
         "PageTextId": "pick-kind-defined",
-        "Text": "a defined class: {field}, switched by {switch}"
+        "Text": "a defined class: {field}, worked out from the facts whatever any switch says; the pages show it while {switch} is on"
       },
       {
         "PageTextId": "pick-kind-setting",

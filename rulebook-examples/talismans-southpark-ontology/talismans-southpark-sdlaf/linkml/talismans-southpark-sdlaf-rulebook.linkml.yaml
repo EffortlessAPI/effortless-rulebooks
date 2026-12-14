@@ -177,15 +177,15 @@ classes:
         range: integer
         required: true
       BigSchoolIsOn:
-        description: 'The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.'
+        description: 'A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
         range: boolean
         required: true
       BigSchoolStudentIsOn:
-        description: The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
+        description: 'A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
         range: boolean
         required: true
       EmptyBuildingIsOn:
-        description: 'The switch of the defined class Empty building, the town''s own (closed world: a school nobody attends). Off, no building is empty.'
+        description: 'A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
         range: boolean
         required: true
       InverseIsOn:
@@ -841,37 +841,19 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
-      BigSchoolIsOn:
-        description: Whether the class Big school is switched on, from the one Reasoning row.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
-      BigSchoolStudentIsOn:
-        description: Whether the class At a big school is switched on, from the one Reasoning row.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolStudentIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
-      EmptyBuildingIsOn:
-        description: Whether the class Empty building is switched on, from the one Reasoning row.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{EmptyBuildingIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
       IsBigSchool:
-        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.'
+        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
           erb:keys: name datatype type nullable formula Description
       IsEmptyBuilding:
-        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.'
+        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())
           erb:keys: name datatype type nullable formula Description
       BigSchoolEnrollmentCount:
         description: How many big schools this individual attends.
@@ -881,11 +863,11 @@ classes:
           erb:formula: =COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())
           erb:keys: name datatype type nullable formula Description
       AttendsBigSchool:
-        description: 'Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.'
+        description: Attends at least one big school.
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())
+          erb:formula: =IF({{BigSchoolEnrollmentCount}} > 0, TRUE())
           erb:keys: name datatype type nullable formula Description
       IsPersonAndSchool:
         description: 'A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).'
