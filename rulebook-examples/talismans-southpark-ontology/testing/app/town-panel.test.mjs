@@ -217,7 +217,7 @@ test('the stop page has a Town button over the street; the panel opens over the 
     assert.ok(b[0] >= left[0] && b[1] <= left[1] && b[2] < left[2] + 80, `the button is over the street's top left (${b} in ${left})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
     await page.run(`document.getElementById('town-button').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, right] = [await box('#stop-panel'), await box('#stop-right')];
