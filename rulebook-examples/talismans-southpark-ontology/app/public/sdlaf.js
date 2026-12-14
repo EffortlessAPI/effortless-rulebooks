@@ -1107,7 +1107,7 @@
   }
   // The gear on the graph's bar: a THUMBNAIL of the town's configuration (owner, 2026-12-13): only the relationships and values that can be used, small, grouped, with the rules
   // they need switched on with them (is parent of needs nothing; is child of brings Inverse; a friend link brings Symmetric). The whole configuration is the Town panel's.
-  const usableRel = (d) => kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || otherProps().some((op) => op.id === d.id);
+  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || otherProps().some((op) => op.id === d.id);
   function renderProps() {
     const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
     if (!list || !open) return;
@@ -1276,7 +1276,7 @@
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.Label }))}" aria-label="${esc(T('show-in-graph', { name: row.Label }))}">${avatar(row)}</button>
         <div class="who">
           <input type="text" class="name" data-attr="Label" value="${esc(row.Label)}" aria-label="${esc(T('name-label'))}">
-          <div class="classes"><span class="wording">${esc(wording)}</span>${classes}</div>
+          ${isDefined('isA') ? `<div class="classes"><span class="wording">${esc(wording)}</span>${classes}</div>` : ''}
         </div>
       </div>
       ${clashes}

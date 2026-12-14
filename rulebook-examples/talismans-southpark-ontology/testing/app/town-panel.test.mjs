@@ -310,3 +310,21 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     assert.equal((await world()).SymmetricIsOn, true, 'a friend link brings Symmetric');
   } finally { await page.close(); app.stop(); }
 });
+
+// "Is a" is in the quick list, and the row that states what somebody is on their card is there only while "is a" can be stated (owner, 2026-12-13).
+test('is a is in the thumbnail; the card states what somebody is only while is a is switched on', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 9 });
+  const graph = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?frame=graph&backend=typescript`);
+  const cards = await openPage(`http://127.0.0.1:${PORT + 9}/sdlaf.html?backend=typescript`);
+  try {
+    await graph.size(1300, 1000);
+    await graph.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    assert.ok(await graph.run(`!!document.querySelector('#props-pop input[data-prop="isA"]')`), 'is a is in the quick list');
+    await cards.until(`document.querySelector('#cards .person .classes')`, 'a card with its is a row');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isA', values: { IsDefined: false } }] });
+    await cards.run(`location.reload()`);
+    await new Promise((r) => setTimeout(r, 1200));
+    await cards.until(`document.querySelectorAll('#cards .person').length > 3`, 'the cards again');
+    assert.equal(await cards.run(`document.querySelectorAll('#cards .person .classes').length`), 0, 'with is a off nobody can be stated to be anything');
+  } finally { await graph.close(); await cards.close(); app.stop(); }
+});
