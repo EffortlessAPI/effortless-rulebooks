@@ -6,14 +6,17 @@
 // Run: node --test testing/app/town-panel.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { startApp } from '../her-app/lib.mjs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { PROJECT, startApp } from '../her-app/lib.mjs';
+const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-southpark-sdlaf/street/plan.js'));
 import { openPage } from './browser.mjs';
 
 const PORT = 43611;
 const town = (app) => app.api('GET', '/api/sdlaf');
 const rowsOf = async (app, t) => (await app.api('GET', `/api/admin/tables/${t}`)).rows;
 
-test('every property is a switch, the three defined classes too, and a class that is off is never true', async () => {
+test('every property is a switch, the three defined classes too, and a class that is off is hidden by the pages, never un-computed by the town', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const t = await town(app);
@@ -22,12 +25,15 @@ test('every property is a switch, the three defined classes too, and a class tha
     assert.equal(ids.length, (await rowsOf(app, 'Properties')).length, 'one switch per property of her ontology: no special pleading');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: 1 } }] });
     assert.ok((await town(app)).tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'South Park Elementary is big at one student');
+    // The class switches are the PAGES' (owner, 2026-12-13): "if it is a school, with 5 students, and only 2 are needed, then it is a big school", whatever any switch says.
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, EmptyBuildingIsOn: false } }] });
     const off = await town(app);
-    assert.ok(!off.tables.Individuals.rows.some((r) => r.IsBigSchool === true || r.IsEmptyBuilding === true), 'Big school and Empty building off: no school is either');
+    assert.ok(off.tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'the town still computes it: a school with enough students is a big school');
     assert.equal((await rowsOf(app, 'Graphs'))[0].BigSchoolIsOn, false, 'her ontology holds the switch, so a version does');
-    await app.api('POST', '/api/edits/undo');
-    assert.ok((await town(app)).tables.Individuals.rows.some((r) => r.IsBigSchool === true), 'Undo brings the class back');
+    // ... and the pages show it only while it is on: the street draws no big school (no bus), none empty
+    assert.ok(plan(off).schools.every((x) => !x.big && !x.bus && !x.empty), 'with the switches off the street shows neither a big school nor an empty one');
+    const on = await app.api('POST', '/api/edits/undo');
+    assert.ok(plan(await town(app)).schools.some((x) => x.big), 'Undo brings it back on the street');
   } finally { app.stop(); }
 });
 
@@ -204,34 +210,35 @@ test('a template lists only what differs from its default: a relationship an AI 
   } finally { app.stop(); }
 });
 
-// The Town panel is over the LEFT side of the stop (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen"): the stop's page draws its
-// button over the street's corner and shows the panel's frame over that side, so the graph and the facts on the right stay in sight; the panel tells the button what to say.
-test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has the + and the ?', async () => {
+// The Town panel is the header's version (owner, 2026-12-13: the Town button and the versions page "do effectively the same thing ... combine them and have the big list popup ...
+// from the top right in the header"): the version at the header's top right opens the one panel (the setting, the picks, the avatars and every version), over the page under it;
+// the street has no button of its own; Escape or a click elsewhere closes it.
+test('the header\'s version opens the Town panel from the top right (the street has no button of its own); it goes with Escape and a click elsewhere, and the graph bar has the + and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
   const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
   try {
     await page.size(1500, 900);
-    await page.until(`document.getElementById('town-button') && !document.getElementById('town-button').hidden && /Town v1/.test(document.getElementById('town-button').textContent)`, 'the Town button, with the version the panel told it');
+    await page.until(`document.getElementById('version') && document.getElementById('version').hasAttribute('data-popup') && /v1/.test(document.getElementById('version').textContent)`, 'the header\'s version is the opener');
+    assert.equal(await page.run(`!!document.getElementById('town-button')`), false, 'the street has no Town button');
     const box = (sel) => page.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })()`);
-    const [b, left] = [await box('#town-button'), await box('#stop-left')];
-    assert.ok(b[0] >= left[0] && b[1] <= left[1] && b[2] < left[2] + 80, `the button is over the street's top left (${b} in ${left})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
     assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
-    await page.run(`document.getElementById('town-button').click()`);
+    await page.run(`document.getElementById('version').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
-    const [p, right] = [await box('#stop-panel'), await box('#stop-right')];
-    assert.ok(p[1] <= right[0] + 2, `the panel stays on the left: it ends where the graph begins (${p} vs ${right})`);
-    assert.equal(await page.run(`document.getElementById('town-button').getAttribute('aria-expanded')`), 'true');
+    const [p, hdr] = [await box('#stop-panel'), await box('#app-header')];
+    assert.ok(p[1] >= 1500 - 40 && p[2] >= hdr[3], `the panel drops from the top right, under the header (${p} under ${hdr})`);
+    assert.equal(await page.run(`document.getElementById('version').getAttribute('aria-expanded')`), 'true');
     assert.ok(await page.run(`document.getElementById('stop-panel').contentDocument.querySelectorAll('.pick-group').length === 4`), 'the picks are in it');
-    // ticking in the panel changes the graph beside it (no reload)
+    await page.until(`document.getElementById('stop-panel').contentDocument.querySelectorAll('[data-switch]').length >= 1`, 'and the versions');
+    // ticking in the panel changes the graph beside it (no reload), and the header counts the unsaved change
     await page.run(`document.getElementById('stop-panel').contentDocument.querySelector('input[data-rule="InverseIsOn"]').click()`);
-    await page.until(`document.getElementById('town-button').dataset.unsaved !== '0'`, 'the button counts the unsaved change');
+    await page.until(`document.getElementById('version').classList.contains('dirty')`, 'the header counts the unsaved change');
     // Escape closes it
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'hidden'`, 'closed by Escape');
     // a click on the graph closes it too
-    await page.run(`document.getElementById('town-button').click()`);
+    await page.run(`document.getElementById('version').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open again');
     await page.run(`document.getElementById('stop-town').contentDocument.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); true`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'hidden'`, 'closed by a click on the graph');

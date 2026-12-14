@@ -494,7 +494,7 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
     // From a stop, through the header's version: still the line of stops, and Back goes to that stop.
     await page.run(`location.href = '/v2/?stop=owl'`);
     await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('version').textContent`, 'the OWL stop');
-    await page.run(`document.getElementById('version').click()`);
+    await page.run(`document.querySelector('#more-menu a[href^="/versions.html"]').click()`);
     await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the stop');
     assert.deepEqual(await page.run(here), ['v2', stops.length, '/v2/?stop=owl', `Back to ${owl.Label}`]);
     assert.equal(await page.run(`document.getElementById('to-v2')`), null);

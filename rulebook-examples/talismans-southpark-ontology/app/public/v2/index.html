@@ -24,11 +24,7 @@
     <button type="button" class="max" data-max="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
     <p class="stop-label" id="intro-left"><b id="stop-name"></b><span id="stop-shows"></span></p>
     <iframe id="stop-editor"></iframe>
-    <!-- The Town panel (the one place that says what the town runs, who is in it and which version it is): a frame of the graph's own page, kept loaded and shown over THIS side, so
-         the graph and the facts on the right stay in sight while a box is ticked; its button is drawn here, and its words are fed to it by the panel. -->
-    <button type="button" id="town-button" class="town-button" aria-expanded="false" aria-controls="stop-panel" hidden></button>
-    <iframe id="stop-panel" class="stop-panel" tabindex="-1"></iframe>
-  </section>
+</section>
   <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
   <section class="stop-pane" id="stop-right">
     <button type="button" class="max" data-max="right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
@@ -36,6 +32,9 @@
     <iframe id="stop-town"></iframe>
   </section>
 </main>
+<!-- The version panel (the one place that says what the town runs, who is in it and which version it is, and the versions it can be): a frame of the graph's own page, kept
+     loaded and dropped from the header's version at the top right, over the page, so the graph and the facts stay in sight while a box is ticked. -->
+<iframe id="stop-panel" class="stop-panel" tabindex="-1" aria-hidden="true"></iframe>
 <footer class="stop-foot">
   <span id="stop-files" class="stop-files"></span>
   <span id="stop-adds" class="hint"></span>
