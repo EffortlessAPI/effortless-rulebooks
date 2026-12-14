@@ -233,3 +233,26 @@ test('picking an individual lights every line that names it, the lines that say 
     app.stop();
   }
 });
+
+// Owner, 2026-12-13: "If we click on a user in the graph - it should also underline the object or subject in the list of facts on the
+// right." A person picked on the graph lit their lines already, but only a name picked in the lists was underlined (`picked`).
+test('a person picked on the graph is underlined by name in the lists, as a name picked there is; letting go takes it away', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43312 });
+  const page = await openPage(`http://127.0.0.1:43312/v1/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1200, 800);
+    await page.until(`document.querySelector('#stated [data-who="Stan"]') && document.querySelector('.graph [data-node="Stan"], [data-node="Stan"]')`, 'the lists and Stan on the graph');
+    const at = await page.run(`(() => { const r = document.querySelector('[data-node="Stan"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.click(at[0], at[1]);
+    await page.until(`document.querySelector('[data-node="Stan"].sel')`, 'Stan is picked on the graph');
+    const names = () => page.run(`[...document.querySelectorAll('.follows [data-who]')].map((b) => ({ who: b.dataset.who, picked: b.classList.contains('picked') }))`);
+    let all = await names();
+    assert.ok(all.some((n) => n.who === 'Stan'), 'Stan is named in the lists');
+    assert.deepEqual(all.filter((n) => n.who === 'Stan' && !n.picked), [], 'every place Stan is named is underlined');
+    assert.deepEqual(all.filter((n) => n.who !== 'Stan' && n.picked), [], 'and nobody else is');
+    await page.click(at[0], at[1]);
+    await page.until(`!document.querySelector('[data-node].sel')`, 'Stan let go');
+    all = await names();
+    assert.deepEqual(all.filter((n) => n.picked), [], 'nobody is underlined when nobody is picked');
+  } finally { await page.close(); app.stop(); }
+});

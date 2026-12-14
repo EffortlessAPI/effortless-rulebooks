@@ -545,7 +545,7 @@
       const id = k.slice(5), [subject, , ...object] = id.split('|');
       return facts.has(id) || who.has(subject) || who.has(object.join('|'));
     };
-    for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', picks.has(`who:${name.dataset.who}`));
+    for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', who.has(name.dataset.who));
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
       const lines = [...ul.children], mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
       lines.forEach((li, i) => {
