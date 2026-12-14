@@ -192,6 +192,8 @@ test('every afternoon the friends play at the park and the juggler juggles besid
     const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`!document.querySelector('#rules input[data-rule="InverseIsOn"]').checked`, 'the rule is off');
+    // The box shows the change at once, the town when the edit has been made: wait for it (the edit is a request of its own).
+    for (let i = 0; i < 50 && (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].InverseIsOn === world.InverseIsOn; i++) await new Promise((r) => setTimeout(r, 100));
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].InverseIsOn, !world.InverseIsOn, 'in the town too');
   } finally { await page.close(); app.stop(); }
 });

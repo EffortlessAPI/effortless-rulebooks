@@ -7711,7 +7711,7 @@
         "Kind": "features",
         "Property": null,
         "ObjectClass": null,
-        "Wording": null,
+        "Wording": "What the street can draw",
         "InverseWording": null,
         "TableName": "StreetFeatures",
         "SubjectField": "Description",
@@ -8718,10 +8718,6 @@
       {
         "PageTextId": "leave-town-done",
         "Text": "The town is empty: add people, properties and rules back from here"
-      },
-      {
-        "PageTextId": "town-features-title",
-        "Text": "What the street can draw"
       },
       {
         "PageTextId": "town-features-note",

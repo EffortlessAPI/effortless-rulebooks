@@ -4438,6 +4438,7 @@ south-park-ontology-in-sdlaf:features a south-park-ontology-in-sdlaf:FactPattern
     erb:key "features" ;
     south-park-ontology-in-sdlaf:factPatternId "features" ;
     south-park-ontology-in-sdlaf:kind "features" ;
+    south-park-ontology-in-sdlaf:wording "What the street can draw" ;
     south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
     south-park-ontology-in-sdlaf:subjectField "Description" ;
     south-park-ontology-in-sdlaf:objectField "Label" ;
@@ -5966,11 +5967,6 @@ south-park-ontology-in-sdlaf:leave-town-done a south-park-ontology-in-sdlaf:Page
     erb:key "leave-town-done" ;
     south-park-ontology-in-sdlaf:pageTextId "leave-town-done" ;
     south-park-ontology-in-sdlaf:text "The town is empty: add people, properties and rules back from here" .
-
-south-park-ontology-in-sdlaf:town-features-title a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "town-features-title" ;
-    south-park-ontology-in-sdlaf:pageTextId "town-features-title" ;
-    south-park-ontology-in-sdlaf:text "What the street can draw" .
 
 south-park-ontology-in-sdlaf:town-features-note a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-features-note" ;

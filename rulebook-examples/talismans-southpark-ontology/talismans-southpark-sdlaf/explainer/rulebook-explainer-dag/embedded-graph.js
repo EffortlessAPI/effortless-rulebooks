@@ -990,7 +990,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "setting:BigSchoolMinSize", "Kind": "setting", "Property": "BigSchoolMinSize", "ObjectClass": null, "Wording": "Big School Min Size:", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolMinSize", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 46},
       {"FactPatternId": "concluded:other:symmetric", "Kind": "conclusion", "Property": null, "ObjectClass": null, "Wording": "other symmetric links", "InverseWording": null, "TableName": "OtherFacts", "SubjectField": "ObjectText", "ObjectField": "Subject", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredOtherFacts", "Badge": null, "IsAddition": false, "SortOrder": 47},
       {"FactPatternId": "definitions", "Name": null, "Kind": "definitions", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "PropertyDefinitions", "SubjectField": null, "ObjectField": "Label", "FlagField": "IsDefined", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 49},
-      {"FactPatternId": "features", "Name": null, "Kind": "features", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "StreetFeatures", "SubjectField": "Description", "ObjectField": "Label", "FlagField": "IsOn", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 50}
+      {"FactPatternId": "features", "Name": null, "Kind": "features", "Property": null, "ObjectClass": null, "Wording": "What the street can draw", "InverseWording": null, "TableName": "StreetFeatures", "SubjectField": "Description", "ObjectField": "Label", "FlagField": "IsOn", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 50}
     ]
   },
   "PageTexts": {
@@ -1241,7 +1241,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "leave-town", "Text": "Leave town: nobody, no properties, no rules"},
       {"PageTextId": "leave-town-title", "Text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back."},
       {"PageTextId": "leave-town-done", "Text": "The town is empty: add people, properties and rules back from here"},
-      {"PageTextId": "town-features-title", "Text": "What the street can draw"},
       {"PageTextId": "town-features-note", "Text": "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these."}
     ]
   },
@@ -7538,4 +7537,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "e4a0ce8cb60ae83d" };
+}, stamp: "d1f5d7d27c873a2b" };
