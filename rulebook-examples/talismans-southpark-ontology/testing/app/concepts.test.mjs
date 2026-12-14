@@ -56,11 +56,11 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
         ['__meta__', 'Things', 'Person', 'School', 'Student', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
-          'isGrandparentOf', 'isAncestorOf', 'Portraits', 'ERBTables', 'ERBFields']);
+          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'Portraits', 'ERBTables', 'ERBFields']);
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'values', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
-      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasFavoriteColor: null, hasAddress: null });   // the street's two: a color and a physical address, said by nobody
+      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Shelly juggles)
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
       assert.deepEqual(row(view, 'Student', 'Stan'), { StudentId: 'Stan', Thing: 'Stan', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');

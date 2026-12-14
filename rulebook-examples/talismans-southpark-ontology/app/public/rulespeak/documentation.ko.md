@@ -179,7 +179,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Has One Current Value | 빈 문자열에 참입니다. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | 빈 문자열에 참입니다. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 빈 문자열에 참입니다. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | 빈 문자열에 참입니다. | _The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | 빈 문자열에 참입니다. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Domain Class | 정의된 속성입니다. | _The class the domain rule gives this property's subject._ |
 | Range Class | 정의된 속성입니다. | _The class the range rule gives this property's object._ |
 | Sort Order | 정의된 속성입니다. | _Position in the Add fact form's property list._ |
@@ -193,11 +193,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | true | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | true | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | true | 3 | — | — | — | — | — | is spouse of |
+| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -244,7 +244,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Object Label | 연결된 ‘object thing’ 레코드에서 가져온 값입니다. | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | 연결된 ‘property’ 레코드에서 가져온 값입니다. | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | 연결된 ‘property’ 레코드가 ‘one current value’ 항목이 있는 경우에 참입니다. | _Order 1. Whether the property keeps one current value per person._ |
-| Property is Defined | 연결된 ‘property’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. | _Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)._ |
+| Property is Out of Ontology | 연결된 ‘property’ 레코드가 ‘out of ontology’에 해당하는 경우에 참입니다. | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | 연결된 ‘property’ 레코드에서 가져온 값입니다. | _Order 1. The property's domain class._ |
 | Property Range Class | 연결된 ‘property’ 레코드에서 가져온 값입니다. | _Order 1. The property's range class._ |
 | Literal Quote | 연결된 ‘graph’ 레코드에서 가져온 값입니다. | _Order 1. The graph's literal quote mark._ |
@@ -260,7 +260,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Subject Property Key | 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우))에 참입니다. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘property is defined’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우))에 참입니다. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘property is out of ontology’ 플래그가 설정되지 않은 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우))에 참입니다. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | 우선순위에 따라 결정됩니다: ‘listed’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우)에는 1; 그 밖의 경우에는 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -296,11 +296,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Defined ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -1147,7 +1147,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘thing’ 레코드는 ‘label’, ‘kind’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘portrait aliase’ 레코드는 ‘portrait’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘property’ 레코드는 ‘label’, ‘property kind’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘user addable’에 해당하는지 여부, 해당 레코드가 ‘one current value’ 항목이 있는지 여부, 해당 레코드가 ‘symmetric’에 해당하는지 여부, 해당 레코드가 ‘transitive’에 해당하는지 여부 및 해당 레코드가 ‘defined’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘property’ 레코드는 ‘label’, ‘property kind’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘user addable’에 해당하는지 여부, 해당 레코드가 ‘one current value’ 항목이 있는지 여부, 해당 레코드가 ‘symmetric’에 해당하는지 여부 및 해당 레코드가 ‘transitive’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘property axiom’ 레코드는 ‘kind’ 필드를 통해 ‘firing kind’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘property axiom’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘property axiom’ 레코드는 ‘first’ 필드를 통해 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.
@@ -1242,7 +1242,7 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-40 Object Label** | ‘statement’ 레코드의 ‘object label’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
 | **DR-41 Property Datatype** | ‘statement’ 레코드의 ‘property datatype’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
 | **DR-42 Property Has One Current Value** | ‘statement’ 레코드의 ‘property has one current value’ 값은 연결된 ‘property’ 레코드가 ‘one current value’ 항목이 있는 경우에 참입니다. |
-| **DR-43 Property is Defined** | ‘statement’ 레코드의 ‘property is defined’ 값은 연결된 ‘property’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. |
+| **DR-43 Property is Out of Ontology** | ‘statement’ 레코드의 ‘property is out of ontology’ 값은 연결된 ‘property’ 레코드가 ‘out of ontology’에 해당하는 경우에 참입니다. |
 | **DR-44 Property Domain Class** | ‘statement’ 레코드의 ‘property domain class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
 | **DR-45 Property Range Class** | ‘statement’ 레코드의 ‘property range class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
 | **DR-46 Literal Quote** | ‘statement’ 레코드의 ‘literal quote’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
@@ -1258,7 +1258,7 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-56 Subject Property Key** | ‘statement’ 레코드의 ‘subject property key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. |
 | **DR-57 Latest Sibling Activation Seq** | ‘statement’ 레코드의 ‘latest sibling activation seq’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’입니다. |
 | **DR-58 Is in Effect When Stated** | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect when stated’에 해당하는 것으로 간주됩니다. |
-| **DR-59 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘property is defined’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
+| **DR-59 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘property is out of ontology’ 플래그가 설정되지 않은 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
 | **DR-60 Listed Unit** | ‘statement’ 레코드의 ‘listed unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘listed’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-61 In Effect Unit** | ‘statement’ 레코드의 ‘in effect unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-62 Listed Off Unit** | ‘statement’ 레코드의 ‘listed off unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
@@ -1410,7 +1410,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Statements.ObjectLabel** | 조회 | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | 조회 | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | 조회 | `Lookup(Properties.HasOneCurrentValue via Property)` |
-| **Statements.PropertyIsDefined** | 조회 | `Lookup(Properties.IsDefined via Property)` |
+| **Statements.PropertyIsOutOfOntology** | 조회 | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | 조회 | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | 조회 | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | 조회 | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1426,7 +1426,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Statements.SubjectPropertyKey** | 수식 | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | 집계 | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | 수식 | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | 수식 | `And(IsStated, PropertyIsDefined, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | 수식 | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | 수식 | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | 수식 | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | 수식 | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

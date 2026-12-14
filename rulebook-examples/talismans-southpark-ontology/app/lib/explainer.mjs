@@ -157,7 +157,7 @@ export function createExplainer({ ws }) {
     }
     for (const r of ws.rows('ScenarioRuleSettings').filter((x) => x.Scenario === id)) ws.patch('Rules', r.Rule, { IsEnabled: r.IsEnabled });
     // The properties it puts in the town's ontology or takes out (their facts are kept), and who leaves the town.
-    for (const r of ws.rows('ScenarioPropertySettings').filter((x) => x.Scenario === id)) ws.patch('Properties', r.Property, { IsDefined: r.IsDefined });
+    for (const r of ws.rows('ScenarioPropertySettings').filter((x) => x.Scenario === id)) ws.patch('Properties', r.Property, { IsOutOfOntology: !r.IsDefined });
     const leaving = ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
     if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }
     return { note: sc.Note || '', layout: sc.Layout, clearsSelection: !!sc.ClearsSelection, clearsFormMessage: !!sc.ClearsFormMessage };

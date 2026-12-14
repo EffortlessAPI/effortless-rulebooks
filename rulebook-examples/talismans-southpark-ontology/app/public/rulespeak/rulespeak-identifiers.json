@@ -44,7 +44,7 @@
     "Statements.ObjectLabel": 40,
     "Statements.PropertyDatatype": 41,
     "Statements.PropertyHasOneCurrentValue": 42,
-    "Statements.PropertyIsDefined": 43,
+    "Statements.PropertyIsOutOfOntology": 43,
     "Statements.PropertyDomainClass": 44,
     "Statements.PropertyRangeClass": 45,
     "Statements.LiteralQuote": 46,

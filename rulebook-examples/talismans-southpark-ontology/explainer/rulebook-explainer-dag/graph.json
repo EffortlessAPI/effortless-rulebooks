@@ -1427,11 +1427,11 @@
         "Description": "The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)."
       },
       {
-        "name": "IsDefined",
+        "name": "IsOutOfOntology",
         "datatype": "boolean",
         "type": "raw",
-        "nullable": false,
-        "Description": "The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it."
+        "nullable": true,
+        "Description": "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in."
       },
       {
         "name": "DomainClass",
@@ -1510,6 +1510,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 1,
@@ -1518,8 +1519,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is parent of",
-        "IsDefined": true
+        "Name": "is parent of"
       },
       {
         "PropertyId": "isChildOf",
@@ -1530,6 +1530,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 2,
@@ -1538,8 +1539,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is child of",
-        "IsDefined": true
+        "Name": "is child of"
       },
       {
         "PropertyId": "isSpouseOf",
@@ -1550,6 +1550,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": true,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 3,
@@ -1558,8 +1559,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is spouse of",
-        "IsDefined": true
+        "Name": "is spouse of"
       },
       {
         "PropertyId": "isFriendOf",
@@ -1570,6 +1570,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": true,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 4,
@@ -1578,8 +1579,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is friend of",
-        "IsDefined": true
+        "Name": "is friend of"
       },
       {
         "PropertyId": "attends",
@@ -1590,6 +1590,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Student",
         "RangeClass": "School",
         "SortOrder": 5,
@@ -1598,8 +1599,7 @@
         "InputName": null,
         "RecordKind": "school",
         "RecordOrder": 3,
-        "Name": "attends",
-        "IsDefined": true
+        "Name": "attends"
       },
       {
         "PropertyId": "hasAge",
@@ -1610,6 +1610,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 6,
@@ -1618,8 +1619,7 @@
         "InputName": "age",
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has age",
-        "IsDefined": true
+        "Name": "has age"
       },
       {
         "PropertyId": "hasGradeLevel",
@@ -1630,6 +1630,7 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Student",
         "RangeClass": null,
         "SortOrder": 7,
@@ -1638,8 +1639,7 @@
         "InputName": "grade level",
         "RecordKind": "grade",
         "RecordOrder": 2,
-        "Name": "has grade level",
-        "IsDefined": true
+        "Name": "has grade level"
       },
       {
         "PropertyId": "hasRole",
@@ -1650,6 +1650,7 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Student",
         "RangeClass": null,
         "SortOrder": 8,
@@ -1658,8 +1659,7 @@
         "InputName": null,
         "RecordKind": "role",
         "RecordOrder": 1,
-        "Name": "has role",
-        "IsDefined": true
+        "Name": "has role"
       },
       {
         "PropertyId": "isGrandparentOf",
@@ -1670,6 +1670,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 9,
@@ -1678,8 +1679,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is grandparent of",
-        "IsDefined": true
+        "Name": "is grandparent of"
       },
       {
         "PropertyId": "isA",
@@ -1690,6 +1690,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 10,
@@ -1698,8 +1699,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is a",
-        "IsDefined": true
+        "Name": "is a"
       },
       {
         "PropertyId": "isAncestorOf",
@@ -1710,6 +1710,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": false,
         "IsTransitive": true,
+        "IsOutOfOntology": false,
         "DomainClass": null,
         "RangeClass": null,
         "SortOrder": 11,
@@ -1718,8 +1719,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is ancestor of",
-        "IsDefined": true
+        "Name": "is ancestor of"
       },
       {
         "PropertyId": "hasFavoriteColor",
@@ -1730,6 +1730,7 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Person",
         "RangeClass": null,
         "SortOrder": 12,
@@ -1738,8 +1739,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has favorite color",
-        "IsDefined": true
+        "Name": "has favorite color"
       },
       {
         "PropertyId": "hasAddress",
@@ -1750,6 +1750,7 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Person",
         "RangeClass": null,
         "SortOrder": 13,
@@ -1758,8 +1759,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has address",
-        "IsDefined": true
+        "Name": "has address"
       },
       {
         "PropertyId": "isJuggler",
@@ -1770,6 +1770,7 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Person",
         "RangeClass": null,
         "SortOrder": 14,
@@ -1778,8 +1779,7 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is juggler",
-        "IsDefined": true
+        "Name": "is juggler"
       },
       {
         "PropertyId": "isSiblingOf",
@@ -1790,6 +1790,7 @@
         "HasOneCurrentValue": false,
         "IsSymmetric": true,
         "IsTransitive": false,
+        "IsOutOfOntology": false,
         "DomainClass": "Person",
         "RangeClass": null,
         "SortOrder": 15,
@@ -1798,7 +1799,6 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "IsDefined": true,
         "Name": "is sibling of"
       }
     ]
@@ -2029,12 +2029,12 @@
         "formula": "=INDEX(Properties!{{HasOneCurrentValue}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))"
       },
       {
-        "name": "PropertyIsDefined",
+        "name": "PropertyIsOutOfOntology",
         "datatype": "boolean",
         "type": "lookup",
         "nullable": true,
-        "Description": "Order 1. Whether the property is part of this town's ontology (Properties.IsDefined).",
-        "formula": "=INDEX(Properties!{{IsDefined}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))"
+        "Description": "Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology).",
+        "formula": "=INDEX(Properties!{{IsOutOfOntology}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))"
       },
       {
         "name": "PropertyDomainClass",
@@ -2162,7 +2162,7 @@
         "type": "calculated",
         "nullable": false,
         "Description": "Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line.",
-        "formula": "=AND({{IsStated}}, {{PropertyIsDefined}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))"
+        "formula": "=AND({{IsStated}}, NOT({{PropertyIsOutOfOntology}}), OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))"
       },
       {
         "name": "ListedUnit",
@@ -2479,7 +2479,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|Sharon",
@@ -2546,7 +2546,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|Stan",
@@ -2613,7 +2613,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|Shelly",
@@ -2680,7 +2680,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|Kyle",
@@ -2747,7 +2747,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|SouthParkElementary",
@@ -2814,7 +2814,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|Marvin",
@@ -2881,7 +2881,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|Sharon",
@@ -2948,7 +2948,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|Stan",
@@ -3015,7 +3015,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|Shelly",
@@ -3082,7 +3082,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|Kyle",
@@ -3149,7 +3149,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|SouthParkElementary",
@@ -3216,7 +3216,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|Marvin",
@@ -3283,7 +3283,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|Randy",
@@ -3350,7 +3350,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|Stan",
@@ -3417,7 +3417,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|Shelly",
@@ -3484,7 +3484,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|Kyle",
@@ -3551,7 +3551,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|SouthParkElementary",
@@ -3618,7 +3618,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|Marvin",
@@ -3685,7 +3685,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|Randy",
@@ -3752,7 +3752,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|Sharon",
@@ -3819,7 +3819,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|Shelly",
@@ -3886,7 +3886,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|Kyle",
@@ -3953,7 +3953,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|SouthParkElementary",
@@ -4020,7 +4020,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|Marvin",
@@ -4087,7 +4087,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|Randy",
@@ -4154,7 +4154,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|Sharon",
@@ -4221,7 +4221,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|Stan",
@@ -4288,7 +4288,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|Kyle",
@@ -4355,7 +4355,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|SouthParkElementary",
@@ -4422,7 +4422,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|Marvin",
@@ -4489,7 +4489,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|Randy",
@@ -4556,7 +4556,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|Sharon",
@@ -4623,7 +4623,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|Stan",
@@ -4690,7 +4690,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|Shelly",
@@ -4757,7 +4757,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|SouthParkElementary",
@@ -4824,7 +4824,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Marvin",
@@ -4891,7 +4891,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Randy",
@@ -4958,7 +4958,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Sharon",
@@ -5025,7 +5025,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Stan",
@@ -5092,7 +5092,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Shelly",
@@ -5159,7 +5159,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|Kyle",
@@ -5226,7 +5226,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|Randy",
@@ -5293,7 +5293,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|Sharon",
@@ -5360,7 +5360,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|Stan",
@@ -5427,7 +5427,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|Shelly",
@@ -5494,7 +5494,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|Kyle",
@@ -5561,7 +5561,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|SouthParkElementary",
@@ -5628,7 +5628,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|Marvin",
@@ -5695,7 +5695,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|Sharon",
@@ -5762,7 +5762,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|Stan",
@@ -5829,7 +5829,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|Shelly",
@@ -5896,7 +5896,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|Kyle",
@@ -5963,7 +5963,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|SouthParkElementary",
@@ -6030,7 +6030,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|Marvin",
@@ -6097,7 +6097,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|Randy",
@@ -6164,7 +6164,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|Stan",
@@ -6231,7 +6231,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|Shelly",
@@ -6298,7 +6298,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|Kyle",
@@ -6365,7 +6365,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|SouthParkElementary",
@@ -6432,7 +6432,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|Marvin",
@@ -6499,7 +6499,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|Randy",
@@ -6566,7 +6566,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|Sharon",
@@ -6633,7 +6633,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|Shelly",
@@ -6700,7 +6700,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|Kyle",
@@ -6767,7 +6767,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|SouthParkElementary",
@@ -6834,7 +6834,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|Marvin",
@@ -6901,7 +6901,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|Randy",
@@ -6968,7 +6968,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|Sharon",
@@ -7035,7 +7035,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|Stan",
@@ -7102,7 +7102,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|Kyle",
@@ -7169,7 +7169,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|SouthParkElementary",
@@ -7236,7 +7236,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|Marvin",
@@ -7303,7 +7303,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|Randy",
@@ -7370,7 +7370,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|Sharon",
@@ -7437,7 +7437,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|Stan",
@@ -7504,7 +7504,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|Shelly",
@@ -7571,7 +7571,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|SouthParkElementary",
@@ -7638,7 +7638,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Marvin",
@@ -7705,7 +7705,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Randy",
@@ -7772,7 +7772,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Sharon",
@@ -7839,7 +7839,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Stan",
@@ -7906,7 +7906,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Shelly",
@@ -7973,7 +7973,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|Kyle",
@@ -8040,7 +8040,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Randy",
@@ -8107,7 +8107,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Sharon",
@@ -8174,7 +8174,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Stan",
@@ -8241,7 +8241,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Shelly",
@@ -8308,7 +8308,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|Kyle",
@@ -8375,7 +8375,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|SouthParkElementary",
@@ -8442,7 +8442,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Marvin",
@@ -8509,7 +8509,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Sharon",
@@ -8576,7 +8576,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Stan",
@@ -8643,7 +8643,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Shelly",
@@ -8710,7 +8710,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|Kyle",
@@ -8777,7 +8777,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|SouthParkElementary",
@@ -8844,7 +8844,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Marvin",
@@ -8911,7 +8911,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Randy",
@@ -8978,7 +8978,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Stan",
@@ -9045,7 +9045,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Shelly",
@@ -9112,7 +9112,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|Kyle",
@@ -9179,7 +9179,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|SouthParkElementary",
@@ -9246,7 +9246,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Marvin",
@@ -9313,7 +9313,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Randy",
@@ -9380,7 +9380,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Sharon",
@@ -9447,7 +9447,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Shelly",
@@ -9514,7 +9514,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|Kyle",
@@ -9581,7 +9581,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|SouthParkElementary",
@@ -9648,7 +9648,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Marvin",
@@ -9715,7 +9715,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Randy",
@@ -9782,7 +9782,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Sharon",
@@ -9849,7 +9849,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Stan",
@@ -9916,7 +9916,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|Kyle",
@@ -9983,7 +9983,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|SouthParkElementary",
@@ -10050,7 +10050,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Marvin",
@@ -10117,7 +10117,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Randy",
@@ -10184,7 +10184,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Sharon",
@@ -10251,7 +10251,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Stan",
@@ -10318,7 +10318,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|Shelly",
@@ -10385,7 +10385,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|SouthParkElementary",
@@ -10452,7 +10452,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Marvin",
@@ -10519,7 +10519,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Randy",
@@ -10586,7 +10586,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Sharon",
@@ -10653,7 +10653,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Stan",
@@ -10720,7 +10720,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Shelly",
@@ -10787,7 +10787,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|Kyle",
@@ -10854,7 +10854,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Randy",
@@ -10921,7 +10921,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Sharon",
@@ -10988,7 +10988,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Stan",
@@ -11055,7 +11055,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Shelly",
@@ -11122,7 +11122,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|Kyle",
@@ -11189,7 +11189,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|SouthParkElementary",
@@ -11256,7 +11256,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|Marvin",
@@ -11323,7 +11323,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|Sharon",
@@ -11390,7 +11390,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|Stan",
@@ -11457,7 +11457,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|Shelly",
@@ -11524,7 +11524,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|Kyle",
@@ -11591,7 +11591,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|SouthParkElementary",
@@ -11658,7 +11658,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Marvin",
@@ -11725,7 +11725,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Randy",
@@ -11792,7 +11792,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Stan",
@@ -11859,7 +11859,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Shelly",
@@ -11926,7 +11926,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|Kyle",
@@ -11993,7 +11993,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|SouthParkElementary",
@@ -12060,7 +12060,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|Marvin",
@@ -12127,7 +12127,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|Randy",
@@ -12194,7 +12194,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|Sharon",
@@ -12261,7 +12261,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|Shelly",
@@ -12328,7 +12328,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|Kyle",
@@ -12395,7 +12395,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|SouthParkElementary",
@@ -12462,7 +12462,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Marvin",
@@ -12529,7 +12529,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Randy",
@@ -12596,7 +12596,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Sharon",
@@ -12663,7 +12663,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Stan",
@@ -12730,7 +12730,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|Kyle",
@@ -12797,7 +12797,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|SouthParkElementary",
@@ -12864,7 +12864,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Marvin",
@@ -12931,7 +12931,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Randy",
@@ -12998,7 +12998,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Sharon",
@@ -13065,7 +13065,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Stan",
@@ -13132,7 +13132,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|Shelly",
@@ -13199,7 +13199,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|SouthParkElementary",
@@ -13266,7 +13266,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Marvin",
@@ -13333,7 +13333,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Randy",
@@ -13400,7 +13400,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Sharon",
@@ -13467,7 +13467,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Stan",
@@ -13534,7 +13534,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Shelly",
@@ -13601,7 +13601,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|Kyle",
@@ -13668,7 +13668,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Randy",
@@ -13735,7 +13735,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Sharon",
@@ -13802,7 +13802,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Stan",
@@ -13869,7 +13869,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Shelly",
@@ -13936,7 +13936,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|Kyle",
@@ -14003,7 +14003,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|SouthParkElementary",
@@ -14070,7 +14070,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Marvin",
@@ -14137,7 +14137,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Sharon",
@@ -14204,7 +14204,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Stan",
@@ -14271,7 +14271,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Shelly",
@@ -14338,7 +14338,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|Kyle",
@@ -14405,7 +14405,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|SouthParkElementary",
@@ -14472,7 +14472,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Marvin",
@@ -14539,7 +14539,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Randy",
@@ -14606,7 +14606,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Stan",
@@ -14673,7 +14673,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Shelly",
@@ -14740,7 +14740,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|Kyle",
@@ -14807,7 +14807,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|SouthParkElementary",
@@ -14874,7 +14874,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Marvin",
@@ -14941,7 +14941,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Randy",
@@ -15008,7 +15008,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Sharon",
@@ -15075,7 +15075,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Shelly",
@@ -15142,7 +15142,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|Kyle",
@@ -15209,7 +15209,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|SouthParkElementary",
@@ -15276,7 +15276,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Marvin",
@@ -15343,7 +15343,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Randy",
@@ -15410,7 +15410,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Sharon",
@@ -15477,7 +15477,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Stan",
@@ -15544,7 +15544,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|Kyle",
@@ -15611,7 +15611,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|SouthParkElementary",
@@ -15678,7 +15678,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Marvin",
@@ -15745,7 +15745,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Randy",
@@ -15812,7 +15812,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Sharon",
@@ -15879,7 +15879,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Stan",
@@ -15946,7 +15946,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|Shelly",
@@ -16013,7 +16013,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|SouthParkElementary",
@@ -16080,7 +16080,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Marvin",
@@ -16147,7 +16147,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Randy",
@@ -16214,7 +16214,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Sharon",
@@ -16281,7 +16281,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Stan",
@@ -16348,7 +16348,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Shelly",
@@ -16415,7 +16415,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|Kyle",
@@ -16482,7 +16482,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|Randy",
@@ -16549,7 +16549,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|Sharon",
@@ -16616,7 +16616,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|Stan",
@@ -16683,7 +16683,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|Shelly",
@@ -16750,7 +16750,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|Kyle",
@@ -16817,7 +16817,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|SouthParkElementary",
@@ -16884,7 +16884,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|Marvin",
@@ -16951,7 +16951,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|Sharon",
@@ -17018,7 +17018,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|Stan",
@@ -17085,7 +17085,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|Shelly",
@@ -17152,7 +17152,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|Kyle",
@@ -17219,7 +17219,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|SouthParkElementary",
@@ -17286,7 +17286,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|Marvin",
@@ -17353,7 +17353,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|Randy",
@@ -17420,7 +17420,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|Stan",
@@ -17487,7 +17487,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|Shelly",
@@ -17554,7 +17554,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|Kyle",
@@ -17621,7 +17621,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|SouthParkElementary",
@@ -17688,7 +17688,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|Marvin",
@@ -17755,7 +17755,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|Randy",
@@ -17822,7 +17822,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|Sharon",
@@ -17889,7 +17889,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|Shelly",
@@ -17956,7 +17956,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|Kyle",
@@ -18023,7 +18023,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|SouthParkElementary",
@@ -18090,7 +18090,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|Marvin",
@@ -18157,7 +18157,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|Randy",
@@ -18224,7 +18224,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|Sharon",
@@ -18291,7 +18291,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|Stan",
@@ -18358,7 +18358,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|Kyle",
@@ -18425,7 +18425,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|SouthParkElementary",
@@ -18492,7 +18492,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|Marvin",
@@ -18559,7 +18559,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|Randy",
@@ -18626,7 +18626,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|Sharon",
@@ -18693,7 +18693,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|Stan",
@@ -18760,7 +18760,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|Shelly",
@@ -18827,7 +18827,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|SouthParkElementary",
@@ -18894,7 +18894,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Marvin",
@@ -18961,7 +18961,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Randy",
@@ -19028,7 +19028,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Sharon",
@@ -19095,7 +19095,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Stan",
@@ -19162,7 +19162,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Shelly",
@@ -19229,7 +19229,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|Kyle",
@@ -19296,7 +19296,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isA|Person",
@@ -19363,7 +19363,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isA|School",
@@ -19430,7 +19430,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isA|Person",
@@ -19497,7 +19497,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isA|School",
@@ -19564,7 +19564,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isA|Person",
@@ -19631,7 +19631,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isA|School",
@@ -19698,7 +19698,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isA|Person",
@@ -19765,7 +19765,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isA|School",
@@ -19832,7 +19832,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isA|Person",
@@ -19899,7 +19899,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isA|School",
@@ -19966,7 +19966,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isA|Person",
@@ -20033,7 +20033,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isA|School",
@@ -20100,7 +20100,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isA|Person",
@@ -20167,7 +20167,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isA|School",
@@ -20234,7 +20234,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasAge|10",
@@ -20301,7 +20301,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasGradeLevel|4",
@@ -20368,7 +20368,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasRole|Student",
@@ -20435,7 +20435,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasGradeLevel|5",
@@ -20502,7 +20502,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|Randy",
@@ -20569,7 +20569,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|Sharon",
@@ -20636,7 +20636,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|Stan",
@@ -20703,7 +20703,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|Shelly",
@@ -20770,7 +20770,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|Kyle",
@@ -20837,7 +20837,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|SouthParkElementary",
@@ -20904,7 +20904,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|Marvin",
@@ -20971,7 +20971,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|Sharon",
@@ -21038,7 +21038,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|Stan",
@@ -21105,7 +21105,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|Shelly",
@@ -21172,7 +21172,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|Kyle",
@@ -21239,7 +21239,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|SouthParkElementary",
@@ -21306,7 +21306,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|Marvin",
@@ -21373,7 +21373,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|Randy",
@@ -21440,7 +21440,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|Stan",
@@ -21507,7 +21507,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|Shelly",
@@ -21574,7 +21574,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|Kyle",
@@ -21641,7 +21641,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|SouthParkElementary",
@@ -21708,7 +21708,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|Marvin",
@@ -21775,7 +21775,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|Randy",
@@ -21842,7 +21842,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|Sharon",
@@ -21909,7 +21909,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|Shelly",
@@ -21976,7 +21976,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|Kyle",
@@ -22043,7 +22043,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|SouthParkElementary",
@@ -22110,7 +22110,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|Marvin",
@@ -22177,7 +22177,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|Randy",
@@ -22244,7 +22244,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|Sharon",
@@ -22311,7 +22311,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|Stan",
@@ -22378,7 +22378,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|Kyle",
@@ -22445,7 +22445,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|SouthParkElementary",
@@ -22512,7 +22512,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|Marvin",
@@ -22579,7 +22579,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|Randy",
@@ -22646,7 +22646,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|Sharon",
@@ -22713,7 +22713,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|Stan",
@@ -22780,7 +22780,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|Shelly",
@@ -22847,7 +22847,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|SouthParkElementary",
@@ -22914,7 +22914,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Marvin",
@@ -22981,7 +22981,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Randy",
@@ -23048,7 +23048,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Sharon",
@@ -23115,7 +23115,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Stan",
@@ -23182,7 +23182,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Shelly",
@@ -23249,7 +23249,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|Kyle",
@@ -23316,7 +23316,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isA|Student",
@@ -23383,7 +23383,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isA|Student",
@@ -23450,7 +23450,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isA|Student",
@@ -23517,7 +23517,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isA|Student",
@@ -23584,7 +23584,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isA|Student",
@@ -23651,7 +23651,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isA|Student",
@@ -23718,7 +23718,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isA|Student",
@@ -23785,7 +23785,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isParentOf|NorthParkHigh",
@@ -23852,7 +23852,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isParentOf|NorthParkHigh",
@@ -23919,7 +23919,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isParentOf|NorthParkHigh",
@@ -23986,7 +23986,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isParentOf|NorthParkHigh",
@@ -24053,7 +24053,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isParentOf|NorthParkHigh",
@@ -24120,7 +24120,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isParentOf|NorthParkHigh",
@@ -24187,7 +24187,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isParentOf|NorthParkHigh",
@@ -24254,7 +24254,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Marvin",
@@ -24321,7 +24321,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Randy",
@@ -24388,7 +24388,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Sharon",
@@ -24455,7 +24455,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Stan",
@@ -24522,7 +24522,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Shelly",
@@ -24589,7 +24589,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|Kyle",
@@ -24656,7 +24656,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isParentOf|SouthParkElementary",
@@ -24723,7 +24723,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isChildOf|NorthParkHigh",
@@ -24790,7 +24790,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isChildOf|NorthParkHigh",
@@ -24857,7 +24857,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isChildOf|NorthParkHigh",
@@ -24924,7 +24924,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isChildOf|NorthParkHigh",
@@ -24991,7 +24991,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isChildOf|NorthParkHigh",
@@ -25058,7 +25058,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isChildOf|NorthParkHigh",
@@ -25125,7 +25125,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isChildOf|NorthParkHigh",
@@ -25192,7 +25192,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Marvin",
@@ -25259,7 +25259,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Randy",
@@ -25326,7 +25326,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Sharon",
@@ -25393,7 +25393,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Stan",
@@ -25460,7 +25460,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Shelly",
@@ -25527,7 +25527,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|Kyle",
@@ -25594,7 +25594,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isChildOf|SouthParkElementary",
@@ -25661,7 +25661,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSpouseOf|NorthParkHigh",
@@ -25728,7 +25728,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSpouseOf|NorthParkHigh",
@@ -25795,7 +25795,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSpouseOf|NorthParkHigh",
@@ -25862,7 +25862,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSpouseOf|NorthParkHigh",
@@ -25929,7 +25929,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSpouseOf|NorthParkHigh",
@@ -25996,7 +25996,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSpouseOf|NorthParkHigh",
@@ -26063,7 +26063,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSpouseOf|NorthParkHigh",
@@ -26130,7 +26130,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Marvin",
@@ -26197,7 +26197,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Randy",
@@ -26264,7 +26264,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Sharon",
@@ -26331,7 +26331,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Stan",
@@ -26398,7 +26398,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Shelly",
@@ -26465,7 +26465,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|Kyle",
@@ -26532,7 +26532,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSpouseOf|SouthParkElementary",
@@ -26599,7 +26599,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isFriendOf|NorthParkHigh",
@@ -26666,7 +26666,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isFriendOf|NorthParkHigh",
@@ -26733,7 +26733,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isFriendOf|NorthParkHigh",
@@ -26800,7 +26800,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isFriendOf|NorthParkHigh",
@@ -26867,7 +26867,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isFriendOf|NorthParkHigh",
@@ -26934,7 +26934,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isFriendOf|NorthParkHigh",
@@ -27001,7 +27001,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isFriendOf|NorthParkHigh",
@@ -27068,7 +27068,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Marvin",
@@ -27135,7 +27135,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Randy",
@@ -27202,7 +27202,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Sharon",
@@ -27269,7 +27269,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Stan",
@@ -27336,7 +27336,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Shelly",
@@ -27403,7 +27403,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|Kyle",
@@ -27470,7 +27470,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isFriendOf|SouthParkElementary",
@@ -27537,7 +27537,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|attends|NorthParkHigh",
@@ -27604,7 +27604,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|attends|NorthParkHigh",
@@ -27671,7 +27671,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|attends|NorthParkHigh",
@@ -27738,7 +27738,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|attends|NorthParkHigh",
@@ -27805,7 +27805,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|attends|NorthParkHigh",
@@ -27872,7 +27872,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|attends|NorthParkHigh",
@@ -27939,7 +27939,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|attends|NorthParkHigh",
@@ -28006,7 +28006,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Marvin",
@@ -28073,7 +28073,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Randy",
@@ -28140,7 +28140,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Sharon",
@@ -28207,7 +28207,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Stan",
@@ -28274,7 +28274,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Shelly",
@@ -28341,7 +28341,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|Kyle",
@@ -28408,7 +28408,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|attends|SouthParkElementary",
@@ -28475,7 +28475,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isGrandparentOf|NorthParkHigh",
@@ -28542,7 +28542,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isGrandparentOf|NorthParkHigh",
@@ -28609,7 +28609,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isGrandparentOf|NorthParkHigh",
@@ -28676,7 +28676,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isGrandparentOf|NorthParkHigh",
@@ -28743,7 +28743,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isGrandparentOf|NorthParkHigh",
@@ -28810,7 +28810,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isGrandparentOf|NorthParkHigh",
@@ -28877,7 +28877,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isGrandparentOf|NorthParkHigh",
@@ -28944,7 +28944,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Marvin",
@@ -29011,7 +29011,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Randy",
@@ -29078,7 +29078,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Sharon",
@@ -29145,7 +29145,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Stan",
@@ -29212,7 +29212,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Shelly",
@@ -29279,7 +29279,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|Kyle",
@@ -29346,7 +29346,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isGrandparentOf|SouthParkElementary",
@@ -29413,7 +29413,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isAncestorOf|NorthParkHigh",
@@ -29480,7 +29480,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isAncestorOf|NorthParkHigh",
@@ -29547,7 +29547,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isAncestorOf|NorthParkHigh",
@@ -29614,7 +29614,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isAncestorOf|NorthParkHigh",
@@ -29681,7 +29681,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isAncestorOf|NorthParkHigh",
@@ -29748,7 +29748,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isAncestorOf|NorthParkHigh",
@@ -29815,7 +29815,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isAncestorOf|NorthParkHigh",
@@ -29882,7 +29882,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Marvin",
@@ -29949,7 +29949,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Randy",
@@ -30016,7 +30016,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Sharon",
@@ -30083,7 +30083,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Stan",
@@ -30150,7 +30150,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Shelly",
@@ -30217,7 +30217,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|Kyle",
@@ -30284,7 +30284,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isAncestorOf|SouthParkElementary",
@@ -30351,7 +30351,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isA|Person",
@@ -30418,7 +30418,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isA|School",
@@ -30485,7 +30485,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isA|Student",
@@ -30552,7 +30552,7 @@
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
         "PendingUnit": 0,
-        "PropertyIsDefined": true
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|Randy",
@@ -30572,7 +30572,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30619,7 +30618,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|Sharon",
@@ -30639,7 +30639,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30686,7 +30685,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|Stan",
@@ -30706,7 +30706,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30753,7 +30752,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|Shelly",
@@ -30773,7 +30773,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30820,7 +30819,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|Kyle",
@@ -30840,7 +30840,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30887,7 +30886,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|SouthParkElementary",
@@ -30907,7 +30907,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -30954,7 +30953,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|isSiblingOf|NorthParkHigh",
@@ -30974,7 +30974,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31021,7 +31020,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|Marvin",
@@ -31041,7 +31041,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31088,7 +31087,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|Sharon",
@@ -31108,7 +31108,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31155,7 +31154,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|Stan",
@@ -31175,7 +31175,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31222,7 +31221,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|Shelly",
@@ -31242,7 +31242,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31289,7 +31288,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|Kyle",
@@ -31309,7 +31309,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31356,7 +31355,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|SouthParkElementary",
@@ -31376,7 +31376,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31423,7 +31422,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|isSiblingOf|NorthParkHigh",
@@ -31443,7 +31443,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31490,7 +31489,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|Marvin",
@@ -31510,7 +31510,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31557,7 +31556,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|Randy",
@@ -31577,7 +31577,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31624,7 +31623,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|Stan",
@@ -31644,7 +31644,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31691,7 +31690,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|Shelly",
@@ -31711,7 +31711,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31758,7 +31757,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|Kyle",
@@ -31778,7 +31778,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31825,7 +31824,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|SouthParkElementary",
@@ -31845,7 +31845,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31892,7 +31891,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|isSiblingOf|NorthParkHigh",
@@ -31912,7 +31912,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -31959,7 +31958,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|Marvin",
@@ -31979,7 +31979,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32026,7 +32025,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|Randy",
@@ -32046,7 +32046,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32093,7 +32092,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|Sharon",
@@ -32113,7 +32113,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32160,7 +32159,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|Shelly",
@@ -32180,7 +32180,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32227,7 +32226,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|Kyle",
@@ -32247,7 +32247,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32294,7 +32293,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|SouthParkElementary",
@@ -32314,7 +32314,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32361,7 +32360,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|isSiblingOf|NorthParkHigh",
@@ -32381,7 +32381,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32428,7 +32427,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|Marvin",
@@ -32448,7 +32448,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32495,7 +32494,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|Randy",
@@ -32515,7 +32515,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32562,7 +32561,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|Sharon",
@@ -32582,7 +32582,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32629,7 +32628,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|Stan",
@@ -32649,7 +32649,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32696,7 +32695,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|Kyle",
@@ -32716,7 +32716,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32763,7 +32762,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|SouthParkElementary",
@@ -32783,7 +32783,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32830,7 +32829,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isSiblingOf|NorthParkHigh",
@@ -32850,7 +32850,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32897,7 +32896,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|Marvin",
@@ -32917,7 +32917,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -32964,7 +32963,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|Randy",
@@ -32984,7 +32984,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33031,7 +33030,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|Sharon",
@@ -33051,7 +33051,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33098,7 +33097,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|Stan",
@@ -33118,7 +33118,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33165,7 +33164,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|Shelly",
@@ -33185,7 +33185,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33232,7 +33231,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|SouthParkElementary",
@@ -33252,7 +33252,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33299,7 +33298,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|isSiblingOf|NorthParkHigh",
@@ -33319,7 +33319,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33366,7 +33365,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Marvin",
@@ -33386,7 +33386,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33433,7 +33432,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Randy",
@@ -33453,7 +33453,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33500,7 +33499,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Sharon",
@@ -33520,7 +33520,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33567,7 +33566,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Stan",
@@ -33587,7 +33587,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33634,7 +33633,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Shelly",
@@ -33654,7 +33654,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33701,7 +33700,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|Kyle",
@@ -33721,7 +33721,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33768,7 +33767,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "SouthParkElementary|isSiblingOf|NorthParkHigh",
@@ -33788,7 +33788,6 @@
         "ObjectLabel": "North Park High",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33835,7 +33834,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Marvin",
@@ -33855,7 +33855,6 @@
         "ObjectLabel": "Marvin",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33902,7 +33901,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Randy",
@@ -33922,7 +33922,6 @@
         "ObjectLabel": "Randy",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -33969,7 +33968,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Sharon",
@@ -33989,7 +33989,6 @@
         "ObjectLabel": "Sharon",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34036,7 +34035,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Stan",
@@ -34056,7 +34056,6 @@
         "ObjectLabel": "Stan",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34103,7 +34102,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Shelly",
@@ -34123,7 +34123,6 @@
         "ObjectLabel": "Shelly",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34170,7 +34169,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|Kyle",
@@ -34190,7 +34190,6 @@
         "ObjectLabel": "Kyle",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34237,7 +34236,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "NorthParkHigh|isSiblingOf|SouthParkElementary",
@@ -34257,7 +34257,6 @@
         "ObjectLabel": "South Park Elementary",
         "PropertyDatatype": null,
         "PropertyHasOneCurrentValue": false,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34304,7 +34303,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|isJuggler|true",
@@ -34324,7 +34324,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:boolean",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34371,7 +34370,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasFavoriteColor|royalblue",
@@ -34391,7 +34391,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34438,7 +34437,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|hasFavoriteColor|green",
@@ -34458,7 +34458,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34505,7 +34504,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|hasFavoriteColor|hotpink",
@@ -34525,7 +34525,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34572,7 +34571,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Marvin|hasAddress|101 Main St",
@@ -34592,7 +34592,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34639,7 +34638,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Randy|hasAddress|102 Main St",
@@ -34659,7 +34659,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34706,7 +34705,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Sharon|hasAddress|102 Main St",
@@ -34726,7 +34726,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34773,7 +34772,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Stan|hasAddress|102 Main St",
@@ -34793,7 +34793,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34840,7 +34839,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Shelly|hasAddress|102 Main St",
@@ -34860,7 +34860,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34907,7 +34906,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       },
       {
         "StatementId": "Kyle|hasAddress|103 Main St",
@@ -34927,7 +34927,6 @@
         "ObjectLabel": null,
         "PropertyDatatype": "xsd:string",
         "PropertyHasOneCurrentValue": true,
-        "PropertyIsDefined": true,
         "PropertyDomainClass": "Person",
         "PropertyRangeClass": null,
         "LiteralQuote": "\"",
@@ -34974,7 +34973,8 @@
         "CountOfViolationsAsSecond": 0,
         "IsInContradiction": false,
         "CountOfPendingFirings": 0,
-        "PendingUnit": 0
+        "PendingUnit": 0,
+        "PropertyIsOutOfOntology": false
       }
     ]
   },
@@ -94618,11 +94618,11 @@
         "ScenarioId": "basic-town",
         "Graph": "south-park",
         "Label": "The basic town",
-        "Note": "Version 1 with only the family of her page: her ten facts, her properties, and the rules her page starts with. Everything else is kept, switched off.",
+        "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.",
         "SortOrder": 10,
         "ButtonGroup": "reset",
         "IsPrimary": false,
-        "FactBaseline": "built-in",
+        "FactBaseline": "keep",
         "Layout": "default",
         "ClearsSelection": true,
         "ClearsFormMessage": true,

@@ -712,13 +712,13 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_transitive FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
--- get_properties_is_defined
--- Helper function: Get IsDefined from Properties by PropertyId
+-- get_properties_is_out_of_ontology
+-- Helper function: Get IsOutOfOntology from Properties by PropertyId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_properties_is_defined(p_property_id TEXT)
+CREATE OR REPLACE FUNCTION get_properties_is_out_of_ontology(p_property_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_defined FROM properties WHERE property_id = p_property_id);
+  SELECT (SELECT is_out_of_ontology FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_properties_sort_order
@@ -840,15 +840,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT has_one_current_value::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_property_is_defined
--- Field: Statements.PropertyIsDefined
+-- calc_statements_property_is_out_of_ontology
+-- Field: Statements.PropertyIsOutOfOntology
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsDefined from related Properties
+-- Lookup: IsOutOfOntology from related Properties
 
 
-CREATE OR REPLACE FUNCTION calc_statements_property_is_defined(p_statement_id TEXT)
+CREATE OR REPLACE FUNCTION calc_statements_property_is_out_of_ontology(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_defined::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
+  SELECT (SELECT is_out_of_ontology::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_property_domain_class
@@ -1109,7 +1109,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect__compute(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(calc_statements_property_is_defined(p_statement_id), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(NOT (COALESCE(calc_statements_property_is_out_of_ontology(p_statement_id), FALSE)), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_listed_unit

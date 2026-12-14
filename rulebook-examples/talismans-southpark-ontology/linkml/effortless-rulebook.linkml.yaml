@@ -660,10 +660,9 @@ classes:
         description: 'The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).'
         range: boolean
         required: true
-      IsDefined:
-        description: 'The property is part of this town''s ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it.'
+      IsOutOfOntology:
+        description: 'The property has been taken out of this town''s ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.'
         range: boolean
-        required: true
       DomainClass:
         description: The class the domain rule gives this property's subject.
         range: Things
@@ -804,12 +803,12 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Properties!{{HasOneCurrentValue}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
-      PropertyIsDefined:
-        description: Order 1. Whether the property is part of this town's ontology (Properties.IsDefined).
+      PropertyIsOutOfOntology:
+        description: Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology).
         range: boolean
         annotations:
           erb:fieldType: lookup
-          erb:formula: =INDEX(Properties!{{IsDefined}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+          erb:formula: =INDEX(Properties!{{IsOutOfOntology}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
       PropertyDomainClass:
         description: Order 1. The property's domain class.
         range: string
@@ -914,7 +913,7 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =AND({{IsStated}}, {{PropertyIsDefined}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+          erb:formula: =AND({{IsStated}}, NOT({{PropertyIsOutOfOntology}}), OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
       ListedUnit:
         description: Order 1. 1 when the fact is in the fact list.
         range: integer

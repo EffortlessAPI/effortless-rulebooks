@@ -179,7 +179,7 @@ _ƒ は計算列を示します。_
 | Has One Current Value | 空文字列とき真。 | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | 空文字列とき真。 | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 空文字列とき真。 | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | 空文字列とき真。 | _The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | 空文字列とき真。 | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Domain Class | 定義済みの属性。 | _The class the domain rule gives this property's subject._ |
 | Range Class | 定義済みの属性。 | _The class the range rule gives this property's object._ |
 | Sort Order | 定義済みの属性。 | _Position in the Add fact form's property list._ |
@@ -193,11 +193,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | true | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | true | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | true | 3 | — | — | — | — | — | is spouse of |
+| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ は計算列を示します。_
 
@@ -244,7 +244,7 @@ _ƒ は計算列を示します。_
 | Object Label | リンクされた「object thing」から取得。 | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | リンクされた「property」から取得。 | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | リンクされた「property」が「One Current Value」を持つとき真。 | _Order 1. Whether the property keeps one current value per person._ |
-| Property is Defined | リンクされた「property」が「Defined」であるとき真。 | _Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)._ |
+| Property is Out of Ontology | リンクされた「property」が「Out of Ontology」であるとき真。 | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | リンクされた「property」から取得。 | _Order 1. The property's domain class._ |
 | Property Range Class | リンクされた「property」から取得。 | _Order 1. The property's range class._ |
 | Literal Quote | リンクされた「graph」から取得。 | _Order 1. The graph's literal quote mark._ |
@@ -260,7 +260,7 @@ _ƒ は計算列を示します。_
 | Subject Property Key | subject、続いて 「|」、続いて property として計算。 | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | Statementに関連する「statements」全体での「activation seq」の最大値。 | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | 次のすべてが成り立つ: activation seq が 0 より大きいおよび次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq であるとき真。 | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is defined」が設定されている、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq であるとき真。 | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is out of ontology」が設定されていない、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq であるとき真。 | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | 優先順位で決定: フラグ「listed」が設定されている場合は 1; それ以外の場合は 0。 | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | 優先順位で決定: フラグ「in effect」が設定されている場合は 1; それ以外の場合は 0。 | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | 優先順位で決定: 次のすべてが成り立つ: フラグ「listed」が設定されているおよびフラグ「in effect」が設定されていない場合は 1; それ以外の場合は 0。 | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -296,11 +296,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Defined ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -1147,7 +1147,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - thingは label、kind、およびsort order を持た**なければなりません**。
 - portraitは display name、page、image、およびsort order を持た**なければなりません**。
 - portrait aliaseは「portrait」をちょうど 1 件参照し**なければなりません**。
-- propertyは label、property kind、およびsort order を持た、かつ 「User Addable」であるかどうか、「One Current Value」を持つかどうか、「Symmetric」であるかどうか、「Transitive」であるかどうか、および「Defined」であるかどうかを記録し**なければなりません**。
+- propertyは label、property kind、およびsort order を持た、かつ 「User Addable」であるかどうか、「One Current Value」を持つかどうか、「Symmetric」であるかどうか、および「Transitive」であるかどうかを記録し**なければなりません**。
 - property axiomは、kindとして「firing kind」をちょうど 1 件参照し**なければなりません**。
 - property axiomは「property」をちょうど 1 件参照し**なければなりません**。
 - property axiomは、firstとして「property」をちょうど 1 件参照し**なければなりません**。
@@ -1242,7 +1242,7 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-40 Object Label** | statementの「object label」— リンクされた「object thing」から取得されます。 |
 | **DR-41 Property Datatype** | statementの「property datatype」— リンクされた「property」から取得されます。 |
 | **DR-42 Property Has One Current Value** | statementの「property has one current value」は、リンクされた「property」が「One Current Value」を持つとき真になります。 |
-| **DR-43 Property is Defined** | statementの「property is defined」は、リンクされた「property」が「Defined」であるとき真になります。 |
+| **DR-43 Property is Out of Ontology** | statementの「property is out of ontology」は、リンクされた「property」が「Out of Ontology」であるとき真になります。 |
 | **DR-44 Property Domain Class** | statementの「property domain class」— リンクされた「property」から取得されます。 |
 | **DR-45 Property Range Class** | statementの「property range class」— リンクされた「property」から取得されます。 |
 | **DR-46 Literal Quote** | statementの「literal quote」— リンクされた「graph」から取得されます。 |
@@ -1258,7 +1258,7 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-56 Subject Property Key** | statementの「subject property key」は subject、続いて 「|」、続いて property として計算されます。 |
 | **DR-57 Latest Sibling Activation Seq** | statementの「latest sibling activation seq」は statementに関連する「statements」全体での「activation seq」の最大値 です。 |
 | **DR-58 Is in Effect When Stated** | 次のすべてが成り立つ: activation seq が 0 より大きいおよび次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect When Stated」と見なされます。 |
-| **DR-59 Is in Effect** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is defined」が設定されている、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect」と見なされます。 |
+| **DR-59 Is in Effect** | 次のすべてが成り立つ: フラグ「stated」が設定されている、フラグ「property is out of ontology」が設定されていない、および次のいずれかが成り立つ: フラグ「property has one current value」が設定されていないまたはactivation seq が latest sibling activation seq である場合、statementは「In Effect」と見なされます。 |
 | **DR-60 Listed Unit** | Statementの「listed unit」は、次の優先順位で決まります:<br>1. フラグ「listed」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
 | **DR-61 In Effect Unit** | Statementの「in effect unit」は、次の優先順位で決まります:<br>1. フラグ「in effect」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
 | **DR-62 Listed Off Unit** | Statementの「listed off unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「listed」が設定されているおよびフラグ「in effect」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
@@ -1410,7 +1410,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Statements.ObjectLabel** | 参照 | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | 参照 | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | 参照 | `Lookup(Properties.HasOneCurrentValue via Property)` |
-| **Statements.PropertyIsDefined** | 参照 | `Lookup(Properties.IsDefined via Property)` |
+| **Statements.PropertyIsOutOfOntology** | 参照 | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | 参照 | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | 参照 | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | 参照 | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1426,7 +1426,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Statements.SubjectPropertyKey** | 数式 | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | 集計 | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | 数式 | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | 数式 | `And(IsStated, PropertyIsDefined, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | 数式 | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | 数式 | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | 数式 | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | 数式 | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

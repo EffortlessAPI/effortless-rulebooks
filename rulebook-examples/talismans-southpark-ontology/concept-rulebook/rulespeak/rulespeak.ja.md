@@ -181,7 +181,7 @@ _ƒ は計算列を示します。_
 | Is User Addable | 空文字列とき真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 空文字列とき真。 | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 空文字列とき真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | 空文字列とき真。 | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | 空文字列とき真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Value Node Label | 定義済みの属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | 定義済みの属性。 | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
@@ -196,7 +196,7 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
@@ -217,7 +217,7 @@ _ƒ は計算列を示します。_
 | Is User Addable | 空文字列とき真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 空文字列とき真。 | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 空文字列とき真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | 空文字列とき真。 | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | 空文字列とき真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Sort Order | 定義済みの属性。 | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | 定義済みの属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 定義済みの属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -233,7 +233,7 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |

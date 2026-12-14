@@ -180,7 +180,7 @@ _ƒ signale une colonne calculée._
 | Has One Current Value | Vrai lorsque une chaîne vide. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | Vrai lorsque une chaîne vide. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Vrai lorsque une chaîne vide. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | Vrai lorsque une chaîne vide. | _The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | Vrai lorsque une chaîne vide. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Domain Class | Un attribut défini. | _The class the domain rule gives this property's subject._ |
 | Range Class | Un attribut défini. | _The class the range rule gives this property's object._ |
 | Sort Order | Un attribut défini. | _Position in the Add fact form's property list._ |
@@ -194,11 +194,11 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | true | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | true | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | true | 3 | — | — | — | — | — | is spouse of |
+| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ signale une colonne calculée._
 
@@ -245,7 +245,7 @@ _ƒ signale une colonne calculée._
 | Object Label | Repris du object thing lié. | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | Repris du property lié. | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | Vrai lorsque le property lié a un one current value. | _Order 1. Whether the property keeps one current value per person._ |
-| Property is Defined | Vrai lorsque le property lié est defined. | _Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)._ |
+| Property is Out of Ontology | Vrai lorsque le property lié est out of ontology. | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | Repris du property lié. | _Order 1. The property's domain class._ |
 | Property Range Class | Repris du property lié. | _Order 1. The property's range class._ |
 | Literal Quote | Repris du graph lié. | _Order 1. The graph's literal quote mark._ |
@@ -261,7 +261,7 @@ _ƒ signale une colonne calculée._
 | Subject Property Key | Calculé comme le subject, suivi de « | », suivi de le property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | La plus grande valeur de activation seq sur les statements liés à le statement. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Vrai lorsque tout ce qui suit est vrai : l'activation seq est supérieur à 0 et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | Vrai lorsque tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is defined » est activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | Vrai lorsque tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is out of ontology » n'est pas activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Déterminé par priorité : 1 si l'indicateur « listed » est activé ; dans tous les autres cas, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Déterminé par priorité : 1 si l'indicateur « in effect » est activé ; dans tous les autres cas, 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Déterminé par priorité : 1 si tout ce qui suit est vrai : l'indicateur « listed » est activé et l'indicateur « in effect » n'est pas activé ; dans tous les autres cas, 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -297,11 +297,11 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Defined ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ signale une colonne calculée._
 
@@ -1148,7 +1148,7 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un thing **doit** avoir un label; un kind; et un sort order.
 - Un portrait **doit** avoir un display name; un page; un image; et un sort order.
 - Un portrait aliase **doit** référencer exactement un portrait.
-- Un property **doit** avoir un label; un property kind; et un sort order, et consigner si il est user addable; si il a un one current value; si il est symmetric; si il est transitive; et si il est defined.
+- Un property **doit** avoir un label; un property kind; et un sort order, et consigner si il est user addable; si il a un one current value; si il est symmetric; et si il est transitive.
 - Un property axiom **doit** référencer exactement un firing kind comme son kind.
 - Un property axiom **doit** référencer exactement un property.
 - Un property axiom **doit** référencer exactement un property comme son first.
@@ -1244,7 +1244,7 @@ lourde — un signal pour une reformulation optionnelle, pas un défaut._
 | **DR-40 Object Label** | Un statement : object label — repris du object thing lié. |
 | **DR-41 Property Datatype** | Un statement : property datatype — repris du property lié. |
 | **DR-42 Property Has One Current Value** | Un statement : property has one current value est vrai lorsque le property lié a un one current value. |
-| **DR-43 Property is Defined** | Un statement : property is defined est vrai lorsque le property lié est defined. |
+| **DR-43 Property is Out of Ontology** | Un statement : property is out of ontology est vrai lorsque le property lié est out of ontology. |
 | **DR-44 Property Domain Class** | Un statement : property domain class — repris du property lié. |
 | **DR-45 Property Range Class** | Un statement : property range class — repris du property lié. |
 | **DR-46 Literal Quote** | Un statement : literal quote — repris du graph lié. |
@@ -1260,7 +1260,7 @@ lourde — un signal pour une reformulation optionnelle, pas un défaut._
 | **DR-56 Subject Property Key** | Un statement : subject property key est calculé comme le subject, suivi de « | », suivi de le property. |
 | **DR-57 Latest Sibling Activation Seq** | Un statement : latest sibling activation seq est la plus grande valeur de activation seq sur les statements liés à le statement. |
 | **DR-58 Is in Effect When Stated** | Un statement est considéré comme in effect when stated si tout ce qui suit est vrai : l'activation seq est supérieur à 0 et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
-| **DR-59 Is in Effect** | Un statement est considéré comme in effect si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is defined » est activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
+| **DR-59 Is in Effect** | Un statement est considéré comme in effect si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is out of ontology » n'est pas activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
 | **DR-60 Listed Unit** | Le champ « listed unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « listed » est activé ;<br>2. dans tous les autres cas, 0. |
 | **DR-61 In Effect Unit** | Le champ « in effect unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « in effect » est activé ;<br>2. dans tous les autres cas, 0. |
 | **DR-62 Listed Off Unit** | Le champ « listed off unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « listed » est activé et l'indicateur « in effect » n'est pas activé ;<br>2. dans tous les autres cas, 0. |
@@ -1412,7 +1412,7 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **Statements.ObjectLabel** | recherche | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | recherche | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | recherche | `Lookup(Properties.HasOneCurrentValue via Property)` |
-| **Statements.PropertyIsDefined** | recherche | `Lookup(Properties.IsDefined via Property)` |
+| **Statements.PropertyIsOutOfOntology** | recherche | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | recherche | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | recherche | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | recherche | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1428,7 +1428,7 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **Statements.SubjectPropertyKey** | formule | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | agrégat | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | formule | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | formule | `And(IsStated, PropertyIsDefined, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | formule | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | formule | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | formule | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | formule | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

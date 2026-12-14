@@ -140,7 +140,7 @@ ALTER TABLE properties ADD COLUMN IF NOT EXISTS is_user_addable BOOLEAN;        
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS has_one_current_value BOOLEAN;                      -- The page keeps one current value per person: switching a value on replaces the earlier one.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS is_symmetric BOOLEAN;                               -- The symmetric rule makes this link true in both directions.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS is_transitive BOOLEAN;                              -- The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).
-ALTER TABLE properties ADD COLUMN IF NOT EXISTS is_defined BOOLEAN;                                 -- The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it.
+ALTER TABLE properties ADD COLUMN IF NOT EXISTS is_out_of_ontology BOOLEAN;                         -- The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS domain_class TEXT;                                  -- The class the domain rule gives this property's subject.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS range_class TEXT;                                   -- The class the range rule gives this property's object.
 ALTER TABLE properties ADD COLUMN IF NOT EXISTS sort_order INTEGER;                                 -- Position in the Add fact form's property list.
@@ -158,7 +158,7 @@ COMMENT ON COLUMN properties.is_user_addable IS 'Offered in the page''s Add fact
 COMMENT ON COLUMN properties.has_one_current_value IS 'The page keeps one current value per person: switching a value on replaces the earlier one.';
 COMMENT ON COLUMN properties.is_symmetric IS 'The symmetric rule makes this link true in both directions.';
 COMMENT ON COLUMN properties.is_transitive IS 'The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).';
-COMMENT ON COLUMN properties.is_defined IS 'The property is part of this town''s ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it.';
+COMMENT ON COLUMN properties.is_out_of_ontology IS 'The property has been taken out of this town''s ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.';
 COMMENT ON COLUMN properties.domain_class IS 'The class the domain rule gives this property''s subject.';
 COMMENT ON COLUMN properties.range_class IS 'The class the range rule gives this property''s object.';
 COMMENT ON COLUMN properties.sort_order IS 'Position in the Add fact form''s property list.';

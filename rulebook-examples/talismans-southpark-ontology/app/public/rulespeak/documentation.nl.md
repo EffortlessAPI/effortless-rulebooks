@@ -180,7 +180,7 @@ _ƒ markeert een berekende kolom._
 | Has One Current Value | Waar wanneer een lege tekenreeks. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | Waar wanneer een lege tekenreeks. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Waar wanneer een lege tekenreeks. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
-| Is Defined | Waar wanneer een lege tekenreeks. | _The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
+| Is Out of Ontology | Waar wanneer een lege tekenreeks. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Domain Class | Een gedefinieerd attribuut. | _The class the domain rule gives this property's subject._ |
 | Range Class | Een gedefinieerd attribuut. | _The class the range rule gives this property's object._ |
 | Sort Order | Een gedefinieerd attribuut. | _Position in the Add fact form's property list._ |
@@ -194,11 +194,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | true | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | true | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | true | 3 | — | — | — | — | — | is spouse of |
+| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ markeert een berekende kolom._
 
@@ -245,7 +245,7 @@ _ƒ markeert een berekende kolom._
 | Object Label | Overgenomen van de gekoppelde object thing. | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | Overgenomen van de gekoppelde property. | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | Waar wanneer de gekoppelde property heeft een one current value. | _Order 1. Whether the property keeps one current value per person._ |
-| Property is Defined | Waar wanneer de gekoppelde property is defined. | _Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)._ |
+| Property is Out of Ontology | Waar wanneer de gekoppelde property is out of ontology. | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | Overgenomen van de gekoppelde property. | _Order 1. The property's domain class._ |
 | Property Range Class | Overgenomen van de gekoppelde property. | _Order 1. The property's range class._ |
 | Literal Quote | Overgenomen van de gekoppelde graph. | _Order 1. The graph's literal quote mark._ |
@@ -261,7 +261,7 @@ _ƒ markeert een berekende kolom._
 | Subject Property Key | Berekend als de subject, gevolgd door ‘|’, gevolgd door de property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | De hoogste waarde van activation seq over de statements gekoppeld aan het statement. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Waar wanneer al het volgende geldt: de activation seq groter is dan 0 en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘property is defined’ is gezet; en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | Waar wanneer al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘property is out of ontology’ niet is gezet; en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Bepaald op prioriteit: 1 als de vlag ‘listed’ is gezet; in alle andere gevallen 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Bepaald op prioriteit: 1 als de vlag ‘in effect’ is gezet; in alle andere gevallen 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘listed’ is gezet en de vlag ‘in effect’ niet is gezet; in alle andere gevallen 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -297,11 +297,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Defined ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -1148,7 +1148,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een thing **moet** een label; een kind; en een sort order hebben.
 - Een portrait **moet** een display name; een page; een image; en een sort order hebben.
 - Een portrait aliase **moet** naar precies één portrait verwijzen.
-- Een property **moet** een label; een property kind; en een sort order hebben, en vastleggen of het is user addable; of het heeft een one current value; of het is symmetric; of het is transitive; en of het is defined.
+- Een property **moet** een label; een property kind; en een sort order hebben, en vastleggen of het is user addable; of het heeft een one current value; of het is symmetric; en of het is transitive.
 - Een property axiom **moet** naar precies één firing kind verwijzen als zijn kind.
 - Een property axiom **moet** naar precies één property verwijzen.
 - Een property axiom **moet** naar precies één property verwijzen als zijn first.
@@ -1244,7 +1244,7 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-40 Object Label** | Een statement: object label — overgenomen van de gekoppelde object thing. |
 | **DR-41 Property Datatype** | Een statement: property datatype — overgenomen van de gekoppelde property. |
 | **DR-42 Property Has One Current Value** | Een statement: property has one current value is waar wanneer de gekoppelde property heeft een one current value. |
-| **DR-43 Property is Defined** | Een statement: property is defined geldt wanneer de gekoppelde property is defined. |
+| **DR-43 Property is Out of Ontology** | Een statement: property is out of ontology geldt wanneer de gekoppelde property is out of ontology. |
 | **DR-44 Property Domain Class** | Een statement: property domain class — overgenomen van de gekoppelde property. |
 | **DR-45 Property Range Class** | Een statement: property range class — overgenomen van de gekoppelde property. |
 | **DR-46 Literal Quote** | Een statement: literal quote — overgenomen van de gekoppelde graph. |
@@ -1260,7 +1260,7 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-56 Subject Property Key** | Een statement: subject property key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de property. |
 | **DR-57 Latest Sibling Activation Seq** | Een statement: latest sibling activation seq is de hoogste waarde van activation seq over de statements gekoppeld aan het statement. |
 | **DR-58 Is in Effect When Stated** | Een statement geldt als in effect when stated als al het volgende geldt: de activation seq groter is dan 0 en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
-| **DR-59 Is in Effect** | Een statement geldt als in effect als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘property is defined’ is gezet; en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
+| **DR-59 Is in Effect** | Een statement geldt als in effect als al het volgende geldt: de vlag ‘stated’ is gezet; de vlag ‘property is out of ontology’ niet is gezet; en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
 | **DR-60 Listed Unit** | Het veld ‘listed unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘listed’ is gezet;<br>2. in alle andere gevallen 0. |
 | **DR-61 In Effect Unit** | Het veld ‘in effect unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘in effect’ is gezet;<br>2. in alle andere gevallen 0. |
 | **DR-62 Listed Off Unit** | Het veld ‘listed off unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘listed’ is gezet en de vlag ‘in effect’ niet is gezet;<br>2. in alle andere gevallen 0. |
@@ -1412,7 +1412,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Statements.ObjectLabel** | opzoekwaarde | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | opzoekwaarde | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | opzoekwaarde | `Lookup(Properties.HasOneCurrentValue via Property)` |
-| **Statements.PropertyIsDefined** | opzoekwaarde | `Lookup(Properties.IsDefined via Property)` |
+| **Statements.PropertyIsOutOfOntology** | opzoekwaarde | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | opzoekwaarde | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | opzoekwaarde | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | opzoekwaarde | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1428,7 +1428,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Statements.SubjectPropertyKey** | formule | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | rollup | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | formule | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | formule | `And(IsStated, PropertyIsDefined, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | formule | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | formule | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | formule | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | formule | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |

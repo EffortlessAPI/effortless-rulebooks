@@ -1885,21 +1885,21 @@ talismans-south-park-ontology-explainer-shapes:Statements_PropertyHasOneCurrentV
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Statements_PropertyIsDefined a sh:NodeShape ;
+talismans-south-park-ontology-explainer-shapes:Statements_PropertyIsOutOfOntology a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_PropertyIsDefined" ;
+        rdfs:label "rule_Statements_PropertyIsOutOfOntology" ;
         sh:construct """
             PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:propertyIsDefined ?_result .
+                $this talismans-south-park-ontology-explainer:propertyIsOutOfOntology ?_result .
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Statements .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Properties . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:isDefined ?j3 . } }
+                OPTIONAL { $this talismans-south-park-ontology-explainer:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Properties . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:isOutOfOntology ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -2234,8 +2234,8 @@ talismans-south-park-ontology-explainer-shapes:Statements_IsInEffect a sh:NodeSh
     OPTIONAL { $this talismans-south-park-ontology-explainer:isStated ?is_stated . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:latestSiblingActivationSeq ?latest_sibling_activation_seq . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:propertyHasOneCurrentValue ?property_has_one_current_value . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:propertyIsDefined ?property_is_defined . }
-                BIND((COALESCE(?is_stated, false) && COALESCE(?property_is_defined, false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
+    OPTIONAL { $this talismans-south-park-ontology-explainer:propertyIsOutOfOntology ?property_is_out_of_ontology . }
+                BIND((COALESCE(?is_stated, false) && COALESCE((!(COALESCE(?property_is_out_of_ontology, false))), false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
             }
         """ ;
     ] .

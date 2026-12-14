@@ -194,7 +194,7 @@ SELECT
   t.has_one_current_value,                                                      -- The page keeps one current value per person: switching a value on replaces the earlier one.
   t.is_symmetric,                                                               -- The symmetric rule makes this link true in both directions.
   t.is_transitive,                                                              -- The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).
-  t.is_defined,                                                                 -- The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it.
+  t.is_out_of_ontology,                                                         -- The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.
   t.domain_class,                                                               -- The class the domain rule gives this property's subject.
   t.range_class,                                                                -- The class the range rule gives this property's object.
   t.sort_order,                                                                 -- Position in the Add fact form's property list.
@@ -245,7 +245,7 @@ SELECT
   calc_statements_object_label(t.statement_id) AS object_label,                 -- Order 1. The object's name, for an object or type property.
   calc_statements_property_datatype(t.statement_id) AS property_datatype,       -- Order 1. The value's datatype, for a datatype property.
   calc_statements_property_has_one_current_value(t.statement_id) AS property_has_one_current_value,-- Order 1. Whether the property keeps one current value per person.
-  calc_statements_property_is_defined(t.statement_id) AS property_is_defined,   -- Order 1. Whether the property is part of this town's ontology (Properties.IsDefined).
+  calc_statements_property_is_out_of_ontology(t.statement_id) AS property_is_out_of_ontology,-- Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology).
   calc_statements_property_domain_class(t.statement_id) AS property_domain_class,-- Order 1. The property's domain class.
   calc_statements_property_range_class(t.statement_id) AS property_range_class, -- Order 1. The property's range class.
   calc_statements_literal_quote(t.statement_id) AS literal_quote,               -- Order 1. The graph's literal quote mark.

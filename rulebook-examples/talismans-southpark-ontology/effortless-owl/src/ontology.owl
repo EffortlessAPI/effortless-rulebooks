@@ -1154,8 +1154,10 @@ talismans-south-park-ontology-explainer:isDefault a owl:DatatypeProperty ;
     rdfs:comment "The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there." .
 
 talismans-south-park-ontology-explainer:isDefined a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsDefined" .
+    rdfs:label "IsDefined" ;
+    rdfs:comment "Whether the scenario leaves the property in the ontology (Properties.IsDefined)." .
 
 talismans-south-park-ontology-explainer:isDetail a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1242,6 +1244,12 @@ talismans-south-park-ontology-explainer:isOptional a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOptional" ;
     rdfs:comment "True lets the customer leave the line out." .
+
+talismans-south-park-ontology-explainer:isOutOfOntology a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Properties ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsOutOfOntology" ;
+    rdfs:comment "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in." .
 
 talismans-south-park-ontology-explainer:isPrimary a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Scenarios ;
@@ -1689,11 +1697,11 @@ talismans-south-park-ontology-explainer:propertyId a owl:DatatypeProperty ;
     rdfs:label "PropertyId" ;
     rdfs:comment "Key of the property; also its local name in the model namespace." .
 
-talismans-south-park-ontology-explainer:propertyIsDefined a owl:DatatypeProperty ;
+talismans-south-park-ontology-explainer:propertyIsOutOfOntology a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
-    rdfs:label "PropertyIsDefined" ;
-    rdfs:comment "Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)." .
+    rdfs:label "PropertyIsOutOfOntology" ;
+    rdfs:comment "Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)." .
 
 talismans-south-park-ontology-explainer:propertyKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Properties ;

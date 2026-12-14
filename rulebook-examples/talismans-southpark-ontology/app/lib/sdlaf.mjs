@@ -96,9 +96,9 @@ export function project(hub, sdlaf) {
   const things = hub.rows('Things');
   const individuals = things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
   const isIndividual = new Set(individuals.map((t) => t.ThingId));
-  // A property taken out of the town's ontology (Properties.IsDefined off) keeps its facts in her ontology, none of them in
+  // A property taken out of the town's ontology (Properties.IsOutOfOntology: blank, as a property added anywhere is, means it is in) keeps its facts in her ontology, none of them in
   // effect: the town holds none of them, so no rule of the town reads them and no page shows them.
-  const defined = (property) => hub.get('Properties', property)?.IsDefined !== false;
+  const defined = (property) => hub.get('Properties', property)?.IsOutOfOntology !== true;
   const stated = hub.rows('Statements').filter((r) => r.IsStated && defined(r.Property)).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
   const claimed = new Set();
   const about = (subject, property) => stated.filter((r) => r.Subject === subject && r.Property === property);
@@ -210,10 +210,10 @@ export function project(hub, sdlaf) {
     switches[p.ObjectField] = worldRow(hub)[p.ObjectField] ?? null;
   }
   out.Reasoning = [make('Reasoning', world, switches)];
-  // Which of her properties a fact can be stated with are part of the town's ontology now (her Properties.IsDefined).
+  // Which of her properties a fact can be stated with are part of the town's ontology now (her Properties.IsOutOfOntology, the other way round).
   for (const p of P.of('definitions')) {
     out[p.TableName] = hub.rows('Properties').filter((r) => r.IsUserAddable).sort((a, b) => a.SortOrder - b.SortOrder)
-      .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsDefined !== false, SortOrder: r.SortOrder }));
+      .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsOutOfOntology !== true, SortOrder: r.SortOrder }));
   }
   for (const p of P.of('portraits')) {
     const t = sdlaf.tables[p.TableName];
@@ -332,9 +332,9 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   // Which properties are part of the town's ontology. The facts of one that is not are kept as her ontology has them: the
   // model holds none of them, and that is not a reason to switch them off.
   // One put back in this change: the model could not hold its facts yet, so they are left as they are too.
-  const wasUndefined = new Set(hub.rows('Properties').filter((r) => r.IsDefined === false).map((r) => r.PropertyId));
-  for (const [id, on] of Object.entries(want.definitions)) patch('Properties', property(id).PropertyId, { IsDefined: on });
-  const undefinedProperty = (id) => wasUndefined.has(id) || hub.get('Properties', id)?.IsDefined === false;
+  const wasUndefined = new Set(hub.rows('Properties').filter((r) => r.IsOutOfOntology === true).map((r) => r.PropertyId));
+  for (const [id, on] of Object.entries(want.definitions)) patch('Properties', property(id).PropertyId, { IsOutOfOntology: !on });
+  const undefinedProperty = (id) => wasUndefined.has(id) || hub.get('Properties', id)?.IsOutOfOntology === true;
   // A fact about somebody who has just left goes with them (a name the ontology never had is still refused, below).
   const gone = (f, object) => leaving.has(f.subject) || leaving.has(object);
   for (const f of want.facts) {

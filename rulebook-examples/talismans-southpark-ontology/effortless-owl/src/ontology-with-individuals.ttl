@@ -1154,8 +1154,10 @@ talismans-south-park-ontology-explainer:isDefault a owl:DatatypeProperty ;
     rdfs:comment "The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there." .
 
 talismans-south-park-ontology-explainer:isDefined a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsDefined" .
+    rdfs:label "IsDefined" ;
+    rdfs:comment "Whether the scenario leaves the property in the ontology (Properties.IsDefined)." .
 
 talismans-south-park-ontology-explainer:isDetail a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1242,6 +1244,12 @@ talismans-south-park-ontology-explainer:isOptional a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsOptional" ;
     rdfs:comment "True lets the customer leave the line out." .
+
+talismans-south-park-ontology-explainer:isOutOfOntology a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Properties ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsOutOfOntology" ;
+    rdfs:comment "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in." .
 
 talismans-south-park-ontology-explainer:isPrimary a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Scenarios ;
@@ -1689,11 +1697,11 @@ talismans-south-park-ontology-explainer:propertyId a owl:DatatypeProperty ;
     rdfs:label "PropertyId" ;
     rdfs:comment "Key of the property; also its local name in the model namespace." .
 
-talismans-south-park-ontology-explainer:propertyIsDefined a owl:DatatypeProperty ;
+talismans-south-park-ontology-explainer:propertyIsOutOfOntology a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
-    rdfs:label "PropertyIsDefined" ;
-    rdfs:comment "Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)." .
+    rdfs:label "PropertyIsOutOfOntology" ;
+    rdfs:comment "Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)." .
 
 talismans-south-park-ontology-explainer:propertyKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Properties ;
@@ -17669,7 +17677,7 @@ talismans-south-park-ontology-explainer:isParentOf a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 1 .
 
 talismans-south-park-ontology-explainer:isChildOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17681,7 +17689,7 @@ talismans-south-park-ontology-explainer:isChildOf a owl:NamedIndividual , talism
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
 talismans-south-park-ontology-explainer:isSpouseOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17693,7 +17701,7 @@ talismans-south-park-ontology-explainer:isSpouseOf a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 3 .
 
 talismans-south-park-ontology-explainer:isFriendOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17705,7 +17713,7 @@ talismans-south-park-ontology-explainer:isFriendOf a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 4 .
 
 talismans-south-park-ontology-explainer:attends a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17717,7 +17725,7 @@ talismans-south-park-ontology-explainer:attends a owl:NamedIndividual , talisman
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:rangeClass talismans-south-park-ontology-explainer:School ;
     talismans-south-park-ontology-explainer:sortOrder 5 ;
@@ -17734,7 +17742,7 @@ talismans-south-park-ontology-explainer:hasAge a owl:NamedIndividual , talismans
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 6 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
     talismans-south-park-ontology-explainer:inputName "age" .
@@ -17749,7 +17757,7 @@ talismans-south-park-ontology-explainer:hasGradeLevel a owl:NamedIndividual , ta
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
@@ -17768,7 +17776,7 @@ talismans-south-park-ontology-explainer:hasRole a owl:NamedIndividual , talisman
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "role value" ;
@@ -17785,7 +17793,7 @@ talismans-south-park-ontology-explainer:isGrandparentOf a owl:NamedIndividual , 
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 9 .
 
 talismans-south-park-ontology-explainer:isA a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17797,7 +17805,7 @@ talismans-south-park-ontology-explainer:isA a owl:NamedIndividual , talismans-so
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 10 .
 
 talismans-south-park-ontology-explainer:isAncestorOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17809,7 +17817,7 @@ talismans-south-park-ontology-explainer:isAncestorOf a owl:NamedIndividual , tal
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive true ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
 
 talismans-south-park-ontology-explainer:hasFavoriteColor a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -17822,7 +17830,7 @@ talismans-south-park-ontology-explainer:hasFavoriteColor a owl:NamedIndividual ,
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 12 .
 
@@ -17836,7 +17844,7 @@ talismans-south-park-ontology-explainer:hasAddress a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
 
@@ -17850,7 +17858,7 @@ talismans-south-park-ontology-explainer:isJuggler a owl:NamedIndividual , talism
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 14 .
 
@@ -17863,7 +17871,7 @@ talismans-south-park-ontology-explainer:isSiblingOf a owl:NamedIndividual , tali
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
-    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:isOutOfOntology false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 15 .
 
@@ -18689,11 +18697,11 @@ talismans-south-park-ontology-explainer:basic-town a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:scenarioId "basic-town" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:label "The basic town" ;
-    talismans-south-park-ontology-explainer:note "Version 1 with only the family of her page: her ten facts, her properties, and the rules her page starts with. Everything else is kept, switched off." ;
+    talismans-south-park-ontology-explainer:note "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with." ;
     talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:buttonGroup "reset" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
-    talismans-south-park-ontology-explainer:factBaseline "built-in" ;
+    talismans-south-park-ontology-explainer:factBaseline "keep" ;
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true .
