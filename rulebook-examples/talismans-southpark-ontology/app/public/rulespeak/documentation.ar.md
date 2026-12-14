@@ -183,6 +183,7 @@ _ƒ تدل على عمود محسوب._
 | Is Symmetric | صحيح إذا تحقق أنّ نص فارغ. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | صحيح إذا تحقق أنّ نص فارغ. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | صحيح إذا تحقق أنّ نص فارغ. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | سمة معرّفة. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | سمة معرّفة. | _The class the domain rule gives this property's subject._ |
 | Range Class | سمة معرّفة. | _The class the range rule gives this property's object._ |
 | Sort Order | سمة معرّفة. | _Position in the Add fact form's property list._ |
@@ -196,11 +197,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ تدل على عمود محسوب._
 
@@ -488,6 +489,7 @@ _ƒ تدل على عمود محسوب._
 | Clears Selection | صحيح إذا تحقق أنّ نص فارغ. | _Clears the selected node or line._ |
 | Clears Form Message | صحيح إذا تحقق أنّ نص فارغ. | _Clears the Add fact form's message._ |
 | Everyone Leaves | صحيح إذا تحقق أنّ نص فارغ. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | صحيح إذا تحقق أنّ نص فارغ. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | يطابق حقل «label» في السجل نفسه. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | صحيح عندما يكون السجل المرتبط عبر حقل «graph» حائزًا على «facts to add». | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -495,11 +497,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ تدل على عمود محسوب._
 
@@ -553,41 +555,21 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | سمة معرّفة. | _The scenario that sets it._ |
-| Property | سمة معرّفة. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | صحيح إذا تحقق أنّ نص فارغ. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | يطابق حقل «scenario property setting ID» في السجل نفسه. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | سمة معرّفة. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | سمة معرّفة. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | سمة معرّفة. | _The key of the pick, by its kind._ |
+| Is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | يطابق حقل «scenario pick ID» في السجل نفسه. | _The row's key._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ تدل على عمود محسوب._
-
-</details>
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | سمة معرّفة. | _The scenario that sets it._ |
-| Switch Field | سمة معرّفة. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the scenario leaves the class switched on._ |
-| Name | يطابق حقل «scenario class setting ID» في السجل نفسه. | _The row's key._ |
-
-<details open>
-<summary>بيانات توضيحية</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ تدل على عمود محسوب._
 
@@ -1132,9 +1114,7 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**scenario fact change**» يشير إلى سجل «**property**» واحد فقط
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario rule setting**» يشير إلى سجل «**rule**» واحد فقط
-- كل سجل «**scenario property setting**» يشير إلى سجل «**scenario**» واحد فقط
-- كل سجل «**scenario property setting**» يشير إلى سجل «**property**» واحد فقط
-- كل سجل «**scenario class setting**» يشير إلى سجل «**scenario**» واحد فقط
+- كل سجل «**scenario pick**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**scenario departure**» يشير إلى سجل «**scenario**» واحد فقط
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
@@ -1205,11 +1185,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «scenario rule setting» إلى سجل «scenario» واحد فقط.
 - **يجب أن** يشير كل سجل «scenario rule setting» إلى سجل «rule» واحد فقط.
 - في كل سجل «scenario rule setting»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «enabled».
-- **يجب أن** يشير كل سجل «scenario property setting» إلى سجل «scenario» واحد فقط.
-- **يجب أن** يشير كل سجل «scenario property setting» إلى سجل «property» واحد فقط.
-- في كل سجل «scenario property setting»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «defined».
-- **يجب أن** يشير كل سجل «scenario class setting» إلى سجل «scenario» واحد فقط.
-- في كل سجل «scenario class setting»، **يجب أن** تُحدّد قيمة حقل «switch field»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on».
+- **يجب أن** يشير كل سجل «scenario pick» إلى سجل «scenario» واحد فقط.
+- في كل سجل «scenario pick»، **يجب أن** تُحدّد قيمة حقل «pick kind» وحقل «pick»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on».
 - **يجب أن** يشير كل سجل «scenario departure» إلى سجل «scenario» واحد فقط.
 - في كل سجل «scenario departure»، **يجب أن** تُحدّد قيمة حقل «thing».
 - في كل سجل «node layout»، **يجب أن** تُحدّد قيمة حقل «layout»، وحقل «node key»، وحقل «x»، وحقل «y».
@@ -1378,17 +1355,16 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-148 Is Available** | يُصنّف سجل «scenario» على أنه «available» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «fact baseline» لا يساوي «next» أو علامة «graph has facts to add» مفعّلة. |
 | **DR-149 Name** | حقل «name» في سجل «scenario fact change» يطابق حقل «scenario fact change ID» في السجل نفسه. |
 | **DR-150 Name** | حقل «name» في سجل «scenario rule setting» يطابق حقل «scenario rule setting ID» في السجل نفسه. |
-| **DR-151 Name** | حقل «name» في سجل «scenario property setting» يطابق حقل «scenario property setting ID» في السجل نفسه. |
-| **DR-152 Name** | حقل «name» في سجل «scenario class setting» يطابق حقل «scenario class setting ID» في السجل نفسه. |
-| **DR-153 Name** | حقل «name» في سجل «scenario departure» يطابق حقل «scenario departure ID» في السجل نفسه. |
-| **DR-154 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
-| **DR-155 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
-| **DR-156 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
-| **DR-157 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
-| **DR-158 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
-| **DR-159 Name** | حقل «name» في سجل «stop» يطابق حقل «label» في السجل نفسه. |
-| **DR-160 Name** | حقل «name» في سجل «rulebook version» يُحسب على النحو الآتي: «v»، ثم حقل «number». |
-| **DR-161 Name** | حقل «name» في سجل «rulebook edit» يُحسب على النحو الآتي: حقل «table name»، ثم مسافة، ثم حقل «row key». |
+| **DR-151 Name** | حقل «name» في سجل «scenario pick» يطابق حقل «scenario pick ID» في السجل نفسه. |
+| **DR-152 Name** | حقل «name» في سجل «scenario departure» يطابق حقل «scenario departure ID» في السجل نفسه. |
+| **DR-153 Name** | حقل «name» في سجل «node layout» يطابق حقل «node layout ID» في السجل نفسه. |
+| **DR-154 Name** | حقل «name» في سجل «layout slot» يطابق حقل «layout slot ID» في السجل نفسه. |
+| **DR-155 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
+| **DR-156 Name** | حقل «name» في سجل «engine» يطابق حقل «label» في السجل نفسه. |
+| **DR-157 Name** | حقل «name» في سجل «rulebook tool» يطابق حقل «label» في السجل نفسه. |
+| **DR-158 Name** | حقل «name» في سجل «stop» يطابق حقل «label» في السجل نفسه. |
+| **DR-159 Name** | حقل «name» في سجل «rulebook version» يُحسب على النحو الآتي: «v»، ثم حقل «number». |
+| **DR-160 Name** | حقل «name» في سجل «rulebook edit» يُحسب على النحو الآتي: حقل «table name»، ثم مسافة، ثم حقل «row key». |
 
 ## 5 التتبّع إلى المخطط
 
@@ -1547,8 +1523,7 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Scenarios.IsAvailable** | صيغة | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | صيغة | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | صيغة | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | صيغة | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | صيغة | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | صيغة | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | صيغة | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | صيغة | `NodeLayoutId` |
 | **LayoutSlots.Name** | صيغة | `LayoutSlotId` |

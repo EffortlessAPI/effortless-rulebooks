@@ -530,16 +530,38 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Reasoning | एक परिभाषित विशेषता। | _The world this row belongs to._ |
 | Label | एक परिभाषित विशेषता। | _How the page words the property._ |
 | Is Defined | तब सत्य, जब एक खाली स्ट्रिंग। | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | एक परिभाषित विशेषता। | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position among her properties._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | उसके “label” के समान। | _The group, as the page words it._ |
+| Label | एक परिभाषित विशेषता। | _How the pop-up words the group._ |
+| Description | एक परिभाषित विशेषता। | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | एक परिभाषित विशेषता। | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -593,17 +615,19 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Badge | एक परिभाषित विशेषता। | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | एक परिभाषित विशेषता। | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | एक परिभाषित विशेषता। | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | तब सत्य, जब एक खाली स्ट्रिंग। | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | एक परिभाषित विशेषता। | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | तब सत्य, जब एक खाली स्ट्रिंग। | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | एक परिभाषित विशेषता। | _Order of the patterns._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -827,6 +851,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - other property को label, property kind और sort order रखना, तथा यह कि वह “one current value” रखता है या नहीं दर्ज करना **अनिवार्य** है।
 - property definition को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
 - property definition को label और sort order रखना, तथा यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।
+- pick group को label, description और sort order रखना **अनिवार्य** है।
 - street feature को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
 - street feature को label, description और sort order रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
 - fact pattern को kind, table name और sort order रखना, तथा यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।
@@ -1057,9 +1082,10 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-210 Value is Individual** | यदि property kind “object” है, तो other property “value is individual” के रूप में दर्ज किया जाता है। |
 | **DR-211 Count of Stated Facts** | other property का “count of stated facts” other property से संबंधित “other facts” की संख्या है। |
 | **DR-212 Name** | property definition का “name” उसके “label” के समान है। |
-| **DR-213 Name** | street feature का “name” उसके “label” के समान है। |
-| **DR-214 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
-| **DR-215 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-213 Name** | pick group का “name” उसके “label” के समान है। |
+| **DR-214 Name** | street feature का “name” उसके “label” के समान है। |
+| **DR-215 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
+| **DR-216 Name** | page text का “name” उसके “page text ID” के समान है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1280,6 +1306,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **OtherProperties.ValueIsIndividual** | सूत्र | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | समुच्चय | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | सूत्र | `Label` |
+| **PickGroups.Name** | सूत्र | `Label` |
 | **StreetFeatures.Name** | सूत्र | `Label` |
 | **FactPatterns.Name** | सूत्र | `FactPatternId` |
 | **PageTexts.Name** | सूत्र | `PageTextId` |

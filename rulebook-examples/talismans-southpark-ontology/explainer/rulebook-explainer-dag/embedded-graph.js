@@ -228,6 +228,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsSymmetric", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The symmetric rule makes this link true in both directions."},
       {"name": "IsTransitive", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)."},
       {"name": "IsOutOfOntology", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in."},
+      {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)."},
       {"name": "DomainClass", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class the domain rule gives this property's subject.", "RelatedTo": "Things"},
       {"name": "RangeClass", "datatype": "string", "type": "relationship", "nullable": true, "Description": "The class the range rule gives this property's object.", "RelatedTo": "Things"},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the Add fact form's property list."},
@@ -239,21 +240,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The property's wording.", "formula": "={{Label}}"}
     ],
     "data": [
-      {"PropertyId": "isParentOf", "Label": "is parent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 1, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is parent of"},
-      {"PropertyId": "isChildOf", "Label": "is child of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 2, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is child of"},
-      {"PropertyId": "isSpouseOf", "Label": "is spouse of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 3, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is spouse of"},
-      {"PropertyId": "isFriendOf", "Label": "is friend of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 4, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is friend of"},
-      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends"},
-      {"PropertyId": "hasAge", "Label": "has age", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 6, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "Name": "has age"},
-      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level"},
-      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
-      {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of"},
-      {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
-      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"},
-      {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color"},
-      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"},
-      {"PropertyId": "isJuggler", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is juggler"},
-      {"PropertyId": "isSiblingOf", "Label": "is sibling of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 15, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is sibling of"}
+      {"PropertyId": "isParentOf", "Label": "is parent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 1, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is parent of", "PickGroup": "family"},
+      {"PropertyId": "isChildOf", "Label": "is child of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 2, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is child of", "PickGroup": "family"},
+      {"PropertyId": "isSpouseOf", "Label": "is spouse of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 3, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is spouse of", "PickGroup": "family"},
+      {"PropertyId": "isFriendOf", "Label": "is friend of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 4, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is friend of", "PickGroup": "friends"},
+      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends", "PickGroup": "school"},
+      {"PropertyId": "hasAge", "Label": "has age", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 6, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "Name": "has age", "PickGroup": "person"},
+      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level", "PickGroup": "school"},
+      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role", "PickGroup": "school"},
+      {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of", "PickGroup": "family"},
+      {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a", "PickGroup": "school"},
+      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of", "PickGroup": "family"},
+      {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color", "PickGroup": "person"},
+      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address", "PickGroup": "person"},
+      {"PropertyId": "isJuggler", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is juggler", "PickGroup": "person"},
+      {"PropertyId": "isSiblingOf", "Label": "is sibling of", "PropertyKind": "object", "Datatype": null, "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 15, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is sibling of", "PickGroup": "friends"}
     ]
   },
   "PropertyAxioms": {
@@ -2251,22 +2252,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ClearsSelection", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the selected node or line."},
       {"name": "ClearsFormMessage", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the Add fact form's message."},
       {"name": "EveryoneLeaves", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back."},
+      {"name": "PicksDefault", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The button's text.", "formula": "={{Label}}"},
       {"name": "GraphHasFactsToAdd", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Order 7. Whether a listed fact can still be added.", "formula": "=INDEX(Graphs!{{HasFactsToAdd}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))"},
       {"name": "IsAvailable", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "Order 8. False only for Add next fact once every listed fact is in effect.", "formula": "=OR({{FactBaseline}} <> \"next\", {{GraphHasFactsToAdd}})"}
     ],
     "data": [
-      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false, "EveryoneLeaves": false},
-      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 as it is: every person, every property and every rule.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
-      {"ScenarioId": "empty-town", "Graph": "south-park", "Label": "Empty town", "Note": "Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.", "SortOrder": 11, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "EveryoneLeaves": true, "Name": "Empty town", "GraphHasFactsToAdd": false, "IsAvailable": true}
+      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": null},
+      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 with every person, every relationship, every rule and every defined class on.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": true},
+      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only her page: her ten facts, her properties and the three rules her page starts with (Inverse, Symmetric, Domain and range). The rest is kept, switched off, and North Park High has gone.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false, "PicksDefault": false},
+      {"ScenarioId": "empty-town", "Graph": "south-park", "Label": "Empty town", "Note": "Nobody, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.", "SortOrder": 11, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "EveryoneLeaves": true, "Name": "Empty town", "GraphHasFactsToAdd": false, "IsAvailable": true, "PicksDefault": false}
     ]
   },
   "ScenarioFactChanges": {
@@ -2324,72 +2326,34 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ScenarioRuleSettingId": "blank:disjoint", "Scenario": "blank", "Rule": "disjoint", "IsEnabled": false, "Name": "blank:disjoint"},
       {"ScenarioRuleSettingId": "blank:subproperty", "Scenario": "blank", "Rule": "subproperty", "IsEnabled": false, "Name": "blank:subproperty"},
       {"ScenarioRuleSettingId": "blank:transitive", "Scenario": "blank", "Rule": "transitive", "IsEnabled": false, "Name": "blank:transitive"},
-      {"ScenarioRuleSettingId": "blank:subclass", "Scenario": "blank", "Rule": "subclass", "IsEnabled": false, "Name": "blank:subclass"},
-      {"ScenarioRuleSettingId": "basic-town:inverse", "Scenario": "basic-town", "Rule": "inverse", "IsEnabled": true, "Name": "basic-town:inverse"},
-      {"ScenarioRuleSettingId": "basic-town:symmetric", "Scenario": "basic-town", "Rule": "symmetric", "IsEnabled": true, "Name": "basic-town:symmetric"},
-      {"ScenarioRuleSettingId": "basic-town:chain", "Scenario": "basic-town", "Rule": "chain", "IsEnabled": false, "Name": "basic-town:chain"},
-      {"ScenarioRuleSettingId": "basic-town:domain", "Scenario": "basic-town", "Rule": "domain", "IsEnabled": true, "Name": "basic-town:domain"},
-      {"ScenarioRuleSettingId": "basic-town:disjoint", "Scenario": "basic-town", "Rule": "disjoint", "IsEnabled": false, "Name": "basic-town:disjoint"},
-      {"ScenarioRuleSettingId": "basic-town:subproperty", "Scenario": "basic-town", "Rule": "subproperty", "IsEnabled": false, "Name": "basic-town:subproperty"},
-      {"ScenarioRuleSettingId": "basic-town:transitive", "Scenario": "basic-town", "Rule": "transitive", "IsEnabled": false, "Name": "basic-town:transitive"},
-      {"ScenarioRuleSettingId": "basic-town:subclass", "Scenario": "basic-town", "Rule": "subclass", "IsEnabled": false, "Name": "basic-town:subclass"},
-      {"ScenarioRuleSettingId": "empty-town:inverse", "Scenario": "empty-town", "Rule": "inverse", "IsEnabled": false, "Name": "empty-town:inverse"},
-      {"ScenarioRuleSettingId": "empty-town:symmetric", "Scenario": "empty-town", "Rule": "symmetric", "IsEnabled": false, "Name": "empty-town:symmetric"},
-      {"ScenarioRuleSettingId": "empty-town:chain", "Scenario": "empty-town", "Rule": "chain", "IsEnabled": false, "Name": "empty-town:chain"},
-      {"ScenarioRuleSettingId": "empty-town:domain", "Scenario": "empty-town", "Rule": "domain", "IsEnabled": false, "Name": "empty-town:domain"},
-      {"ScenarioRuleSettingId": "empty-town:disjoint", "Scenario": "empty-town", "Rule": "disjoint", "IsEnabled": false, "Name": "empty-town:disjoint"},
-      {"ScenarioRuleSettingId": "empty-town:subproperty", "Scenario": "empty-town", "Rule": "subproperty", "IsEnabled": false, "Name": "empty-town:subproperty"},
-      {"ScenarioRuleSettingId": "empty-town:transitive", "Scenario": "empty-town", "Rule": "transitive", "IsEnabled": false, "Name": "empty-town:transitive"},
-      {"ScenarioRuleSettingId": "empty-town:subclass", "Scenario": "empty-town", "Rule": "subclass", "IsEnabled": false, "Name": "empty-town:subclass"}
+      {"ScenarioRuleSettingId": "blank:subclass", "Scenario": "blank", "Rule": "subclass", "IsEnabled": false, "Name": "blank:subclass"}
     ]
   },
-  "ScenarioPropertySettings": {
-    "Description": "A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).",
+  "ScenarioPicks": {
+    "Description": "What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.",
     "schema": [
-      {"name": "ScenarioPropertySettingId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The scenario and the property, as scenario:property."},
-      {"name": "Scenario", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The scenario that sets it.", "RelatedTo": "Scenarios"},
-      {"name": "Property", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The property it says is, or is not, part of the town's ontology.", "RelatedTo": "Properties"},
-      {"name": "IsDefined", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the scenario leaves the property in the ontology (Properties.IsDefined)."},
-      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "The row's key.", "formula": "={{ScenarioPropertySettingId}}"}
+      {"name": "ScenarioPickId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The template and the pick, as scenario:pick."},
+      {"name": "Scenario", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The template (a Scenarios row of ButtonGroup reset).", "RelatedTo": "Scenarios"},
+      {"name": "PickKind", "datatype": "string", "type": "raw", "nullable": false, "Description": "relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)."},
+      {"name": "Pick", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key of the pick, by its kind."},
+      {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the template has the pick on. A pick with no row here follows the template's PicksDefault."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "The row's key.", "formula": "={{ScenarioPickId}}"}
     ],
     "data": [
-      {"ScenarioPropertySettingId": "basic-town:hasFavoriteColor", "Scenario": "basic-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "basic-town:hasFavoriteColor"},
-      {"ScenarioPropertySettingId": "basic-town:hasAddress", "Scenario": "basic-town", "Property": "hasAddress", "IsDefined": false, "Name": "basic-town:hasAddress"},
-      {"ScenarioPropertySettingId": "basic-town:isJuggler", "Scenario": "basic-town", "Property": "isJuggler", "IsDefined": false, "Name": "basic-town:isJuggler"},
-      {"ScenarioPropertySettingId": "basic-town:isSiblingOf", "Scenario": "basic-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "basic-town:isSiblingOf"},
-      {"ScenarioPropertySettingId": "empty-town:isParentOf", "Scenario": "empty-town", "Property": "isParentOf", "IsDefined": false, "Name": "empty-town:isParentOf"},
-      {"ScenarioPropertySettingId": "empty-town:isChildOf", "Scenario": "empty-town", "Property": "isChildOf", "IsDefined": false, "Name": "empty-town:isChildOf"},
-      {"ScenarioPropertySettingId": "empty-town:isSpouseOf", "Scenario": "empty-town", "Property": "isSpouseOf", "IsDefined": false, "Name": "empty-town:isSpouseOf"},
-      {"ScenarioPropertySettingId": "empty-town:isFriendOf", "Scenario": "empty-town", "Property": "isFriendOf", "IsDefined": false, "Name": "empty-town:isFriendOf"},
-      {"ScenarioPropertySettingId": "empty-town:attends", "Scenario": "empty-town", "Property": "attends", "IsDefined": false, "Name": "empty-town:attends"},
-      {"ScenarioPropertySettingId": "empty-town:hasAge", "Scenario": "empty-town", "Property": "hasAge", "IsDefined": false, "Name": "empty-town:hasAge"},
-      {"ScenarioPropertySettingId": "empty-town:hasGradeLevel", "Scenario": "empty-town", "Property": "hasGradeLevel", "IsDefined": false, "Name": "empty-town:hasGradeLevel"},
-      {"ScenarioPropertySettingId": "empty-town:hasRole", "Scenario": "empty-town", "Property": "hasRole", "IsDefined": false, "Name": "empty-town:hasRole"},
-      {"ScenarioPropertySettingId": "empty-town:isGrandparentOf", "Scenario": "empty-town", "Property": "isGrandparentOf", "IsDefined": false, "Name": "empty-town:isGrandparentOf"},
-      {"ScenarioPropertySettingId": "empty-town:isA", "Scenario": "empty-town", "Property": "isA", "IsDefined": false, "Name": "empty-town:isA"},
-      {"ScenarioPropertySettingId": "empty-town:isAncestorOf", "Scenario": "empty-town", "Property": "isAncestorOf", "IsDefined": false, "Name": "empty-town:isAncestorOf"},
-      {"ScenarioPropertySettingId": "empty-town:hasFavoriteColor", "Scenario": "empty-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "empty-town:hasFavoriteColor"},
-      {"ScenarioPropertySettingId": "empty-town:hasAddress", "Scenario": "empty-town", "Property": "hasAddress", "IsDefined": false, "Name": "empty-town:hasAddress"},
-      {"ScenarioPropertySettingId": "empty-town:isJuggler", "Scenario": "empty-town", "Property": "isJuggler", "IsDefined": false, "Name": "empty-town:isJuggler"},
-      {"ScenarioPropertySettingId": "empty-town:isSiblingOf", "Scenario": "empty-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "empty-town:isSiblingOf"}
-    ]
-  },
-  "ScenarioClassSettings": {
-    "Description": "A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.",
-    "schema": [
-      {"name": "ScenarioClassSettingId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The scenario and the switch, as scenario:switch."},
-      {"name": "Scenario", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The scenario that sets it.", "RelatedTo": "Scenarios"},
-      {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": false, "Description": "The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)."},
-      {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the scenario leaves the class switched on."},
-      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "The row's key.", "formula": "={{ScenarioClassSettingId}}"}
-    ],
-    "data": [
-      {"ScenarioClassSettingId": "basic-town:BigSchoolIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "basic-town:BigSchoolIsOn"},
-      {"ScenarioClassSettingId": "basic-town:BigSchoolStudentIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "basic-town:BigSchoolStudentIsOn"},
-      {"ScenarioClassSettingId": "basic-town:EmptyBuildingIsOn", "Scenario": "basic-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "basic-town:EmptyBuildingIsOn"},
-      {"ScenarioClassSettingId": "empty-town:BigSchoolIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "empty-town:BigSchoolIsOn"},
-      {"ScenarioClassSettingId": "empty-town:BigSchoolStudentIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "empty-town:BigSchoolStudentIsOn"},
-      {"ScenarioClassSettingId": "empty-town:EmptyBuildingIsOn", "Scenario": "empty-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "empty-town:EmptyBuildingIsOn"}
+      {"ScenarioPickId": "basic-town:isParentOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isParentOf", "IsOn": true, "Name": "basic-town:isParentOf"},
+      {"ScenarioPickId": "basic-town:isChildOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isChildOf", "IsOn": true, "Name": "basic-town:isChildOf"},
+      {"ScenarioPickId": "basic-town:isSpouseOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isSpouseOf", "IsOn": true, "Name": "basic-town:isSpouseOf"},
+      {"ScenarioPickId": "basic-town:isFriendOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isFriendOf", "IsOn": true, "Name": "basic-town:isFriendOf"},
+      {"ScenarioPickId": "basic-town:attends", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "attends", "IsOn": true, "Name": "basic-town:attends"},
+      {"ScenarioPickId": "basic-town:hasAge", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "hasAge", "IsOn": true, "Name": "basic-town:hasAge"},
+      {"ScenarioPickId": "basic-town:hasGradeLevel", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "hasGradeLevel", "IsOn": true, "Name": "basic-town:hasGradeLevel"},
+      {"ScenarioPickId": "basic-town:hasRole", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "hasRole", "IsOn": true, "Name": "basic-town:hasRole"},
+      {"ScenarioPickId": "basic-town:isGrandparentOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isGrandparentOf", "IsOn": true, "Name": "basic-town:isGrandparentOf"},
+      {"ScenarioPickId": "basic-town:isA", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isA", "IsOn": true, "Name": "basic-town:isA"},
+      {"ScenarioPickId": "basic-town:isAncestorOf", "Scenario": "basic-town", "PickKind": "relationship", "Pick": "isAncestorOf", "IsOn": true, "Name": "basic-town:isAncestorOf"},
+      {"ScenarioPickId": "basic-town:inverse", "Scenario": "basic-town", "PickKind": "rule", "Pick": "inverse", "IsOn": true, "Name": "basic-town:inverse"},
+      {"ScenarioPickId": "basic-town:symmetric", "Scenario": "basic-town", "PickKind": "rule", "Pick": "symmetric", "IsOn": true, "Name": "basic-town:symmetric"},
+      {"ScenarioPickId": "basic-town:domain", "Scenario": "basic-town", "PickKind": "rule", "Pick": "domain", "IsOn": true, "Name": "basic-town:domain"}
     ]
   },
   "ScenarioDepartures": {
@@ -7929,32 +7893,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "A scenario property setting's name is the same as its scenario property setting ID.",
+        "rule": "A scenario pick's name is the same as its scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
-          }
-        ],
-        "structure": null
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "A scenario class setting's name is the same as its scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null
@@ -8175,14 +8124,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A scenario rule setting **must** reference exactly one rule.",
         "A scenario rule setting **must** record whether it is enabled."
       ],
-      "ScenarioPropertySettings": [
-        "A scenario property setting **must** reference exactly one scenario.",
-        "A scenario property setting **must** reference exactly one property.",
-        "A scenario property setting **must** record whether it is defined."
-      ],
-      "ScenarioClassSettings": [
-        "A scenario class setting **must** reference exactly one scenario.",
-        "A scenario class setting **must** have a switch field, and record whether it is on."
+      "ScenarioPicks": [
+        "A scenario pick **must** reference exactly one scenario.",
+        "A scenario pick **must** have a pick kind and a pick, and record whether it is on."
       ],
       "ScenarioDepartures": [
         "A scenario departure **must** reference exactly one scenario.",
@@ -8232,8 +8176,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -12850,37 +12793,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "حقل «name» في سجل «scenario property setting» يطابق حقل «scenario property setting ID» في السجل نفسه.",
+        "rule": "حقل «name» في سجل «scenario pick» يطابق حقل «scenario pick ID» في السجل نفسه.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "حقل «name» في سجل «scenario class setting» يطابق حقل «scenario class setting ID» في السجل نفسه.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -13107,14 +13034,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «scenario rule setting» إلى سجل «rule» واحد فقط.",
         "في كل سجل «scenario rule setting»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «enabled»."
       ],
-      "ScenarioPropertySettings": [
-        "**يجب أن** يشير كل سجل «scenario property setting» إلى سجل «scenario» واحد فقط.",
-        "**يجب أن** يشير كل سجل «scenario property setting» إلى سجل «property» واحد فقط.",
-        "في كل سجل «scenario property setting»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «defined»."
-      ],
-      "ScenarioClassSettings": [
-        "**يجب أن** يشير كل سجل «scenario class setting» إلى سجل «scenario» واحد فقط.",
-        "في كل سجل «scenario class setting»، **يجب أن** تُحدّد قيمة حقل «switch field»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»."
+      "ScenarioPicks": [
+        "**يجب أن** يشير كل سجل «scenario pick» إلى سجل «scenario» واحد فقط.",
+        "في كل سجل «scenario pick»، **يجب أن** تُحدّد قيمة حقل «pick kind» وحقل «pick»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»."
       ],
       "ScenarioDepartures": [
         "**يجب أن** يشير كل سجل «scenario departure» إلى سجل «scenario» واحد فقط.",
@@ -13164,8 +13086,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -17782,37 +17703,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario Rule Setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Ein Scenario Property Setting: Name entspricht Scenario Property Setting ID.",
+        "rule": "Ein Scenario Pick: Name entspricht Scenario Pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario Property Setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Ein Scenario Class Setting: Name entspricht Scenario Class Setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario Class Setting ID"
+        "plain": "Scenario Pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -18039,14 +17944,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Scenario Rule Setting **muss** auf genau einen Rule verweisen.",
         "Ein Scenario Rule Setting **muss** erfassen, ob es ist enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Ein Scenario Property Setting **muss** auf genau einen Scenario verweisen.",
-        "Ein Scenario Property Setting **muss** auf genau einen Property verweisen.",
-        "Ein Scenario Property Setting **muss** erfassen, ob es ist defined."
-      ],
-      "ScenarioClassSettings": [
-        "Ein Scenario Class Setting **muss** auf genau einen Scenario verweisen.",
-        "Ein Scenario Class Setting **muss** ein Switch Field haben und erfassen, ob es ist on."
+      "ScenarioPicks": [
+        "Ein Scenario Pick **muss** auf genau einen Scenario verweisen.",
+        "Ein Scenario Pick **muss** ein Pick Kind und ein Pick haben und erfassen, ob es ist on."
       ],
       "ScenarioDepartures": [
         "Eine Scenario Departure **muss** auf genau einen Scenario verweisen.",
@@ -18096,8 +17996,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "Scenario",
       "ScenarioFactChanges": "Scenario Fact Change",
       "ScenarioRuleSettings": "Scenario Rule Setting",
-      "ScenarioPropertySettings": "Scenario Property Setting",
-      "ScenarioClassSettings": "Scenario Class Setting",
+      "ScenarioPicks": "Scenario Pick",
       "ScenarioDepartures": "Scenario Departure",
       "NodeLayouts": "Node Layout",
       "LayoutSlots": "Layout Slot",
@@ -22714,37 +22613,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un scenario property setting: name es igual a scenario property setting ID.",
+        "rule": "Un scenario pick: name es igual a scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un scenario class setting: name es igual a scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -22971,14 +22854,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario rule setting **debe** referenciar exactamente un rule.",
         "Un scenario rule setting **debe** registrar si es enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Un scenario property setting **debe** referenciar exactamente un scenario.",
-        "Un scenario property setting **debe** referenciar exactamente un property.",
-        "Un scenario property setting **debe** registrar si es defined."
-      ],
-      "ScenarioClassSettings": [
-        "Un scenario class setting **debe** referenciar exactamente un scenario.",
-        "Un scenario class setting **debe** tener un switch field, y registrar si es on."
+      "ScenarioPicks": [
+        "Un scenario pick **debe** referenciar exactamente un scenario.",
+        "Un scenario pick **debe** tener un pick kind y un pick, y registrar si es on."
       ],
       "ScenarioDepartures": [
         "Un scenario departure **debe** referenciar exactamente un scenario.",
@@ -23028,8 +22906,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -27646,37 +27523,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un scenario property setting : name est identique à scenario property setting ID.",
+        "rule": "Un scenario pick : name est identique à scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un scenario class setting : name est identique à scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -27903,14 +27764,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario rule setting **doit** référencer exactement un rule.",
         "Un scenario rule setting **doit** consigner si il est enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Un scenario property setting **doit** référencer exactement un scenario.",
-        "Un scenario property setting **doit** référencer exactement un property.",
-        "Un scenario property setting **doit** consigner si il est defined."
-      ],
-      "ScenarioClassSettings": [
-        "Un scenario class setting **doit** référencer exactement un scenario.",
-        "Un scenario class setting **doit** avoir un switch field, et consigner si il est on."
+      "ScenarioPicks": [
+        "Un scenario pick **doit** référencer exactement un scenario.",
+        "Un scenario pick **doit** avoir un pick kind et un pick, et consigner si il est on."
       ],
       "ScenarioDepartures": [
         "Une scenario departure **doit** référencer exactement un scenario.",
@@ -27960,8 +27816,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -32578,37 +32433,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "scenario property setting का “name” उसके “scenario property setting ID” के समान है।",
+        "rule": "scenario pick का “name” उसके “scenario pick ID” के समान है।",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "scenario class setting का “name” उसके “scenario class setting ID” के समान है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -32835,14 +32674,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario rule setting को ठीक एक “rule” का संदर्भ देना **अनिवार्य** है।",
         "scenario rule setting को यह कि वह “enabled” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
-      "ScenarioPropertySettings": [
-        "scenario property setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
-        "scenario property setting को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।",
-        "scenario property setting को यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।"
-      ],
-      "ScenarioClassSettings": [
-        "scenario class setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
-        "scenario class setting को switch field रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।"
+      "ScenarioPicks": [
+        "scenario pick को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
+        "scenario pick को pick kind और pick रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "ScenarioDepartures": [
         "scenario departure को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
@@ -32892,8 +32726,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -37510,37 +37343,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Untuk setiap scenario property setting, name sama dengan scenario property setting ID.",
+        "rule": "Untuk setiap scenario pick, name sama dengan scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Untuk setiap scenario class setting, name sama dengan scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -37767,14 +37584,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap scenario rule setting **harus** merujuk pada tepat satu rule.",
         "Setiap scenario rule setting **harus** menyatakan apakah tergolong “enabled”."
       ],
-      "ScenarioPropertySettings": [
-        "Setiap scenario property setting **harus** merujuk pada tepat satu scenario.",
-        "Setiap scenario property setting **harus** merujuk pada tepat satu property.",
-        "Setiap scenario property setting **harus** menyatakan apakah tergolong “defined”."
-      ],
-      "ScenarioClassSettings": [
-        "Setiap scenario class setting **harus** merujuk pada tepat satu scenario.",
-        "Setiap scenario class setting **harus** memiliki switch field, serta menyatakan apakah tergolong “on”."
+      "ScenarioPicks": [
+        "Setiap scenario pick **harus** merujuk pada tepat satu scenario.",
+        "Setiap scenario pick **harus** memiliki pick kind dan pick, serta menyatakan apakah tergolong “on”."
       ],
       "ScenarioDepartures": [
         "Setiap scenario departure **harus** merujuk pada tepat satu scenario.",
@@ -37824,8 +37636,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -42442,37 +42253,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Un scenario property setting: name è uguale a scenario property setting ID.",
+        "rule": "Un scenario pick: name è uguale a scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Un scenario class setting: name è uguale a scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -42699,14 +42494,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario rule setting **deve** referenziare esattamente un rule.",
         "Un scenario rule setting **deve** registrare se è enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Un scenario property setting **deve** referenziare esattamente un scenario.",
-        "Un scenario property setting **deve** referenziare esattamente un property.",
-        "Un scenario property setting **deve** registrare se è defined."
-      ],
-      "ScenarioClassSettings": [
-        "Un scenario class setting **deve** referenziare esattamente un scenario.",
-        "Un scenario class setting **deve** avere un switch field, e registrare se è on."
+      "ScenarioPicks": [
+        "Un scenario pick **deve** referenziare esattamente un scenario.",
+        "Un scenario pick **deve** avere un pick kind e un pick, e registrare se è on."
       ],
       "ScenarioDepartures": [
         "Un scenario departure **deve** referenziare esattamente un scenario.",
@@ -42756,8 +42546,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -47374,37 +47163,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "scenario property settingの「name」は scenario property setting ID と同じです。",
+        "rule": "scenario pickの「name」は scenario pick ID と同じです。",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "scenario class settingの「name」は scenario class setting ID と同じです。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -47631,14 +47404,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario rule settingは「rule」をちょうど 1 件参照し**なければなりません**。",
         "scenario rule settingは 「Enabled」であるかどうかを記録し**なければなりません**。"
       ],
-      "ScenarioPropertySettings": [
-        "scenario property settingは「scenario」をちょうど 1 件参照し**なければなりません**。",
-        "scenario property settingは「property」をちょうど 1 件参照し**なければなりません**。",
-        "scenario property settingは 「Defined」であるかどうかを記録し**なければなりません**。"
-      ],
-      "ScenarioClassSettings": [
-        "scenario class settingは「scenario」をちょうど 1 件参照し**なければなりません**。",
-        "scenario class settingは switch field を持た、かつ 「On」であるかどうかを記録し**なければなりません**。"
+      "ScenarioPicks": [
+        "scenario pickは「scenario」をちょうど 1 件参照し**なければなりません**。",
+        "scenario pickは pick kindおよびpick を持た、かつ 「On」であるかどうかを記録し**なければなりません**。"
       ],
       "ScenarioDepartures": [
         "scenario departureは「scenario」をちょうど 1 件参照し**なければなりません**。",
@@ -47688,8 +47456,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -52306,37 +52073,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "‘scenario property setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario property setting ID’ 값과 같습니다.",
+        "rule": "‘scenario pick’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario pick ID’ 값과 같습니다.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "‘scenario class setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario class setting ID’ 값과 같습니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -52563,14 +52314,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘scenario rule setting’ 레코드는 ‘rule’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘scenario rule setting’ 레코드는 해당 레코드가 ‘enabled’에 해당하는지 여부를 기록**해야 합니다**."
       ],
-      "ScenarioPropertySettings": [
-        "‘scenario property setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘scenario property setting’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘scenario property setting’ 레코드는 해당 레코드가 ‘defined’에 해당하는지 여부를 기록**해야 합니다**."
-      ],
-      "ScenarioClassSettings": [
-        "‘scenario class setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘scenario class setting’ 레코드는 ‘switch field’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**."
+      "ScenarioPicks": [
+        "‘scenario pick’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘scenario pick’ 레코드는 ‘pick kind’ 및 ‘pick’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "ScenarioDepartures": [
         "‘scenario departure’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -52620,8 +52366,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -57238,37 +56983,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Een scenario property setting: name is gelijk aan scenario property setting ID.",
+        "rule": "Een scenario pick: name is gelijk aan scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Een scenario class setting: name is gelijk aan scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -57495,14 +57224,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een scenario rule setting **moet** naar precies één rule verwijzen.",
         "Een scenario rule setting **moet** vastleggen of het is enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Een scenario property setting **moet** naar precies één scenario verwijzen.",
-        "Een scenario property setting **moet** naar precies één property verwijzen.",
-        "Een scenario property setting **moet** vastleggen of het is defined."
-      ],
-      "ScenarioClassSettings": [
-        "Een scenario class setting **moet** naar precies één scenario verwijzen.",
-        "Een scenario class setting **moet** een switch field hebben, en vastleggen of het is on."
+      "ScenarioPicks": [
+        "Een scenario pick **moet** naar precies één scenario verwijzen.",
+        "Een scenario pick **moet** een pick kind en een pick hebben, en vastleggen of het is on."
       ],
       "ScenarioDepartures": [
         "Een scenario departure **moet** naar precies één scenario verwijzen.",
@@ -57552,8 +57276,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -62170,37 +61893,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Um scenario property setting: name é igual a scenario property setting ID.",
+        "rule": "Um scenario pick: name é igual a scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Um scenario class setting: name é igual a scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -62427,14 +62134,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um scenario rule setting **deve** referenciar exatamente um rule.",
         "Um scenario rule setting **deve** registrar se é enabled."
       ],
-      "ScenarioPropertySettings": [
-        "Um scenario property setting **deve** referenciar exatamente um scenario.",
-        "Um scenario property setting **deve** referenciar exatamente um property.",
-        "Um scenario property setting **deve** registrar se é defined."
-      ],
-      "ScenarioClassSettings": [
-        "Um scenario class setting **deve** referenciar exatamente um scenario.",
-        "Um scenario class setting **deve** ter um switch field, e registrar se é on."
+      "ScenarioPicks": [
+        "Um scenario pick **deve** referenciar exatamente um scenario.",
+        "Um scenario pick **deve** ter um pick kind e um pick, e registrar se é on."
       ],
       "ScenarioDepartures": [
         "Um scenario departure **deve** referenciar exatamente um scenario.",
@@ -62484,8 +62186,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -67102,37 +66803,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Scenario property setting: «name» совпадает с scenario property setting ID.",
+        "rule": "Scenario pick: «name» совпадает с scenario pick ID.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Scenario class setting: «name» совпадает с scenario class setting ID.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -67359,14 +67044,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Scenario rule setting **обязан** ссылаться ровно на один «rule».",
         "Scenario rule setting **обязан** фиксировать то, он является «enabled» ли."
       ],
-      "ScenarioPropertySettings": [
-        "Scenario property setting **обязан** ссылаться ровно на один «scenario».",
-        "Scenario property setting **обязан** ссылаться ровно на один «property».",
-        "Scenario property setting **обязан** фиксировать то, он является «defined» ли."
-      ],
-      "ScenarioClassSettings": [
-        "Scenario class setting **обязан** ссылаться ровно на один «scenario».",
-        "Scenario class setting **обязан** иметь switch field, а также фиксировать то, он является «on» ли."
+      "ScenarioPicks": [
+        "Scenario pick **обязан** ссылаться ровно на один «scenario».",
+        "Scenario pick **обязан** иметь pick kind и pick, а также фиксировать то, он является «on» ли."
       ],
       "ScenarioDepartures": [
         "Scenario departure **обязан** ссылаться ровно на один «scenario».",
@@ -67416,8 +67096,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -72034,37 +71713,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "“scenario property setting” kaydının “name” alanı, “scenario property setting ID” alanı ile aynı değeri taşır.",
+        "rule": "“scenario pick” kaydının “name” alanı, “scenario pick ID” alanı ile aynı değeri taşır.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "“scenario class setting” kaydının “name” alanı, “scenario class setting ID” alanı ile aynı değeri taşır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -72291,14 +71954,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“scenario rule setting” kaydı, tam olarak bir “rule” kaydına referans vermek **zorundadır**.",
         "“scenario rule setting” kaydı, “enabled” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
-      "ScenarioPropertySettings": [
-        "“scenario property setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
-        "“scenario property setting” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.",
-        "“scenario property setting” kaydı, “defined” olup olmadığı bilgisini kaydetmek **zorundadır**."
-      ],
-      "ScenarioClassSettings": [
-        "“scenario class setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
-        "“scenario class setting” kaydı, “switch field” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini kaydetmek **zorundadır**."
+      "ScenarioPicks": [
+        "“scenario pick” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
+        "“scenario pick” kaydı, “pick kind” alanı ve “pick” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "ScenarioDepartures": [
         "“scenario departure” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
@@ -72348,8 +72006,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -76966,37 +76623,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "Trường “name” của mỗi scenario property setting có cùng giá trị với trường “scenario property setting ID” của chính scenario property setting đó.",
+        "rule": "Trường “name” của mỗi scenario pick có cùng giá trị với trường “scenario pick ID” của chính scenario pick đó.",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "Trường “name” của mỗi scenario class setting có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -77223,14 +76864,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi scenario rule setting **phải** tham chiếu đến đúng một rule.",
         "Mỗi scenario rule setting **phải** được ghi nhận rõ là “enabled” hay không."
       ],
-      "ScenarioPropertySettings": [
-        "Mỗi scenario property setting **phải** tham chiếu đến đúng một scenario.",
-        "Mỗi scenario property setting **phải** tham chiếu đến đúng một property.",
-        "Mỗi scenario property setting **phải** được ghi nhận rõ là “defined” hay không."
-      ],
-      "ScenarioClassSettings": [
-        "Mỗi scenario class setting **phải** tham chiếu đến đúng một scenario.",
-        "Mỗi scenario class setting **phải** có switch field, đồng thời được ghi nhận rõ là “on” hay không."
+      "ScenarioPicks": [
+        "Mỗi scenario pick **phải** tham chiếu đến đúng một scenario.",
+        "Mỗi scenario pick **phải** có pick kind và pick, đồng thời được ghi nhận rõ là “on” hay không."
       ],
       "ScenarioDepartures": [
         "Mỗi scenario departure **phải** tham chiếu đến đúng một scenario.",
@@ -77280,8 +76916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -81898,37 +81533,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario rule setting ID"
       },
-      "ScenarioPropertySettings.Name": {
-        "table": "ScenarioPropertySettings",
+      "ScenarioPicks.Name": {
+        "table": "ScenarioPicks",
         "field": "Name",
         "kind": "formula",
-        "rule": "scenario property setting的“name”与 scenario property setting ID 相同。",
+        "rule": "scenario pick的“name”与 scenario pick ID 相同。",
         "mechanical": false,
         "refs": [
           {
-            "table": "ScenarioPropertySettings",
-            "field": "ScenarioPropertySettingId",
-            "label": "scenario property setting ID"
+            "table": "ScenarioPicks",
+            "field": "ScenarioPickId",
+            "label": "scenario pick ID"
           }
         ],
         "structure": null,
-        "plain": "Scenario property setting ID"
-      },
-      "ScenarioClassSettings.Name": {
-        "table": "ScenarioClassSettings",
-        "field": "Name",
-        "kind": "formula",
-        "rule": "scenario class setting的“name”与 scenario class setting ID 相同。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "ScenarioClassSettings",
-            "field": "ScenarioClassSettingId",
-            "label": "scenario class setting ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Scenario class setting ID"
+        "plain": "Scenario pick ID"
       },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
@@ -82155,14 +81774,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario rule setting**必须**恰好引用一个“rule”。",
         "scenario rule setting**必须**记录其是“Enabled”与否。"
       ],
-      "ScenarioPropertySettings": [
-        "scenario property setting**必须**恰好引用一个“scenario”。",
-        "scenario property setting**必须**恰好引用一个“property”。",
-        "scenario property setting**必须**记录其是“Defined”与否。"
-      ],
-      "ScenarioClassSettings": [
-        "scenario class setting**必须**恰好引用一个“scenario”。",
-        "scenario class setting**必须**具有switch field,并记录其是“On”与否。"
+      "ScenarioPicks": [
+        "scenario pick**必须**恰好引用一个“scenario”。",
+        "scenario pick**必须**具有pick kind且pick,并记录其是“On”与否。"
       ],
       "ScenarioDepartures": [
         "scenario departure**必须**恰好引用一个“scenario”。",
@@ -82212,8 +81826,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Scenarios": "scenario",
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
-      "ScenarioPropertySettings": "scenario property setting",
-      "ScenarioClassSettings": "scenario class setting",
+      "ScenarioPicks": "scenario pick",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -82245,4 +81858,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "21c3accf8e19a446" };
+}, stamp: "b1b9c658e3d3182f" };

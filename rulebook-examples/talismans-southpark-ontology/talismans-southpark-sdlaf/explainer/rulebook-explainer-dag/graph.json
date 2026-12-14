@@ -6185,6 +6185,13 @@
         "Description": "The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it."
       },
       {
+        "name": "PickGroup",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other."
+      },
+      {
         "name": "SortOrder",
         "datatype": "integer",
         "type": "raw",
@@ -6198,56 +6205,64 @@
         "Reasoning": "south-park",
         "Label": "is parent of",
         "IsDefined": true,
-        "SortOrder": 1
+        "SortOrder": 1,
+        "PickGroup": "family"
       },
       {
         "PropertyDefinitionId": "isChildOf",
         "Reasoning": "south-park",
         "Label": "is child of",
         "IsDefined": true,
-        "SortOrder": 2
+        "SortOrder": 2,
+        "PickGroup": "family"
       },
       {
         "PropertyDefinitionId": "isSpouseOf",
         "Reasoning": "south-park",
         "Label": "is spouse of",
         "IsDefined": true,
-        "SortOrder": 3
+        "SortOrder": 3,
+        "PickGroup": "family"
       },
       {
         "PropertyDefinitionId": "isFriendOf",
         "Reasoning": "south-park",
         "Label": "is friend of",
         "IsDefined": true,
-        "SortOrder": 4
+        "SortOrder": 4,
+        "PickGroup": "friends"
       },
       {
         "PropertyDefinitionId": "attends",
         "Reasoning": "south-park",
         "Label": "attends",
         "IsDefined": true,
-        "SortOrder": 5
+        "SortOrder": 5,
+        "PickGroup": "school"
       },
       {
         "PropertyDefinitionId": "hasAge",
         "Reasoning": "south-park",
         "Label": "has age",
         "IsDefined": true,
-        "SortOrder": 6
+        "SortOrder": 6,
+        "PickGroup": "person"
       },
       {
         "PropertyDefinitionId": "hasGradeLevel",
         "Reasoning": "south-park",
         "Label": "has grade level",
         "IsDefined": true,
-        "SortOrder": 7
+        "SortOrder": 7,
+        "PickGroup": "school"
       },
       {
         "PropertyDefinitionId": "hasRole",
         "Reasoning": "south-park",
         "Label": "has role",
         "IsDefined": true,
-        "SortOrder": 8
+        "SortOrder": 8,
+        "PickGroup": "school"
       },
       {
         "PropertyDefinitionId": "isGrandparentOf",
@@ -6255,7 +6270,8 @@
         "Reasoning": "south-park",
         "Label": "is grandparent of",
         "IsDefined": true,
-        "SortOrder": 9
+        "SortOrder": 9,
+        "PickGroup": "family"
       },
       {
         "PropertyDefinitionId": "isA",
@@ -6263,7 +6279,8 @@
         "Reasoning": "south-park",
         "Label": "is a",
         "IsDefined": true,
-        "SortOrder": 10
+        "SortOrder": 10,
+        "PickGroup": "school"
       },
       {
         "PropertyDefinitionId": "isAncestorOf",
@@ -6271,35 +6288,107 @@
         "Reasoning": "south-park",
         "Label": "is ancestor of",
         "IsDefined": true,
-        "SortOrder": 11
+        "SortOrder": 11,
+        "PickGroup": "family"
       },
       {
         "PropertyDefinitionId": "hasFavoriteColor",
         "Reasoning": "south-park",
         "Label": "has favorite color",
         "IsDefined": true,
-        "SortOrder": 12
+        "SortOrder": 12,
+        "PickGroup": "person"
       },
       {
         "PropertyDefinitionId": "hasAddress",
         "Reasoning": "south-park",
         "Label": "has address",
         "IsDefined": true,
-        "SortOrder": 13
+        "SortOrder": 13,
+        "PickGroup": "person"
       },
       {
         "PropertyDefinitionId": "isJuggler",
         "Reasoning": "south-park",
         "Label": "is juggler",
         "IsDefined": true,
-        "SortOrder": 14
+        "SortOrder": 14,
+        "PickGroup": "person"
       },
       {
         "PropertyDefinitionId": "isSiblingOf",
         "Reasoning": "south-park",
         "Label": "is sibling of",
         "IsDefined": true,
-        "SortOrder": 15
+        "SortOrder": 15,
+        "PickGroup": "friends"
+      }
+    ]
+  },
+  "PickGroups": {
+    "Description": "The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.",
+    "schema": [
+      {
+        "name": "PickGroupId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The key of a group of picks in the town's pop-up."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The group, as the page words it.",
+        "formula": "={{Label}}"
+      },
+      {
+        "name": "Label",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "How the pop-up words the group."
+      },
+      {
+        "name": "Description",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "What the group is about, in plain words: the hover over its heading."
+      },
+      {
+        "name": "SortOrder",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Position of the group in the pop-up."
+      }
+    ],
+    "data": [
+      {
+        "PickGroupId": "family",
+        "Label": "Family",
+        "Description": "Who is whose: parents, children, spouses, and what follows down the generations.",
+        "SortOrder": 1
+      },
+      {
+        "PickGroupId": "friends",
+        "Label": "Friends and siblings",
+        "Description": "Links that hold both ways: who plays with whom, who fights whom.",
+        "SortOrder": 2
+      },
+      {
+        "PickGroupId": "school",
+        "Label": "School",
+        "Description": "Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out.",
+        "SortOrder": 3
+      },
+      {
+        "PickGroupId": "person",
+        "Label": "About a person",
+        "Description": "What a person says about themselves: an age, a color, an address, whether they juggle.",
+        "SortOrder": 4
       }
     ]
   },
@@ -6599,6 +6688,20 @@
         "Description": "For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows."
       },
       {
+        "name": "IsRequired",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required."
+      },
+      {
+        "name": "PickGroup",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other."
+      },
+      {
         "name": "IsAddition",
         "datatype": "boolean",
         "type": "raw",
@@ -6638,7 +6741,9 @@
         "IsAddition": false,
         "SortOrder": 1,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "portraits",
@@ -6664,7 +6769,9 @@
         "IsAddition": false,
         "SortOrder": 2,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isA:Person",
@@ -6690,7 +6797,9 @@
         "IsAddition": false,
         "SortOrder": 3,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isA:Student",
@@ -6716,7 +6825,9 @@
         "IsAddition": false,
         "SortOrder": 4,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isA:School",
@@ -6742,7 +6853,9 @@
         "IsAddition": false,
         "SortOrder": 5,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "hasAge",
@@ -6768,7 +6881,9 @@
         "IsAddition": false,
         "SortOrder": 6,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "hasGradeLevel",
@@ -6794,7 +6909,9 @@
         "IsAddition": false,
         "SortOrder": 7,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "hasRole",
@@ -6820,7 +6937,9 @@
         "IsAddition": false,
         "SortOrder": 8,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isParentOf",
@@ -6846,7 +6965,9 @@
         "IsAddition": false,
         "SortOrder": 9,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isChildOf",
@@ -6872,7 +6993,9 @@
         "IsAddition": false,
         "SortOrder": 10,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isAncestorOf",
@@ -6898,7 +7021,9 @@
         "IsAddition": false,
         "SortOrder": 11,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isSpouseOf",
@@ -6924,7 +7049,9 @@
         "IsAddition": false,
         "SortOrder": 12,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "isFriendOf",
@@ -6950,7 +7077,9 @@
         "IsAddition": false,
         "SortOrder": 13,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "attends",
@@ -6976,7 +7105,9 @@
         "IsAddition": false,
         "SortOrder": 14,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "other",
@@ -7002,7 +7133,9 @@
         "IsAddition": false,
         "SortOrder": 15,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "paths:isGrandparentOf",
@@ -7028,7 +7161,9 @@
         "IsAddition": false,
         "SortOrder": 16,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "pairs:isAncestorOf",
@@ -7054,7 +7189,9 @@
         "IsAddition": false,
         "SortOrder": 17,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "paths:isAncestorOf",
@@ -7080,7 +7217,9 @@
         "IsAddition": false,
         "SortOrder": 18,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "lineage:isParentOf",
@@ -7106,7 +7245,9 @@
         "IsAddition": false,
         "SortOrder": 19,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isChildOf",
@@ -7132,7 +7273,9 @@
         "IsAddition": false,
         "SortOrder": 20,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isParentOf",
@@ -7158,7 +7301,9 @@
         "IsAddition": false,
         "SortOrder": 21,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isSpouseOf",
@@ -7184,7 +7329,9 @@
         "IsAddition": false,
         "SortOrder": 22,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isFriendOf",
@@ -7210,7 +7357,9 @@
         "IsAddition": false,
         "SortOrder": 23,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isGrandparentOf",
@@ -7236,7 +7385,9 @@
         "IsAddition": false,
         "SortOrder": 24,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:subproperty",
@@ -7262,7 +7413,9 @@
         "IsAddition": false,
         "SortOrder": 25,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:transitive",
@@ -7288,7 +7441,9 @@
         "IsAddition": false,
         "SortOrder": 26,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isA:Person",
@@ -7314,7 +7469,9 @@
         "IsAddition": false,
         "SortOrder": 27,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isA:Student",
@@ -7340,7 +7497,9 @@
         "IsAddition": false,
         "SortOrder": 28,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:isA:School",
@@ -7366,7 +7525,9 @@
         "IsAddition": false,
         "SortOrder": 29,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "contradiction:isParentOf~isSpouseOf",
@@ -7392,7 +7553,9 @@
         "IsAddition": false,
         "SortOrder": 30,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "pending:isAncestorOf",
@@ -7418,7 +7581,9 @@
         "IsAddition": false,
         "SortOrder": 31,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "rule:inverse",
@@ -7444,7 +7609,9 @@
         "IsAddition": false,
         "SortOrder": 32,
         "SwitchField": null,
-        "AxiomColumn": "InverseLabel"
+        "AxiomColumn": "InverseLabel",
+        "PickGroup": "family",
+        "IsRequired": true
       },
       {
         "FactPatternId": "rule:symmetric",
@@ -7470,7 +7637,9 @@
         "IsAddition": false,
         "SortOrder": 33,
         "SwitchField": null,
-        "AxiomColumn": "IsSymmetric"
+        "AxiomColumn": "IsSymmetric",
+        "PickGroup": "friends",
+        "IsRequired": true
       },
       {
         "FactPatternId": "rule:domain",
@@ -7496,7 +7665,9 @@
         "IsAddition": false,
         "SortOrder": 34,
         "SwitchField": null,
-        "AxiomColumn": "DomainClass, RangeClass"
+        "AxiomColumn": "DomainClass, RangeClass",
+        "PickGroup": "school",
+        "IsRequired": false
       },
       {
         "FactPatternId": "rule:chain",
@@ -7522,7 +7693,9 @@
         "IsAddition": false,
         "SortOrder": 35,
         "SwitchField": null,
-        "AxiomColumn": "ChainOf"
+        "AxiomColumn": "ChainOf",
+        "PickGroup": "family",
+        "IsRequired": false
       },
       {
         "FactPatternId": "rule:disjoint",
@@ -7548,7 +7721,9 @@
         "IsAddition": false,
         "SortOrder": 36,
         "SwitchField": null,
-        "AxiomColumn": "DisjointWith"
+        "AxiomColumn": "DisjointWith",
+        "PickGroup": "family",
+        "IsRequired": false
       },
       {
         "FactPatternId": "rule:subproperty",
@@ -7574,7 +7749,9 @@
         "IsAddition": true,
         "SortOrder": 37,
         "SwitchField": null,
-        "AxiomColumn": "SubPropertyOf"
+        "AxiomColumn": "SubPropertyOf",
+        "PickGroup": "family",
+        "IsRequired": false
       },
       {
         "FactPatternId": "rule:transitive",
@@ -7600,7 +7777,9 @@
         "IsAddition": true,
         "SortOrder": 38,
         "SwitchField": null,
-        "AxiomColumn": "IsTransitive"
+        "AxiomColumn": "IsTransitive",
+        "PickGroup": "family",
+        "IsRequired": false
       },
       {
         "FactPatternId": "rule:subclass",
@@ -7626,7 +7805,9 @@
         "IsAddition": true,
         "SortOrder": 39,
         "SwitchField": null,
-        "AxiomColumn": "SubClassOf"
+        "AxiomColumn": "SubClassOf",
+        "PickGroup": "school",
+        "IsRequired": false
       },
       {
         "FactPatternId": "total:stated",
@@ -7652,7 +7833,9 @@
         "IsAddition": false,
         "SortOrder": 40,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "total:concluded",
@@ -7678,7 +7861,9 @@
         "IsAddition": false,
         "SortOrder": 41,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "total:contradiction",
@@ -7704,7 +7889,9 @@
         "IsAddition": false,
         "SortOrder": 42,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "properties",
@@ -7730,7 +7917,9 @@
         "IsAddition": false,
         "SortOrder": 43,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "defined:isA:BigSchool",
@@ -7756,7 +7945,9 @@
         "IsAddition": true,
         "SortOrder": 44,
         "SwitchField": "BigSchoolIsOn",
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": "school",
+        "IsRequired": null
       },
       {
         "FactPatternId": "defined:isA:BigSchoolStudent",
@@ -7782,7 +7973,9 @@
         "IsAddition": true,
         "SortOrder": 45,
         "SwitchField": "BigSchoolStudentIsOn",
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": "school",
+        "IsRequired": null
       },
       {
         "FactPatternId": "defined:isA:EmptyBuilding",
@@ -7808,7 +8001,9 @@
         "IsAddition": true,
         "SortOrder": 48,
         "SwitchField": "EmptyBuildingIsOn",
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": "school",
+        "IsRequired": null
       },
       {
         "FactPatternId": "setting:BigSchoolMinSize",
@@ -7834,7 +8029,9 @@
         "IsAddition": true,
         "SortOrder": 46,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "concluded:other:symmetric",
@@ -7860,7 +8057,9 @@
         "IsAddition": false,
         "SortOrder": 47,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "definitions",
@@ -7887,7 +8086,9 @@
         "IsAddition": true,
         "SortOrder": 49,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
       },
       {
         "FactPatternId": "features",
@@ -7914,7 +8115,38 @@
         "IsAddition": true,
         "SortOrder": 50,
         "SwitchField": null,
-        "AxiomColumn": null
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsRequired": null
+      },
+      {
+        "FactPatternId": "groups",
+        "Name": null,
+        "Kind": "groups",
+        "Property": null,
+        "ObjectClass": null,
+        "Wording": null,
+        "InverseWording": null,
+        "TableName": "PickGroups",
+        "SubjectField": "Description",
+        "ObjectField": "Label",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "Badge": null,
+        "SwitchField": null,
+        "AxiomColumn": null,
+        "PickGroup": null,
+        "IsAddition": true,
+        "SortOrder": 51,
+        "IsRequired": null
       }
     ]
   },
@@ -9124,6 +9356,54 @@
       {
         "PageTextId": "town-avatar-add-cap",
         "Text": "+ Add"
+      },
+      {
+        "PageTextId": "town-group-other",
+        "Text": "Other"
+      },
+      {
+        "PageTextId": "town-group-all",
+        "Text": "All"
+      },
+      {
+        "PageTextId": "town-group-none",
+        "Text": "None"
+      },
+      {
+        "PageTextId": "town-group-count",
+        "Text": "{on} of {count}"
+      },
+      {
+        "PageTextId": "town-group-all-title",
+        "Text": "Switch on everything in {group}: its relationships, its rules and its classes, and what they need."
+      },
+      {
+        "PageTextId": "town-group-none-title",
+        "Text": "Switch off everything in {group}."
+      },
+      {
+        "PageTextId": "town-needs",
+        "Text": "needs {rules}"
+      },
+      {
+        "PageTextId": "town-needs-title",
+        "Text": "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on."
+      },
+      {
+        "PageTextId": "town-also-on",
+        "Text": "Also switched on: {rules} (it is what {what} needs)."
+      },
+      {
+        "PageTextId": "town-in-templates",
+        "Text": "In the templates: {names}"
+      },
+      {
+        "PageTextId": "town-in-no-template",
+        "Text": "In no template but the full town"
+      },
+      {
+        "PageTextId": "town-needs-hover",
+        "Text": "This relationship is incomplete without {rules}: ticking it switches {rules} on too."
       }
     ]
   },
@@ -9741,6 +10021,30 @@
         "IsAsymmetric": null,
         "RowsAreDistinct": null,
         "PickKind": null
+      },
+      {
+        "ERBTableId": "PickGroups",
+        "TableName": "PickGroups",
+        "OntologyRole": "none",
+        "PickKind": null,
+        "OntologyLabel": null,
+        "SubjectField": null,
+        "ObjectField": null,
+        "ValueField": null,
+        "StatedField": null,
+        "CurrentBy": null,
+        "InverseLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
       }
     ]
   },

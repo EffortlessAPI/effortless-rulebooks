@@ -3567,6 +3567,26 @@ south-park-ontology-in-sdlaf-shapes:Parenthoods_IsReversed a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for PickGroups ===
+south-park-ontology-in-sdlaf-shapes:PickGroups_Name a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:PickGroups ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PickGroups_Name" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:name ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:PickGroups .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Portraits ===
 south-park-ontology-in-sdlaf-shapes:Portraits_Name a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Portraits ;
@@ -4742,4 +4762,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 215 SHACL rules
+# Generated 216 SHACL rules

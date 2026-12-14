@@ -2699,6 +2699,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_pick_groups_name
+-- Field: PickGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_groups_name(p_pick_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM pick_groups WHERE pick_group_id = p_pick_group_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_street_features_name
 -- Field: StreetFeatures.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2891,6 +2901,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON role_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_definitions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;

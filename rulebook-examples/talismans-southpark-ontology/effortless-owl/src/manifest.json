@@ -141,6 +141,7 @@
         "IsSymmetric": "https://example.org/talismans-south-park-ontology-explainer#isSymmetric",
         "IsTransitive": "https://example.org/talismans-south-park-ontology-explainer#isTransitive",
         "IsOutOfOntology": "https://example.org/talismans-south-park-ontology-explainer#isOutOfOntology",
+        "PickGroup": "https://example.org/talismans-south-park-ontology-explainer#pickGroup",
         "DomainClass": "https://example.org/talismans-south-park-ontology-explainer#domainClass",
         "RangeClass": "https://example.org/talismans-south-park-ontology-explainer#rangeClass",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
@@ -368,6 +369,7 @@
         "ClearsSelection": "https://example.org/talismans-south-park-ontology-explainer#clearsSelection",
         "ClearsFormMessage": "https://example.org/talismans-south-park-ontology-explainer#clearsFormMessage",
         "EveryoneLeaves": "https://example.org/talismans-south-park-ontology-explainer#everyoneLeaves",
+        "PicksDefault": "https://example.org/talismans-south-park-ontology-explainer#picksDefault",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "GraphHasFactsToAdd": "https://example.org/talismans-south-park-ontology-explainer#graphHasFactsToAdd",
         "IsAvailable": "https://example.org/talismans-south-park-ontology-explainer#isAvailable"
@@ -399,24 +401,14 @@
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
-    "ScenarioPropertySettings": {
-      "class": "https://example.org/talismans-south-park-ontology-explainer#ScenarioPropertySettings",
-      "keyField": "ScenarioPropertySettingId",
+    "ScenarioPicks": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ScenarioPicks",
+      "keyField": "ScenarioPickId",
       "fields": {
-        "ScenarioPropertySettingId": "https://example.org/talismans-south-park-ontology-explainer#scenarioPropertySettingId",
+        "ScenarioPickId": "https://example.org/talismans-south-park-ontology-explainer#scenarioPickId",
         "Scenario": "https://example.org/talismans-south-park-ontology-explainer#scenario",
-        "Property": "https://example.org/talismans-south-park-ontology-explainer#property",
-        "IsDefined": "https://example.org/talismans-south-park-ontology-explainer#isDefined",
-        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
-      }
-    },
-    "ScenarioClassSettings": {
-      "class": "https://example.org/talismans-south-park-ontology-explainer#ScenarioClassSettings",
-      "keyField": "ScenarioClassSettingId",
-      "fields": {
-        "ScenarioClassSettingId": "https://example.org/talismans-south-park-ontology-explainer#scenarioClassSettingId",
-        "Scenario": "https://example.org/talismans-south-park-ontology-explainer#scenario",
-        "SwitchField": "https://example.org/talismans-south-park-ontology-explainer#switchField",
+        "PickKind": "https://example.org/talismans-south-park-ontology-explainer#pickKind",
+        "Pick": "https://example.org/talismans-south-park-ontology-explainer#pick",
         "IsOn": "https://example.org/talismans-south-park-ontology-explainer#isOn",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
@@ -818,9 +810,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 161,
+    "derivedFields": 160,
     "fromAbsence": 95,
-    "neverFromAbsence": 66,
+    "neverFromAbsence": 65,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

@@ -1691,6 +1691,44 @@ def compute_property_definitions_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# PICKGROUPS
+# The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.
+# =============================================================================
+
+# Level 1
+
+def calc_pick_groups_name(label):
+    """
+    The group, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_pick_groups_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PickGroups.
+    
+    The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pick_groups_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # STREETFEATURES
 # Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
 # =============================================================================
@@ -1933,6 +1971,8 @@ _ERB_COMPUTE_BY_NAME = {
     'other_properties': compute_other_properties_fields,
     'PropertyDefinitions': compute_property_definitions_fields,
     'property_definitions': compute_property_definitions_fields,
+    'PickGroups': compute_pick_groups_fields,
+    'pick_groups': compute_pick_groups_fields,
     'StreetFeatures': compute_street_features_fields,
     'street_features': compute_street_features_fields,
     'FactPatterns': compute_fact_patterns_fields,
@@ -1958,7 +1998,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 95
+CALCULATED_FIELD_COUNT = 96
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2190,7 +2230,14 @@ ERB_TABLES = [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
     {'name': 'PropertyDefinitions', 'file': 'property_definitions', 'rulebook_rows': 15, 'key': 'property_definition_id',
      'compute': compute_property_definitions_fields,
-     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'sort_order'],
+     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'pick_group', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PickGroups', 'file': 'pick_groups', 'rulebook_rows': 4, 'key': 'pick_group_id',
+     'compute': compute_pick_groups_fields,
+     'fields': ['pick_group_id', 'name', 'label', 'description', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2202,21 +2249,21 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 50, 'key': 'fact_pattern_id',
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 51, 'key': 'fact_pattern_id',
      'compute': compute_fact_patterns_fields,
-     'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'switch_field', 'axiom_column', 'is_addition', 'sort_order'],
+     'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'switch_field', 'axiom_column', 'is_required', 'pick_group', 'is_addition', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 295, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 307, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 19, 'key': 'erb_table_id',
+    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 20, 'key': 'erb_table_id',
      'compute': compute_erb_tables_fields,
      'fields': ['erb_table_id', 'table_name', 'ontology_role', 'pick_kind', 'ontology_label', 'subject_field', 'object_field', 'value_field', 'stated_field', 'current_by', 'inverse_label', 'inverse_stated_field', 'is_symmetric', 'is_transitive', 'sub_property_of', 'disjoint_with', 'chain_of', 'domain_class', 'range_class', 'is_irreflexive', 'is_asymmetric', 'rows_are_distinct'],
      'datatypes': {},

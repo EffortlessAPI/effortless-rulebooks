@@ -1458,6 +1458,13 @@
         "Description": "The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in."
       },
       {
+        "name": "PickGroup",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)."
+      },
+      {
         "name": "DomainClass",
         "datatype": "string",
         "type": "relationship",
@@ -1543,7 +1550,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is parent of"
+        "Name": "is parent of",
+        "PickGroup": "family"
       },
       {
         "PropertyId": "isChildOf",
@@ -1563,7 +1571,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is child of"
+        "Name": "is child of",
+        "PickGroup": "family"
       },
       {
         "PropertyId": "isSpouseOf",
@@ -1583,7 +1592,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is spouse of"
+        "Name": "is spouse of",
+        "PickGroup": "family"
       },
       {
         "PropertyId": "isFriendOf",
@@ -1603,7 +1613,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is friend of"
+        "Name": "is friend of",
+        "PickGroup": "friends"
       },
       {
         "PropertyId": "attends",
@@ -1623,7 +1634,8 @@
         "InputName": null,
         "RecordKind": "school",
         "RecordOrder": 3,
-        "Name": "attends"
+        "Name": "attends",
+        "PickGroup": "school"
       },
       {
         "PropertyId": "hasAge",
@@ -1643,7 +1655,8 @@
         "InputName": "age",
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has age"
+        "Name": "has age",
+        "PickGroup": "person"
       },
       {
         "PropertyId": "hasGradeLevel",
@@ -1663,7 +1676,8 @@
         "InputName": "grade level",
         "RecordKind": "grade",
         "RecordOrder": 2,
-        "Name": "has grade level"
+        "Name": "has grade level",
+        "PickGroup": "school"
       },
       {
         "PropertyId": "hasRole",
@@ -1683,7 +1697,8 @@
         "InputName": null,
         "RecordKind": "role",
         "RecordOrder": 1,
-        "Name": "has role"
+        "Name": "has role",
+        "PickGroup": "school"
       },
       {
         "PropertyId": "isGrandparentOf",
@@ -1703,7 +1718,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is grandparent of"
+        "Name": "is grandparent of",
+        "PickGroup": "family"
       },
       {
         "PropertyId": "isA",
@@ -1723,7 +1739,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is a"
+        "Name": "is a",
+        "PickGroup": "school"
       },
       {
         "PropertyId": "isAncestorOf",
@@ -1743,7 +1760,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is ancestor of"
+        "Name": "is ancestor of",
+        "PickGroup": "family"
       },
       {
         "PropertyId": "hasFavoriteColor",
@@ -1763,7 +1781,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has favorite color"
+        "Name": "has favorite color",
+        "PickGroup": "person"
       },
       {
         "PropertyId": "hasAddress",
@@ -1783,7 +1802,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "has address"
+        "Name": "has address",
+        "PickGroup": "person"
       },
       {
         "PropertyId": "isJuggler",
@@ -1803,7 +1823,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is juggler"
+        "Name": "is juggler",
+        "PickGroup": "person"
       },
       {
         "PropertyId": "isSiblingOf",
@@ -1823,7 +1844,8 @@
         "InputName": null,
         "RecordKind": null,
         "RecordOrder": null,
-        "Name": "is sibling of"
+        "Name": "is sibling of",
+        "PickGroup": "friends"
       }
     ]
   },
@@ -94476,6 +94498,13 @@
         "Description": "Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back."
       },
       {
+        "name": "PicksDefault",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others."
+      },
+      {
         "name": "Name",
         "datatype": "string",
         "type": "calculated",
@@ -94516,7 +94545,8 @@
         "Name": "Move Stan to grade 5",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "stan-leaves-school",
@@ -94533,7 +94563,8 @@
         "Name": "Stan leaves school",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "next",
@@ -94550,7 +94581,8 @@
         "Name": "Add next fact",
         "GraphHasFactsToAdd": false,
         "IsAvailable": false,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "all",
@@ -94567,7 +94599,8 @@
         "Name": "Add all current facts",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "clear",
@@ -94584,7 +94617,8 @@
         "Name": "Clear the graph",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "grade-example",
@@ -94601,7 +94635,8 @@
         "Name": "Show Stan’s details",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "reset-original",
@@ -94618,7 +94653,8 @@
         "Name": "Reset example facts",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "blank",
@@ -94635,13 +94671,14 @@
         "Name": "Start blank",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": null
       },
       {
         "ScenarioId": "full-town",
         "Graph": "south-park",
         "Label": "The full town",
-        "Note": "Version 1 as it is: every person, every property and every rule.",
+        "Note": "Version 1 with every person, every relationship, every rule and every defined class on.",
         "SortOrder": 9,
         "ButtonGroup": "reset",
         "IsPrimary": false,
@@ -94652,13 +94689,14 @@
         "Name": "The full town",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": true
       },
       {
         "ScenarioId": "basic-town",
         "Graph": "south-park",
         "Label": "The basic town",
-        "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.",
+        "Note": "Version 1 with only her page: her ten facts, her properties and the three rules her page starts with (Inverse, Symmetric, Domain and range). The rest is kept, switched off, and North Park High has gone.",
         "SortOrder": 10,
         "ButtonGroup": "reset",
         "IsPrimary": false,
@@ -94669,13 +94707,14 @@
         "Name": "The basic town",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true,
-        "EveryoneLeaves": false
+        "EveryoneLeaves": false,
+        "PicksDefault": false
       },
       {
         "ScenarioId": "empty-town",
         "Graph": "south-park",
         "Label": "Empty town",
-        "Note": "Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.",
+        "Note": "Nobody, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.",
         "SortOrder": 11,
         "ButtonGroup": "reset",
         "IsPrimary": false,
@@ -94686,7 +94725,8 @@
         "EveryoneLeaves": true,
         "Name": "Empty town",
         "GraphHasFactsToAdd": false,
-        "IsAvailable": true
+        "IsAvailable": true,
+        "PicksDefault": false
       }
     ]
   },
@@ -95040,330 +95080,47 @@
         "Rule": "subclass",
         "IsEnabled": false,
         "Name": "blank:subclass"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:inverse",
-        "Scenario": "basic-town",
-        "Rule": "inverse",
-        "IsEnabled": true,
-        "Name": "basic-town:inverse"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:symmetric",
-        "Scenario": "basic-town",
-        "Rule": "symmetric",
-        "IsEnabled": true,
-        "Name": "basic-town:symmetric"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:chain",
-        "Scenario": "basic-town",
-        "Rule": "chain",
-        "IsEnabled": false,
-        "Name": "basic-town:chain"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:domain",
-        "Scenario": "basic-town",
-        "Rule": "domain",
-        "IsEnabled": true,
-        "Name": "basic-town:domain"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:disjoint",
-        "Scenario": "basic-town",
-        "Rule": "disjoint",
-        "IsEnabled": false,
-        "Name": "basic-town:disjoint"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:subproperty",
-        "Scenario": "basic-town",
-        "Rule": "subproperty",
-        "IsEnabled": false,
-        "Name": "basic-town:subproperty"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:transitive",
-        "Scenario": "basic-town",
-        "Rule": "transitive",
-        "IsEnabled": false,
-        "Name": "basic-town:transitive"
-      },
-      {
-        "ScenarioRuleSettingId": "basic-town:subclass",
-        "Scenario": "basic-town",
-        "Rule": "subclass",
-        "IsEnabled": false,
-        "Name": "basic-town:subclass"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:inverse",
-        "Scenario": "empty-town",
-        "Rule": "inverse",
-        "IsEnabled": false,
-        "Name": "empty-town:inverse"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:symmetric",
-        "Scenario": "empty-town",
-        "Rule": "symmetric",
-        "IsEnabled": false,
-        "Name": "empty-town:symmetric"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:chain",
-        "Scenario": "empty-town",
-        "Rule": "chain",
-        "IsEnabled": false,
-        "Name": "empty-town:chain"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:domain",
-        "Scenario": "empty-town",
-        "Rule": "domain",
-        "IsEnabled": false,
-        "Name": "empty-town:domain"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:disjoint",
-        "Scenario": "empty-town",
-        "Rule": "disjoint",
-        "IsEnabled": false,
-        "Name": "empty-town:disjoint"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:subproperty",
-        "Scenario": "empty-town",
-        "Rule": "subproperty",
-        "IsEnabled": false,
-        "Name": "empty-town:subproperty"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:transitive",
-        "Scenario": "empty-town",
-        "Rule": "transitive",
-        "IsEnabled": false,
-        "Name": "empty-town:transitive"
-      },
-      {
-        "ScenarioRuleSettingId": "empty-town:subclass",
-        "Scenario": "empty-town",
-        "Rule": "subclass",
-        "IsEnabled": false,
-        "Name": "empty-town:subclass"
       }
     ]
   },
-  "ScenarioPropertySettings": {
-    "Description": "A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).",
+  "ScenarioPicks": {
+    "Description": "What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.",
     "schema": [
       {
-        "name": "ScenarioPropertySettingId",
+        "name": "ScenarioPickId",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The scenario and the property, as scenario:property."
+        "Description": "The template and the pick, as scenario:pick."
       },
       {
         "name": "Scenario",
         "datatype": "string",
         "type": "relationship",
         "nullable": false,
-        "Description": "The scenario that sets it.",
+        "Description": "The template (a Scenarios row of ButtonGroup reset).",
         "RelatedTo": "Scenarios"
       },
       {
-        "name": "Property",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": false,
-        "Description": "The property it says is, or is not, part of the town's ontology.",
-        "RelatedTo": "Properties"
-      },
-      {
-        "name": "IsDefined",
-        "datatype": "boolean",
-        "type": "raw",
-        "nullable": false,
-        "Description": "Whether the scenario leaves the property in the ontology (Properties.IsDefined)."
-      },
-      {
-        "name": "Name",
-        "datatype": "string",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "The row's key.",
-        "formula": "={{ScenarioPropertySettingId}}"
-      }
-    ],
-    "data": [
-      {
-        "ScenarioPropertySettingId": "basic-town:hasFavoriteColor",
-        "Scenario": "basic-town",
-        "Property": "hasFavoriteColor",
-        "IsDefined": false,
-        "Name": "basic-town:hasFavoriteColor"
-      },
-      {
-        "ScenarioPropertySettingId": "basic-town:hasAddress",
-        "Scenario": "basic-town",
-        "Property": "hasAddress",
-        "IsDefined": false,
-        "Name": "basic-town:hasAddress"
-      },
-      {
-        "ScenarioPropertySettingId": "basic-town:isJuggler",
-        "Scenario": "basic-town",
-        "Property": "isJuggler",
-        "IsDefined": false,
-        "Name": "basic-town:isJuggler"
-      },
-      {
-        "ScenarioPropertySettingId": "basic-town:isSiblingOf",
-        "Scenario": "basic-town",
-        "Property": "isSiblingOf",
-        "IsDefined": false,
-        "Name": "basic-town:isSiblingOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isParentOf",
-        "Scenario": "empty-town",
-        "Property": "isParentOf",
-        "IsDefined": false,
-        "Name": "empty-town:isParentOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isChildOf",
-        "Scenario": "empty-town",
-        "Property": "isChildOf",
-        "IsDefined": false,
-        "Name": "empty-town:isChildOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isSpouseOf",
-        "Scenario": "empty-town",
-        "Property": "isSpouseOf",
-        "IsDefined": false,
-        "Name": "empty-town:isSpouseOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isFriendOf",
-        "Scenario": "empty-town",
-        "Property": "isFriendOf",
-        "IsDefined": false,
-        "Name": "empty-town:isFriendOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:attends",
-        "Scenario": "empty-town",
-        "Property": "attends",
-        "IsDefined": false,
-        "Name": "empty-town:attends"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:hasAge",
-        "Scenario": "empty-town",
-        "Property": "hasAge",
-        "IsDefined": false,
-        "Name": "empty-town:hasAge"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:hasGradeLevel",
-        "Scenario": "empty-town",
-        "Property": "hasGradeLevel",
-        "IsDefined": false,
-        "Name": "empty-town:hasGradeLevel"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:hasRole",
-        "Scenario": "empty-town",
-        "Property": "hasRole",
-        "IsDefined": false,
-        "Name": "empty-town:hasRole"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isGrandparentOf",
-        "Scenario": "empty-town",
-        "Property": "isGrandparentOf",
-        "IsDefined": false,
-        "Name": "empty-town:isGrandparentOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isA",
-        "Scenario": "empty-town",
-        "Property": "isA",
-        "IsDefined": false,
-        "Name": "empty-town:isA"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isAncestorOf",
-        "Scenario": "empty-town",
-        "Property": "isAncestorOf",
-        "IsDefined": false,
-        "Name": "empty-town:isAncestorOf"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:hasFavoriteColor",
-        "Scenario": "empty-town",
-        "Property": "hasFavoriteColor",
-        "IsDefined": false,
-        "Name": "empty-town:hasFavoriteColor"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:hasAddress",
-        "Scenario": "empty-town",
-        "Property": "hasAddress",
-        "IsDefined": false,
-        "Name": "empty-town:hasAddress"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isJuggler",
-        "Scenario": "empty-town",
-        "Property": "isJuggler",
-        "IsDefined": false,
-        "Name": "empty-town:isJuggler"
-      },
-      {
-        "ScenarioPropertySettingId": "empty-town:isSiblingOf",
-        "Scenario": "empty-town",
-        "Property": "isSiblingOf",
-        "IsDefined": false,
-        "Name": "empty-town:isSiblingOf"
-      }
-    ]
-  },
-  "ScenarioClassSettings": {
-    "Description": "A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.",
-    "schema": [
-      {
-        "name": "ScenarioClassSettingId",
+        "name": "PickKind",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The scenario and the switch, as scenario:switch."
+        "Description": "relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)."
       },
       {
-        "name": "Scenario",
-        "datatype": "string",
-        "type": "relationship",
-        "nullable": false,
-        "Description": "The scenario that sets it.",
-        "RelatedTo": "Scenarios"
-      },
-      {
-        "name": "SwitchField",
+        "name": "Pick",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
-        "Description": "The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)."
+        "Description": "The key of the pick, by its kind."
       },
       {
         "name": "IsOn",
         "datatype": "boolean",
         "type": "raw",
         "nullable": false,
-        "Description": "Whether the scenario leaves the class switched on."
+        "Description": "Whether the template has the pick on. A pick with no row here follows the template's PicksDefault."
       },
       {
         "name": "Name",
@@ -95371,51 +95128,121 @@
         "type": "calculated",
         "nullable": false,
         "Description": "The row's key.",
-        "formula": "={{ScenarioClassSettingId}}"
+        "formula": "={{ScenarioPickId}}"
       }
     ],
     "data": [
       {
-        "ScenarioClassSettingId": "basic-town:BigSchoolIsOn",
+        "ScenarioPickId": "basic-town:isParentOf",
         "Scenario": "basic-town",
-        "SwitchField": "BigSchoolIsOn",
-        "IsOn": false,
-        "Name": "basic-town:BigSchoolIsOn"
+        "PickKind": "relationship",
+        "Pick": "isParentOf",
+        "IsOn": true,
+        "Name": "basic-town:isParentOf"
       },
       {
-        "ScenarioClassSettingId": "basic-town:BigSchoolStudentIsOn",
+        "ScenarioPickId": "basic-town:isChildOf",
         "Scenario": "basic-town",
-        "SwitchField": "BigSchoolStudentIsOn",
-        "IsOn": false,
-        "Name": "basic-town:BigSchoolStudentIsOn"
+        "PickKind": "relationship",
+        "Pick": "isChildOf",
+        "IsOn": true,
+        "Name": "basic-town:isChildOf"
       },
       {
-        "ScenarioClassSettingId": "basic-town:EmptyBuildingIsOn",
+        "ScenarioPickId": "basic-town:isSpouseOf",
         "Scenario": "basic-town",
-        "SwitchField": "EmptyBuildingIsOn",
-        "IsOn": false,
-        "Name": "basic-town:EmptyBuildingIsOn"
+        "PickKind": "relationship",
+        "Pick": "isSpouseOf",
+        "IsOn": true,
+        "Name": "basic-town:isSpouseOf"
       },
       {
-        "ScenarioClassSettingId": "empty-town:BigSchoolIsOn",
-        "Scenario": "empty-town",
-        "SwitchField": "BigSchoolIsOn",
-        "IsOn": false,
-        "Name": "empty-town:BigSchoolIsOn"
+        "ScenarioPickId": "basic-town:isFriendOf",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "isFriendOf",
+        "IsOn": true,
+        "Name": "basic-town:isFriendOf"
       },
       {
-        "ScenarioClassSettingId": "empty-town:BigSchoolStudentIsOn",
-        "Scenario": "empty-town",
-        "SwitchField": "BigSchoolStudentIsOn",
-        "IsOn": false,
-        "Name": "empty-town:BigSchoolStudentIsOn"
+        "ScenarioPickId": "basic-town:attends",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "attends",
+        "IsOn": true,
+        "Name": "basic-town:attends"
       },
       {
-        "ScenarioClassSettingId": "empty-town:EmptyBuildingIsOn",
-        "Scenario": "empty-town",
-        "SwitchField": "EmptyBuildingIsOn",
-        "IsOn": false,
-        "Name": "empty-town:EmptyBuildingIsOn"
+        "ScenarioPickId": "basic-town:hasAge",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "hasAge",
+        "IsOn": true,
+        "Name": "basic-town:hasAge"
+      },
+      {
+        "ScenarioPickId": "basic-town:hasGradeLevel",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "hasGradeLevel",
+        "IsOn": true,
+        "Name": "basic-town:hasGradeLevel"
+      },
+      {
+        "ScenarioPickId": "basic-town:hasRole",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "hasRole",
+        "IsOn": true,
+        "Name": "basic-town:hasRole"
+      },
+      {
+        "ScenarioPickId": "basic-town:isGrandparentOf",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "isGrandparentOf",
+        "IsOn": true,
+        "Name": "basic-town:isGrandparentOf"
+      },
+      {
+        "ScenarioPickId": "basic-town:isA",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "isA",
+        "IsOn": true,
+        "Name": "basic-town:isA"
+      },
+      {
+        "ScenarioPickId": "basic-town:isAncestorOf",
+        "Scenario": "basic-town",
+        "PickKind": "relationship",
+        "Pick": "isAncestorOf",
+        "IsOn": true,
+        "Name": "basic-town:isAncestorOf"
+      },
+      {
+        "ScenarioPickId": "basic-town:inverse",
+        "Scenario": "basic-town",
+        "PickKind": "rule",
+        "Pick": "inverse",
+        "IsOn": true,
+        "Name": "basic-town:inverse"
+      },
+      {
+        "ScenarioPickId": "basic-town:symmetric",
+        "Scenario": "basic-town",
+        "PickKind": "rule",
+        "Pick": "symmetric",
+        "IsOn": true,
+        "Name": "basic-town:symmetric"
+      },
+      {
+        "ScenarioPickId": "basic-town:domain",
+        "Scenario": "basic-town",
+        "PickKind": "rule",
+        "Pick": "domain",
+        "IsOn": true,
+        "Name": "basic-town:domain"
       }
     ]
   },

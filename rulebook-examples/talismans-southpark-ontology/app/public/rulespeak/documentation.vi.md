@@ -184,6 +184,7 @@ _ƒ đánh dấu cột được tính._
 | Is Symmetric | Đúng khi chuỗi rỗng. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Đúng khi chuỗi rỗng. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | Đúng khi chuỗi rỗng. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | Thuộc tính đã được định nghĩa. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | Thuộc tính đã được định nghĩa. | _The class the domain rule gives this property's subject._ |
 | Range Class | Thuộc tính đã được định nghĩa. | _The class the range rule gives this property's object._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Position in the Add fact form's property list._ |
@@ -197,11 +198,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ đánh dấu cột được tính._
 
@@ -489,6 +490,7 @@ _ƒ đánh dấu cột được tính._
 | Clears Selection | Đúng khi chuỗi rỗng. | _Clears the selected node or line._ |
 | Clears Form Message | Đúng khi chuỗi rỗng. | _Clears the Add fact form's message._ |
 | Everyone Leaves | Đúng khi chuỗi rỗng. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | Đúng khi chuỗi rỗng. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | Có cùng giá trị với trường “label” của chính scenario đó. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Đúng khi ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -496,11 +498,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ đánh dấu cột được tính._
 
@@ -554,41 +556,21 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | Thuộc tính đã được định nghĩa. | _The scenario that sets it._ |
-| Property | Thuộc tính đã được định nghĩa. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | Đúng khi chuỗi rỗng. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | Có cùng giá trị với trường “scenario property setting ID” của chính scenario property setting đó. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | Thuộc tính đã được định nghĩa. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | Thuộc tính đã được định nghĩa. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | Thuộc tính đã được định nghĩa. | _The key of the pick, by its kind._ |
+| Is on | Đúng khi chuỗi rỗng. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | Có cùng giá trị với trường “scenario pick ID” của chính scenario pick đó. | _The row's key._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | Thuộc tính đã được định nghĩa. | _The scenario that sets it._ |
-| Switch Field | Thuộc tính đã được định nghĩa. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | Đúng khi chuỗi rỗng. | _Whether the scenario leaves the class switched on._ |
-| Name | Có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó. | _The row's key._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ đánh dấu cột được tính._
 
@@ -1133,9 +1115,7 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **scenario fact change** tham chiếu đến đúng một **property**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **rule**
-- Mỗi **scenario property setting** tham chiếu đến đúng một **scenario**
-- Mỗi **scenario property setting** tham chiếu đến đúng một **property**
-- Mỗi **scenario class setting** tham chiếu đến đúng một **scenario**
+- Mỗi **scenario pick** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario departure** tham chiếu đến đúng một **scenario**
 - Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
@@ -1206,11 +1186,8 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi scenario rule setting **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario rule setting **phải** tham chiếu đến đúng một rule.
 - Mỗi scenario rule setting **phải** được ghi nhận rõ là “enabled” hay không.
-- Mỗi scenario property setting **phải** tham chiếu đến đúng một scenario.
-- Mỗi scenario property setting **phải** tham chiếu đến đúng một property.
-- Mỗi scenario property setting **phải** được ghi nhận rõ là “defined” hay không.
-- Mỗi scenario class setting **phải** tham chiếu đến đúng một scenario.
-- Mỗi scenario class setting **phải** có switch field, đồng thời được ghi nhận rõ là “on” hay không.
+- Mỗi scenario pick **phải** tham chiếu đến đúng một scenario.
+- Mỗi scenario pick **phải** có pick kind và pick, đồng thời được ghi nhận rõ là “on” hay không.
 - Mỗi scenario departure **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario departure **phải** có thing.
 - Mỗi node layout **phải** có layout, node key, x và y.
@@ -1380,17 +1357,16 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-148 Is Available** | Mỗi scenario được coi là “available” nếu ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. |
 | **DR-149 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
 | **DR-150 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
-| **DR-151 Name** | Trường “name” của mỗi scenario property setting có cùng giá trị với trường “scenario property setting ID” của chính scenario property setting đó. |
-| **DR-152 Name** | Trường “name” của mỗi scenario class setting có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó. |
-| **DR-153 Name** | Trường “name” của mỗi scenario departure có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. |
-| **DR-154 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
-| **DR-155 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
-| **DR-156 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
-| **DR-157 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
-| **DR-158 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
-| **DR-159 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
-| **DR-160 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
-| **DR-161 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
+| **DR-151 Name** | Trường “name” của mỗi scenario pick có cùng giá trị với trường “scenario pick ID” của chính scenario pick đó. |
+| **DR-152 Name** | Trường “name” của mỗi scenario departure có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. |
+| **DR-153 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
+| **DR-154 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
+| **DR-155 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
+| **DR-156 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
+| **DR-157 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
+| **DR-158 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
+| **DR-159 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
+| **DR-160 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1549,8 +1525,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Scenarios.IsAvailable** | công thức | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | công thức | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | công thức | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | công thức | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | công thức | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | công thức | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | công thức | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | công thức | `NodeLayoutId` |
 | **LayoutSlots.Name** | công thức | `LayoutSlotId` |

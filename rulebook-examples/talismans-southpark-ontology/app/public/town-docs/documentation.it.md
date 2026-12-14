@@ -530,16 +530,38 @@ _ƒ indica una colonna calcolata._
 | Reasoning | Un attributo definito. | _The world this row belongs to._ |
 | Label | Un attributo definito. | _How the page words the property._ |
 | Is Defined | Vero quando una stringa vuota. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | Un attributo definito. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Un attributo definito. | _Position among her properties._ |
 
 <details open>
 <summary>Dati di esempio</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ indica una colonna calcolata._
+
+</details>
+
+| Termine | Descrizione | Commento narrativo |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | Uguale a label. | _The group, as the page words it._ |
+| Label | Un attributo definito. | _How the pop-up words the group._ |
+| Description | Un attributo definito. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | Un attributo definito. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>Dati di esempio</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ indica una colonna calcolata._
 
@@ -593,17 +615,19 @@ _ƒ indica una colonna calcolata._
 | Badge | Un attributo definito. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | Un attributo definito. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Un attributo definito. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | Vero quando una stringa vuota. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | Un attributo definito. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Vero quando una stringa vuota. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Un attributo definito. | _Order of the patterns._ |
 
 <details open>
 <summary>Dati di esempio</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ indica una colonna calcolata._
 
@@ -827,6 +851,7 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un other property **deve** avere un label; un property kind; e un sort order, e registrare se ha un one current value.
 - Un property definition **deve** referenziare esattamente un reasoning.
 - Un property definition **deve** avere un label e un sort order, e registrare se è defined.
+- Un pick group **deve** avere un label; un description; e un sort order.
 - Un street feature **deve** referenziare esattamente un reasoning.
 - Un street feature **deve** avere un label; un description; e un sort order, e registrare se è on.
 - Un fact pattern **deve** avere un kind; un table name; e un sort order, e registrare se è un addition.
@@ -1057,9 +1082,10 @@ legnosa — un segnale per una riscrittura opzionale, non un difetto._
 | **DR-210 Value is Individual** | Un other property è contrassegnato come value is individual se il property kind è «object». |
 | **DR-211 Count of Stated Facts** | Un other property: count of stated facts è il numero di other facts collegati a l'other property. |
 | **DR-212 Name** | Un property definition: name è uguale a label. |
-| **DR-213 Name** | Un street feature: name è uguale a label. |
-| **DR-214 Name** | Un fact pattern: name è uguale a fact pattern ID. |
-| **DR-215 Name** | Un page text: name è uguale a page text ID. |
+| **DR-213 Name** | Un pick group: name è uguale a label. |
+| **DR-214 Name** | Un street feature: name è uguale a label. |
+| **DR-215 Name** | Un fact pattern: name è uguale a fact pattern ID. |
+| **DR-216 Name** | Un page text: name è uguale a page text ID. |
 
 ## 5 Tracciabilità allo schema
 
@@ -1280,6 +1306,7 @@ la stessa logica che il libro delle regole memorizza, scritta per un lettore di 
 | **OtherProperties.ValueIsIndividual** | formula | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | aggregato | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formula | `Label` |
+| **PickGroups.Name** | formula | `Label` |
 | **StreetFeatures.Name** | formula | `Label` |
 | **FactPatterns.Name** | formula | `FactPatternId` |
 | **PageTexts.Name** | formula | `PageTextId` |

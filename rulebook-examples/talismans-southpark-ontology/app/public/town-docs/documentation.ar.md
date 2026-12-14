@@ -529,16 +529,38 @@ _ƒ تدل على عمود محسوب._
 | Reasoning | سمة معرّفة. | _The world this row belongs to._ |
 | Label | سمة معرّفة. | _How the page words the property._ |
 | Is Defined | صحيح إذا تحقق أنّ نص فارغ. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | سمة معرّفة. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | سمة معرّفة. | _Position among her properties._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | يطابق حقل «label» في السجل نفسه. | _The group, as the page words it._ |
+| Label | سمة معرّفة. | _How the pop-up words the group._ |
+| Description | سمة معرّفة. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | سمة معرّفة. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -592,17 +614,19 @@ _ƒ تدل على عمود محسوب._
 | Badge | سمة معرّفة. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | سمة معرّفة. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | سمة معرّفة. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | صحيح إذا تحقق أنّ نص فارغ. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | سمة معرّفة. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | صحيح إذا تحقق أنّ نص فارغ. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | سمة معرّفة. | _Order of the patterns._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -826,6 +850,7 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - في كل سجل «other property»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «property kind»، وحقل «sort order»، وأن يُسجّل ما إذا كان حائزًا على «one current value».
 - **يجب أن** يشير كل سجل «property definition» إلى سجل «reasoning» واحد فقط.
 - في كل سجل «property definition»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «defined».
+- في كل سجل «pick group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order».
 - **يجب أن** يشير كل سجل «street feature» إلى سجل «reasoning» واحد فقط.
 - في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on».
 - في كل سجل «fact pattern»، **يجب أن** تُحدّد قيمة حقل «kind»، وحقل «table name»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «addition».
@@ -1055,9 +1080,10 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-210 Value is Individual** | يوسم سجل «other property» بعلامة «value is individual» إذا تحقق أنّ حقل «property kind» يساوي «object». |
 | **DR-211 Count of Stated Facts** | حقل «count of stated facts» في سجل «other property» هو عدد سجلات «other facts» المرتبطة بسجل «other property». |
 | **DR-212 Name** | حقل «name» في سجل «property definition» يطابق حقل «label» في السجل نفسه. |
-| **DR-213 Name** | حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه. |
-| **DR-214 Name** | حقل «name» في سجل «fact pattern» يطابق حقل «fact pattern ID» في السجل نفسه. |
-| **DR-215 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
+| **DR-213 Name** | حقل «name» في سجل «pick group» يطابق حقل «label» في السجل نفسه. |
+| **DR-214 Name** | حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه. |
+| **DR-215 Name** | حقل «name» في سجل «fact pattern» يطابق حقل «fact pattern ID» في السجل نفسه. |
+| **DR-216 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
 
 ## 5 التتبّع إلى المخطط
 
@@ -1278,6 +1304,7 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **OtherProperties.ValueIsIndividual** | صيغة | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | تجميع | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | صيغة | `Label` |
+| **PickGroups.Name** | صيغة | `Label` |
 | **StreetFeatures.Name** | صيغة | `Label` |
 | **FactPatterns.Name** | صيغة | `FactPatternId` |
 | **PageTexts.Name** | صيغة | `PageTextId` |

@@ -183,6 +183,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Symmetric | 빈 문자열에 참입니다. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 빈 문자열에 참입니다. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | 빈 문자열에 참입니다. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | 정의된 속성입니다. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | 정의된 속성입니다. | _The class the domain rule gives this property's subject._ |
 | Range Class | 정의된 속성입니다. | _The class the range rule gives this property's object._ |
 | Sort Order | 정의된 속성입니다. | _Position in the Add fact form's property list._ |
@@ -196,11 +197,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -488,6 +489,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Clears Selection | 빈 문자열에 참입니다. | _Clears the selected node or line._ |
 | Clears Form Message | 빈 문자열에 참입니다. | _Clears the Add fact form's message._ |
 | Everyone Leaves | 빈 문자열에 참입니다. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | 빈 문자열에 참입니다. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우)에 참입니다. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -495,11 +497,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -553,41 +555,21 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | 정의된 속성입니다. | _The scenario that sets it._ |
-| Property | 정의된 속성입니다. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | 빈 문자열에 참입니다. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | 같은 레코드의 ‘scenario property setting ID’ 값과 같습니다. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | 정의된 속성입니다. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | 정의된 속성입니다. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | 정의된 속성입니다. | _The key of the pick, by its kind._ |
+| Is on | 빈 문자열에 참입니다. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | 같은 레코드의 ‘scenario pick ID’ 값과 같습니다. | _The row's key._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ 표시는 계산된 열을 나타냅니다._
-
-</details>
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | 정의된 속성입니다. | _The scenario that sets it._ |
-| Switch Field | 정의된 속성입니다. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | 빈 문자열에 참입니다. | _Whether the scenario leaves the class switched on._ |
-| Name | 같은 레코드의 ‘scenario class setting ID’ 값과 같습니다. | _The row's key._ |
-
-<details open>
-<summary>예시 데이터</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -1132,9 +1114,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **scenario fact change** 레코드는 **property** 레코드를 정확히 하나 참조합니다
 - **scenario rule setting** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **scenario rule setting** 레코드는 **rule** 레코드를 정확히 하나 참조합니다
-- **scenario property setting** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
-- **scenario property setting** 레코드는 **property** 레코드를 정확히 하나 참조합니다
-- **scenario class setting** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
+- **scenario pick** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **scenario departure** 레코드는 **scenario** 레코드를 정확히 하나 참조합니다
 - **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
@@ -1205,11 +1185,8 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘scenario rule setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘scenario rule setting’ 레코드는 ‘rule’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘scenario rule setting’ 레코드는 해당 레코드가 ‘enabled’에 해당하는지 여부를 기록**해야 합니다**.
-- ‘scenario property setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘scenario property setting’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘scenario property setting’ 레코드는 해당 레코드가 ‘defined’에 해당하는지 여부를 기록**해야 합니다**.
-- ‘scenario class setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘scenario class setting’ 레코드는 ‘switch field’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘scenario pick’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘scenario pick’ 레코드는 ‘pick kind’ 및 ‘pick’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘scenario departure’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘scenario departure’ 레코드는 ‘thing’ 값을 포함**해야 합니다**.
 - ‘node layout’ 레코드는 ‘layout’, ‘node key’, ‘x’ 및 ‘y’ 값을 포함**해야 합니다**.
@@ -1378,17 +1355,16 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-148 Is Available** | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우), ‘scenario’ 레코드는 ‘available’에 해당하는 것으로 간주됩니다. |
 | **DR-149 Name** | ‘scenario fact change’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. |
 | **DR-150 Name** | ‘scenario rule setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. |
-| **DR-151 Name** | ‘scenario property setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario property setting ID’ 값과 같습니다. |
-| **DR-152 Name** | ‘scenario class setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario class setting ID’ 값과 같습니다. |
-| **DR-153 Name** | ‘scenario departure’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario departure ID’ 값과 같습니다. |
-| **DR-154 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
-| **DR-155 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
-| **DR-156 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
-| **DR-157 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-158 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-159 Name** | ‘stop’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-160 Name** | ‘rulebook version’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. |
-| **DR-161 Name** | ‘rulebook edit’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. |
+| **DR-151 Name** | ‘scenario pick’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario pick ID’ 값과 같습니다. |
+| **DR-152 Name** | ‘scenario departure’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario departure ID’ 값과 같습니다. |
+| **DR-153 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
+| **DR-154 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
+| **DR-155 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
+| **DR-156 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-157 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-158 Name** | ‘stop’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-159 Name** | ‘rulebook version’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. |
+| **DR-160 Name** | ‘rulebook edit’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. |
 
 ## 5 스키마 추적성
 
@@ -1547,8 +1523,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Scenarios.IsAvailable** | 수식 | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | 수식 | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | 수식 | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | 수식 | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | 수식 | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | 수식 | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | 수식 | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | 수식 | `NodeLayoutId` |
 | **LayoutSlots.Name** | 수식 | `LayoutSlotId` |

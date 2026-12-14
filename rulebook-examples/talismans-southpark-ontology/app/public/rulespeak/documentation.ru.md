@@ -184,6 +184,7 @@ _ƒ обозначает вычисляемый столбец._
 | Is Symmetric | Истинно, когда пустая строка. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Истинно, когда пустая строка. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | Истинно, когда пустая строка. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | Определённый атрибут. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | Определённый атрибут. | _The class the domain rule gives this property's subject._ |
 | Range Class | Определённый атрибут. | _The class the range rule gives this property's object._ |
 | Sort Order | Определённый атрибут. | _Position in the Add fact form's property list._ |
@@ -197,11 +198,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -489,6 +490,7 @@ _ƒ обозначает вычисляемый столбец._
 | Clears Selection | Истинно, когда пустая строка. | _Clears the selected node or line._ |
 | Clears Form Message | Истинно, когда пустая строка. | _Clears the Add fact form's message._ |
 | Everyone Leaves | Истинно, когда пустая строка. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | Истинно, когда пустая строка. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | Совпадает с label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Истинно, когда связанный «graph» имеет «facts to add». | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Истинно, когда выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -496,11 +498,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -554,41 +556,21 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | Определённый атрибут. | _The scenario that sets it._ |
-| Property | Определённый атрибут. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | Истинно, когда пустая строка. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | Совпадает с scenario property setting ID. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | Определённый атрибут. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | Определённый атрибут. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | Определённый атрибут. | _The key of the pick, by its kind._ |
+| Is on | Истинно, когда пустая строка. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | Совпадает с scenario pick ID. | _The row's key._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | Определённый атрибут. | _The scenario that sets it._ |
-| Switch Field | Определённый атрибут. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | Истинно, когда пустая строка. | _Whether the scenario leaves the class switched on._ |
-| Name | Совпадает с scenario class setting ID. | _The row's key._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -1133,9 +1115,7 @@ _ƒ обозначает вычисляемый столбец._
 - **scenario fact change** ссылается ровно на один **property**
 - **scenario rule setting** ссылается ровно на один **scenario**
 - **scenario rule setting** ссылается ровно на один **rule**
-- **scenario property setting** ссылается ровно на один **scenario**
-- **scenario property setting** ссылается ровно на один **property**
-- **scenario class setting** ссылается ровно на один **scenario**
+- **scenario pick** ссылается ровно на один **scenario**
 - **scenario departure** ссылается ровно на один **scenario**
 - **ERB table** может ссылаться на один **ERB table**
 - **ERB field** может ссылаться на один **ERB table**
@@ -1206,11 +1186,8 @@ _Оперативные правила формулируют, что бизне
 - Scenario rule setting **обязан** ссылаться ровно на один «scenario».
 - Scenario rule setting **обязан** ссылаться ровно на один «rule».
 - Scenario rule setting **обязан** фиксировать то, он является «enabled» ли.
-- Scenario property setting **обязан** ссылаться ровно на один «scenario».
-- Scenario property setting **обязан** ссылаться ровно на один «property».
-- Scenario property setting **обязан** фиксировать то, он является «defined» ли.
-- Scenario class setting **обязан** ссылаться ровно на один «scenario».
-- Scenario class setting **обязан** иметь switch field, а также фиксировать то, он является «on» ли.
+- Scenario pick **обязан** ссылаться ровно на один «scenario».
+- Scenario pick **обязан** иметь pick kind и pick, а также фиксировать то, он является «on» ли.
 - Scenario departure **обязан** ссылаться ровно на один «scenario».
 - Scenario departure **обязан** иметь thing.
 - Node layout **обязан** иметь layout; node key; x; и y.
@@ -1380,17 +1357,16 @@ _Все утверждения выражают истины предметно�
 | **DR-148 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
 | **DR-149 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
 | **DR-150 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
-| **DR-151 Name** | Scenario property setting: «name» совпадает с scenario property setting ID. |
-| **DR-152 Name** | Scenario class setting: «name» совпадает с scenario class setting ID. |
-| **DR-153 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
-| **DR-154 Name** | Node layout: «name» совпадает с node layout ID. |
-| **DR-155 Name** | Layout slot: «name» совпадает с layout slot ID. |
-| **DR-156 Name** | Page text: «name» совпадает с page text ID. |
-| **DR-157 Name** | Engine: «name» совпадает с label. |
-| **DR-158 Name** | Rulebook tool: «name» совпадает с label. |
-| **DR-159 Name** | Stop: «name» совпадает с label. |
-| **DR-160 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
-| **DR-161 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
+| **DR-151 Name** | Scenario pick: «name» совпадает с scenario pick ID. |
+| **DR-152 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
+| **DR-153 Name** | Node layout: «name» совпадает с node layout ID. |
+| **DR-154 Name** | Layout slot: «name» совпадает с layout slot ID. |
+| **DR-155 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-156 Name** | Engine: «name» совпадает с label. |
+| **DR-157 Name** | Rulebook tool: «name» совпадает с label. |
+| **DR-158 Name** | Stop: «name» совпадает с label. |
+| **DR-159 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
+| **DR-160 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1549,8 +1525,7 @@ _Колонка выражения — определение правила в 
 | **Scenarios.IsAvailable** | формула | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | формула | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | формула | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | формула | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | формула | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | формула | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | формула | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | формула | `NodeLayoutId` |
 | **LayoutSlots.Name** | формула | `LayoutSlotId` |

@@ -15171,6 +15171,7 @@ talismans-south-park-ontology-explainer:isParentOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "family" ;
     talismans-south-park-ontology-explainer:sortOrder 1 .
 
 talismans-south-park-ontology-explainer:isChildOf a talismans-south-park-ontology-explainer:Properties ;
@@ -15184,6 +15185,7 @@ talismans-south-park-ontology-explainer:isChildOf a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "family" ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
 talismans-south-park-ontology-explainer:isSpouseOf a talismans-south-park-ontology-explainer:Properties ;
@@ -15197,6 +15199,7 @@ talismans-south-park-ontology-explainer:isSpouseOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "family" ;
     talismans-south-park-ontology-explainer:sortOrder 3 .
 
 talismans-south-park-ontology-explainer:isFriendOf a talismans-south-park-ontology-explainer:Properties ;
@@ -15210,6 +15213,7 @@ talismans-south-park-ontology-explainer:isFriendOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "friends" ;
     talismans-south-park-ontology-explainer:sortOrder 4 .
 
 talismans-south-park-ontology-explainer:attends a talismans-south-park-ontology-explainer:Properties ;
@@ -15223,6 +15227,7 @@ talismans-south-park-ontology-explainer:attends a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "school" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:rangeClass talismans-south-park-ontology-explainer:School ;
     talismans-south-park-ontology-explainer:sortOrder 5 ;
@@ -15240,6 +15245,7 @@ talismans-south-park-ontology-explainer:hasAge a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "person" ;
     talismans-south-park-ontology-explainer:sortOrder 6 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
     talismans-south-park-ontology-explainer:inputName "age" .
@@ -15255,6 +15261,7 @@ talismans-south-park-ontology-explainer:hasGradeLevel a talismans-south-park-ont
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "school" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
@@ -15274,6 +15281,7 @@ talismans-south-park-ontology-explainer:hasRole a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "school" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "role value" ;
@@ -15292,6 +15300,7 @@ talismans-south-park-ontology-explainer:isGrandparentOf a talismans-south-park-o
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "family" ;
     talismans-south-park-ontology-explainer:sortOrder 9 .
 
 talismans-south-park-ontology-explainer:isA a talismans-south-park-ontology-explainer:Properties ;
@@ -15305,6 +15314,7 @@ talismans-south-park-ontology-explainer:isA a talismans-south-park-ontology-expl
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "school" ;
     talismans-south-park-ontology-explainer:sortOrder 10 .
 
 talismans-south-park-ontology-explainer:isAncestorOf a talismans-south-park-ontology-explainer:Properties ;
@@ -15318,6 +15328,7 @@ talismans-south-park-ontology-explainer:isAncestorOf a talismans-south-park-onto
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive true ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "family" ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
 
 talismans-south-park-ontology-explainer:hasFavoriteColor a talismans-south-park-ontology-explainer:Properties ;
@@ -15331,6 +15342,7 @@ talismans-south-park-ontology-explainer:hasFavoriteColor a talismans-south-park-
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "person" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 12 .
 
@@ -15345,6 +15357,7 @@ talismans-south-park-ontology-explainer:hasAddress a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "person" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
 
@@ -15359,6 +15372,7 @@ talismans-south-park-ontology-explainer:isJuggler a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "person" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 14 .
 
@@ -15372,6 +15386,7 @@ talismans-south-park-ontology-explainer:isSiblingOf a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:isOutOfOntology false ;
+    talismans-south-park-ontology-explainer:pickGroup "friends" ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 15 .
 
@@ -15745,50 +15760,6 @@ talismans-south-park-ontology-explainer:Rules-subclass a talismans-south-park-on
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:isAddition true .
 
-# === Individuals: ScenarioClassSettings ===
-
-talismans-south-park-ontology-explainer:basic-town-BigSchoolIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "basic-town:BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "basic-town:BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:switchField "BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
-talismans-south-park-ontology-explainer:basic-town-BigSchoolStudentIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "basic-town:BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "basic-town:BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:switchField "BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
-talismans-south-park-ontology-explainer:basic-town-EmptyBuildingIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "basic-town:EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "basic-town:EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:switchField "EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
-talismans-south-park-ontology-explainer:empty-town-BigSchoolIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "empty-town:BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "empty-town:BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:switchField "BigSchoolIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
-talismans-south-park-ontology-explainer:empty-town-BigSchoolStudentIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "empty-town:BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "empty-town:BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:switchField "BigSchoolStudentIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
-talismans-south-park-ontology-explainer:empty-town-EmptyBuildingIsOn a talismans-south-park-ontology-explainer:ScenarioClassSettings ;
-    erb:key "empty-town:EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:scenarioClassSettingId "empty-town:EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:switchField "EmptyBuildingIsOn" ;
-    talismans-south-park-ontology-explainer:isOn false .
-
 # === Individuals: ScenarioDepartures ===
 
 talismans-south-park-ontology-explainer:basic-town-NorthParkHigh a talismans-south-park-ontology-explainer:ScenarioDepartures ;
@@ -15862,140 +15833,119 @@ talismans-south-park-ontology-explainer:stan-leaves-school-Stan-attends-- a tali
     talismans-south-park-ontology-explainer:addsToList false ;
     talismans-south-park-ontology-explainer:sortOrder 6 .
 
-# === Individuals: ScenarioPropertySettings ===
+# === Individuals: ScenarioPicks ===
 
-talismans-south-park-ontology-explainer:basic-town-hasFavoriteColor a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "basic-town:hasFavoriteColor" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:hasFavoriteColor" ;
+talismans-south-park-ontology-explainer:basic-town-isParentOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isParentOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isParentOf" ;
     talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
-    talismans-south-park-ontology-explainer:isDefined false .
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isParentOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:basic-town-hasAddress a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "basic-town:hasAddress" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:hasAddress" ;
+talismans-south-park-ontology-explainer:basic-town-isChildOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isChildOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isChildOf" ;
     talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
-    talismans-south-park-ontology-explainer:isDefined false .
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isChildOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:basic-town-isJuggler a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "basic-town:isJuggler" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:isJuggler" ;
+talismans-south-park-ontology-explainer:basic-town-isSpouseOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isSpouseOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isSpouseOf" ;
     talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isJuggler ;
-    talismans-south-park-ontology-explainer:isDefined false .
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isSpouseOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:basic-town-isSiblingOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "basic-town:isSiblingOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:isSiblingOf" ;
+talismans-south-park-ontology-explainer:basic-town-isFriendOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isFriendOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isFriendOf" ;
     talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isFriendOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isParentOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isParentOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isParentOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-attends a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:attends" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:attends" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "attends" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isChildOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isChildOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isChildOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-hasAge a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:hasAge" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:hasAge" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "hasAge" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isSpouseOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isSpouseOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isSpouseOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-hasGradeLevel a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:hasGradeLevel" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:hasGradeLevel" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "hasGradeLevel" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isFriendOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isFriendOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isFriendOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-hasRole a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:hasRole" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:hasRole" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "hasRole" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-attends a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:attends" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:attends" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-isGrandparentOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isGrandparentOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isGrandparentOf" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isGrandparentOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-hasAge a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:hasAge" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:hasAge" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAge ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-isA a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isA" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isA" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isA" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-hasGradeLevel a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:hasGradeLevel" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:hasGradeLevel" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasGradeLevel ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-isAncestorOf a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:isAncestorOf" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:isAncestorOf" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "relationship" ;
+    talismans-south-park-ontology-explainer:pick "isAncestorOf" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-hasRole a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:hasRole" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:hasRole" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasRole ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-inverse a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:inverse" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:inverse" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "rule" ;
+    talismans-south-park-ontology-explainer:pick "inverse" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isGrandparentOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isGrandparentOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isGrandparentOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-symmetric a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:symmetric" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:symmetric" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "rule" ;
+    talismans-south-park-ontology-explainer:pick "symmetric" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
-talismans-south-park-ontology-explainer:empty-town-isA a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isA" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isA" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
-    talismans-south-park-ontology-explainer:isDefined false .
-
-talismans-south-park-ontology-explainer:empty-town-isAncestorOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isAncestorOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isAncestorOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
-
-talismans-south-park-ontology-explainer:empty-town-hasFavoriteColor a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:hasFavoriteColor" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:hasFavoriteColor" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
-    talismans-south-park-ontology-explainer:isDefined false .
-
-talismans-south-park-ontology-explainer:empty-town-hasAddress a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:hasAddress" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:hasAddress" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
-    talismans-south-park-ontology-explainer:isDefined false .
-
-talismans-south-park-ontology-explainer:empty-town-isJuggler a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isJuggler" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isJuggler" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isJuggler ;
-    talismans-south-park-ontology-explainer:isDefined false .
-
-talismans-south-park-ontology-explainer:empty-town-isSiblingOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
-    erb:key "empty-town:isSiblingOf" ;
-    talismans-south-park-ontology-explainer:scenarioPropertySettingId "empty-town:isSiblingOf" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
-    talismans-south-park-ontology-explainer:isDefined false .
+talismans-south-park-ontology-explainer:basic-town-domain a talismans-south-park-ontology-explainer:ScenarioPicks ;
+    erb:key "basic-town:domain" ;
+    talismans-south-park-ontology-explainer:scenarioPickId "basic-town:domain" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:pickKind "rule" ;
+    talismans-south-park-ontology-explainer:pick "domain" ;
+    talismans-south-park-ontology-explainer:isOn true .
 
 # === Individuals: ScenarioRuleSettings ===
 
@@ -16167,118 +16117,6 @@ talismans-south-park-ontology-explainer:blank-subclass a talismans-south-park-on
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
     talismans-south-park-ontology-explainer:isEnabled false .
 
-talismans-south-park-ontology-explainer:basic-town-inverse a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:inverse" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:inverse" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-inverse ;
-    talismans-south-park-ontology-explainer:isEnabled true .
-
-talismans-south-park-ontology-explainer:basic-town-symmetric a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:symmetric" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:symmetric" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
-    talismans-south-park-ontology-explainer:isEnabled true .
-
-talismans-south-park-ontology-explainer:basic-town-chain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:chain" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:chain" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-chain ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:basic-town-domain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:domain" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:domain" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:isEnabled true .
-
-talismans-south-park-ontology-explainer:basic-town-disjoint a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:disjoint" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:disjoint" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-disjoint ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:basic-town-subproperty a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:subproperty" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:subproperty" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subproperty ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:basic-town-transitive a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:transitive" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:transitive" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-transitive ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:basic-town-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "basic-town:subclass" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:subclass" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-inverse a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:inverse" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:inverse" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-inverse ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-symmetric a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:symmetric" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:symmetric" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-chain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:chain" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:chain" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-chain ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-domain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:domain" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:domain" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-disjoint a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:disjoint" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:disjoint" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-disjoint ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-subproperty a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:subproperty" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:subproperty" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subproperty ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-transitive a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:transitive" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:transitive" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-transitive ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
-talismans-south-park-ontology-explainer:empty-town-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
-    erb:key "empty-town:subclass" ;
-    talismans-south-park-ontology-explainer:scenarioRuleSettingId "empty-town:subclass" ;
-    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:empty-town ;
-    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
-    talismans-south-park-ontology-explainer:isEnabled false .
-
 # === Individuals: Scenarios ===
 
 talismans-south-park-ontology-explainer:stan-grade-five a talismans-south-park-ontology-explainer:Scenarios ;
@@ -16396,7 +16234,7 @@ talismans-south-park-ontology-explainer:full-town a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:scenarioId "full-town" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:label "The full town" ;
-    talismans-south-park-ontology-explainer:note "Version 1 as it is: every person, every property and every rule." ;
+    talismans-south-park-ontology-explainer:note "Version 1 with every person, every relationship, every rule and every defined class on." ;
     talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:buttonGroup "reset" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
@@ -16404,14 +16242,15 @@ talismans-south-park-ontology-explainer:full-town a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true ;
-    talismans-south-park-ontology-explainer:everyoneLeaves false .
+    talismans-south-park-ontology-explainer:everyoneLeaves false ;
+    talismans-south-park-ontology-explainer:picksDefault true .
 
 talismans-south-park-ontology-explainer:basic-town a talismans-south-park-ontology-explainer:Scenarios ;
     erb:key "basic-town" ;
     talismans-south-park-ontology-explainer:scenarioId "basic-town" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:label "The basic town" ;
-    talismans-south-park-ontology-explainer:note "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with." ;
+    talismans-south-park-ontology-explainer:note "Version 1 with only her page: her ten facts, her properties and the three rules her page starts with (Inverse, Symmetric, Domain and range). The rest is kept, switched off, and North Park High has gone." ;
     talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:buttonGroup "reset" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
@@ -16419,14 +16258,15 @@ talismans-south-park-ontology-explainer:basic-town a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true ;
-    talismans-south-park-ontology-explainer:everyoneLeaves false .
+    talismans-south-park-ontology-explainer:everyoneLeaves false ;
+    talismans-south-park-ontology-explainer:picksDefault false .
 
 talismans-south-park-ontology-explainer:empty-town a talismans-south-park-ontology-explainer:Scenarios ;
     erb:key "empty-town" ;
     talismans-south-park-ontology-explainer:scenarioId "empty-town" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:label "Empty town" ;
-    talismans-south-park-ontology-explainer:note "Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo." ;
+    talismans-south-park-ontology-explainer:note "Nobody, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo." ;
     talismans-south-park-ontology-explainer:sortOrder 11 ;
     talismans-south-park-ontology-explainer:buttonGroup "reset" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
@@ -16434,7 +16274,8 @@ talismans-south-park-ontology-explainer:empty-town a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true ;
-    talismans-south-park-ontology-explainer:everyoneLeaves true .
+    talismans-south-park-ontology-explainer:everyoneLeaves true ;
+    talismans-south-park-ontology-explainer:picksDefault false .
 
 # === Individuals: Statements ===
 

@@ -3897,6 +3897,12 @@ south-park-ontology-in-sdlaf:StreetFeatures a south-park-ontology-in-sdlaf:ERBTa
     south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
+south-park-ontology-in-sdlaf:PickGroups a south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "PickGroups" ;
+    south-park-ontology-in-sdlaf:eRBTableId "PickGroups" ;
+    south-park-ontology-in-sdlaf:tableName "PickGroups" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
 # === Individuals: Enrollments ===
 
 south-park-ontology-in-sdlaf:Stan-attends-SouthParkElementary a south-park-ontology-in-sdlaf:Enrollments ;
@@ -4334,6 +4340,8 @@ south-park-ontology-in-sdlaf:rule-inverse a south-park-ontology-in-sdlaf:FactPat
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "InverseIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "InverseLabel" ;
+    south-park-ontology-in-sdlaf:isRequired true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 32 .
 
@@ -4346,6 +4354,8 @@ south-park-ontology-in-sdlaf:rule-symmetric a south-park-ontology-in-sdlaf:FactP
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SymmetricIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "IsSymmetric" ;
+    south-park-ontology-in-sdlaf:isRequired true ;
+    south-park-ontology-in-sdlaf:pickGroup "friends" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 33 .
 
@@ -4358,6 +4368,8 @@ south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "DomainClass, RangeClass" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 34 .
 
@@ -4370,6 +4382,8 @@ south-park-ontology-in-sdlaf:rule-chain a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "ChainOf" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 35 .
 
@@ -4382,6 +4396,8 @@ south-park-ontology-in-sdlaf:rule-disjoint a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DisjointIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "DisjointWith" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 36 .
 
@@ -4394,6 +4410,8 @@ south-park-ontology-in-sdlaf:rule-subproperty a south-park-ontology-in-sdlaf:Fac
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SubpropertyIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "SubPropertyOf" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 37 .
 
@@ -4406,6 +4424,8 @@ south-park-ontology-in-sdlaf:rule-transitive a south-park-ontology-in-sdlaf:Fact
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "TransitiveIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "IsTransitive" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 38 .
 
@@ -4418,6 +4438,8 @@ south-park-ontology-in-sdlaf:rule-subclass a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SubclassIsOn" ;
     south-park-ontology-in-sdlaf:axiomColumn "SubClassOf" ;
+    south-park-ontology-in-sdlaf:isRequired false ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 39 .
 
@@ -4477,6 +4499,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchool a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:countField "CountOfBigSchools" ;
     south-park-ontology-in-sdlaf:badge "big" ;
     south-park-ontology-in-sdlaf:switchField "BigSchoolIsOn" ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 44 .
 
@@ -4492,6 +4515,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:flagField "AttendsBigSchool" ;
     south-park-ontology-in-sdlaf:badge "bus" ;
     south-park-ontology-in-sdlaf:switchField "BigSchoolStudentIsOn" ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
@@ -4507,6 +4531,7 @@ south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding a south-park-ontology-in-
     south-park-ontology-in-sdlaf:flagField "IsEmptyBuilding" ;
     south-park-ontology-in-sdlaf:badge "empty" ;
     south-park-ontology-in-sdlaf:switchField "EmptyBuildingIsOn" ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 48 .
 
@@ -4557,6 +4582,16 @@ south-park-ontology-in-sdlaf:features a south-park-ontology-in-sdlaf:FactPattern
     south-park-ontology-in-sdlaf:flagField "IsOn" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 50 .
+
+south-park-ontology-in-sdlaf:groups a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "groups" ;
+    south-park-ontology-in-sdlaf:factPatternId "groups" ;
+    south-park-ontology-in-sdlaf:kind "groups" ;
+    south-park-ontology-in-sdlaf:tableName "PickGroups" ;
+    south-park-ontology-in-sdlaf:subjectField "Description" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 51 .
 
 # === Individuals: Friendships ===
 
@@ -6355,6 +6390,66 @@ south-park-ontology-in-sdlaf:town-avatar-add-cap a south-park-ontology-in-sdlaf:
     south-park-ontology-in-sdlaf:pageTextId "town-avatar-add-cap" ;
     south-park-ontology-in-sdlaf:text "+ Add" .
 
+south-park-ontology-in-sdlaf:town-group-other a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-other" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-other" ;
+    south-park-ontology-in-sdlaf:text "Other" .
+
+south-park-ontology-in-sdlaf:town-group-all a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-all" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-all" ;
+    south-park-ontology-in-sdlaf:text "All" .
+
+south-park-ontology-in-sdlaf:town-group-none a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-none" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-none" ;
+    south-park-ontology-in-sdlaf:text "None" .
+
+south-park-ontology-in-sdlaf:town-group-count a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-count" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-count" ;
+    south-park-ontology-in-sdlaf:text "{on} of {count}" .
+
+south-park-ontology-in-sdlaf:town-group-all-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-all-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-all-title" ;
+    south-park-ontology-in-sdlaf:text "Switch on everything in {group}: its relationships, its rules and its classes, and what they need." .
+
+south-park-ontology-in-sdlaf:town-group-none-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-group-none-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-group-none-title" ;
+    south-park-ontology-in-sdlaf:text "Switch off everything in {group}." .
+
+south-park-ontology-in-sdlaf:town-needs a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-needs" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-needs" ;
+    south-park-ontology-in-sdlaf:text "needs {rules}" .
+
+south-park-ontology-in-sdlaf:town-needs-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-needs-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-needs-title" ;
+    south-park-ontology-in-sdlaf:text "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on." .
+
+south-park-ontology-in-sdlaf:town-also-on a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-also-on" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-also-on" ;
+    south-park-ontology-in-sdlaf:text "Also switched on: {rules} (it is what {what} needs)." .
+
+south-park-ontology-in-sdlaf:town-in-templates a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-in-templates" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-in-templates" ;
+    south-park-ontology-in-sdlaf:text "In the templates: {names}" .
+
+south-park-ontology-in-sdlaf:town-in-no-template a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-in-no-template" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-in-no-template" ;
+    south-park-ontology-in-sdlaf:text "In no template but the full town" .
+
+south-park-ontology-in-sdlaf:town-needs-hover a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-needs-hover" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-needs-hover" ;
+    south-park-ontology-in-sdlaf:text "This relationship is incomplete without {rules}: ticking it switches {rules} on too." .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;
@@ -6383,6 +6478,36 @@ south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
     south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
     south-park-ontology-in-sdlaf:isStatedAsChildOf false .
+
+# === Individuals: PickGroups ===
+
+south-park-ontology-in-sdlaf:family a south-park-ontology-in-sdlaf:PickGroups ;
+    erb:key "family" ;
+    south-park-ontology-in-sdlaf:pickGroupId "family" ;
+    south-park-ontology-in-sdlaf:label "Family" ;
+    south-park-ontology-in-sdlaf:description "Who is whose: parents, children, spouses, and what follows down the generations." ;
+    south-park-ontology-in-sdlaf:sortOrder 1 .
+
+south-park-ontology-in-sdlaf:friends a south-park-ontology-in-sdlaf:PickGroups ;
+    erb:key "friends" ;
+    south-park-ontology-in-sdlaf:pickGroupId "friends" ;
+    south-park-ontology-in-sdlaf:label "Friends and siblings" ;
+    south-park-ontology-in-sdlaf:description "Links that hold both ways: who plays with whom, who fights whom." ;
+    south-park-ontology-in-sdlaf:sortOrder 2 .
+
+south-park-ontology-in-sdlaf:school a south-park-ontology-in-sdlaf:PickGroups ;
+    erb:key "school" ;
+    south-park-ontology-in-sdlaf:pickGroupId "school" ;
+    south-park-ontology-in-sdlaf:label "School" ;
+    south-park-ontology-in-sdlaf:description "Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out." ;
+    south-park-ontology-in-sdlaf:sortOrder 3 .
+
+south-park-ontology-in-sdlaf:person a south-park-ontology-in-sdlaf:PickGroups ;
+    erb:key "person" ;
+    south-park-ontology-in-sdlaf:pickGroupId "person" ;
+    south-park-ontology-in-sdlaf:label "About a person" ;
+    south-park-ontology-in-sdlaf:description "What a person says about themselves: an age, a color, an address, whether they juggle." ;
+    south-park-ontology-in-sdlaf:sortOrder 4 .
 
 # === Individuals: Portraits ===
 
@@ -6505,6 +6630,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isParentOf a south-park-ontolog
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is parent of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:sortOrder 1 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isChildOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6513,6 +6639,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isChildOf a south-park-ontology
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is child of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:sortOrder 2 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isSpouseOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6521,6 +6648,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isSpouseOf a south-park-ontolog
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is spouse of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isFriendOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6529,6 +6657,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isFriendOf a south-park-ontolog
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is friend of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "friends" ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-attends a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6537,6 +6666,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-attends a south-park-ontology-i
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "attends" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasAge a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6545,6 +6675,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasAge a south-park-ontology-in
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "has age" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "person" ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasGradeLevel a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6553,6 +6684,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasGradeLevel a south-park-onto
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "has grade level" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:sortOrder 7 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasRole a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6561,6 +6693,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasRole a south-park-ontology-i
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "has role" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
 south-park-ontology-in-sdlaf:isGrandparentOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6569,6 +6702,7 @@ south-park-ontology-in-sdlaf:isGrandparentOf a south-park-ontology-in-sdlaf:Prop
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is grandparent of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:sortOrder 9 .
 
 south-park-ontology-in-sdlaf:isA a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6577,6 +6711,7 @@ south-park-ontology-in-sdlaf:isA a south-park-ontology-in-sdlaf:PropertyDefiniti
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is a" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "school" ;
     south-park-ontology-in-sdlaf:sortOrder 10 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isAncestorOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6585,6 +6720,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isAncestorOf a south-park-ontol
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is ancestor of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "family" ;
     south-park-ontology-in-sdlaf:sortOrder 11 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasFavoriteColor a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6593,6 +6729,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasFavoriteColor a south-park-o
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "has favorite color" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "person" ;
     south-park-ontology-in-sdlaf:sortOrder 12 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasAddress a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6601,6 +6738,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasAddress a south-park-ontolog
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "has address" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "person" ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isJuggler a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6609,6 +6747,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isJuggler a south-park-ontology
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is juggler" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "person" ;
     south-park-ontology-in-sdlaf:sortOrder 14 .
 
 south-park-ontology-in-sdlaf:PropertyDefinitions-isSiblingOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
@@ -6617,6 +6756,7 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-isSiblingOf a south-park-ontolo
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:label "is sibling of" ;
     south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:pickGroup "friends" ;
     south-park-ontology-in-sdlaf:sortOrder 15 .
 
 # === Individuals: Reasoning ===

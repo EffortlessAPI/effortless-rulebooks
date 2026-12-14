@@ -184,6 +184,7 @@ _ƒ menandai kolom terhitung._
 | Is Symmetric | Bernilai benar jika teks kosong. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Bernilai benar jika teks kosong. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | Bernilai benar jika teks kosong. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | Atribut terdefinisi. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | Atribut terdefinisi. | _The class the domain rule gives this property's subject._ |
 | Range Class | Atribut terdefinisi. | _The class the range rule gives this property's object._ |
 | Sort Order | Atribut terdefinisi. | _Position in the Add fact form's property list._ |
@@ -197,11 +198,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ menandai kolom terhitung._
 
@@ -489,6 +490,7 @@ _ƒ menandai kolom terhitung._
 | Clears Selection | Bernilai benar jika teks kosong. | _Clears the selected node or line._ |
 | Clears Form Message | Bernilai benar jika teks kosong. | _Clears the Add fact form's message._ |
 | Everyone Leaves | Bernilai benar jika teks kosong. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | Bernilai benar jika teks kosong. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | Sama dengan label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Bernilai benar jika graph yang tertaut pada scenario tersebut memiliki “facts to add”. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: fact baseline bukan “next” atau penanda “graph has facts to add” aktif. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -496,11 +498,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ menandai kolom terhitung._
 
@@ -554,41 +556,21 @@ _ƒ menandai kolom terhitung._
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | Atribut terdefinisi. | _The scenario that sets it._ |
-| Property | Atribut terdefinisi. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | Bernilai benar jika teks kosong. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | Sama dengan scenario property setting ID. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | Atribut terdefinisi. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | Atribut terdefinisi. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | Atribut terdefinisi. | _The key of the pick, by its kind._ |
+| Is on | Bernilai benar jika teks kosong. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | Sama dengan scenario pick ID. | _The row's key._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ menandai kolom terhitung._
-
-</details>
-
-| Istilah | Deskripsi | Catatan Naratif |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | Atribut terdefinisi. | _The scenario that sets it._ |
-| Switch Field | Atribut terdefinisi. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | Bernilai benar jika teks kosong. | _Whether the scenario leaves the class switched on._ |
-| Name | Sama dengan scenario class setting ID. | _The row's key._ |
-
-<details open>
-<summary>Contoh data</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ menandai kolom terhitung._
 
@@ -1133,9 +1115,7 @@ _ƒ menandai kolom terhitung._
 - Setiap **scenario fact change** merujuk pada tepat satu **property**
 - Setiap **scenario rule setting** merujuk pada tepat satu **scenario**
 - Setiap **scenario rule setting** merujuk pada tepat satu **rule**
-- Setiap **scenario property setting** merujuk pada tepat satu **scenario**
-- Setiap **scenario property setting** merujuk pada tepat satu **property**
-- Setiap **scenario class setting** merujuk pada tepat satu **scenario**
+- Setiap **scenario pick** merujuk pada tepat satu **scenario**
 - Setiap **scenario departure** merujuk pada tepat satu **scenario**
 - Setiap **ERB table** dapat merujuk pada satu **ERB table**
 - Setiap **ERB field** dapat merujuk pada satu **ERB table**
@@ -1206,11 +1186,8 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap scenario rule setting **harus** merujuk pada tepat satu scenario.
 - Setiap scenario rule setting **harus** merujuk pada tepat satu rule.
 - Setiap scenario rule setting **harus** menyatakan apakah tergolong “enabled”.
-- Setiap scenario property setting **harus** merujuk pada tepat satu scenario.
-- Setiap scenario property setting **harus** merujuk pada tepat satu property.
-- Setiap scenario property setting **harus** menyatakan apakah tergolong “defined”.
-- Setiap scenario class setting **harus** merujuk pada tepat satu scenario.
-- Setiap scenario class setting **harus** memiliki switch field, serta menyatakan apakah tergolong “on”.
+- Setiap scenario pick **harus** merujuk pada tepat satu scenario.
+- Setiap scenario pick **harus** memiliki pick kind dan pick, serta menyatakan apakah tergolong “on”.
 - Setiap scenario departure **harus** merujuk pada tepat satu scenario.
 - Setiap scenario departure **harus** memiliki thing.
 - Setiap node layout **harus** memiliki layout, node key, x, dan y.
@@ -1380,17 +1357,16 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-148 Is Available** | Setiap scenario dianggap “available” jika paling sedikit satu dari kondisi berikut terpenuhi: fact baseline bukan “next” atau penanda “graph has facts to add” aktif. |
 | **DR-149 Name** | Untuk setiap scenario fact change, name sama dengan scenario fact change ID. |
 | **DR-150 Name** | Untuk setiap scenario rule setting, name sama dengan scenario rule setting ID. |
-| **DR-151 Name** | Untuk setiap scenario property setting, name sama dengan scenario property setting ID. |
-| **DR-152 Name** | Untuk setiap scenario class setting, name sama dengan scenario class setting ID. |
-| **DR-153 Name** | Untuk setiap scenario departure, name sama dengan scenario departure ID. |
-| **DR-154 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
-| **DR-155 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
-| **DR-156 Name** | Untuk setiap page text, name sama dengan page text ID. |
-| **DR-157 Name** | Untuk setiap engine, name sama dengan label. |
-| **DR-158 Name** | Untuk setiap rulebook tool, name sama dengan label. |
-| **DR-159 Name** | Untuk setiap stop, name sama dengan label. |
-| **DR-160 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
-| **DR-161 Name** | Untuk setiap rulebook edit, name dihitung sebagai table name, diikuti spasi, diikuti row key. |
+| **DR-151 Name** | Untuk setiap scenario pick, name sama dengan scenario pick ID. |
+| **DR-152 Name** | Untuk setiap scenario departure, name sama dengan scenario departure ID. |
+| **DR-153 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
+| **DR-154 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
+| **DR-155 Name** | Untuk setiap page text, name sama dengan page text ID. |
+| **DR-156 Name** | Untuk setiap engine, name sama dengan label. |
+| **DR-157 Name** | Untuk setiap rulebook tool, name sama dengan label. |
+| **DR-158 Name** | Untuk setiap stop, name sama dengan label. |
+| **DR-159 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
+| **DR-160 Name** | Untuk setiap rulebook edit, name dihitung sebagai table name, diikuti spasi, diikuti row key. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1549,8 +1525,7 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Scenarios.IsAvailable** | rumus | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | rumus | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | rumus | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | rumus | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | rumus | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | rumus | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | rumus | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | rumus | `NodeLayoutId` |
 | **LayoutSlots.Name** | rumus | `LayoutSlotId` |

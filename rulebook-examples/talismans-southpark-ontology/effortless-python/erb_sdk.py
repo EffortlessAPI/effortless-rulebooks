@@ -1419,70 +1419,32 @@ def compute_scenario_rule_settings_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
-# SCENARIOPROPERTYSETTINGS
-# A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).
+# SCENARIOPICKS
+# What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
 # =============================================================================
 
 # Level 1
 
-def calc_scenario_property_settings_name(scenario_property_setting_id):
+def calc_scenario_picks_name(scenario_pick_id):
     """
     The row's key.
     
-    Formula: ={{ScenarioPropertySettingId}}
+    Formula: ={{ScenarioPickId}}
     """
-    return scenario_property_setting_id
+    return scenario_pick_id
 
 
-def compute_scenario_property_settings_fields(record: dict) -> dict:
+def compute_scenario_picks_fields(record: dict) -> dict:
     """
-    Compute all calculated fields for ScenarioPropertySettings.
+    Compute all calculated fields for ScenarioPicks.
     
-    A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).
+    What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
-        result['name'] = calc_scenario_property_settings_name(result.get('scenario_property_setting_id'))
-    except Exception as _field_exc:
-        result['name'] = None
-        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
-
-    # Convert empty strings to None for string fields
-    for key in ['name']:
-        if result.get(key) == '':
-            result[key] = None
-
-    return result
-
-# =============================================================================
-# SCENARIOCLASSSETTINGS
-# A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
-# =============================================================================
-
-# Level 1
-
-def calc_scenario_class_settings_name(scenario_class_setting_id):
-    """
-    The row's key.
-    
-    Formula: ={{ScenarioClassSettingId}}
-    """
-    return scenario_class_setting_id
-
-
-def compute_scenario_class_settings_fields(record: dict) -> dict:
-    """
-    Compute all calculated fields for ScenarioClassSettings.
-    
-    A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
-    """
-    result = dict(record)
-
-    # Level 1 calculations
-    try:
-        result['name'] = calc_scenario_class_settings_name(result.get('scenario_class_setting_id'))
+        result['name'] = calc_scenario_picks_name(result.get('scenario_pick_id'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -2209,10 +2171,8 @@ _ERB_COMPUTE_BY_NAME = {
     'scenario_fact_changes': compute_scenario_fact_changes_fields,
     'ScenarioRuleSettings': compute_scenario_rule_settings_fields,
     'scenario_rule_settings': compute_scenario_rule_settings_fields,
-    'ScenarioPropertySettings': compute_scenario_property_settings_fields,
-    'scenario_property_settings': compute_scenario_property_settings_fields,
-    'ScenarioClassSettings': compute_scenario_class_settings_fields,
-    'scenario_class_settings': compute_scenario_class_settings_fields,
+    'ScenarioPicks': compute_scenario_picks_fields,
+    'scenario_picks': compute_scenario_picks_fields,
     'ScenarioDepartures': compute_scenario_departures_fields,
     'scenario_departures': compute_scenario_departures_fields,
     'NodeLayouts': compute_node_layouts_fields,
@@ -2280,7 +2240,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 82
+CALCULATED_FIELD_COUNT = 81
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2354,7 +2314,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 15, 'key': 'property_id',
      'compute': compute_properties_fields,
-     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
+     'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'is_out_of_ontology', 'pick_group', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2470,7 +2430,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Scenarios', 'file': 'scenarios', 'rulebook_rows': 11, 'key': 'scenario_id',
      'compute': compute_scenarios_fields,
-     'fields': ['scenario_id', 'graph', 'label', 'note', 'sort_order', 'button_group', 'is_primary', 'fact_baseline', 'layout', 'clears_selection', 'clears_form_message', 'everyone_leaves', 'name', 'graph_has_facts_to_add', 'is_available'],
+     'fields': ['scenario_id', 'graph', 'label', 'note', 'sort_order', 'button_group', 'is_primary', 'fact_baseline', 'layout', 'clears_selection', 'clears_form_message', 'everyone_leaves', 'picks_default', 'name', 'graph_has_facts_to_add', 'is_available'],
      'datatypes': {'name': 'string', 'graph_has_facts_to_add': 'boolean', 'is_available': 'boolean'},
      'calculated': {'is_available', 'name'},
      'lookups': [
@@ -2483,23 +2443,16 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ScenarioRuleSettings', 'file': 'scenario_rule_settings', 'rulebook_rows': 40, 'key': 'scenario_rule_setting_id',
+    {'name': 'ScenarioRuleSettings', 'file': 'scenario_rule_settings', 'rulebook_rows': 24, 'key': 'scenario_rule_setting_id',
      'compute': compute_scenario_rule_settings_fields,
      'fields': ['scenario_rule_setting_id', 'scenario', 'rule', 'is_enabled', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ScenarioPropertySettings', 'file': 'scenario_property_settings', 'rulebook_rows': 19, 'key': 'scenario_property_setting_id',
-     'compute': compute_scenario_property_settings_fields,
-     'fields': ['scenario_property_setting_id', 'scenario', 'property', 'is_defined', 'name'],
-     'datatypes': {'name': 'string'},
-     'calculated': {'name'},
-     'lookups': [],
-     'aggregations': []},
-    {'name': 'ScenarioClassSettings', 'file': 'scenario_class_settings', 'rulebook_rows': 6, 'key': 'scenario_class_setting_id',
-     'compute': compute_scenario_class_settings_fields,
-     'fields': ['scenario_class_setting_id', 'scenario', 'switch_field', 'is_on', 'name'],
+    {'name': 'ScenarioPicks', 'file': 'scenario_picks', 'rulebook_rows': 14, 'key': 'scenario_pick_id',
+     'compute': compute_scenario_picks_fields,
+     'fields': ['scenario_pick_id', 'scenario', 'pick_kind', 'pick', 'is_on', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

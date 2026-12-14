@@ -530,16 +530,38 @@ _ƒ markeert een berekende kolom._
 | Reasoning | Een gedefinieerd attribuut. | _The world this row belongs to._ |
 | Label | Een gedefinieerd attribuut. | _How the page words the property._ |
 | Is Defined | Waar wanneer een lege tekenreeks. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | Een gedefinieerd attribuut. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Een gedefinieerd attribuut. | _Position among her properties._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | Gelijk aan label. | _The group, as the page words it._ |
+| Label | Een gedefinieerd attribuut. | _How the pop-up words the group._ |
+| Description | Een gedefinieerd attribuut. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | Een gedefinieerd attribuut. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ markeert een berekende kolom._
 
@@ -593,17 +615,19 @@ _ƒ markeert een berekende kolom._
 | Badge | Een gedefinieerd attribuut. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | Een gedefinieerd attribuut. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Een gedefinieerd attribuut. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | Waar wanneer een lege tekenreeks. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | Een gedefinieerd attribuut. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Waar wanneer een lege tekenreeks. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Een gedefinieerd attribuut. | _Order of the patterns._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ markeert een berekende kolom._
 
@@ -827,6 +851,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een other property **moet** een label; een property kind; en een sort order hebben, en vastleggen of het heeft een one current value.
 - Een property definition **moet** naar precies één reasoning verwijzen.
 - Een property definition **moet** een label en een sort order hebben, en vastleggen of het is defined.
+- Een pick group **moet** een label; een description; en een sort order hebben.
 - Een street feature **moet** naar precies één reasoning verwijzen.
 - Een street feature **moet** een label; een description; en een sort order hebben, en vastleggen of het is on.
 - Een fact pattern **moet** een kind; een table name; en een sort order hebben, en vastleggen of het is een addition.
@@ -1057,9 +1082,10 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-210 Value is Individual** | Een other property is gemarkeerd als value is individual als de property kind ‘object’ is. |
 | **DR-211 Count of Stated Facts** | Een other property: count of stated facts is het aantal other facts dat is gekoppeld aan de other property. |
 | **DR-212 Name** | Een property definition: name is gelijk aan label. |
-| **DR-213 Name** | Een street feature: name is gelijk aan label. |
-| **DR-214 Name** | Een fact pattern: name is gelijk aan fact pattern ID. |
-| **DR-215 Name** | Een page text: name is gelijk aan page text ID. |
+| **DR-213 Name** | Een pick group: name is gelijk aan label. |
+| **DR-214 Name** | Een street feature: name is gelijk aan label. |
+| **DR-215 Name** | Een fact pattern: name is gelijk aan fact pattern ID. |
+| **DR-216 Name** | Een page text: name is gelijk aan page text ID. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1280,6 +1306,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **OtherProperties.ValueIsIndividual** | formule | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formule | `Label` |
+| **PickGroups.Name** | formule | `Label` |
 | **StreetFeatures.Name** | formule | `Label` |
 | **FactPatterns.Name** | formule | `FactPatternId` |
 | **PageTexts.Name** | formule | `PageTextId` |

@@ -1,6 +1,6 @@
 {
   "_comment": "Stable DR-number ledger for rulebook-to-rulespeak. Auto-maintained; feed this file back in on the next build to keep rule numbers stable. Numbers in 'Retired' are tombstones and are never reissued. Hand-edit an Assignments number only to deliberately re-pin a rule.",
-  "NextId": 162,
+  "NextId": 161,
   "Assignments": {
     "Graphs.Name": 1,
     "Graphs.CountOfStatedFacts": 2,
@@ -152,17 +152,16 @@
     "Scenarios.IsAvailable": 148,
     "ScenarioFactChanges.Name": 149,
     "ScenarioRuleSettings.Name": 150,
-    "ScenarioPropertySettings.Name": 151,
-    "ScenarioClassSettings.Name": 152,
-    "ScenarioDepartures.Name": 153,
-    "NodeLayouts.Name": 154,
-    "LayoutSlots.Name": 155,
-    "PageTexts.Name": 156,
-    "Engines.Name": 157,
-    "RulebookTools.Name": 158,
-    "Stops.Name": 159,
-    "RulebookVersions.Name": 160,
-    "RulebookEdits.Name": 161
+    "ScenarioPicks.Name": 151,
+    "ScenarioDepartures.Name": 152,
+    "NodeLayouts.Name": 153,
+    "LayoutSlots.Name": 154,
+    "PageTexts.Name": 155,
+    "Engines.Name": 156,
+    "RulebookTools.Name": 157,
+    "Stops.Name": 158,
+    "RulebookVersions.Name": 159,
+    "RulebookEdits.Name": 160
   },
   "Retired": []
 }

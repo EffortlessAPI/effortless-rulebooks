@@ -656,6 +656,8 @@ export interface PropertiesRow {
   is_transitive: boolean;
   /** The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in. */
   is_out_of_ontology: boolean | null;
+  /** The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other). */
+  pick_group: string | null;
   /** The class the domain rule gives this property's subject. */
   domain_class: string | null;
   /** The class the range rule gives this property's object. */
@@ -687,6 +689,7 @@ const propertiesFieldTypes: Record<string, FieldType> = {
   is_symmetric: "bool",
   is_transitive: "bool",
   is_out_of_ontology: "*bool",
+  pick_group: "*string",
   domain_class: "*string",
   range_class: "*string",
   sort_order: "int",
@@ -1790,6 +1793,8 @@ export interface ScenariosRow {
   clears_form_message: boolean;
   /** Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back. */
   everyone_leaves: boolean;
+  /** For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others. */
+  picks_default: boolean | null;
   /** Order 1. The button's text. */
   name: string | null;
   /** Order 7. Whether a listed fact can still be added. */
@@ -1812,6 +1817,7 @@ const scenariosFieldTypes: Record<string, FieldType> = {
   clears_selection: "bool",
   clears_form_message: "bool",
   everyone_leaves: "bool",
+  picks_default: "*bool",
   name: "*string",
   graph_has_facts_to_add: "*bool",
   is_available: "*bool",
@@ -1951,97 +1957,53 @@ export function loadScenarioRuleSettingsRows(file: string): ScenarioRuleSettings
 }
 
 // =============================================================================
-// SCENARIOPROPERTYSETTINGS TABLE
-// A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).
+// SCENARIOPICKS TABLE
+// What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here.
 // =============================================================================
 
-/** A row in the ScenarioPropertySettings table. */
-export interface ScenarioPropertySettingsRow {
-  /** The scenario and the property, as scenario:property. */
-  scenario_property_setting_id: string;
-  /** The scenario that sets it. */
+/** A row in the ScenarioPicks table. */
+export interface ScenarioPicksRow {
+  /** The template and the pick, as scenario:pick. */
+  scenario_pick_id: string;
+  /** The template (a Scenarios row of ButtonGroup reset). */
   scenario: string;
-  /** The property it says is, or is not, part of the town's ontology. */
-  property: string;
-  /** Whether the scenario leaves the property in the ontology (Properties.IsDefined). */
-  is_defined: boolean;
-  /** The row's key. */
-  name: string | null;
-  _erb_errors?: Record<string, string>;
-}
-
-const scenarioPropertySettingsFieldTypes: Record<string, FieldType> = {
-  scenario_property_setting_id: "string",
-  scenario: "string",
-  property: "string",
-  is_defined: "bool",
-  name: "*string",
-};
-
-/** Computes the Name calculated field.
- *  The row's key.
- *  Formula: ={{ScenarioPropertySettingId}} */
-export function calcScenarioPropertySettingsName(tc: ScenarioPropertySettingsRow): string | null {
-  return toStringPtr(vStrPlain(tc.scenario_property_setting_id));
-}
-
-/** Computes every calculated field of the row in dependency order. */
-export function computeScenarioPropertySettings(tc: ScenarioPropertySettingsRow): ScenarioPropertySettingsRow {
-  // Level 1
-  calcGuard(tc, scenarioPropertySettingsFieldTypes, "name", () => { tc.name = calcScenarioPropertySettingsName(tc); });
-  return tc;
-}
-
-/** Reads ScenarioPropertySettings rows from a JSON array file. */
-export function loadScenarioPropertySettingsRows(file: string): ScenarioPropertySettingsRow[] {
-  return loadRows(file, { fields: scenarioPropertySettingsFieldTypes }) as unknown as ScenarioPropertySettingsRow[];
-}
-
-// =============================================================================
-// SCENARIOCLASSSETTINGS TABLE
-// A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
-// =============================================================================
-
-/** A row in the ScenarioClassSettings table. */
-export interface ScenarioClassSettingsRow {
-  /** The scenario and the switch, as scenario:switch. */
-  scenario_class_setting_id: string;
-  /** The scenario that sets it. */
-  scenario: string;
-  /** The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn). */
-  switch_field: string;
-  /** Whether the scenario leaves the class switched on. */
+  /** relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...). */
+  pick_kind: string;
+  /** The key of the pick, by its kind. */
+  pick: string;
+  /** Whether the template has the pick on. A pick with no row here follows the template's PicksDefault. */
   is_on: boolean;
   /** The row's key. */
   name: string | null;
   _erb_errors?: Record<string, string>;
 }
 
-const scenarioClassSettingsFieldTypes: Record<string, FieldType> = {
-  scenario_class_setting_id: "string",
+const scenarioPicksFieldTypes: Record<string, FieldType> = {
+  scenario_pick_id: "string",
   scenario: "string",
-  switch_field: "string",
+  pick_kind: "string",
+  pick: "string",
   is_on: "bool",
   name: "*string",
 };
 
 /** Computes the Name calculated field.
  *  The row's key.
- *  Formula: ={{ScenarioClassSettingId}} */
-export function calcScenarioClassSettingsName(tc: ScenarioClassSettingsRow): string | null {
-  return toStringPtr(vStrPlain(tc.scenario_class_setting_id));
+ *  Formula: ={{ScenarioPickId}} */
+export function calcScenarioPicksName(tc: ScenarioPicksRow): string | null {
+  return toStringPtr(vStrPlain(tc.scenario_pick_id));
 }
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeScenarioClassSettings(tc: ScenarioClassSettingsRow): ScenarioClassSettingsRow {
+export function computeScenarioPicks(tc: ScenarioPicksRow): ScenarioPicksRow {
   // Level 1
-  calcGuard(tc, scenarioClassSettingsFieldTypes, "name", () => { tc.name = calcScenarioClassSettingsName(tc); });
+  calcGuard(tc, scenarioPicksFieldTypes, "name", () => { tc.name = calcScenarioPicksName(tc); });
   return tc;
 }
 
-/** Reads ScenarioClassSettings rows from a JSON array file. */
-export function loadScenarioClassSettingsRows(file: string): ScenarioClassSettingsRow[] {
-  return loadRows(file, { fields: scenarioClassSettingsFieldTypes }) as unknown as ScenarioClassSettingsRow[];
+/** Reads ScenarioPicks rows from a JSON array file. */
+export function loadScenarioPicksRows(file: string): ScenarioPicksRow[] {
+  return loadRows(file, { fields: scenarioPicksFieldTypes }) as unknown as ScenarioPicksRow[];
 }
 
 // =============================================================================
@@ -3453,7 +3415,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 82;
+export const calculatedFieldCount = 81;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3543,8 +3505,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Properties", file: "properties", rulebookRows: 15, fields: propertiesFieldTypes,
-    columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
-    stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
+    columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", pick_group: "PickGroup", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", name: "Name" },
+    stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "pick_group", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order"],
     compute: (row: any) => computeProperties(row as PropertiesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, propertiesFieldTypes, "name", () => { tc.name = calcPropertiesName(tc as PropertiesRow); }) },],
@@ -3709,8 +3671,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Scenarios", file: "scenarios", rulebookRows: 11, fields: scenariosFieldTypes,
-    columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", everyone_leaves: "EveryoneLeaves", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
-    stored: ["scenario_id", "graph", "label", "note", "sort_order", "button_group", "is_primary", "fact_baseline", "layout", "clears_selection", "clears_form_message", "everyone_leaves"],
+    columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", everyone_leaves: "EveryoneLeaves", picks_default: "PicksDefault", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
+    stored: ["scenario_id", "graph", "label", "note", "sort_order", "button_group", "is_primary", "fact_baseline", "layout", "clears_selection", "clears_form_message", "everyone_leaves", "picks_default"],
     compute: (row: any) => computeScenarios(row as ScenariosRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, scenariosFieldTypes, "name", () => { tc.name = calcScenariosName(tc as ScenariosRow); }) },
@@ -3726,7 +3688,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["scenario_fact_change_id"], run: (tc: any) => calcGuard(tc, scenarioFactChangesFieldTypes, "name", () => { tc.name = calcScenarioFactChangesName(tc as ScenarioFactChangesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 40, fields: scenarioRuleSettingsFieldTypes,
+  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 24, fields: scenarioRuleSettingsFieldTypes,
     columns: { scenario_rule_setting_id: "ScenarioRuleSettingId", scenario: "Scenario", rule: "Rule", is_enabled: "IsEnabled", name: "Name" },
     stored: ["scenario_rule_setting_id", "scenario", "rule", "is_enabled"],
     compute: (row: any) => computeScenarioRuleSettings(row as ScenarioRuleSettingsRow),
@@ -3734,20 +3696,12 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["scenario_rule_setting_id"], run: (tc: any) => calcGuard(tc, scenarioRuleSettingsFieldTypes, "name", () => { tc.name = calcScenarioRuleSettingsName(tc as ScenarioRuleSettingsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioPropertySettings", file: "scenario_property_settings", rulebookRows: 19, fields: scenarioPropertySettingsFieldTypes,
-    columns: { scenario_property_setting_id: "ScenarioPropertySettingId", scenario: "Scenario", property: "Property", is_defined: "IsDefined", name: "Name" },
-    stored: ["scenario_property_setting_id", "scenario", "property", "is_defined"],
-    compute: (row: any) => computeScenarioPropertySettings(row as ScenarioPropertySettingsRow),
+  { name: "ScenarioPicks", file: "scenario_picks", rulebookRows: 14, fields: scenarioPicksFieldTypes,
+    columns: { scenario_pick_id: "ScenarioPickId", scenario: "Scenario", pick_kind: "PickKind", pick: "Pick", is_on: "IsOn", name: "Name" },
+    stored: ["scenario_pick_id", "scenario", "pick_kind", "pick", "is_on"],
+    compute: (row: any) => computeScenarioPicks(row as ScenarioPicksRow),
     calcs: [
-      { field: "name", deps: ["scenario_property_setting_id"], run: (tc: any) => calcGuard(tc, scenarioPropertySettingsFieldTypes, "name", () => { tc.name = calcScenarioPropertySettingsName(tc as ScenarioPropertySettingsRow); }) },],
-    lookups: [],
-    aggregations: [] },
-  { name: "ScenarioClassSettings", file: "scenario_class_settings", rulebookRows: 6, fields: scenarioClassSettingsFieldTypes,
-    columns: { scenario_class_setting_id: "ScenarioClassSettingId", scenario: "Scenario", switch_field: "SwitchField", is_on: "IsOn", name: "Name" },
-    stored: ["scenario_class_setting_id", "scenario", "switch_field", "is_on"],
-    compute: (row: any) => computeScenarioClassSettings(row as ScenarioClassSettingsRow),
-    calcs: [
-      { field: "name", deps: ["scenario_class_setting_id"], run: (tc: any) => calcGuard(tc, scenarioClassSettingsFieldTypes, "name", () => { tc.name = calcScenarioClassSettingsName(tc as ScenarioClassSettingsRow); }) },],
+      { field: "name", deps: ["scenario_pick_id"], run: (tc: any) => calcGuard(tc, scenarioPicksFieldTypes, "name", () => { tc.name = calcScenarioPicksName(tc as ScenarioPicksRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "ScenarioDepartures", file: "scenario_departures", rulebookRows: 1, fields: scenarioDeparturesFieldTypes,

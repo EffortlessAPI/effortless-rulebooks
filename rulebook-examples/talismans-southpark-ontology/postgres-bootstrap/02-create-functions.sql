@@ -721,6 +721,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_out_of_ontology FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_properties_pick_group
+-- Helper function: Get PickGroup from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_pick_group(p_property_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT pick_group FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_properties_sort_order
 -- Helper function: Get SortOrder from Properties by PropertyId
 -- Used for join-free cross-table references in aggregations
@@ -2235,6 +2244,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT everyone_leaves FROM scenarios WHERE scenario_id = p_scenario_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_scenarios_picks_default
+-- Helper function: Get PicksDefault from Scenarios by ScenarioId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_scenarios_picks_default(p_scenario_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT picks_default FROM scenarios WHERE scenario_id = p_scenario_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_scenario_fact_changes_name
 -- Field: ScenarioFactChanges.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2255,24 +2273,14 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(scenario_rule_setting_id, '') FROM scenario_rule_settings WHERE scenario_rule_setting_id = p_scenario_rule_setting_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_scenario_property_settings_name
--- Field: ScenarioPropertySettings.Name
+-- calc_scenario_picks_name
+-- Field: ScenarioPicks.Name
 -- Type: calculated | DataType: string | Returns: TEXT
 
 
-CREATE OR REPLACE FUNCTION calc_scenario_property_settings_name(p_scenario_property_setting_id TEXT)
+CREATE OR REPLACE FUNCTION calc_scenario_picks_name(p_scenario_pick_id TEXT)
 RETURNS TEXT AS $$
-  SELECT ((SELECT NULLIF(scenario_property_setting_id, '') FROM scenario_property_settings WHERE scenario_property_setting_id = p_scenario_property_setting_id))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_scenario_class_settings_name
--- Field: ScenarioClassSettings.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_scenario_class_settings_name(p_scenario_class_setting_id TEXT)
-RETURNS TEXT AS $$
-  SELECT ((SELECT NULLIF(scenario_class_setting_id, '') FROM scenario_class_settings WHERE scenario_class_setting_id = p_scenario_class_setting_id))::text;
+  SELECT ((SELECT NULLIF(scenario_pick_id, '') FROM scenario_picks WHERE scenario_pick_id = p_scenario_pick_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_scenario_departures_name
@@ -3181,8 +3189,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON competency_questions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_property_settings;
-DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_class_settings;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_picks;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;

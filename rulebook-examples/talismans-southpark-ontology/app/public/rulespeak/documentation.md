@@ -184,6 +184,7 @@ _ƒ marks a computed column._
 | Is Symmetric | True when an empty string. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | True when an empty string. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | True when an empty string. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | A defined attribute. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | A defined attribute. | _The class the domain rule gives this property's subject._ |
 | Range Class | A defined attribute. | _The class the range rule gives this property's object._ |
 | Sort Order | A defined attribute. | _Position in the Add fact form's property list._ |
@@ -197,11 +198,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ marks a computed column._
 
@@ -489,6 +490,7 @@ _ƒ marks a computed column._
 | Clears Selection | True when an empty string. | _Clears the selected node or line._ |
 | Clears Form Message | True when an empty string. | _Clears the Add fact form's message._ |
 | Everyone Leaves | True when an empty string. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | True when an empty string. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | The same as its label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | True when the linked graph has a facts to add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | True when at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -496,11 +498,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ marks a computed column._
 
@@ -554,41 +556,21 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | A defined attribute. | _The scenario that sets it._ |
-| Property | A defined attribute. | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | True when an empty string. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | The same as its scenario property setting ID. | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | A defined attribute. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | A defined attribute. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | A defined attribute. | _The key of the pick, by its kind._ |
+| Is on | True when an empty string. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | The same as its scenario pick ID. | _The row's key._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ marks a computed column._
-
-</details>
-
-| Term | Description | Narrative Comment |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | A defined attribute. | _The scenario that sets it._ |
-| Switch Field | A defined attribute. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | True when an empty string. | _Whether the scenario leaves the class switched on._ |
-| Name | The same as its scenario class setting ID. | _The row's key._ |
-
-<details open>
-<summary>Example data</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ marks a computed column._
 
@@ -1133,9 +1115,7 @@ _ƒ marks a computed column._
 - a **scenario fact change** references exactly one **property**
 - a **scenario rule setting** references exactly one **scenario**
 - a **scenario rule setting** references exactly one **rule**
-- a **scenario property setting** references exactly one **scenario**
-- a **scenario property setting** references exactly one **property**
-- a **scenario class setting** references exactly one **scenario**
+- a **scenario pick** references exactly one **scenario**
 - a **scenario departure** references exactly one **scenario**
 - an **ERB table** may reference one **ERB table**
 - an **ERB field** may reference one **ERB table**
@@ -1206,11 +1186,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A scenario rule setting **must** reference exactly one scenario.
 - A scenario rule setting **must** reference exactly one rule.
 - A scenario rule setting **must** record whether it is enabled.
-- A scenario property setting **must** reference exactly one scenario.
-- A scenario property setting **must** reference exactly one property.
-- A scenario property setting **must** record whether it is defined.
-- A scenario class setting **must** reference exactly one scenario.
-- A scenario class setting **must** have a switch field, and record whether it is on.
+- A scenario pick **must** reference exactly one scenario.
+- A scenario pick **must** have a pick kind and a pick, and record whether it is on.
 - A scenario departure **must** reference exactly one scenario.
 - A scenario departure **must** have a thing.
 - A node layout **must** have a layout; a node key; a x; and a y.
@@ -1380,17 +1357,16 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-148 Is Available** | A scenario is considered available if at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. |
 | **DR-149 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
 | **DR-150 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
-| **DR-151 Name** | A scenario property setting's name is the same as its scenario property setting ID. |
-| **DR-152 Name** | A scenario class setting's name is the same as its scenario class setting ID. |
-| **DR-153 Name** | A scenario departure's name is the same as its scenario departure ID. |
-| **DR-154 Name** | A node layout's name is the same as its node layout ID. |
-| **DR-155 Name** | A layout slot's name is the same as its layout slot ID. |
-| **DR-156 Name** | A page text's name is the same as its page text ID. |
-| **DR-157 Name** | An engine's name is the same as its label. |
-| **DR-158 Name** | A rulebook tool's name is the same as its label. |
-| **DR-159 Name** | A stop's name is the same as its label. |
-| **DR-160 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-161 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-151 Name** | A scenario pick's name is the same as its scenario pick ID. |
+| **DR-152 Name** | A scenario departure's name is the same as its scenario departure ID. |
+| **DR-153 Name** | A node layout's name is the same as its node layout ID. |
+| **DR-154 Name** | A layout slot's name is the same as its layout slot ID. |
+| **DR-155 Name** | A page text's name is the same as its page text ID. |
+| **DR-156 Name** | An engine's name is the same as its label. |
+| **DR-157 Name** | A rulebook tool's name is the same as its label. |
+| **DR-158 Name** | A stop's name is the same as its label. |
+| **DR-159 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-160 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
 
 ## 5 Traceability to Schema
 
@@ -1549,8 +1525,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Scenarios.IsAvailable** | formula | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | formula | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | formula | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | formula | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | formula | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | formula | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | formula | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | formula | `NodeLayoutId` |
 | **LayoutSlots.Name** | formula | `LayoutSlotId` |

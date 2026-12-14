@@ -529,16 +529,38 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Reasoning | 정의된 속성입니다. | _The world this row belongs to._ |
 | Label | 정의된 속성입니다. | _How the page words the property._ |
 | Is Defined | 빈 문자열에 참입니다. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | 정의된 속성입니다. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | 정의된 속성입니다. | _Position among her properties._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | 같은 레코드의 ‘label’ 값과 같습니다. | _The group, as the page words it._ |
+| Label | 정의된 속성입니다. | _How the pop-up words the group._ |
+| Description | 정의된 속성입니다. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | 정의된 속성입니다. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -592,17 +614,19 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Badge | 정의된 속성입니다. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | 정의된 속성입니다. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | 정의된 속성입니다. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | 빈 문자열에 참입니다. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | 정의된 속성입니다. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | 빈 문자열에 참입니다. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | 정의된 속성입니다. | _Order of the patterns._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -826,6 +850,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘other property’ 레코드는 ‘label’, ‘property kind’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘one current value’ 항목이 있는지 여부를 기록**해야 합니다**.
 - ‘property definition’ 레코드는 ‘reasoning’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘property definition’ 레코드는 ‘label’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘defined’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘pick group’ 레코드는 ‘label’, ‘description’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘street feature’ 레코드는 ‘reasoning’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘street feature’ 레코드는 ‘label’, ‘description’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘fact pattern’ 레코드는 ‘kind’, ‘table name’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘addition’에 해당하는지 여부를 기록**해야 합니다**.
@@ -1055,9 +1080,10 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-210 Value is Individual** | ‘property kind’ 값이 “object”인 경우, ‘other property’ 레코드는 ‘value is individual’에 해당하는 것으로 표시됩니다. |
 | **DR-211 Count of Stated Facts** | ‘other property’ 레코드의 ‘count of stated facts’ 값은 해당 ‘other property’ 레코드에 연결된 ‘other facts’ 레코드의 개수입니다. |
 | **DR-212 Name** | ‘property definition’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-213 Name** | ‘street feature’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-214 Name** | ‘fact pattern’ 레코드의 ‘name’ 값은 같은 레코드의 ‘fact pattern ID’ 값과 같습니다. |
-| **DR-215 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
+| **DR-213 Name** | ‘pick group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-214 Name** | ‘street feature’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-215 Name** | ‘fact pattern’ 레코드의 ‘name’ 값은 같은 레코드의 ‘fact pattern ID’ 값과 같습니다. |
+| **DR-216 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
 
 ## 5 스키마 추적성
 
@@ -1278,6 +1304,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **OtherProperties.ValueIsIndividual** | 수식 | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | 집계 | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | 수식 | `Label` |
+| **PickGroups.Name** | 수식 | `Label` |
 | **StreetFeatures.Name** | 수식 | `Label` |
 | **FactPatterns.Name** | 수식 | `FactPatternId` |
 | **PageTexts.Name** | 수식 | `PageTextId` |

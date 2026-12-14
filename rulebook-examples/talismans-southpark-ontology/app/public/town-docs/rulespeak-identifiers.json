@@ -1,6 +1,6 @@
 {
   "_comment": "Stable DR-number ledger for rulebook-to-rulespeak. Auto-maintained; feed this file back in on the next build to keep rule numbers stable. Numbers in 'Retired' are tombstones and are never reissued. Hand-edit an Assignments number only to deliberately re-pin a rule.",
-  "NextId": 216,
+  "NextId": 217,
   "Assignments": {
     "Reasoning.Name": 1,
     "Reasoning.CountOfPeople": 2,
@@ -214,9 +214,10 @@
     "OtherProperties.ValueIsIndividual": 210,
     "OtherProperties.CountOfStatedFacts": 211,
     "PropertyDefinitions.Name": 212,
-    "StreetFeatures.Name": 213,
-    "FactPatterns.Name": 214,
-    "PageTexts.Name": 215
+    "PickGroups.Name": 213,
+    "StreetFeatures.Name": 214,
+    "FactPatterns.Name": 215,
+    "PageTexts.Name": 216
   },
   "Retired": []
 }

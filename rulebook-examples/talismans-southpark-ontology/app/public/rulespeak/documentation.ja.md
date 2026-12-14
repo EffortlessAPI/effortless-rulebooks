@@ -183,6 +183,7 @@ _ƒ は計算列を示します。_
 | Is Symmetric | 空文字列とき真。 | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 空文字列とき真。 | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | 空文字列とき真。 | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | 定義済みの属性。 | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | 定義済みの属性。 | _The class the domain rule gives this property's subject._ |
 | Range Class | 定義済みの属性。 | _The class the range rule gives this property's object._ |
 | Sort Order | 定義済みの属性。 | _Position in the Add fact form's property list._ |
@@ -196,11 +197,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ は計算列を示します。_
 
@@ -488,6 +489,7 @@ _ƒ は計算列を示します。_
 | Clears Selection | 空文字列とき真。 | _Clears the selected node or line._ |
 | Clears Form Message | 空文字列とき真。 | _Clears the Add fact form's message._ |
 | Everyone Leaves | 空文字列とき真。 | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | 空文字列とき真。 | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | label と同じ。 | _Order 1. The button's text._ |
 | Graph Has Facts to Add | リンクされた「graph」が「Facts to Add」を持つとき真。 | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 次のいずれかが成り立つ: fact baseline が 「next」 でないまたはフラグ「graph has facts to add」が設定されているとき真。 | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -495,11 +497,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ は計算列を示します。_
 
@@ -553,41 +555,21 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | 定義済みの属性。 | _The scenario that sets it._ |
-| Property | 定義済みの属性。 | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | 空文字列とき真。 | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | scenario property setting ID と同じ。 | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | 定義済みの属性。 | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | 定義済みの属性。 | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | 定義済みの属性。 | _The key of the pick, by its kind._ |
+| Is on | 空文字列とき真。 | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | scenario pick ID と同じ。 | _The row's key._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ は計算列を示します。_
-
-</details>
-
-| 用語 | 説明 | 補足コメント |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | 定義済みの属性。 | _The scenario that sets it._ |
-| Switch Field | 定義済みの属性。 | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | 空文字列とき真。 | _Whether the scenario leaves the class switched on._ |
-| Name | scenario class setting ID と同じ。 | _The row's key._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ は計算列を示します。_
 
@@ -1132,9 +1114,7 @@ _ƒ は計算列を示します。_
 - **scenario fact change**は**property**をちょうど 1 件参照します
 - **scenario rule setting**は**scenario**をちょうど 1 件参照します
 - **scenario rule setting**は**rule**をちょうど 1 件参照します
-- **scenario property setting**は**scenario**をちょうど 1 件参照します
-- **scenario property setting**は**property**をちょうど 1 件参照します
-- **scenario class setting**は**scenario**をちょうど 1 件参照します
+- **scenario pick**は**scenario**をちょうど 1 件参照します
 - **scenario departure**は**scenario**をちょうど 1 件参照します
 - **ERB table**は**ERB table**を 1 件参照できます
 - **ERB field**は**ERB table**を 1 件参照できます
@@ -1205,11 +1185,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - scenario rule settingは「scenario」をちょうど 1 件参照し**なければなりません**。
 - scenario rule settingは「rule」をちょうど 1 件参照し**なければなりません**。
 - scenario rule settingは 「Enabled」であるかどうかを記録し**なければなりません**。
-- scenario property settingは「scenario」をちょうど 1 件参照し**なければなりません**。
-- scenario property settingは「property」をちょうど 1 件参照し**なければなりません**。
-- scenario property settingは 「Defined」であるかどうかを記録し**なければなりません**。
-- scenario class settingは「scenario」をちょうど 1 件参照し**なければなりません**。
-- scenario class settingは switch field を持た、かつ 「On」であるかどうかを記録し**なければなりません**。
+- scenario pickは「scenario」をちょうど 1 件参照し**なければなりません**。
+- scenario pickは pick kindおよびpick を持た、かつ 「On」であるかどうかを記録し**なければなりません**。
 - scenario departureは「scenario」をちょうど 1 件参照し**なければなりません**。
 - scenario departureは thing を持た**なければなりません**。
 - node layoutは layout、node key、x、およびy を持た**なければなりません**。
@@ -1378,17 +1355,16 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-148 Is Available** | 次のいずれかが成り立つ: fact baseline が 「next」 でないまたはフラグ「graph has facts to add」が設定されている場合、scenarioは「Available」と見なされます。 |
 | **DR-149 Name** | scenario fact changeの「name」は scenario fact change ID と同じです。 |
 | **DR-150 Name** | scenario rule settingの「name」は scenario rule setting ID と同じです。 |
-| **DR-151 Name** | scenario property settingの「name」は scenario property setting ID と同じです。 |
-| **DR-152 Name** | scenario class settingの「name」は scenario class setting ID と同じです。 |
-| **DR-153 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
-| **DR-154 Name** | node layoutの「name」は node layout ID と同じです。 |
-| **DR-155 Name** | layout slotの「name」は layout slot ID と同じです。 |
-| **DR-156 Name** | page textの「name」は page text ID と同じです。 |
-| **DR-157 Name** | engineの「name」は label と同じです。 |
-| **DR-158 Name** | rulebook toolの「name」は label と同じです。 |
-| **DR-159 Name** | stopの「name」は label と同じです。 |
-| **DR-160 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
-| **DR-161 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
+| **DR-151 Name** | scenario pickの「name」は scenario pick ID と同じです。 |
+| **DR-152 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
+| **DR-153 Name** | node layoutの「name」は node layout ID と同じです。 |
+| **DR-154 Name** | layout slotの「name」は layout slot ID と同じです。 |
+| **DR-155 Name** | page textの「name」は page text ID と同じです。 |
+| **DR-156 Name** | engineの「name」は label と同じです。 |
+| **DR-157 Name** | rulebook toolの「name」は label と同じです。 |
+| **DR-158 Name** | stopの「name」は label と同じです。 |
+| **DR-159 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
+| **DR-160 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1547,8 +1523,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Scenarios.IsAvailable** | 数式 | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | 数式 | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | 数式 | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | 数式 | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | 数式 | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | 数式 | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | 数式 | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | 数式 | `NodeLayoutId` |
 | **LayoutSlots.Name** | 数式 | `LayoutSlotId` |

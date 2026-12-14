@@ -530,16 +530,38 @@ _ƒ обозначает вычисляемый столбец._
 | Reasoning | Определённый атрибут. | _The world this row belongs to._ |
 | Label | Определённый атрибут. | _How the page words the property._ |
 | Is Defined | Истинно, когда пустая строка. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | Определённый атрибут. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Определённый атрибут. | _Position among her properties._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Is Defined | Sort Order |
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | Совпадает с label. | _The group, as the page words it._ |
+| Label | Определённый атрибут. | _How the pop-up words the group._ |
+| Description | Определённый атрибут. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | Определённый атрибут. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Label | Description | Sort Order |
 |---|---|---|---|
-| is parent of | is parent of | true | 1 |
-| is child of | is child of | true | 2 |
-| is spouse of | is spouse of | true | 3 |
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -593,17 +615,19 @@ _ƒ обозначает вычисляемый столбец._
 | Badge | Определённый атрибут. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Switch Field | Определённый атрибут. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Определённый атрибут. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | Истинно, когда пустая строка. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | Определённый атрибут. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Истинно, когда пустая строка. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Определённый атрибут. | _Order of the patterns._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -827,6 +851,7 @@ _Оперативные правила формулируют, что бизне
 - Other property **обязан** иметь label; property kind; и sort order, а также фиксировать то, он имеет «one current value» ли.
 - Property definition **обязан** ссылаться ровно на один «reasoning».
 - Property definition **обязан** иметь label и sort order, а также фиксировать то, он является «defined» ли.
+- Pick group **обязан** иметь label; description; и sort order.
 - Street feature **обязан** ссылаться ровно на один «reasoning».
 - Street feature **обязан** иметь label; description; и sort order, а также фиксировать то, он является «on» ли.
 - Fact pattern **обязан** иметь kind; table name; и sort order, а также фиксировать то, он является «addition» ли.
@@ -1057,9 +1082,10 @@ _Все утверждения выражают истины предметно�
 | **DR-210 Value is Individual** | Other property помечается как «value is individual», если property kind равно «object». |
 | **DR-211 Count of Stated Facts** | Other property: «count of stated facts» — это число записей «other facts», связанных с other property. |
 | **DR-212 Name** | Property definition: «name» совпадает с label. |
-| **DR-213 Name** | Street feature: «name» совпадает с label. |
-| **DR-214 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
-| **DR-215 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-213 Name** | Pick group: «name» совпадает с label. |
+| **DR-214 Name** | Street feature: «name» совпадает с label. |
+| **DR-215 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
+| **DR-216 Name** | Page text: «name» совпадает с page text ID. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1280,6 +1306,7 @@ _Колонка выражения — определение правила в 
 | **OtherProperties.ValueIsIndividual** | формула | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | свёртка | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | формула | `Label` |
+| **PickGroups.Name** | формула | `Label` |
 | **StreetFeatures.Name** | формула | `Label` |
 | **FactPatterns.Name** | формула | `FactPatternId` |
 | **PageTexts.Name** | формула | `PageTextId` |

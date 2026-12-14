@@ -183,6 +183,7 @@ _ƒ 表示计算列。_
 | Is Symmetric | 当空字符串时为真。 | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 当空字符串时为真。 | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
 | Is Out of Ontology | 当空字符串时为真。 | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | 一个已定义的属性。 | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | 一个已定义的属性。 | _The class the domain rule gives this property's subject._ |
 | Range Class | 一个已定义的属性。 | _The class the range rule gives this property's object._ |
 | Sort Order | 一个已定义的属性。 | _Position in the Add fact form's property list._ |
@@ -196,11 +197,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ 表示计算列。_
 
@@ -488,6 +489,7 @@ _ƒ 表示计算列。_
 | Clears Selection | 当空字符串时为真。 | _Clears the selected node or line._ |
 | Clears Form Message | 当空字符串时为真。 | _Clears the Add fact form's message._ |
 | Everyone Leaves | 当空字符串时为真。 | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | 当空字符串时为真。 | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | 与 label 相同。 | _Order 1. The button's text._ |
 | Graph Has Facts to Add | 当所关联的“graph”具有“Facts to Add”时为真。 | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时为真。 | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -495,11 +497,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ 表示计算列。_
 
@@ -553,41 +555,21 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
-| Scenario | 一个已定义的属性。 | _The scenario that sets it._ |
-| Property | 一个已定义的属性。 | _The property it says is, or is not, part of the town's ontology._ |
-| Is Defined | 当空字符串时为真。 | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
-| Name | 与 scenario property setting ID 相同。 | _The row's key._ |
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | 一个已定义的属性。 | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | 一个已定义的属性。 | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | 一个已定义的属性。 | _The key of the pick, by its kind._ |
+| Is on | 当空字符串时为真。 | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | 与 scenario pick ID 相同。 | _The row's key._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Is Defined | Name ƒ |
-|---|---|
-| false | basic-town:hasFavoriteColor |
-| false | basic-town:hasAddress |
-| false | basic-town:isJuggler |
-
-_ƒ 表示计算列。_
-
-</details>
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
-| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
-| Scenario | 一个已定义的属性。 | _The scenario that sets it._ |
-| Switch Field | 一个已定义的属性。 | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
-| Is on | 当空字符串时为真。 | _Whether the scenario leaves the class switched on._ |
-| Name | 与 scenario class setting ID 相同。 | _The row's key._ |
-
-<details open>
-<summary>示例数据</summary>
-
-| Switch Field | Is on | Name ƒ |
-|---|---|---|
-| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
-| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
-| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
 
 _ƒ 表示计算列。_
 
@@ -1132,9 +1114,7 @@ _ƒ 表示计算列。_
 - **scenario fact change**恰好引用一个**property**
 - **scenario rule setting**恰好引用一个**scenario**
 - **scenario rule setting**恰好引用一个**rule**
-- **scenario property setting**恰好引用一个**scenario**
-- **scenario property setting**恰好引用一个**property**
-- **scenario class setting**恰好引用一个**scenario**
+- **scenario pick**恰好引用一个**scenario**
 - **scenario departure**恰好引用一个**scenario**
 - **ERB table**可引用一个**ERB table**
 - **ERB field**可引用一个**ERB table**
@@ -1204,11 +1184,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - scenario rule setting**必须**恰好引用一个“scenario”。
 - scenario rule setting**必须**恰好引用一个“rule”。
 - scenario rule setting**必须**记录其是“Enabled”与否。
-- scenario property setting**必须**恰好引用一个“scenario”。
-- scenario property setting**必须**恰好引用一个“property”。
-- scenario property setting**必须**记录其是“Defined”与否。
-- scenario class setting**必须**恰好引用一个“scenario”。
-- scenario class setting**必须**具有switch field,并记录其是“On”与否。
+- scenario pick**必须**恰好引用一个“scenario”。
+- scenario pick**必须**具有pick kind且pick,并记录其是“On”与否。
 - scenario departure**必须**恰好引用一个“scenario”。
 - scenario departure**必须**具有thing。
 - node layout**必须**具有layout、node key、x,且y。
@@ -1377,17 +1354,16 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-148 Is Available** | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时,scenario被视为“Available”。 |
 | **DR-149 Name** | scenario fact change的“name”与 scenario fact change ID 相同。 |
 | **DR-150 Name** | scenario rule setting的“name”与 scenario rule setting ID 相同。 |
-| **DR-151 Name** | scenario property setting的“name”与 scenario property setting ID 相同。 |
-| **DR-152 Name** | scenario class setting的“name”与 scenario class setting ID 相同。 |
-| **DR-153 Name** | scenario departure的“name”与 scenario departure ID 相同。 |
-| **DR-154 Name** | node layout的“name”与 node layout ID 相同。 |
-| **DR-155 Name** | layout slot的“name”与 layout slot ID 相同。 |
-| **DR-156 Name** | page text的“name”与 page text ID 相同。 |
-| **DR-157 Name** | engine的“name”与 label 相同。 |
-| **DR-158 Name** | rulebook tool的“name”与 label 相同。 |
-| **DR-159 Name** | stop的“name”与 label 相同。 |
-| **DR-160 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
-| **DR-161 Name** | rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。 |
+| **DR-151 Name** | scenario pick的“name”与 scenario pick ID 相同。 |
+| **DR-152 Name** | scenario departure的“name”与 scenario departure ID 相同。 |
+| **DR-153 Name** | node layout的“name”与 node layout ID 相同。 |
+| **DR-154 Name** | layout slot的“name”与 layout slot ID 相同。 |
+| **DR-155 Name** | page text的“name”与 page text ID 相同。 |
+| **DR-156 Name** | engine的“name”与 label 相同。 |
+| **DR-157 Name** | rulebook tool的“name”与 label 相同。 |
+| **DR-158 Name** | stop的“name”与 label 相同。 |
+| **DR-159 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
+| **DR-160 Name** | rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。 |
 
 ## 5 到模式的可追溯性
 
@@ -1546,8 +1522,7 @@ _表达式列是规则在 文档 记法中的定义——
 | **Scenarios.IsAvailable** | 公式 | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | 公式 | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | 公式 | `ScenarioRuleSettingId` |
-| **ScenarioPropertySettings.Name** | 公式 | `ScenarioPropertySettingId` |
-| **ScenarioClassSettings.Name** | 公式 | `ScenarioClassSettingId` |
+| **ScenarioPicks.Name** | 公式 | `ScenarioPickId` |
 | **ScenarioDepartures.Name** | 公式 | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | 公式 | `NodeLayoutId` |
 | **LayoutSlots.Name** | 公式 | `LayoutSlotId` |

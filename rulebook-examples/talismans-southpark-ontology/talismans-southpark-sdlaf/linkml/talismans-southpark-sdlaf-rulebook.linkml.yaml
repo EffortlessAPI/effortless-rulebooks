@@ -87,6 +87,10 @@ classes:
         range: PropertyDefinitions
         multivalued: true
         inlined_as_list: true
+      PickGroups:
+        range: PickGroups
+        multivalued: true
+        inlined_as_list: true
       StreetFeatures:
         range: StreetFeatures
         multivalued: true
@@ -1914,8 +1918,36 @@ classes:
         description: The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.
         range: boolean
         required: true
+      PickGroup:
+        description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
+        range: string
       SortOrder:
         description: Position among her properties.
+        range: integer
+        required: true
+  PickGroups:
+    description: 'The groups the town''s pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.'
+    attributes:
+      PickGroupId:
+        description: The key of a group of picks in the town's pop-up.
+        range: string
+        identifier: true
+      Name:
+        description: The group, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Label:
+        description: How the pop-up words the group.
+        range: string
+        required: true
+      Description:
+        description: 'What the group is about, in plain words: the hover over its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Position of the group in the pop-up.
         range: integer
         required: true
   StreetFeatures:
@@ -2028,6 +2060,12 @@ classes:
         range: string
       AxiomColumn:
         description: 'For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows.'
+        range: string
+      IsRequired:
+        description: 'For a switch (a rule): a relationship whose axiom this rule''s AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required.'
+        range: boolean
+      PickGroup:
+        description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
         range: string
       IsAddition:
         description: 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.'
