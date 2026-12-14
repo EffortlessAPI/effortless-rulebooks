@@ -890,6 +890,29 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PropertyDefinitionId": "isSiblingOf", "Reasoning": "south-park", "Label": "is sibling of", "IsDefined": true, "SortOrder": 15}
     ]
   },
+  "StreetFeatures": {
+    "Description": "Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.",
+    "schema": [
+      {"name": "StreetFeatureId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The key of one thing the street can draw."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The drawing, as the page words it.", "formula": "={{Label}}"},
+      {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The world this row belongs to.", "RelatedTo": "Reasoning"},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "How the page words the drawing."},
+      {"name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch."},
+      {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it."},
+      {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the list."}
+    ],
+    "data": [
+      {"StreetFeatureId": "friendsPlay", "Reasoning": "south-park", "Label": "Friends play at the park", "Description": "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.", "IsOn": true, "SortOrder": 1},
+      {"StreetFeatureId": "juggler", "Reasoning": "south-park", "Label": "A juggler juggles", "Description": "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.", "IsOn": true, "SortOrder": 2},
+      {"StreetFeatureId": "siblingFights", "Reasoning": "south-park", "Label": "Siblings fight at night", "Description": "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.", "IsOn": true, "SortOrder": 3},
+      {"StreetFeatureId": "favoriteColor", "Reasoning": "south-park", "Label": "A favorite color rings a picture", "Description": "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.", "IsOn": true, "SortOrder": 4},
+      {"StreetFeatureId": "address", "Reasoning": "south-park", "Label": "A physical address is a house plate", "Description": "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.", "IsOn": true, "SortOrder": 5},
+      {"StreetFeatureId": "studentCap", "Reasoning": "south-park", "Label": "A student wears a graduation cap", "Description": "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.", "IsOn": true, "SortOrder": 6},
+      {"StreetFeatureId": "bigSchool", "Reasoning": "south-park", "Label": "A big school is drawn big, with the BIG sign", "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.", "IsOn": true, "SortOrder": 7},
+      {"StreetFeatureId": "schoolBus", "Reasoning": "south-park", "Label": "The big school's bus", "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.", "IsOn": true, "SortOrder": 8},
+      {"StreetFeatureId": "emptySchool", "Reasoning": "south-park", "Label": "The EMPTY sign", "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.", "IsOn": true, "SortOrder": 9}
+    ]
+  },
   "FactPatterns": {
     "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
     "schema": [
@@ -966,7 +989,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "defined:isA:EmptyBuilding", "Kind": "defined", "Property": "isA", "ObjectClass": "EmptyBuilding", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsEmptyBuilding", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": "empty", "IsAddition": true, "SortOrder": 48},
       {"FactPatternId": "setting:BigSchoolMinSize", "Kind": "setting", "Property": "BigSchoolMinSize", "ObjectClass": null, "Wording": "Big School Min Size:", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolMinSize", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 46},
       {"FactPatternId": "concluded:other:symmetric", "Kind": "conclusion", "Property": null, "ObjectClass": null, "Wording": "other symmetric links", "InverseWording": null, "TableName": "OtherFacts", "SubjectField": "ObjectText", "ObjectField": "Subject", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredOtherFacts", "Badge": null, "IsAddition": false, "SortOrder": 47},
-      {"FactPatternId": "definitions", "Name": null, "Kind": "definitions", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "PropertyDefinitions", "SubjectField": null, "ObjectField": "Label", "FlagField": "IsDefined", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 49}
+      {"FactPatternId": "definitions", "Name": null, "Kind": "definitions", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "PropertyDefinitions", "SubjectField": null, "ObjectField": "Label", "FlagField": "IsDefined", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 49},
+      {"FactPatternId": "features", "Name": null, "Kind": "features", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "StreetFeatures", "SubjectField": "Description", "ObjectField": "Label", "FlagField": "IsOn", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "Badge": null, "IsAddition": true, "SortOrder": 50}
     ]
   },
   "PageTexts": {
@@ -1216,7 +1240,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "town-properties-title", "Text": "Properties (a fact can be stated with)"},
       {"PageTextId": "leave-town", "Text": "Leave town: nobody, no properties, no rules"},
       {"PageTextId": "leave-town-title", "Text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back."},
-      {"PageTextId": "leave-town-done", "Text": "The town is empty: add people, properties and rules back from here"}
+      {"PageTextId": "leave-town-done", "Text": "The town is empty: add people, properties and rules back from here"},
+      {"PageTextId": "town-features-title", "Text": "What the street can draw"},
+      {"PageTextId": "town-features-note", "Text": "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these."}
     ]
   },
   "ERBTables": {
@@ -1262,7 +1288,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBTableId": "FactPatterns", "TableName": "FactPatterns", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null},
       {"ERBTableId": "PageTexts", "TableName": "PageTexts", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null},
       {"ERBTableId": "WorldCases", "TableName": "WorldCases", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null},
-      {"ERBTableId": "PropertyDefinitions", "TableName": "PropertyDefinitions", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null}
+      {"ERBTableId": "PropertyDefinitions", "TableName": "PropertyDefinitions", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null},
+      {"ERBTableId": "StreetFeatures", "TableName": "StreetFeatures", "OntologyRole": "none", "OntologyLabel": null, "SubjectField": null, "ObjectField": null, "ValueField": null, "StatedField": null, "CurrentBy": null, "InverseLabel": null, "InverseStatedField": null, "IsSymmetric": null, "IsTransitive": null, "SubPropertyOf": null, "DisjointWith": null, "ChainOf": null, "DomainClass": null, "RangeClass": null, "IsIrreflexive": null, "IsAsymmetric": null, "RowsAreDistinct": null}
     ]
   },
   "ERBFields": {
@@ -7340,6 +7367,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "StreetFeatures.Name": {
+        "table": "StreetFeatures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A street feature's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "StreetFeatures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
       "FactPatterns.Name": {
         "table": "FactPatterns",
         "field": "Name",
@@ -7445,6 +7487,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A property definition **must** reference exactly one reasoning.",
         "A property definition **must** have a label and a sort order, and record whether it is defined."
       ],
+      "StreetFeatures": [
+        "A street feature **must** reference exactly one reasoning.",
+        "A street feature **must** have a label; a description; and a sort order, and record whether it is on."
+      ],
       "FactPatterns": [
         "A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition."
       ],
@@ -7482,6 +7528,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "OtherFacts": "other fact",
       "OtherProperties": "other property",
       "PropertyDefinitions": "property definition",
+      "StreetFeatures": "street feature",
       "FactPatterns": "fact pattern",
       "PageTexts": "page text",
       "ERBTables": "ERB table",
@@ -7491,4 +7538,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "e383c5e463a082f1" };
+}, stamp: "e4a0ce8cb60ae83d" };

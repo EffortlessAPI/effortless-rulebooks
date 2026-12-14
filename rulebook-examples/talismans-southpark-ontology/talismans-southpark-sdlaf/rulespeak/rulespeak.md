@@ -541,6 +541,29 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
+| Name | The same as its label. | _The drawing, as the page words it._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Label | A defined attribute. | _How the page words the drawing._ |
+| Description | A defined attribute. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Is on | True when an empty string. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
+| Sort Order | A defined attribute. | _Position in the list._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Description | Is on | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | The same as its fact pattern ID. | _The pattern's key._ |
 | Kind | A defined attribute. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
@@ -793,6 +816,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
 - A property definition **must** reference exactly one reasoning.
 - A property definition **must** have a label and a sort order, and record whether it is defined.
+- A street feature **must** reference exactly one reasoning.
+- A street feature **must** have a label; a description; and a sort order, and record whether it is on.
 - A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
 - A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations.
@@ -1018,8 +1043,9 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-207 Value is Individual** | An other property is flagged value is individual if the property kind is “object”. |
 | **DR-208 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
 | **DR-209 Name** | A property definition's name is the same as its label. |
-| **DR-210 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-211 Name** | A page text's name is the same as its page text ID. |
+| **DR-210 Name** | A street feature's name is the same as its label. |
+| **DR-211 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-212 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -1237,6 +1263,7 @@ the same logic the rulebook stores, written for a business reader._
 | **OtherProperties.ValueIsIndividual** | formula | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formula | `Label` |
+| **StreetFeatures.Name** | formula | `Label` |
 | **FactPatterns.Name** | formula | `FactPatternId` |
 | **PageTexts.Name** | formula | `PageTextId` |
 

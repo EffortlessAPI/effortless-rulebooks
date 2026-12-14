@@ -117,6 +117,11 @@ south-park-ontology-in-sdlaf:RoleRecords a owl:Class ;
     rdfs:label "RoleRecords" ;
     rdfs:comment "Every role stated for an individual; the latest one stated is in effect, like a grade level." .
 
+# === Class: StreetFeatures ===
+south-park-ontology-in-sdlaf:StreetFeatures a owl:Class ;
+    rdfs:label "StreetFeatures" ;
+    rdfs:comment "Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it." .
+
 # === Class: Vocabularies ===
 south-park-ontology-in-sdlaf:Vocabularies a owl:Class ;
     rdfs:label "Vocabularies" ;
@@ -529,6 +534,12 @@ south-park-ontology-in-sdlaf:descendantCount a owl:DatatypeProperty ;
 south-park-ontology-in-sdlaf:descendantLabel a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "DescendantLabel" .
+
+south-park-ontology-in-sdlaf:description a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:StreetFeatures ;
+    rdfs:range xsd:string ;
+    rdfs:label "Description" ;
+    rdfs:comment "What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch." .
 
 south-park-ontology-in-sdlaf:disjointClasses a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
@@ -1624,6 +1635,12 @@ south-park-ontology-in-sdlaf:statedSpouseCount a owl:DatatypeProperty ;
     rdfs:label "StatedSpouseCount" ;
     rdfs:comment "Marriages this individual stated." .
 
+south-park-ontology-in-sdlaf:streetFeatureId a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:StreetFeatures ;
+    rdfs:range xsd:string ;
+    rdfs:label "StreetFeatureId" ;
+    rdfs:comment "The key of one thing the street can draw." .
+
 south-park-ontology-in-sdlaf:student a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Enrollments ;
     rdfs:range south-park-ontology-in-sdlaf:Individuals ;
@@ -1843,7 +1860,7 @@ south-park-ontology-in-sdlaf:ERBFields
 south-park-ontology-in-sdlaf:ERBTables
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals south-park-ontology-in-sdlaf:Parenthoods south-park-ontology-in-sdlaf:Marriages south-park-ontology-in-sdlaf:Friendships south-park-ontology-in-sdlaf:Enrollments south-park-ontology-in-sdlaf:Grandparenthoods south-park-ontology-in-sdlaf:Ancestries south-park-ontology-in-sdlaf:GradeLevelRecords south-park-ontology-in-sdlaf:RoleRecords south-park-ontology-in-sdlaf:Reasoning south-park-ontology-in-sdlaf:Portraits south-park-ontology-in-sdlaf:AncestryPaths south-park-ontology-in-sdlaf:OtherFacts south-park-ontology-in-sdlaf:OtherProperties south-park-ontology-in-sdlaf:FactPatterns south-park-ontology-in-sdlaf:PageTexts south-park-ontology-in-sdlaf:WorldCases south-park-ontology-in-sdlaf:PropertyDefinitions ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals south-park-ontology-in-sdlaf:Parenthoods south-park-ontology-in-sdlaf:Marriages south-park-ontology-in-sdlaf:Friendships south-park-ontology-in-sdlaf:Enrollments south-park-ontology-in-sdlaf:Grandparenthoods south-park-ontology-in-sdlaf:Ancestries south-park-ontology-in-sdlaf:GradeLevelRecords south-park-ontology-in-sdlaf:RoleRecords south-park-ontology-in-sdlaf:Reasoning south-park-ontology-in-sdlaf:Portraits south-park-ontology-in-sdlaf:AncestryPaths south-park-ontology-in-sdlaf:OtherFacts south-park-ontology-in-sdlaf:OtherProperties south-park-ontology-in-sdlaf:FactPatterns south-park-ontology-in-sdlaf:PageTexts south-park-ontology-in-sdlaf:WorldCases south-park-ontology-in-sdlaf:PropertyDefinitions south-park-ontology-in-sdlaf:StreetFeatures ) .
 
 south-park-ontology-in-sdlaf:Enrollments
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1856,7 +1873,7 @@ south-park-ontology-in-sdlaf:Enrollments
 south-park-ontology-in-sdlaf:FactPatterns
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:individuals south-park-ontology-in-sdlaf:portraits south-park-ontology-in-sdlaf:isA-Person south-park-ontology-in-sdlaf:isA-Student south-park-ontology-in-sdlaf:isA-School south-park-ontology-in-sdlaf:FactPatterns-hasAge south-park-ontology-in-sdlaf:FactPatterns-hasGradeLevel south-park-ontology-in-sdlaf:FactPatterns-hasRole south-park-ontology-in-sdlaf:FactPatterns-isParentOf south-park-ontology-in-sdlaf:FactPatterns-isChildOf south-park-ontology-in-sdlaf:isAncestorOf south-park-ontology-in-sdlaf:FactPatterns-isSpouseOf south-park-ontology-in-sdlaf:FactPatterns-isFriendOf south-park-ontology-in-sdlaf:FactPatterns-attends south-park-ontology-in-sdlaf:other south-park-ontology-in-sdlaf:paths-isGrandparentOf south-park-ontology-in-sdlaf:pairs-isAncestorOf south-park-ontology-in-sdlaf:paths-isAncestorOf south-park-ontology-in-sdlaf:lineage-isParentOf south-park-ontology-in-sdlaf:concluded-isChildOf south-park-ontology-in-sdlaf:concluded-isParentOf south-park-ontology-in-sdlaf:concluded-isSpouseOf south-park-ontology-in-sdlaf:concluded-isFriendOf south-park-ontology-in-sdlaf:concluded-isGrandparentOf south-park-ontology-in-sdlaf:concluded-isAncestorOf-subproperty south-park-ontology-in-sdlaf:concluded-isAncestorOf-transitive south-park-ontology-in-sdlaf:concluded-isA-Person south-park-ontology-in-sdlaf:concluded-isA-Student south-park-ontology-in-sdlaf:concluded-isA-School south-park-ontology-in-sdlaf:contradiction-isParentOf-isSpouseOf south-park-ontology-in-sdlaf:pending-isAncestorOf south-park-ontology-in-sdlaf:rule-inverse south-park-ontology-in-sdlaf:rule-symmetric south-park-ontology-in-sdlaf:rule-domain south-park-ontology-in-sdlaf:rule-chain south-park-ontology-in-sdlaf:rule-disjoint south-park-ontology-in-sdlaf:rule-subproperty south-park-ontology-in-sdlaf:rule-transitive south-park-ontology-in-sdlaf:rule-subclass south-park-ontology-in-sdlaf:total-stated south-park-ontology-in-sdlaf:total-concluded south-park-ontology-in-sdlaf:total-contradiction south-park-ontology-in-sdlaf:properties south-park-ontology-in-sdlaf:defined-isA-BigSchool south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMinSize south-park-ontology-in-sdlaf:concluded-other-symmetric south-park-ontology-in-sdlaf:definitions ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:individuals south-park-ontology-in-sdlaf:portraits south-park-ontology-in-sdlaf:isA-Person south-park-ontology-in-sdlaf:isA-Student south-park-ontology-in-sdlaf:isA-School south-park-ontology-in-sdlaf:FactPatterns-hasAge south-park-ontology-in-sdlaf:FactPatterns-hasGradeLevel south-park-ontology-in-sdlaf:FactPatterns-hasRole south-park-ontology-in-sdlaf:FactPatterns-isParentOf south-park-ontology-in-sdlaf:FactPatterns-isChildOf south-park-ontology-in-sdlaf:isAncestorOf south-park-ontology-in-sdlaf:FactPatterns-isSpouseOf south-park-ontology-in-sdlaf:FactPatterns-isFriendOf south-park-ontology-in-sdlaf:FactPatterns-attends south-park-ontology-in-sdlaf:other south-park-ontology-in-sdlaf:paths-isGrandparentOf south-park-ontology-in-sdlaf:pairs-isAncestorOf south-park-ontology-in-sdlaf:paths-isAncestorOf south-park-ontology-in-sdlaf:lineage-isParentOf south-park-ontology-in-sdlaf:concluded-isChildOf south-park-ontology-in-sdlaf:concluded-isParentOf south-park-ontology-in-sdlaf:concluded-isSpouseOf south-park-ontology-in-sdlaf:concluded-isFriendOf south-park-ontology-in-sdlaf:concluded-isGrandparentOf south-park-ontology-in-sdlaf:concluded-isAncestorOf-subproperty south-park-ontology-in-sdlaf:concluded-isAncestorOf-transitive south-park-ontology-in-sdlaf:concluded-isA-Person south-park-ontology-in-sdlaf:concluded-isA-Student south-park-ontology-in-sdlaf:concluded-isA-School south-park-ontology-in-sdlaf:contradiction-isParentOf-isSpouseOf south-park-ontology-in-sdlaf:pending-isAncestorOf south-park-ontology-in-sdlaf:rule-inverse south-park-ontology-in-sdlaf:rule-symmetric south-park-ontology-in-sdlaf:rule-domain south-park-ontology-in-sdlaf:rule-chain south-park-ontology-in-sdlaf:rule-disjoint south-park-ontology-in-sdlaf:rule-subproperty south-park-ontology-in-sdlaf:rule-transitive south-park-ontology-in-sdlaf:rule-subclass south-park-ontology-in-sdlaf:total-stated south-park-ontology-in-sdlaf:total-concluded south-park-ontology-in-sdlaf:total-contradiction south-park-ontology-in-sdlaf:properties south-park-ontology-in-sdlaf:defined-isA-BigSchool south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMinSize south-park-ontology-in-sdlaf:concluded-other-symmetric south-park-ontology-in-sdlaf:definitions south-park-ontology-in-sdlaf:features ) .
 
 south-park-ontology-in-sdlaf:Friendships
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1912,7 +1929,7 @@ south-park-ontology-in-sdlaf:OtherProperties
 south-park-ontology-in-sdlaf:PageTexts
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:defined-title south-park-ontology-in-sdlaf:stated-title south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:imported-linkml south-park-ontology-in-sdlaf:import-stale-linkml south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-property-title south-park-ontology-in-sdlaf:add-property-name south-park-ontology-in-sdlaf:add-property-text south-park-ontology-in-sdlaf:add-property-number south-park-ontology-in-sdlaf:add-property-person south-park-ontology-in-sdlaf:add-property-button south-park-ontology-in-sdlaf:add-property-done south-park-ontology-in-sdlaf:graph-clear south-park-ontology-in-sdlaf:graph-clear-title south-park-ontology-in-sdlaf:graph-cleared south-park-ontology-in-sdlaf:leave-all south-park-ontology-in-sdlaf:leave-all-title south-park-ontology-in-sdlaf:leave-all-done south-park-ontology-in-sdlaf:join-open south-park-ontology-in-sdlaf:join-link-title south-park-ontology-in-sdlaf:join-none south-park-ontology-in-sdlaf:join-title south-park-ontology-in-sdlaf:join-add south-park-ontology-in-sdlaf:join-done south-park-ontology-in-sdlaf:portrait-title south-park-ontology-in-sdlaf:portrait-none south-park-ontology-in-sdlaf:portrait-address south-park-ontology-in-sdlaf:portrait-button south-park-ontology-in-sdlaf:portrait-bad-address south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:stat-ChildCount-one south-park-ontology-in-sdlaf:stat-ParentCount-one south-park-ontology-in-sdlaf:stat-GrandchildCount-one south-park-ontology-in-sdlaf:stat-GrandparentCount-one south-park-ontology-in-sdlaf:stat-DescendantCount-one south-park-ontology-in-sdlaf:stat-AncestorCount-one south-park-ontology-in-sdlaf:stat-SpouseCount-one south-park-ontology-in-sdlaf:stat-FriendCount-one south-park-ontology-in-sdlaf:stat-SchoolCount-one south-park-ontology-in-sdlaf:stat-StudentCount-one south-park-ontology-in-sdlaf:count-CountOfPeople south-park-ontology-in-sdlaf:count-CountOfSchools south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates south-park-ontology-in-sdlaf:ontology-hint south-park-ontology-in-sdlaf:ontology-download-owl south-park-ontology-in-sdlaf:ontology-download-shacl south-park-ontology-in-sdlaf:ontology-terms-title south-park-ontology-in-sdlaf:ontology-terms-hint south-park-ontology-in-sdlaf:ontology-worlds-title south-park-ontology-in-sdlaf:ontology-worlds-hint south-park-ontology-in-sdlaf:cases-title south-park-ontology-in-sdlaf:cases-hint south-park-ontology-in-sdlaf:onto-links south-park-ontology-in-sdlaf:onto-holds south-park-ontology-in-sdlaf:onto-functional south-park-ontology-in-sdlaf:onto-one-current south-park-ontology-in-sdlaf:onto-symmetric south-park-ontology-in-sdlaf:onto-transitive south-park-ontology-in-sdlaf:onto-inverse south-park-ontology-in-sdlaf:onto-subproperty south-park-ontology-in-sdlaf:onto-chain south-park-ontology-in-sdlaf:onto-disjoint south-park-ontology-in-sdlaf:onto-domain south-park-ontology-in-sdlaf:onto-range south-park-ontology-in-sdlaf:onto-from south-park-ontology-in-sdlaf:onto-edit-hint south-park-ontology-in-sdlaf:world-open south-park-ontology-in-sdlaf:world-closed south-park-ontology-in-sdlaf:world-closed-after south-park-ontology-in-sdlaf:world-consistent south-park-ontology-in-sdlaf:world-inconsistent south-park-ontology-in-sdlaf:world-concluded south-park-ontology-in-sdlaf:world-no-violations south-park-ontology-in-sdlaf:case-ask south-park-ontology-in-sdlaf:case-asking south-park-ontology-in-sdlaf:case-nothing south-park-ontology-in-sdlaf:case-edits south-park-ontology-in-sdlaf:case-as-is south-park-ontology-in-sdlaf:case-added south-park-ontology-in-sdlaf:case-gone south-park-ontology-in-sdlaf:case-violations-now south-park-ontology-in-sdlaf:link-menu-title south-park-ontology-in-sdlaf:link-change-title south-park-ontology-in-sdlaf:link-remove south-park-ontology-in-sdlaf:link-cancel south-park-ontology-in-sdlaf:owl-title south-park-ontology-in-sdlaf:owl-lede south-park-ontology-in-sdlaf:owl-files-title south-park-ontology-in-sdlaf:onto-irreflexive south-park-ontology-in-sdlaf:onto-asymmetric south-park-ontology-in-sdlaf:class-name-BigSchool south-park-ontology-in-sdlaf:class-name-BigSchoolStudent south-park-ontology-in-sdlaf:class-name-EmptyBuilding south-park-ontology-in-sdlaf:class-defined south-park-ontology-in-sdlaf:defined-tag south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMinSize south-park-ontology-in-sdlaf:settings-title south-park-ontology-in-sdlaf:link-instead south-park-ontology-in-sdlaf:bench-title south-park-ontology-in-sdlaf:key-help-graph south-park-ontology-in-sdlaf:node-edit south-park-ontology-in-sdlaf:link-retarget south-park-ontology-in-sdlaf:tables-rows south-park-ontology-in-sdlaf:tables-hidden south-park-ontology-in-sdlaf:tables-filter south-park-ontology-in-sdlaf:tables-own south-park-ontology-in-sdlaf:tables-other south-park-ontology-in-sdlaf:link-from south-park-ontology-in-sdlaf:follows-resize south-park-ontology-in-sdlaf:pop-help south-park-ontology-in-sdlaf:town-open south-park-ontology-in-sdlaf:town-open-title south-park-ontology-in-sdlaf:town-resets-title south-park-ontology-in-sdlaf:town-properties-title south-park-ontology-in-sdlaf:leave-town south-park-ontology-in-sdlaf:leave-town-title south-park-ontology-in-sdlaf:leave-town-done ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:defined-title south-park-ontology-in-sdlaf:stated-title south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:imported-linkml south-park-ontology-in-sdlaf:import-stale-linkml south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-property-title south-park-ontology-in-sdlaf:add-property-name south-park-ontology-in-sdlaf:add-property-text south-park-ontology-in-sdlaf:add-property-number south-park-ontology-in-sdlaf:add-property-person south-park-ontology-in-sdlaf:add-property-button south-park-ontology-in-sdlaf:add-property-done south-park-ontology-in-sdlaf:graph-clear south-park-ontology-in-sdlaf:graph-clear-title south-park-ontology-in-sdlaf:graph-cleared south-park-ontology-in-sdlaf:leave-all south-park-ontology-in-sdlaf:leave-all-title south-park-ontology-in-sdlaf:leave-all-done south-park-ontology-in-sdlaf:join-open south-park-ontology-in-sdlaf:join-link-title south-park-ontology-in-sdlaf:join-none south-park-ontology-in-sdlaf:join-title south-park-ontology-in-sdlaf:join-add south-park-ontology-in-sdlaf:join-done south-park-ontology-in-sdlaf:portrait-title south-park-ontology-in-sdlaf:portrait-none south-park-ontology-in-sdlaf:portrait-address south-park-ontology-in-sdlaf:portrait-button south-park-ontology-in-sdlaf:portrait-bad-address south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:stat-ChildCount-one south-park-ontology-in-sdlaf:stat-ParentCount-one south-park-ontology-in-sdlaf:stat-GrandchildCount-one south-park-ontology-in-sdlaf:stat-GrandparentCount-one south-park-ontology-in-sdlaf:stat-DescendantCount-one south-park-ontology-in-sdlaf:stat-AncestorCount-one south-park-ontology-in-sdlaf:stat-SpouseCount-one south-park-ontology-in-sdlaf:stat-FriendCount-one south-park-ontology-in-sdlaf:stat-SchoolCount-one south-park-ontology-in-sdlaf:stat-StudentCount-one south-park-ontology-in-sdlaf:count-CountOfPeople south-park-ontology-in-sdlaf:count-CountOfSchools south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates south-park-ontology-in-sdlaf:ontology-hint south-park-ontology-in-sdlaf:ontology-download-owl south-park-ontology-in-sdlaf:ontology-download-shacl south-park-ontology-in-sdlaf:ontology-terms-title south-park-ontology-in-sdlaf:ontology-terms-hint south-park-ontology-in-sdlaf:ontology-worlds-title south-park-ontology-in-sdlaf:ontology-worlds-hint south-park-ontology-in-sdlaf:cases-title south-park-ontology-in-sdlaf:cases-hint south-park-ontology-in-sdlaf:onto-links south-park-ontology-in-sdlaf:onto-holds south-park-ontology-in-sdlaf:onto-functional south-park-ontology-in-sdlaf:onto-one-current south-park-ontology-in-sdlaf:onto-symmetric south-park-ontology-in-sdlaf:onto-transitive south-park-ontology-in-sdlaf:onto-inverse south-park-ontology-in-sdlaf:onto-subproperty south-park-ontology-in-sdlaf:onto-chain south-park-ontology-in-sdlaf:onto-disjoint south-park-ontology-in-sdlaf:onto-domain south-park-ontology-in-sdlaf:onto-range south-park-ontology-in-sdlaf:onto-from south-park-ontology-in-sdlaf:onto-edit-hint south-park-ontology-in-sdlaf:world-open south-park-ontology-in-sdlaf:world-closed south-park-ontology-in-sdlaf:world-closed-after south-park-ontology-in-sdlaf:world-consistent south-park-ontology-in-sdlaf:world-inconsistent south-park-ontology-in-sdlaf:world-concluded south-park-ontology-in-sdlaf:world-no-violations south-park-ontology-in-sdlaf:case-ask south-park-ontology-in-sdlaf:case-asking south-park-ontology-in-sdlaf:case-nothing south-park-ontology-in-sdlaf:case-edits south-park-ontology-in-sdlaf:case-as-is south-park-ontology-in-sdlaf:case-added south-park-ontology-in-sdlaf:case-gone south-park-ontology-in-sdlaf:case-violations-now south-park-ontology-in-sdlaf:link-menu-title south-park-ontology-in-sdlaf:link-change-title south-park-ontology-in-sdlaf:link-remove south-park-ontology-in-sdlaf:link-cancel south-park-ontology-in-sdlaf:owl-title south-park-ontology-in-sdlaf:owl-lede south-park-ontology-in-sdlaf:owl-files-title south-park-ontology-in-sdlaf:onto-irreflexive south-park-ontology-in-sdlaf:onto-asymmetric south-park-ontology-in-sdlaf:class-name-BigSchool south-park-ontology-in-sdlaf:class-name-BigSchoolStudent south-park-ontology-in-sdlaf:class-name-EmptyBuilding south-park-ontology-in-sdlaf:class-defined south-park-ontology-in-sdlaf:defined-tag south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMinSize south-park-ontology-in-sdlaf:settings-title south-park-ontology-in-sdlaf:link-instead south-park-ontology-in-sdlaf:bench-title south-park-ontology-in-sdlaf:key-help-graph south-park-ontology-in-sdlaf:node-edit south-park-ontology-in-sdlaf:link-retarget south-park-ontology-in-sdlaf:tables-rows south-park-ontology-in-sdlaf:tables-hidden south-park-ontology-in-sdlaf:tables-filter south-park-ontology-in-sdlaf:tables-own south-park-ontology-in-sdlaf:tables-other south-park-ontology-in-sdlaf:link-from south-park-ontology-in-sdlaf:follows-resize south-park-ontology-in-sdlaf:pop-help south-park-ontology-in-sdlaf:town-open south-park-ontology-in-sdlaf:town-open-title south-park-ontology-in-sdlaf:town-resets-title south-park-ontology-in-sdlaf:town-properties-title south-park-ontology-in-sdlaf:leave-town south-park-ontology-in-sdlaf:leave-town-title south-park-ontology-in-sdlaf:leave-town-done south-park-ontology-in-sdlaf:town-features-title south-park-ontology-in-sdlaf:town-features-note ) .
 
 south-park-ontology-in-sdlaf:Parenthoods
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1943,6 +1960,12 @@ south-park-ontology-in-sdlaf:RoleRecords
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:individual ; owl:someValuesFrom south-park-ontology-in-sdlaf:Individuals ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:individual ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
+
+south-park-ontology-in-sdlaf:StreetFeatures
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:friendsPlay south-park-ontology-in-sdlaf:juggler south-park-ontology-in-sdlaf:siblingFights south-park-ontology-in-sdlaf:favoriteColor south-park-ontology-in-sdlaf:address south-park-ontology-in-sdlaf:studentCap south-park-ontology-in-sdlaf:bigSchool south-park-ontology-in-sdlaf:schoolBus south-park-ontology-in-sdlaf:emptySchool ) .
 
 south-park-ontology-in-sdlaf:Vocabularies
     owl:hasKey ( erb:key ) .
@@ -5751,6 +5774,12 @@ south-park-ontology-in-sdlaf:PropertyDefinitions a owl:NamedIndividual , south-p
     south-park-ontology-in-sdlaf:tableName "PropertyDefinitions" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
+south-park-ontology-in-sdlaf:StreetFeatures a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:eRBTableId "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
 # === Individuals: Enrollments ===
 
 south-park-ontology-in-sdlaf:Stan-attends-SouthParkElementary a owl:NamedIndividual , south-park-ontology-in-sdlaf:Enrollments ;
@@ -6388,6 +6417,17 @@ south-park-ontology-in-sdlaf:definitions a owl:NamedIndividual , south-park-onto
     south-park-ontology-in-sdlaf:flagField "IsDefined" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 49 .
+
+south-park-ontology-in-sdlaf:features a owl:NamedIndividual , south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "features" ;
+    south-park-ontology-in-sdlaf:factPatternId "features" ;
+    south-park-ontology-in-sdlaf:kind "features" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:subjectField "Description" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:flagField "IsOn" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 50 .
 
 # === Individuals: Friendships ===
 
@@ -7911,6 +7951,16 @@ south-park-ontology-in-sdlaf:leave-town-done a owl:NamedIndividual , south-park-
     south-park-ontology-in-sdlaf:pageTextId "leave-town-done" ;
     south-park-ontology-in-sdlaf:text "The town is empty: add people, properties and rules back from here" .
 
+south-park-ontology-in-sdlaf:town-features-title a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-features-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-features-title" ;
+    south-park-ontology-in-sdlaf:text "What the street can draw" .
+
+south-park-ontology-in-sdlaf:town-features-note a owl:NamedIndividual , south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-features-note" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-features-note" ;
+    south-park-ontology-in-sdlaf:text "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these." .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a owl:NamedIndividual , south-park-ontology-in-sdlaf:Parenthoods ;
@@ -8177,6 +8227,89 @@ south-park-ontology-in-sdlaf:Stan-hasRole-9 a owl:NamedIndividual , south-park-o
     south-park-ontology-in-sdlaf:role "Student" ;
     south-park-ontology-in-sdlaf:statedSeq 9 ;
     south-park-ontology-in-sdlaf:isOn true .
+
+# === Individuals: StreetFeatures ===
+
+south-park-ontology-in-sdlaf:friendsPlay a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "friendsPlay" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "friendsPlay" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "Friends play at the park" ;
+    south-park-ontology-in-sdlaf:description "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 1 .
+
+south-park-ontology-in-sdlaf:juggler a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "juggler" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "juggler" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A juggler juggles" ;
+    south-park-ontology-in-sdlaf:description "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 2 .
+
+south-park-ontology-in-sdlaf:siblingFights a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "siblingFights" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "siblingFights" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "Siblings fight at night" ;
+    south-park-ontology-in-sdlaf:description "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 3 .
+
+south-park-ontology-in-sdlaf:favoriteColor a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "favoriteColor" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "favoriteColor" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A favorite color rings a picture" ;
+    south-park-ontology-in-sdlaf:description "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 4 .
+
+south-park-ontology-in-sdlaf:address a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "address" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "address" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A physical address is a house plate" ;
+    south-park-ontology-in-sdlaf:description "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 5 .
+
+south-park-ontology-in-sdlaf:studentCap a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "studentCap" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "studentCap" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A student wears a graduation cap" ;
+    south-park-ontology-in-sdlaf:description "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 6 .
+
+south-park-ontology-in-sdlaf:bigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "bigSchool" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "bigSchool" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A big school is drawn big, with the BIG sign" ;
+    south-park-ontology-in-sdlaf:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 7 .
+
+south-park-ontology-in-sdlaf:schoolBus a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "schoolBus" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "schoolBus" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "The big school's bus" ;
+    south-park-ontology-in-sdlaf:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 8 .
+
+south-park-ontology-in-sdlaf:emptySchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "emptySchool" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "emptySchool" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "The EMPTY sign" ;
+    south-park-ontology-in-sdlaf:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 9 .
 
 # === Individuals: Vocabularies ===
 

@@ -772,3 +772,54 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
     await page.until(`document.querySelectorAll('.school[data-school="NorthParkHigh"] .playground polyline').length > 0`, 'Kyle attends it: the equipment is back');
   } finally { await page.close(); app.stop(); }
 });
+
+// What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
+// a juggler, or a bus rider." Each drawing the street can do is a row of the town's StreetFeatures (key, IsOn); a feature a row says is off is not drawn and
+// has no effect on the plan, while the fact is still in the model. A town with no such table, or no row for a feature, draws everything: the rows made for the
+// purpose above carry none (that is the contract, not a fallback hiding a failure: the table is the town's own switch, and absent means nobody switched it off).
+const FEATURES = ['friendsPlay', 'juggler', 'siblingFights', 'favoriteColor', 'address', 'studentCap', 'bigSchool', 'schoolBus', 'emptySchool'];
+function featureTown(off = [], all = true) {
+  const view = town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle', 'Gerald'], schools: ['Elementary', 'NorthPark'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']],
+    attends: [['Stan', 'Elementary'], ['Shelly', 'Elementary'], ['Kyle', 'Elementary']], big: ['Elementary'], friends: [['Stan', 'Kyle'], ['Kyle', 'Stan']],
+    said: [['Shelly', 'isJuggler', 'true'], ['Stan', 'isSiblingOf', 'Shelly'], ['Stan', 'hasFavoriteColor', 'teal'], ['Gerald', 'hasAddress', '1 A St']] });
+  view.tables.Individuals.rows.find((r) => r.IndividualId === 'NorthPark').IsEmptyBuilding = true;
+  if (all) view.tables.StreetFeatures = { rows: FEATURES.map((id) => ({ StreetFeatureId: id, IsOn: !off.includes(id) })) };
+  return view;
+}
+test('a street feature a row says is off is not drawn and has no effect on the plan; with no row, or no table, everything is drawn', () => {
+  const on = plan(featureTown());
+  assert.deepEqual(on.friends.Stan, ['Kyle'], 'friends');
+  assert.deepEqual(on.people.filter((x) => x.juggler).map((x) => x.id), ['Shelly'], 'the juggler');
+  assert.deepEqual(on.siblings.Stan, ['Shelly'], 'siblings');
+  assert.equal(on.people.find((x) => x.id === 'Stan').color, 'teal', 'a colour');
+  assert.equal(on.people.find((x) => x.id === 'Gerald').address, '1 A St', 'an address');
+  assert.equal(on.households.find((h) => h.members.includes('Gerald')).address, '1 A St');
+  assert.ok(on.people.find((x) => x.id === 'Stan').student, 'a student');
+  const el = on.schools.find((s) => s.id === 'Elementary'), np = on.schools.find((s) => s.id === 'NorthPark');
+  assert.deepEqual([el.big, el.bus, np.empty], [true, true, true], 'a big school with a bus, and an empty one');
+  assert.ok(on.people.find((x) => x.id === 'Stan').bigSchool, 'the bus badge');
+  // Nothing but the table's absence, or a row that says nothing, is the same.
+  assert.deepEqual(plan(featureTown([], false)), on, 'no table: everything is drawn');
+  const sparse = featureTown(); sparse.tables.StreetFeatures.rows = [{ StreetFeatureId: 'juggler', IsOn: null }, { StreetFeatureId: 'noSuchFeature', IsOn: false }];
+  assert.deepEqual(plan(sparse), on, 'a row that does not say it is off, and a row of a drawing the street does not have, change nothing');
+
+  const off = (...ids) => plan(featureTown(ids));
+  assert.deepEqual(off('friendsPlay').friends, { Randy: [], Stan: [], Shelly: [], Kyle: [], Gerald: [] });
+  assert.deepEqual(off('juggler').people.filter((x) => x.juggler), [], 'a juggler is a person like any other');
+  assert.deepEqual(off('siblingFights').siblings, { Randy: [], Stan: [], Shelly: [], Kyle: [], Gerald: [] });
+  assert.ok(off('favoriteColor').people.every((x) => x.color === null));
+  const noAddress = off('address');
+  assert.ok(noAddress.people.every((x) => x.address === null) && noAddress.households.every((h) => h.address === null), 'no plate');
+  assert.ok(!noAddress.why.Gerald.join(' ').includes('1 A St'), 'and nothing says it');
+  assert.ok(off('studentCap').people.every((x) => !x.student));
+  const small = off('bigSchool');
+  assert.deepEqual([small.schools[0].big, small.schools[0].bus, small.people.find((x) => x.id === 'Stan').bigSchool], [false, false, false], 'no BIG sign means no bus: the bus is the big school\'s');
+  const walk = off('schoolBus');
+  assert.deepEqual([walk.schools[0].big, walk.schools[0].bus, walk.people.find((x) => x.id === 'Stan').bigSchool], [true, false, false], 'a big school, with no bus and no badge');
+  assert.deepEqual([off('emptySchool').schools.find((s) => s.id === 'NorthPark').empty], [false], 'no EMPTY sign');
+  // Each switch is its own: with one off, every other thing the plan says is as it was.
+  for (const id of FEATURES) {
+    const rest = JSON.parse(JSON.stringify(off(id))), was = JSON.parse(JSON.stringify(on));
+    assert.deepEqual(rest.households.map((h) => h.members), was.households.map((h) => h.members), `${id}: the houses are the same`);
+  }
+});

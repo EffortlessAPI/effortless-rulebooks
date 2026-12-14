@@ -3790,6 +3790,12 @@ south-park-ontology-in-sdlaf:PropertyDefinitions a south-park-ontology-in-sdlaf:
     south-park-ontology-in-sdlaf:tableName "PropertyDefinitions" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
+south-park-ontology-in-sdlaf:StreetFeatures a south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:eRBTableId "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
 # === Individuals: Enrollments ===
 
 south-park-ontology-in-sdlaf:Stan-attends-SouthParkElementary a south-park-ontology-in-sdlaf:Enrollments ;
@@ -4427,6 +4433,17 @@ south-park-ontology-in-sdlaf:definitions a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:flagField "IsDefined" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 49 .
+
+south-park-ontology-in-sdlaf:features a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "features" ;
+    south-park-ontology-in-sdlaf:factPatternId "features" ;
+    south-park-ontology-in-sdlaf:kind "features" ;
+    south-park-ontology-in-sdlaf:tableName "StreetFeatures" ;
+    south-park-ontology-in-sdlaf:subjectField "Description" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:flagField "IsOn" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 50 .
 
 # === Individuals: Friendships ===
 
@@ -5950,6 +5967,16 @@ south-park-ontology-in-sdlaf:leave-town-done a south-park-ontology-in-sdlaf:Page
     south-park-ontology-in-sdlaf:pageTextId "leave-town-done" ;
     south-park-ontology-in-sdlaf:text "The town is empty: add people, properties and rules back from here" .
 
+south-park-ontology-in-sdlaf:town-features-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-features-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-features-title" ;
+    south-park-ontology-in-sdlaf:text "What the street can draw" .
+
+south-park-ontology-in-sdlaf:town-features-note a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-features-note" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-features-note" ;
+    south-park-ontology-in-sdlaf:text "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these." .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;
@@ -6216,6 +6243,89 @@ south-park-ontology-in-sdlaf:Stan-hasRole-9 a south-park-ontology-in-sdlaf:RoleR
     south-park-ontology-in-sdlaf:role "Student" ;
     south-park-ontology-in-sdlaf:statedSeq 9 ;
     south-park-ontology-in-sdlaf:isOn true .
+
+# === Individuals: StreetFeatures ===
+
+south-park-ontology-in-sdlaf:friendsPlay a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "friendsPlay" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "friendsPlay" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "Friends play at the park" ;
+    south-park-ontology-in-sdlaf:description "Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 1 .
+
+south-park-ontology-in-sdlaf:juggler a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "juggler" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "juggler" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A juggler juggles" ;
+    south-park-ontology-in-sdlaf:description "Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 2 .
+
+south-park-ontology-in-sdlaf:siblingFights a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "siblingFights" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "siblingFights" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "Siblings fight at night" ;
+    south-park-ontology-in-sdlaf:description "Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 3 .
+
+south-park-ontology-in-sdlaf:favoriteColor a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "favoriteColor" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "favoriteColor" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A favorite color rings a picture" ;
+    south-park-ontology-in-sdlaf:description "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 4 .
+
+south-park-ontology-in-sdlaf:address a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "address" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "address" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A physical address is a house plate" ;
+    south-park-ontology-in-sdlaf:description "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 5 .
+
+south-park-ontology-in-sdlaf:studentCap a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "studentCap" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "studentCap" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A student wears a graduation cap" ;
+    south-park-ontology-in-sdlaf:description "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 6 .
+
+south-park-ontology-in-sdlaf:bigSchool a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "bigSchool" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "bigSchool" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "A big school is drawn big, with the BIG sign" ;
+    south-park-ontology-in-sdlaf:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 7 .
+
+south-park-ontology-in-sdlaf:schoolBus a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "schoolBus" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "schoolBus" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "The big school's bus" ;
+    south-park-ontology-in-sdlaf:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 8 .
+
+south-park-ontology-in-sdlaf:emptySchool a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "emptySchool" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "emptySchool" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "The EMPTY sign" ;
+    south-park-ontology-in-sdlaf:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
+    south-park-ontology-in-sdlaf:isOn true ;
+    south-park-ontology-in-sdlaf:sortOrder 9 .
 
 # === Individuals: Vocabularies ===
 

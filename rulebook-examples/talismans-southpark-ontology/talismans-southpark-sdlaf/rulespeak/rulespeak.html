@@ -388,6 +388,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-otherfacts">Other Fact</a> <span class="toc-meta">9 rules · 1 links</span></li>
     <li><a href="#en-t-otherproperties">Other Property</a> <span class="toc-meta">3 rules · 1 links</span></li>
     <li><a href="#en-t-propertydefinitions">Property Definition</a> <span class="toc-meta">1 rules · 1 links</span></li>
+    <li><a href="#en-t-streetfeatures">Street Feature</a> <span class="toc-meta">1 rules · 1 links</span></li>
     <li><a href="#en-t-factpatterns">Fact Pattern</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-pagetexts">Page Text</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-erbtables">ERB Table</a> <span class="toc-meta">0 rules · 0 links</span></li>
@@ -17737,6 +17738,144 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <p class="sample-legend">ƒ marks a computed column.</p>
   </details>
 </section>
+<section class="entity" id="en-t-streetfeatures" data-entity="Street Feature" data-links="en-t-reasoning" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Street Feature</h2>
+    <p class="entity-synopsis">Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-streetfeatures-name" data-entity="Street Feature" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-210</span>
+    </div>
+    <p class="field-note elem elem-desc">The drawing, as the page words it.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A street feature's <a class="ref" href="#en-f-streetfeatures-name">name</a> is the same as its <a class="ref" href="#en-f-streetfeatures-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-streetfeatures-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-streetfeatures-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-streetfeatures-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Street Feature</span></span>
+          <span class="input-en muted">How the page words the drawing.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-streetfeatures-label">● Label <span class="ref-pill-tbl">Street Feature</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-rel" id="en-f-streetfeatures-reasoning" data-entity="Street Feature" data-field="Reasoning">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Reasoning</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The world this row belongs to.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-reasoning">Reasoning</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-label" data-entity="Street Feature" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">How the page words the drawing.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-streetfeatures-name">ƒ Name <span class="ref-pill-tbl">Street Feature</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-description" data-entity="Street Feature" data-field="Description">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Description</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-ison" data-entity="Street Feature" data-field="Is on">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is on</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-sortorder" data-entity="Street Feature" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Position in the list.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Description</th>
+        <th>Is on</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Friends play at the park</td>
+          <td>Friends play at the park</td>
+          <td>Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.</td>
+          <td>true</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">A juggler juggles</td>
+          <td>A juggler juggles</td>
+          <td>Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.</td>
+          <td>true</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Siblings fight at night</td>
+          <td>Siblings fight at night</td>
+          <td>Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.</td>
+          <td>true</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
 <section class="entity" id="en-t-factpatterns" data-entity="Fact Pattern" data-links="" data-rules="1">
   <header class="entity-head">
     <h2 class="entity-title">Fact Pattern</h2>
@@ -17749,7 +17888,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-210</span>
+      <span class="pill pill-dr">DR-211</span>
     </div>
     <p class="field-note elem elem-desc">The pattern's key.</p>
     <div class="narr-views">
@@ -18090,7 +18229,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-211</span>
+      <span class="pill pill-dr">DR-212</span>
     </div>
     <p class="field-note elem elem-desc">The text's key.</p>
     <div class="narr-views">

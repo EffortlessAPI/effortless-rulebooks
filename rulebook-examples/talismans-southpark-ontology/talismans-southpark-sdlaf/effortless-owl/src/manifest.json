@@ -414,6 +414,19 @@
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },
+    "StreetFeatures": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#StreetFeatures",
+      "keyField": "StreetFeatureId",
+      "fields": {
+        "StreetFeatureId": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
+        "IsOn": "https://example.org/south-park-ontology-in-sdlaf#isOn",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
     "FactPatterns": {
       "class": "https://example.org/south-park-ontology-in-sdlaf#FactPatterns",
       "keyField": "FactPatternId",
@@ -546,9 +559,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 211,
+    "derivedFields": 212,
     "fromAbsence": 132,
-    "neverFromAbsence": 79,
+    "neverFromAbsence": 80,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

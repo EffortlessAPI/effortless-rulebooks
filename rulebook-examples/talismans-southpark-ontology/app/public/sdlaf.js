@@ -182,6 +182,9 @@
   // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
   // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
   const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+  // What the street can draw (FactPatterns kind features: a row per drawing, its ObjectField the label, its SubjectField the words of what it draws and
+  // reads, its flag the switch). It is the picture's, not the town's: switching one off changes what the street draws, and no fact.
+  const features = () => kind('features').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
@@ -769,12 +772,15 @@
     if (!pop.querySelector('#definitions')) {
       pop.innerHTML = `<h3>${esc(T('town-resets-title'))}</h3><div class="town-resets" id="town-resets"></div>` +
         `<h3>${esc(T('town-properties-title'))}</h3><ul id="definitions" class="rules rows definitions"></ul>` +
+        (kind('features').length ? `<h3 title="${esc(T('town-features-note'))}">${esc(T('town-features-title'))}</h3><ul id="features" class="rules rows definitions features"></ul>` : '') +
         `<div class="town-rules-slot"></div>` +
         `<p class="town-leave"><button type="button" id="leave-town" class="small danger" title="${esc(T('leave-town-title'))}">${esc(T('leave-town'))}</button></p>`;
       pop.querySelector('.town-rules-slot').append(document.querySelector('.rulebox'));
       api('GET', '/api/town/resets').then((r) => { resets = r.resets; renderTownPop(); }).catch((e) => { console.error(e); say(e.message, true); });
     }
     if (resets) document.getElementById('town-resets').innerHTML = resets.map((r) => `<button type="button" class="small" data-reset="${esc(r.id)}" title="${esc(r.note || '')}">${esc(r.label)}</button>`).join('');
+    const street = document.getElementById('features');
+    if (street) street.innerHTML = features().map((d) => `<li><label class="row" title="${esc(d.about)}"><input type="checkbox" data-feature="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
     document.getElementById('definitions').innerHTML = definitions().map((d) => `<li><label class="row"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
   }
   async function resetTown(id) {
@@ -1240,6 +1246,7 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
+    if (el.dataset.feature) { const d = features().find((x) => x.id === el.dataset.feature); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
     if (el.dataset.define) { const d = definitions().find((x) => x.id === el.dataset.define); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);

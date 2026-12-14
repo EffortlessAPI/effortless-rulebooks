@@ -2163,6 +2163,59 @@ export function loadPropertyDefinitionsRows(file: string): PropertyDefinitionsRo
 }
 
 // =============================================================================
+// STREETFEATURES TABLE
+// Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+// =============================================================================
+
+/** A row in the StreetFeatures table. */
+export interface StreetFeaturesRow {
+  /** The key of one thing the street can draw. */
+  street_feature_id: string;
+  /** The drawing, as the page words it. */
+  name: string | null;
+  /** The world this row belongs to. */
+  reasoning: string;
+  /** How the page words the drawing. */
+  label: string;
+  /** What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch. */
+  description: string;
+  /** The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it. */
+  is_on: boolean;
+  /** Position in the list. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const streetFeaturesFieldTypes: Record<string, FieldType> = {
+  street_feature_id: "string",
+  name: "*string",
+  reasoning: "string",
+  label: "string",
+  description: "string",
+  is_on: "bool",
+  sort_order: "int",
+};
+
+/** Computes the Name calculated field.
+ *  The drawing, as the page words it.
+ *  Formula: ={{Label}} */
+export function calcStreetFeaturesName(tc: StreetFeaturesRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStreetFeatures(tc: StreetFeaturesRow): StreetFeaturesRow {
+  // Level 1
+  calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); });
+  return tc;
+}
+
+/** Reads StreetFeatures rows from a JSON array file. */
+export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
+  return loadRows(file, { fields: streetFeaturesFieldTypes }) as unknown as StreetFeaturesRow[];
+}
+
+// =============================================================================
 // FACTPATTERNS TABLE
 // Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 // =============================================================================
@@ -2603,7 +2656,7 @@ export function loadWorldCasesRows(file: string): WorldCasesRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 94;
+export const calculatedFieldCount = 95;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -2929,7 +2982,15 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, propertyDefinitionsFieldTypes, "name", () => { tc.name = calcPropertyDefinitionsName(tc as PropertyDefinitionsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 49, fields: factPatternsFieldTypes,
+  { name: "StreetFeatures", file: "street_features", rulebookRows: 9, fields: streetFeaturesFieldTypes,
+    columns: { street_feature_id: "StreetFeatureId", name: "Name", reasoning: "Reasoning", label: "Label", description: "Description", is_on: "IsOn", sort_order: "SortOrder" },
+    stored: ["street_feature_id", "reasoning", "label", "description", "is_on", "sort_order"],
+    compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 50, fields: factPatternsFieldTypes,
     columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", badge: "Badge", is_addition: "IsAddition", sort_order: "SortOrder" },
     stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "badge", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
@@ -2937,7 +2998,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 240, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 242, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -2945,7 +3006,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 18, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 19, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", current_by: "CurrentBy", inverse_label: "InverseLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", rows_are_distinct: "RowsAreDistinct" },
     stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "subject_field", "object_field", "value_field", "stated_field", "current_by", "inverse_label", "inverse_stated_field", "is_symmetric", "is_transitive", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class", "is_irreflexive", "is_asymmetric", "rows_are_distinct"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),

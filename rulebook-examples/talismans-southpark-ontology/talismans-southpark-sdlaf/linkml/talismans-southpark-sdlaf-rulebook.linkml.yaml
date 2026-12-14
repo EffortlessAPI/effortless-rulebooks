@@ -87,6 +87,10 @@ classes:
         range: PropertyDefinitions
         multivalued: true
         inlined_as_list: true
+      StreetFeatures:
+        range: StreetFeatures
+        multivalued: true
+        inlined_as_list: true
       FactPatterns:
         range: FactPatterns
         multivalued: true
@@ -1882,6 +1886,39 @@ classes:
         required: true
       SortOrder:
         description: Position among her properties.
+        range: integer
+        required: true
+  StreetFeatures:
+    description: 'Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student''s cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.'
+    attributes:
+      StreetFeatureId:
+        description: The key of one thing the street can draw.
+        range: string
+        identifier: true
+      Name:
+        description: The drawing, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Reasoning:
+        description: The world this row belongs to.
+        range: Reasoning
+        required: true
+      Label:
+        description: How the page words the drawing.
+        range: string
+        required: true
+      Description:
+        description: 'What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing''s switch.'
+        range: string
+        required: true
+      IsOn:
+        description: The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it.
+        range: boolean
+        required: true
+      SortOrder:
+        description: Position in the list.
         range: integer
         required: true
   FactPatterns:

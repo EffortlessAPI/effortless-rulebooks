@@ -134,9 +134,14 @@ ALTER TABLE property_definitions DROP CONSTRAINT IF EXISTS fk_property_definitio
 ALTER TABLE property_definitions ADD CONSTRAINT fk_property_definitions_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
+-- StreetFeatures
+ALTER TABLE street_features DROP CONSTRAINT IF EXISTS fk_street_features_reasoning;
+ALTER TABLE street_features ADD CONSTRAINT fk_street_features_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
 -- VocabularyLinks
 ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_vocabulary;
 ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_vocabulary
   FOREIGN KEY (vocabulary) REFERENCES vocabularies (vocabulary_id);
 
--- 33 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 34 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

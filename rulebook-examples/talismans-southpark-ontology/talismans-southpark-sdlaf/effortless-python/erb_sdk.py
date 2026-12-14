@@ -1691,6 +1691,44 @@ def compute_property_definitions_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# STREETFEATURES
+# Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+# =============================================================================
+
+# Level 1
+
+def calc_street_features_name(label):
+    """
+    The drawing, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_street_features_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for StreetFeatures.
+    
+    Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_street_features_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # FACTPATTERNS
 # Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 # =============================================================================
@@ -1895,6 +1933,8 @@ _ERB_COMPUTE_BY_NAME = {
     'other_properties': compute_other_properties_fields,
     'PropertyDefinitions': compute_property_definitions_fields,
     'property_definitions': compute_property_definitions_fields,
+    'StreetFeatures': compute_street_features_fields,
+    'street_features': compute_street_features_fields,
     'FactPatterns': compute_fact_patterns_fields,
     'fact_patterns': compute_fact_patterns_fields,
     'PageTexts': compute_page_texts_fields,
@@ -1918,7 +1958,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 94
+CALCULATED_FIELD_COUNT = 95
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2152,21 +2192,28 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 49, 'key': 'fact_pattern_id',
+    {'name': 'StreetFeatures', 'file': 'street_features', 'rulebook_rows': 9, 'key': 'street_feature_id',
+     'compute': compute_street_features_fields,
+     'fields': ['street_feature_id', 'name', 'reasoning', 'label', 'description', 'is_on', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 50, 'key': 'fact_pattern_id',
      'compute': compute_fact_patterns_fields,
      'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'is_addition', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 240, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 242, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 18, 'key': 'erb_table_id',
+    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 19, 'key': 'erb_table_id',
      'compute': compute_erb_tables_fields,
      'fields': ['erb_table_id', 'table_name', 'ontology_role', 'ontology_label', 'subject_field', 'object_field', 'value_field', 'stated_field', 'current_by', 'inverse_label', 'inverse_stated_field', 'is_symmetric', 'is_transitive', 'sub_property_of', 'disjoint_with', 'chain_of', 'domain_class', 'range_class', 'is_irreflexive', 'is_asymmetric', 'rows_are_distinct'],
      'datatypes': {},
