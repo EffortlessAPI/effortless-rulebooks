@@ -664,13 +664,13 @@
     });
     // And every other stated fact, not only the links (owner, 2026-12-13: Stan stated a Student was counted and not listed): a class stated of
     // somebody, a value of theirs (an age; a grade level or a role in effect), and a value of a property the model has no column for (the latest one).
-    const said = (sid, wording, value, key) => stated.push({ sort: `${nameOf(sid)} ${wording} ${value}`, html: `<li data-light="${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, String(value), sid, null)}</li>` });
+    const said = (sid, wording, value, property) => stated.push({ sort: `${nameOf(sid)} ${wording} ${value}`, html: `<li data-light="fact:${esc(factId(sid, property, value))}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, String(value), sid, null)}</li>` });
     for (const r of things().rows) {
       const sid = String(r[things().key]);
-      for (const c of kind('class')) if (r[c.FlagField] === true) said(sid, c.Wording, c.ObjectClass, `who:${sid}`);
-      for (const a of kind('attribute')) if (!isBlank(r[a.ObjectField])) said(sid, a.Wording, r[a.ObjectField], `who:${sid}`);
+      for (const c of kind('class')) if (r[c.FlagField] === true) said(sid, c.Wording, c.ObjectClass, c.Property);
+      for (const a of kind('attribute')) if (!isBlank(r[a.ObjectField])) said(sid, a.Wording, r[a.ObjectField], a.Property);
     }
-    for (const p of kind('record')) for (const r of table(p.TableName).rows) if (r[p.InEffectField] === true) said(String(r[p.SubjectField]), p.Wording, r[p.ObjectField], `who:${r[p.SubjectField]}`);
+    for (const p of kind('record')) for (const r of table(p.TableName).rows) if (r[p.InEffectField] === true) said(String(r[p.SubjectField]), p.Wording, r[p.ObjectField], p.Property);
     const values = new Map(otherProps().filter((op) => !op.individuals).map((op) => [op.id, op]));
     for (const o of kind('other')) {
       const latest = new Map();
@@ -679,7 +679,7 @@
         const k = `${r[o.SubjectField]}|${r[o.PropertyField]}`;
         if (!latest.has(k) || Number(r[o.SeqField]) >= Number(latest.get(k)[o.SeqField])) latest.set(k, r);
       }
-      for (const r of latest.values()) said(String(r[o.SubjectField]), values.get(r[o.PropertyField]).wording, r[o.ObjectField], `who:${r[o.SubjectField]}`);
+      for (const r of latest.values()) said(String(r[o.SubjectField]), values.get(r[o.PropertyField]).wording, r[o.ObjectField], r[o.PropertyField]);
     }
     stated.sort(alpha);
     const statedHtml = stated.map((x) => x.html);

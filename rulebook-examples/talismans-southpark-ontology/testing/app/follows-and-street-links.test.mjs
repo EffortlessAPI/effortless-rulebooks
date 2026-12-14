@@ -51,6 +51,9 @@ test('lit lines next to each other are one box; a click picks one line, a click 
   try {
     await page.size(1200, 800);
     await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4 && document.querySelector('#rules li[data-light="rule:chain"]')`, 'the lists and the rules');
+    // The rules are in The town pop-up (since 2026-12-13): it is opened to point at one, and closed again before the lines are clicked.
+    await page.run(`document.getElementById('town-open').click() || true`);
+    await page.until(`!document.getElementById('town-pop').hidden`, 'The town pop-up, with the rules');
     // The Property chain rule pointed at lights its two conclusions (Marvin is grandparent of Shelly, and of Stan), which are next to each other.
     const rule = await page.run(`(() => { const r = document.querySelector('#rules li[data-light="rule:chain"]').getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; })()`);
     await page.hover(rule[0], rule[1]);
@@ -62,6 +65,8 @@ test('lit lines next to each other are one box; a click picks one line, a click 
     assertOneBoxPerRun(lines, 'a rule pointed at');
     await page.hover(5, 5);
     await page.until(`!document.querySelector('.follows li.hl')`, 'nothing lit once the pointer has gone');
+    await page.run(`document.getElementById('town-open').click() || true`);
+    await page.until(`document.getElementById('town-pop').hidden`, 'The town pop-up, closed');
 
     // A click on a line's predicate picks that line, and it stays lit when the pointer goes; a click on another picks that one instead.
     lines = await page.run(LINES);
@@ -113,12 +118,12 @@ test('lit lines next to each other are one box; a click picks one line, a click 
 test('beside the street: a name pointed at draws all its links, a predicate its one link, as the graph draws them; what is picked stays drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   // A sibling: a property of hers the town model has no table for (the owner's own example).
-  await app.api('POST', '/api/concepts/edit', [{ op: 'addProperty', name: 'isSiblingOf', label: 'is sibling of' }]);
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'Stan|isSiblingOf|Shelly', Reasoning: 'south-park', Subject: 'Stan', Property: 'isSiblingOf', ObjectText: 'Shelly', StatedSeq: 1 } }] });
+  // (version 1 says Stan is sibling of Shelly, since 2026-12-13; is sibling of is symmetric there, so the Symmetric rule is switched off: one link a line)
+  await app.api('POST', '/api/rules/symmetric/switch', { on: false });
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=southpark`, { timeoutMs: 40000 });
   const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
-  // Where something of the town's frame is, in the page's own coordinates (where the mouse is moved).
-  const at = (selector, n = 0) => page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), el = ${town}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; const r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  // Where something of the town's frame is, in the page's own coordinates (where the mouse is moved), scrolled into view first (the list of what is stated is long).
+  const at = (selector, n = 0) => page.run(`(() => { const el = ${town}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; el.scrollIntoView({ block: 'nearest' }); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   const drawn = () => page.run(`${street}.street.related()`);
   const says = async () => (await drawn()).map((l) => `${l.s} ${l.words} ${l.o}`).sort();
   const onStreet = () => page.run(`${street}.document.querySelectorAll('#layer-links .relation path.line').length`);
@@ -179,7 +184,7 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.until(`${street}.street.related().length === 1`, 'the link picked stays');
     assert.deepEqual(await says(), ['Stan is sibling of Shelly']);
     // Pointing at something else draws it too, on top of what is picked; moved away, what is picked stays.
-    const kyle = await at('#stated [data-who="Kyle"]');
+    const kyle = await at('#stated li[data-light="fact:Stan|isFriendOf|Kyle"] [data-who="Kyle"]');
     await page.hover(kyle[0], kyle[1]);
     await page.until(`${street}.street.related().some((l) => l.s === 'Kyle' || l.o === 'Kyle')`, 'Kyle\'s links as well');
     assert.ok((await says()).includes('Stan is sibling of Shelly'), 'with the link picked');
@@ -195,7 +200,7 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.until(`${street}.street.related().length === 2`, 'both');
     assert.deepEqual(await says(), ['Stan is friend of Kyle', 'Stan is sibling of Shelly'], 'the two links picked');
     // A name clicked picks all of that individual's links.
-    const randy = await at('#stated [data-who="Randy"]');
+    const randy = await at('#stated li[data-light="fact:Randy|isParentOf|Stan"] [data-who="Randy"]');
     await page.click(randy[0], randy[1]);
     await page.hover(empty[0], empty[1]);
     await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Randy' || l.o === 'Randy')`, 'Randy\'s links, picked');
