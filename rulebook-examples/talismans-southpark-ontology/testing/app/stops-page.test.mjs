@@ -146,6 +146,8 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
 
 test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)
+  await app.api('POST', '/api/admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
     await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
@@ -359,11 +361,14 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // The rule switches are always under the graph, a name and a tick each (what a rule says is its hover); what
     // follows is a list of small labels beside the graph, there only while something follows.
     const shown = (selector) => town(`getComputedStyle(d.querySelector('${selector}')).display !== 'none'`);
-    assert.equal(await page.run(shown('.rulebox')), true, 'the rule switches are on the page');
+    // (since 2026-12-13 they are in The town pop-up, with the properties and the resets)
+    await page.run(town(`d.getElementById('town-open').click() || true`));
+    assert.equal(await page.run(shown('.rulebox')), true, 'the rule switches are in The town pop-up');
     assert.ok(await page.run(town(`[...d.querySelectorAll('#rules label.row:has([data-rule])')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
-    assert.equal(await page.run(shown('.town-main')), false, 'nothing follows yet, so there is no list');
-    const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), r = d.querySelector('.rulebox').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height), Math.round(r.top - g.bottom)]; })()`));
-    assert.ok(room[0] < 140 && room[1] >= 280 && room[2] >= 0, `the graph is at the top with its room, however short the frame; the rules are under it (top, height, rules below: ${room})`);
+    await page.run(town(`d.getElementById('town-open').click() || true`));        // and closed again
+    assert.equal(await page.run(town(`d.querySelectorAll('#inferences li[data-light]').length`)), 0, 'nothing follows yet');
+    const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height)]; })()`));
+    assert.ok(room[0] < 140 && room[1] >= 280, `the graph is at the top with its room, however short the frame (top, height: ${room})`);
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
     await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
@@ -372,7 +377,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
       return [Math.round(f.top - g.top), Math.round(f.bottom - g.bottom), getComputedStyle(d.querySelector('.town-main')).overflowY, c.backgroundColor, parseFloat(c.fontSize) < 14, Number(getComputedStyle(li.querySelector('b')).fontWeight) >= 700]; })()`));
     assert.deepEqual(panel, [0, 0, 'auto', 'rgba(0, 0, 0, 0)', true, true], 'a panel as tall as the graph that scrolls; each conclusion small plain text with its two ends in bold');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
-    await page.until(town(`!d.querySelector('#graph .edge.con') && getComputedStyle(d.querySelector('.town-main')).display === 'none'`), 'the rule is off again and the list is gone');
+    await page.until(town(`!d.querySelector('#graph .edge.con') && !d.querySelector('#inferences li[data-light]')`), 'the rule is off again and nothing follows');
     // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
     const stan = await page.run(centre('Stan'));
     await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
@@ -381,6 +386,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Stan')`), 'and the page on the left finds Stan and marks him');
     assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
     await page.run(fire('pointerdown', [3, 3], '#graph'));
+    await page.run(fire('pointerup', [3, 3], '#graph'));          // (a press on the canvas may start a box round several: the click is down and up)
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
     await page.until(inFrame('stop-editor', `!d.querySelector('.erb-found')`), 'and the left side lets go too');
     // Dragged by the middle, a person moves and stays there; nothing is stated.
@@ -730,6 +736,7 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
 
 test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/v2/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
