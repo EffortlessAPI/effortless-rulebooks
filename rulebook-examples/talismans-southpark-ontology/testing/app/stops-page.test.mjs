@@ -92,7 +92,7 @@ test('the header scrolls off the top with the page, and the street fills the who
   } finally { await page.close(); app.stop(); }
 });
 
-test('the street\'s note about the stop is yellow with an x; closed, it is a question mark that opens it again (owner, 2026-12-13)', async () => {
+test('the street\'s note about the stop is yellow with an x; closed, it is a question mark in the top right corner, beside the clock, that opens it again (owner, 2026-12-13)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {
@@ -102,10 +102,12 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
     assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');
     const width = await page.run(inFrame('stop-editor', `Math.round(d.querySelector('.stop-words').getBoundingClientRect().width)`));
     await page.run(inFrame('stop-editor', `d.querySelector('.words-toggle').click()`));
-    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text.closed .words-toggle')?.textContent === '?'`), 'a question mark where the note was');
-    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`)), null, 'the note is gone');
-    assert.ok(await page.run(inFrame('stop-editor', `Math.round(d.querySelector('.stop-words').getBoundingClientRect().width) < ${width} / 2`)), 'and it takes the room of a question mark, not of a house');
-    await page.run(inFrame('stop-editor', `d.querySelector('.words-toggle').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden && d.getElementById('words-open').textContent === '?'`), 'a question mark');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words')`)), null, 'the note is gone, and takes no room in the row');
+    // The question mark is in the scene's top right corner, just left of the clock (owner, 2026-12-13: "next to the full screen icon").
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), c = d.getElementById('wall-clock').getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
+    assert.ok(width > 0);
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 South Park'`), 'the note comes back');
   } finally { await page.close(); app.stop(); }
 });

@@ -39,6 +39,11 @@
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   const WORDS_KEY = 'southpark.street.words';
+  function toggleWords(closed) {
+    wordsClosed = closed;
+    try { localStorage.setItem(WORDS_KEY, wordsClosed ? 'closed' : 'open'); } catch { /* not kept */ }
+    layout(); drawStatic(); syncPeople(); notes();        // the note's slot in the row of houses comes and goes with it
+  }
   let wordsClosed = false;
   try { wordsClosed = localStorage.getItem(WORDS_KEY) === 'closed'; } catch { /* a private window */ }
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
@@ -149,7 +154,8 @@
     const park = { x0: x, k: 1.1, w: 150 * 1.1 };
     x += park.w + 110;         // (and room beside it for the juggler)
     // The stop's words stand at the far right of the row, after the park, with room of their own so they never cover a house (owner, 2026-12-13: "on the far right of the screen. with an x").
-    const words = stopWords ? { x, w: wordsClosed ? 44 : 176 } : null;
+    // Closed, it is a yellow question mark in the scene's top right corner, beside the clock and the full-screen button, and takes no room in the row.
+    const words = stopWords && !wordsClosed ? { x, w: 176 } : null;
     if (words) x += words.w + 30;
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
@@ -569,20 +575,15 @@
       const fo = mk('foreignObject', { class: 'stop-words', x: L.words.x, y: HOUSE_TOP - 20, width: L.words.w, height: 252 - HOUSE_TOP + 20 }, layers.places);
       // A yellow note with an x: closed, it is a yellow question mark in the same place, and the note comes back when that is pressed (kept in this browser).
       const box = document.createElement('div');
-      if (wordsClosed) {
-        box.className = 'stop-words-text closed';
-        box.innerHTML = `<button type="button" class="words-toggle" aria-label="What this page is" title="${esc(`${stopWords.title}: ${stopWords.text}`)}">?</button>`;
-      } else {
-        box.className = 'stop-words-text';
-        box.innerHTML = `<button type="button" class="words-toggle" aria-label="Close this note" title="Close this note: a question mark opens it again">×</button><b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
-      }
-      box.querySelector('button').addEventListener('click', () => {
-        wordsClosed = !wordsClosed;
-        try { localStorage.setItem(WORDS_KEY, wordsClosed ? 'closed' : 'open'); } catch { /* not kept */ }
-        layout(); drawStatic(); syncPeople(); notes();        // the slot in the row of houses is as wide as the note now
-      });
+      box.className = 'stop-words-text';
+      box.innerHTML = `<button type="button" class="words-toggle" aria-label="Close this note" title="Close this note: a question mark in the top right corner opens it again">×</button><b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
+      box.querySelector('button').addEventListener('click', () => toggleWords(true));
       fo.appendChild(box);
     }
+    // The question mark that opens the note again: in the scene's top right corner, beside the clock (owner, 2026-12-13).
+    const ask = $('words-open');
+    ask.hidden = !(stopWords && wordsClosed);
+    if (stopWords) ask.title = `${stopWords.title}: ${stopWords.text}`;
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
     for (const old of [...defs.querySelectorAll('clipPath[id^="in-"], clipPath[id^="bus-clip-"]')]) old.remove();
@@ -1223,6 +1224,7 @@
     b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. ${level > 0 ? 'Press to slow the day down.' : 'Press for the fastest day.'}`);
     try { localStorage.setItem(SPEED_KEY, String(level)); } catch { /* not kept */ }
   };
+  $('words-open').addEventListener('click', () => toggleWords(false));
   $('wall-clock').addEventListener('click', () => { level = (level + SPEEDS.length - 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
