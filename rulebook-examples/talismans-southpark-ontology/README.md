@@ -653,7 +653,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `DisjointChecks` | 56 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioClassSettings`, `ScenarioDepartures` | 11, 6, 40, 19, 6, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (version 1, everything on), the basic town (her family: the properties, rules and defined classes this rebuild added are off, North Park High gone) and the empty town (nobody, no relationship, no rule, no defined class) |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 390 | Every string on the page and in the admin |
+| `PageTexts` | about 440 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
