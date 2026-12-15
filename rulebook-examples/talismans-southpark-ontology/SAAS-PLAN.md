@@ -90,12 +90,19 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    over a build's rulebook files as their version 1. The tests start from a town of their own this way
    (`testing/fixtures/full-town.json`), so a new version 1 no longer breaks them; a copy will be handed its town the
    same way (`tools/lay-town.mjs`).
-5. **Run as a town.** The switch; a copy takes a rulebook by one request and becomes that version; no version picker;
-   Save tells the page around it. A container image of the whole site is being proved in `town-copy/`.
-6. **The front, on this machine.** The people, towns and town versions tables; sign-in (on this machine: pick a
-   person, as the sign-in seed does in development); a new person's starter town from a template; the houses page;
-   marking a version as a template.
-7. **Opening a house, on this machine.** The front starts a copy (a container), posts the version, frames it, pulls a
-   Save, and deletes the copy after ten idle minutes.
-8. **Published.** The emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
+5. **Run as a town.** *Done 2026-12-14.* `RUN_AS=town`: a copy of the site answers only the site that started it
+   (`TOWN_TOKEN`, a header) and the one browser that site gave `TOWN_TICKET` to (in the frame's address, then a
+   cookie); it is handed its town by one request (`POST /api/town`, with a mix laid over it unsaved), has no home or
+   versions page of its own, tells the page around it of a Save and of its logo being pressed, and gives the front
+   what was saved in it (`GET /api/town/saved`). `testing/app/town-copy.test.mjs`. Its image is `town-copy/`
+   (the whole site and its own Postgres; 2 to 4 s from start to a town on this machine).
+6. **The front opens a house in a copy.** *Done 2026-12-14, on this machine.* With `TOWN_COPY_START` and
+   `TOWN_COPY_STOP` set (`./start.sh --front`: containers by `town-copy/start-copy.sh`), a house, a mix or a template
+   opened at home is handed to a copy started for it (`app/lib/copies.mjs`, `POST /api/houses/open`) and shown in a
+   frame (`/v2/town.html`); what is saved there is pulled and kept as the next house; a copy nobody looks at for ten
+   minutes is closed, its saves kept first. `testing/app/houses-open.test.mjs` (a copy is a process there).
+7. **People.** Sign-in in front of home (the sign-in seed; on this machine it is "pick who you are"), a person's own
+   towns and versions (tables of this rulebook kept in the front's database), a starter town for a new person, and
+   templates as versions we marked. Until then the houses are the site's own one list.
+8. **Published.** Two commands that start and delete a Control Plane workload, an amd64 image, the emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
    key as a secret, and a publish. Each of these is the owner's yes.

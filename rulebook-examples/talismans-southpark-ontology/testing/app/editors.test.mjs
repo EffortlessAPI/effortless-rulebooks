@@ -24,7 +24,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { PROJECT, startApp, committed, tempDir, townHub, townModel } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townConcepts, townHub, townModel } from '../her-app/lib.mjs';
 
 const SDLAF_FILE = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
@@ -232,7 +232,7 @@ require("http").createServer((q, s) => {
 // tests switched on Inverse and Domain, on already, so the change they counted on was no change and four of them failed).
 test('a concept rulebook saved from its editor is taken in as the next version, and never over something it would lose', async () => {
   const hub = copyOfHub(), conceptFile = conceptFileOf(hub);
-  fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFile);
+  fs.copyFileSync(await townConcepts(), conceptFile);
   const hubText = fs.readFileSync(hub, 'utf8');
   let app = await startApp({ engine: 'typescript', port: 43288, env: { RULEBOOK_PATH: hub } });
   const env = { RULEBOOK_PATH: hub, DATABASE_URL: app.databaseUrl };
@@ -344,7 +344,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 // it, and the app writes no file for it. The versions kept in the database stay.
 test('a rulebook saved from its editor is taken in as version 1, and no file is written for it', async () => {
   const hub = copyOfHub(), conceptFile = conceptFileOf(hub);
-  fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFile);
+  fs.copyFileSync(await townConcepts(), conceptFile);
   const modelFile = path.join(path.dirname(hub), 'talismans-southpark-sdlaf-rulebook.json');
   const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
   try {
@@ -451,7 +451,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
 // then takes an engine that is, and the app's own file is not mistaken for someone's edit.
 test('the first look at the concept rulebook file does not need the default engine', async () => {
   const hub = copyOfHub(), port = 43292;
-  fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFileOf(hub));
+  fs.copyFileSync(await townConcepts(), conceptFileOf(hub));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub, DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_no_such_database' } });
   try {
     assert.equal(app.engines.find((e) => e.id === 'postgres').ok, false, 'Postgres, the default engine, is not there');
@@ -474,7 +474,7 @@ test('the first look at the concept rulebook file does not need the default engi
 // concept file is a build output nobody can load or rewrite: it is not watched, and Save leaves it alone.
 test('where the mapping cannot run, a concept file that differs is no notice and no choice', async () => {
   const hub = copyOfHub(), port = 43292;
-  const document = read(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'));
+  const document = read(await townConcepts());
   document.__meta__.data.push({ MetaKey: 'edited-by-hand', StringValue: 'yes' });
   fs.writeFileSync(conceptFileOf(hub), JSON.stringify(document, null, 2));
   const before = fs.readFileSync(conceptFileOf(hub), 'utf8');

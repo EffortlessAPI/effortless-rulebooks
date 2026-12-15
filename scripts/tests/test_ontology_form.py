@@ -185,21 +185,42 @@ class SouthParkItself(unittest.TestCase):
 
     def test_her_ontology_becomes_concept_tables(self):
         c = self.concepts
-        self.assertEqual([(r["PersonId"], r["IsAsserted"]) for r in c["Person"]["data"]], [("Stan", True)])
+        # The rulebook file is version 1, whatever town was last made the starting point (2026-12-14: a town of six, Marvin
+        # gone, hasAge out of the ontology; it will change again). So who and what the concept tables hold is read off the
+        # ontology's own rows, the facts in effect in the page's order, and never a list of names kept here.
+        facts = sorted((s for s in TEMPLATE["Statements"]["data"] if s["IsInEffect"]), key=lambda s: s["SortOrder"])
+        self.assertTrue(facts, "the ontology states nothing: there is nothing to hold the concept tables to")
+        properties = {p["PropertyId"]: p for p in TEMPLATE["Properties"]["data"]}
+        stated = lambda cls: {s["Subject"] for s in facts if s["Property"] == "isA" and s["ObjectThing"] == cls}
+        # Open world: whoever a fact in effect implies is one (the subject of a property whose domain the class is, the
+        # object of one whose range it is) is a row of the class too, never stated to be one.
+        implied = lambda cls: ({s["Subject"] for s in facts if properties[s["Property"]].get("DomainClass") == cls}
+                               | {s["ObjectThing"] for s in facts if properties[s["Property"]].get("RangeClass") == cls})
+        for cls in ("Person", "School", "Student"):
+            rows = {r[f"{cls}Id"]: r for r in c[cls]["data"]}
+            self.assertEqual({k for k, r in rows.items() if r["IsAsserted"]}, stated(cls), f"who is stated to be a {cls}")
+            self.assertEqual(set(rows), stated(cls) | implied(cls), f"the rows of {cls}")
+            self.assertTrue(all(r["IsAsserted"] in (True, False) and r["Thing"] == k for k, r in rows.items()), cls)
         # The domain of hasGradeLevel and hasRole is Student (the rebuild's swap: her page's is Person, 2026-12-04), so
-        # their columns are the Student table's, and Stan is a row of it by them, never stated to be one.
-        self.assertEqual([(r["StudentId"], r["IsAsserted"], r["hasGradeLevel"], r["hasRole"]) for r in c["Student"]["data"]],
-                         [("Stan", False, 4, "Student")])
-        self.assertEqual([(r["SchoolId"], r["IsAsserted"]) for r in c["School"]["data"]],
-                         [("SouthParkElementary", False)])
-        self.assertEqual([(r["Subject"], r["Object"]) for r in c["isParentOf"]["data"]],
-                         [("Marvin", "Randy"), ("Randy", "Stan"), ("Randy", "Shelly")])
-        self.assertEqual(c["hasAge"]["data"][0]["Value"], 10)
+        # their columns are the Student table's: a cell is the one value in effect, in the property's own datatype.
+        self.assertEqual([f["name"] for f in c["Student"]["schema"]], ["StudentId", "Thing", "IsAsserted", "hasGradeLevel", "hasRole"])
+        value = lambda who, prop: next((s["ObjectValue"] for s in facts if s["Subject"] == who and s["Property"] == prop), None)
+        typed = {"hasGradeLevel": int, "hasRole": str}
+        for row in c["Student"]["data"]:
+            for prop, as_type in typed.items():
+                said = value(row["StudentId"], prop)
+                self.assertEqual(row[prop], None if said is None else as_type(said), f"{row['StudentId']}.{prop}")
+                self.assertIsInstance(row[prop], (as_type, type(None)), f"{row['StudentId']}.{prop}")
+        for prop in ("isParentOf", "isSpouseOf", "isFriendOf", "attends"):
+            self.assertEqual([(r["Subject"], r["Object"]) for r in c[prop]["data"]],
+                             [(s["Subject"], s["ObjectThing"]) for s in facts if s["Property"] == prop], prop)
+        self.assertEqual([(r["Subject"], r["Value"]) for r in c["hasAge"]["data"]],
+                         [(s["Subject"], int(s["ObjectValue"])) for s in facts if s["Property"] == "hasAge"])
         # The concept rulebook holds concepts: none of the model's or the page's tables.
         tables = [k for k, v in c.items() if of.is_table(v)]
         self.assertEqual(tables, ["__meta__", "Things", "Person", "School", "Student", "isParentOf", "isChildOf",
                                   "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf",
-                                  "isAncestorOf", "Portraits", "ERBTables", "ERBFields"])
+                                  "isAncestorOf", "isSiblingOf", "Portraits", "ERBTables", "ERBFields"])
         # Her ontology's links to outside vocabularies are not concepts.
         self.assertIn("VocabularyLinks", TEMPLATE)
         self.assertFalse({"Vocabularies", "VocabularyLinks"} & set(tables))
@@ -240,7 +261,9 @@ class SouthParkItself(unittest.TestCase):
                          ("isAncestorOf", None))
         self.assertEqual((tables["Person"]["Label"], tables["Person"]["SortOrder"]), ("Person", 8))
         fields = {r["ERBFieldId"]: r for r in c["ERBFields"]["data"]}
-        self.assertEqual([k for k, r in fields.items() if r["Label"]], ["Student.hasGradeLevel", "Student.hasRole"])
+        # The property columns: the street's three of a person (2026-12-13), and her two of a student.
+        self.assertEqual([k for k, r in fields.items() if r["Label"]],
+                         ["Person.hasFavoriteColor", "Person.hasAddress", "Person.isJuggler", "Student.hasGradeLevel", "Student.hasRole"])
         self.assertEqual(fields["Student.hasGradeLevel"]["CurrentValueWording"], "grade level")
         # The one thing __meta__ says is which form this is, as a string.
         marker = [r for r in c["__meta__"]["data"] if r["MetaKey"] == of.FORM_META_KEY]
@@ -361,8 +384,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual((friend["ActivationSeq"], friend["SortOrder"]), (self.seq + 1, self.listed + 1))
 
     def test_a_fact_removed_is_switched_off_and_stays_in_the_pages_list(self):
-        d = self.changed({"op": "remove", "table": "isParentOf", "key": "Marvin|isParentOf|Randy"})
-        self.assertEqual(d, {"Statements": {"~": {"Marvin|isParentOf|Randy": {"IsStated": (True, False)}}}})
+        d = self.changed({"op": "remove", "table": "isParentOf", "key": "Randy|isParentOf|Stan"})
+        self.assertEqual(d, {"Statements": {"~": {"Randy|isParentOf|Stan": {"IsStated": (True, False)}}}})
 
     def test_a_fact_that_was_a_candidate_is_switched_on_and_listed(self):
         d = self.changed({"op": "insert", "table": "isParentOf", "values": {"Subject": "Sharon", "Object": "Stan"}})
@@ -429,15 +452,15 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
     def test_transitive_and_broader_properties_are_cells_of_erbtables(self):
         d = self.changed(
-            {"op": "addProperty", "name": "isSiblingOf", "label": "is sibling of"},
+            {"op": "addProperty", "name": "isClassmateOf", "label": "is classmate of"},   # (isSiblingOf is the ontology's own since 2026-12-13)
             {"op": "addProperty", "name": "isRelatedTo", "label": "is related to"},
             {"op": "patch", "table": "ERBTables", "key": "isRelatedTo", "values": {"IsTransitive": True, "IsSymmetric": True}},
-            {"op": "patch", "table": "ERBTables", "key": "isSiblingOf", "values": {"SubPropertyOf": "isRelatedTo"}},
+            {"op": "patch", "table": "ERBTables", "key": "isClassmateOf", "values": {"SubPropertyOf": "isRelatedTo"}},
             {"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isAncestorOf, isRelatedTo"}},
             {"op": "patch", "table": "ERBTables", "key": "isAncestorOf", "values": {"IsTransitive": False}})
-        self.assertEqual(d["Properties"]["+"], ["isRelatedTo", "isSiblingOf"])
+        self.assertEqual(d["Properties"]["+"], ["isClassmateOf", "isRelatedTo"])
         self.assertEqual(d["Properties"]["~"], {"isAncestorOf": {"IsTransitive": (True, False)}})
-        self.assertEqual(d["PropertyAxioms"], {"+": ["subproperty:isParentOf~isRelatedTo", "subproperty:isSiblingOf~isRelatedTo"]})
+        self.assertEqual(d["PropertyAxioms"], {"+": ["subproperty:isClassmateOf~isRelatedTo", "subproperty:isParentOf~isRelatedTo"]})
         self.assertEqual(sorted(d), ["Properties", "PropertyAxioms"])
         after = self.after(
             {"op": "addProperty", "name": "isRelatedTo"},
@@ -514,8 +537,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                "no place for a formula")
         broken(lambda c: c["ERBTables"]["schema"].append({"name": "IsFunctional", "type": "raw", "datatype": "boolean"}),
                "the model has no IsFunctional")
-        broken(lambda c: next(r for r in c["ERBTables"]["data"] if r["ERBTableId"] == "isParentOf").update(InverseOf="isSiblingOf"),
-               "'isSiblingOf', which is not a property")
+        broken(lambda c: next(r for r in c["ERBTables"]["data"] if r["ERBTableId"] == "isParentOf").update(InverseOf="isUncleOf"),
+               "'isUncleOf', which is not a property")
         broken(lambda c: c["ERBFields"]["schema"].pop(), "ERBFields lacks DisjointWith")
         with self.assertRaisesRegex(of.OntologyFormError, "IsInEffect"):
             of.inject(self.concepts, {**TEMPLATE, "Statements": {**TEMPLATE["Statements"], "data": [

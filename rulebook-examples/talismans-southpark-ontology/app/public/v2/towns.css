@@ -134,3 +134,13 @@ body.mix-wants-facts .take[data-take="facts"]:not(.on):not(:disabled), body.mix-
 .runs-on .engine-pick > button[aria-pressed="true"] { background: var(--fx); color: var(--on-accent); }
 .runs-on .engine-pick > button:disabled { opacity: 0.45; cursor: default; }
 .mix-bar .runs-on { margin-top: 0; }
+
+/* A house that was opened (town.html): the copy of the site that runs it fills the window. */
+body.town-open { margin: 0; height: 100vh; overflow: hidden; background: var(--snow); }
+.town-frame { display: block; width: 100vw; height: 100vh; border: 0; }
+.town-opening { margin: 0; height: 100vh; display: grid; place-items: center; font: 600 1.2rem var(--display); color: var(--quiet); }
+.town-opening[hidden], .town-frame[hidden] { display: none; }
+.town-kept { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--panel); font: 600 0.9rem var(--body); box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 30%, transparent); z-index: 50; }
+.town-kept[hidden] { display: none; }
+/* Home, while a house is being opened in a copy of its own. */
+.opening-veil { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, var(--snow) 86%, transparent); font: 600 1.2rem var(--display); color: var(--ink); }

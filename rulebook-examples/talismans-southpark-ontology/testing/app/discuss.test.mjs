@@ -81,23 +81,25 @@ test('the conversation changes the town with the pages\' own operations, says wh
   } finally { app.stop(); model.stop(); }
 });
 
+// (The link is a cousin: is sibling of was the example until 2026-12-13, when it became one of the ontology's own properties and adding it again
+// was refused, "There already is a table isSiblingOf".)
 test('a link the conversation adds can be symmetric: the symmetric rule concludes the other direction', async () => {
   const model = await fakeModel((req) => {
     const results = lastResults(req);
-    if (!results.length) return calls(use('s1', 'add_property', { label: 'is sibling of', type: 'link', applies_to: 'person', symmetric: true }));
-    if (results.some((r) => r.tool_use_id === 's1')) return calls(use('s2', 'state_fact', { subject: 'Stan', property: 'isSiblingOf', object: 'Shelly' }), use('s3', 'switch_rule', { rule: 'symmetric', on: true }));
-    return says('Siblings go both ways.');
+    if (!results.length) return calls(use('s1', 'add_property', { label: 'is cousin of', type: 'link', applies_to: 'person', symmetric: true }));
+    if (results.some((r) => r.tool_use_id === 's1')) return calls(use('s2', 'state_fact', { subject: 'Stan', property: 'isCousinOf', object: 'Shelly' }), use('s3', 'switch_rule', { rule: 'symmetric', on: true }));
+    return says('Cousins go both ways.');
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Stan and Shelly are siblings, and siblings are symmetric.' }] });
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Stan and Shelly are cousins, and cousins are symmetric.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
     const page = await app.api('GET', '/api/page');
-    const prop = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isSiblingOf');
+    const prop = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
     assert.ok(prop && prop.IsSymmetric === true, 'the property is symmetric: ' + JSON.stringify(prop));
-    assert.ok(page.facts.some((f) => f.statement_id === 'Stan|isSiblingOf|Shelly' && f.is_in_effect), 'the stated link');
-    assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Shelly|isSiblingOf|Stan'), 'and the symmetric rule concludes the other direction');
-    assert.ok(page.edges.some((e) => e.statement_id === 'Shelly|isSiblingOf|Stan' && e.is_conclusion), 'which the graph draws');
+    assert.ok(page.facts.some((f) => f.statement_id === 'Stan|isCousinOf|Shelly' && f.is_in_effect), 'the stated link');
+    assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Shelly|isCousinOf|Stan'), 'and the symmetric rule concludes the other direction');
+    assert.ok(page.edges.some((e) => e.statement_id === 'Shelly|isCousinOf|Stan' && e.is_conclusion), 'which the graph draws');
   } finally { app.stop(); model.stop(); }
 });
 

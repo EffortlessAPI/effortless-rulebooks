@@ -13,7 +13,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, loadDatabase, startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { PROJECT, everyRuleOff, loadDatabase, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
@@ -41,12 +41,14 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length, d: ws.rows('DisjointChecks').length };
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
-  // 7 individuals before: 7 object properties (her six, and isAncestorOf) in both directions with each of them,
-  // and membership of 3 classes (Person, School and Student).
-  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 7 + 3);
+  // The tests' town has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
+  // directions with each of them, and membership of 3 classes (Person, School and Student).
+  assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 3], 'the town the test starts from');
+  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 3);
   assert.ok(ws.get('Firings', 'subproperty:Randy|isParentOf|Wendy>Randy|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|Wendy>Marvin|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
-  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 7);
+  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);
   assert.ok(ws.get('Firings', 'chain:Marvin|isParentOf|Randy+Randy|isParentOf|Wendy>Marvin|isGrandparentOf|Wendy'));
   assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Stan').SortOrder >= 500000, true);
   assert.equal(added.removed, 0);
@@ -70,7 +72,10 @@ test('the workspace refuses what the rulebook does not allow', () => {
 test('the file is written (by Make v1) with the stored rows, as UTF-8, as version 1, and only when nobody else changed it', () => {
   const file = copyOfHub();
   const ws = new Workspace(file);
-  ws.patch('Rules', 'inverse', { IsEnabled: true });
+  // The tests' town has every rule on: a change to a rule is the rule switched the other way from what the town says.
+  const was = { inverse: ws.get('Rules', 'inverse').IsEnabled, symmetric: ws.get('Rules', 'symmetric').IsEnabled };
+  ws.patch('Rules', 'inverse', { IsEnabled: !was.inverse });
+  assert.equal(ws.changes().total, 1, 'the rule switched is a change');
   ws.patch('PageTexts', 'title', { Text: 'South Park facts — café edition' });
   ws.settle(3);
   ws.writeFile();
@@ -82,10 +87,10 @@ test('the file is written (by Make v1) with the stored rows, as UTF-8, as versio
   assert.deepEqual(doc.Rules.schema, original.Rules.schema, 'the schema is untouched');
   assert.deepEqual(Object.keys(doc.Statements.data[0]), new Workspace(file).table('Statements').stored, 'rows hold stored fields only');
   const again = new Workspace(file);
-  assert.equal(again.get('Rules', 'inverse').IsEnabled, true);
+  assert.equal(again.get('Rules', 'inverse').IsEnabled, !was.inverse);
   assert.equal(again.rulebookVersion(), 1, 'the file is version 1');
   // Someone else edits the file: this app must not overwrite it.
-  ws.patch('Rules', 'symmetric', { IsEnabled: true });
+  ws.patch('Rules', 'symmetric', { IsEnabled: !was.symmetric });
   ws.settle(4);
   fs.appendFileSync(file, '\n');
   assert.equal(ws.hubChangedOnDisk(), true);
@@ -97,14 +102,17 @@ test('the rows are made a version without writing the file, and Discard goes bac
   const file = copyOfHub();
   const before = fs.readFileSync(file, 'utf8');
   const ws = new Workspace(file);
-  ws.patch('Rules', 'inverse', { IsEnabled: true });
+  // Each rule is switched the other way from what the tests' town says (every rule on), so each is a change.
+  const was = { inverse: ws.get('Rules', 'inverse').IsEnabled, symmetric: ws.get('Rules', 'symmetric').IsEnabled };
+  ws.patch('Rules', 'inverse', { IsEnabled: !was.inverse });
   assert.equal(ws.changes().total, 1);
   ws.settle(2);
   assert.deepEqual([ws.rulebookVersion(), ws.changes().total], [2, 0], 'the rows are version 2, nothing unsaved');
   assert.equal(fs.readFileSync(file, 'utf8'), before, 'and the file is not written');
-  ws.patch('Rules', 'symmetric', { IsEnabled: true });
+  ws.patch('Rules', 'symmetric', { IsEnabled: !was.symmetric });
+  assert.equal(ws.changes().total, 1, 'the second rule switched is unsaved');
   ws.discard();
-  assert.deepEqual([ws.get('Rules', 'symmetric').IsEnabled, ws.get('Rules', 'inverse').IsEnabled, ws.changes().total], [false, true, 0], 'Discard goes back to version 2, not to the file');
+  assert.deepEqual([ws.get('Rules', 'symmetric').IsEnabled, ws.get('Rules', 'inverse').IsEnabled, ws.changes().total], [was.symmetric, !was.inverse, 0], 'Discard goes back to version 2, not to the file');
 });
 
 test('the version is the file\'s: rows loaded from elsewhere never move it, and it cannot be removed or made a word', () => {
@@ -165,7 +173,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       page = await api('GET', '/api/page');
       assert.equal(page.unsaved, 0);
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the saved property is still there');
-      assert.equal(page.rules.find((r) => r.rule_id === 'inverse').is_enabled, false);
+      assert.equal(page.rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rule switched off after the Save is on again, as saved');
       // 5. Every available engine still agrees on every computed value, by the harness's rule.
       const compared = await api('POST', '/api/conformance');
       assert.ok(compared.engines.length >= 2);
@@ -194,7 +202,8 @@ test('the TypeScript engine computes in the app process, with no python3 on the 
   const app = await startApp({ engine: 'typescript', port: 43294, env: { RULEBOOK_PATH: copyOfHub(), PATH } });
   try {
     const { api } = app;
-    assert.deepEqual((await api('GET', '/api/page')).conclusions, [], 'the stored rows have every rule off');
+    await everyRuleOff(api);   // the tests' town has every rule on
+    assert.deepEqual((await api('GET', '/api/page')).conclusions, [], 'with every rule off nothing is concluded');
     const timings = [];
     for (const on of [true, false, true]) {
       await api('POST', '/api/rules/inverse/switch', { on });
@@ -285,10 +294,14 @@ test('the Postgres engine mirrors the live rows again after its database is load
   try {
     const { api } = app;
     const cards = async () => (await api('GET', '/api/page')).conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text}`).sort();
-    assert.deepEqual(await cards(), [], 'the stored rows have every rule off');
+    // The file's rows (the tests' town) have every rule on, and the database a reload makes holds the build's rows. The app's rows: every rule off but one.
+    const fromFile = await cards();
+    assert.ok(fromFile.length > 3, `the file's rows conclude more than the one rule does (${fromFile.join('; ')})`);
+    await everyRuleOff(api);
+    assert.deepEqual(await cards(), [], 'with every rule off nothing is concluded');
     await api('POST', '/api/rules/inverse/switch', { on: true });
     const live = ['Randy is child of Marvin', 'Shelly is child of Randy', 'Stan is child of Randy'];
-    assert.deepEqual(await cards(), live, 'the rule switched on in the app, not saved');
+    assert.deepEqual(await cards(), live, 'the rules switched in the app, not saved');
     loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
     assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
   } finally {
@@ -404,7 +417,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     const seconds = (Date.now() - imported.started) / 1000;
     assert.equal(job.ok, true, job.error);
     assert.ok(seconds < 60, `the import took ${seconds.toFixed(0)} s`);
-    assert.deepEqual(job.result.changes, { total: 1, tables: { PageTexts: { added: [], changed: [{ key: 'admin-title', fields: { Text: [before, after] } }], removed: [] } } });
+    assert.deepEqual(job.result.changes, { total: 1, mine: 1, tables: { PageTexts: { added: [], changed: [{ key: 'admin-title', fields: { Text: [before, after] } }], removed: [] } } });
     assert.deepEqual(job.result.schemaDiffers, []);
     assert.deepEqual(job.result.summary.warnings, [], 'the workbook carried its stored results');
     // The same workbook unedited changes nothing.

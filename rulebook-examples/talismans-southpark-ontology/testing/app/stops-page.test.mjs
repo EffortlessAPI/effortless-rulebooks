@@ -44,7 +44,7 @@ test('the app opens on the line of stops, and her page keeps an address of its o
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
-    assert.equal(bare.headers.get('location'), '/v2/');
+    assert.equal(bare.headers.get('location'), '/v2/towns.html', 'the bare address is home: the town\'s saved versions, as houses (since 2026-12-14)');
     for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
       const res = await fetch(BASE + hers, { redirect: 'manual' });
       assert.equal(res.status, 200, `${hers} is her page`);
@@ -115,7 +115,7 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
 test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const { stops } = await app.api('GET', '/api/stops');
-  let page = await openPage(`${BASE}/`);
+  let page = await openPage(`${BASE}/v2/`);        // (the bare address is home, the houses; the line of stops is /v2/)
   try {
     await page.until(`document.querySelectorAll('#steps.line .step').length === ${stops.length}`, 'the line of stops');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
@@ -132,7 +132,10 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
       assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
       assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
       await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the town's graph, with its eight portraits, on the right`);
-      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
+      // The graph alone: the town's cards are not drawn beside it. What follows is (a narrow panel, there while something follows: the tests' town
+      // has every rule on, so something does; until 2026-12-13 version 1 had every rule off and this looked for no panel at all).
+      const beside = await page.run(inFrame('stop-town', `[...d.querySelectorAll('.town-main > *')].filter((e) => !e.matches('.follows, .follows-bar')).map((e) => [e.id, getComputedStyle(e).display])`));
+      assert.ok(beside.some(([id]) => id === 'tab-people') && beside.every(([, display]) => display === 'none'), `the graph alone: the town's cards are not drawn beside it (${JSON.stringify(beside)})`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
       const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
@@ -176,7 +179,7 @@ test('one Effortless header on both apps: each names itself, More is the same in
   try {
     await page.until(`document.getElementById('brand-app')?.textContent`, 'the header of the line of stops');
     assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2');
-    assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/']);
+    assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/towns.html']);        // the logo is the way home
     assert.deepEqual(await page.run(onBand), ['undoredo', 'unsaved', 'more-menu']);
     // The engines in a word or two each; the one that computed the page wears how long it took.
     await page.until(`!!document.querySelector('#engines [aria-pressed="true"] .ms')`, 'the engine at work says how long it took');
@@ -460,7 +463,12 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await barFire('pointermove', bar[0] - 100);
     await barFire('pointerup', bar[0] - 100);
     assert.ok(Math.abs((await width()) - (before + 100)) < 12, `What follows was dragged wider (${before} to ${await width()})`);
+    // A click on the canvas lets go: the press and the release, as a mouse makes them. (Since 2026-12-13 a press on the canvas begins a box that
+    // gathers whoever it holds, and the release is what ends it; this test pressed and never released, so the box was still open when Stan was
+    // picked below, and his release closed the box instead of picking him.)
     await page.run(fire('pointerdown', [3, 3], '#graph'));
+    await page.run(fire('pointerup', [3, 3], '#graph'));
+    await page.until(town(`!d.querySelector('#graph .node.sel')`), 'the click on the canvas let the school go');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'the rule off again');
     // Every line of What follows says why on hover: the rule that concluded it and what the rulebook says that rule is

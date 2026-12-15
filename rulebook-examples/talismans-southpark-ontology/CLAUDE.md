@@ -387,6 +387,28 @@ runtime - so that we can reclaim that whole top computed by section".
   row: the switch, Compare and Ask HermiT are in More, with the same ids. A request may still name an engine (`X-ERB-Backend`, `?backend=`): tests, Compare.
 - `node --test testing/app/towns-page.test.mjs` holds all of it.
 
+## One build, run two ways: the front and a town (2026-12-14)
+
+`SAAS-PLAN.md` is the design. What is built:
+
+- **`RUN_AS=town` is a copy of the site that runs one town** (the switch is at the top of `app/server.js`). It needs `TOWN_TOKEN`, `TOWN_TICKET` and
+  `TOWN_FRONT_ORIGIN`, made by the front for that one copy, and answers nobody else: the front's own calls say the token (a header), the one browser shows
+  the ticket once in the frame's address and keeps it as a cookie (`SameSite=Lax` on http; `None; Secure; Partitioned` on https, where the copy is another
+  site inside the front's page). `POST /api/town {town, changes?, engine?}` lays the town over the copy's own files with `layTown` and begins again from
+  them; `changes` are laid over it unsaved (a mix). `GET /api/town/saved` is what was saved in it. A copy has no home and no versions page; its header
+  (`admin-shared.js`, `copy`) names a version in place, tells the page around it `town-saved` and `town-home`, and never reaches for `window.top` (`ROOT` is
+  this site's own topmost window). A copy's pages frame each other, so its `frame-ancestors` names itself and the front.
+- **The front starts copies with two commands** (`TOWN_COPY_START`, `TOWN_COPY_STOP`; `app/lib/copies.mjs`): start is run with `COPY_ID`, `COPY_PORT` and
+  the copy's four settings in its ENVIRONMENT (never on a command line) and prints the copy's address; stop is run with `COPY_ID`. Where a copy runs is the
+  commands' business: `town-copy/start-copy.sh` (a container of `southpark-town-copy:dev` on this machine; `./start.sh --front`), the tests'
+  `testing/app/copy-as-process/` (the app as a process). Never put `docker` in `app/`. `POST /api/houses/open {facts, rules?, engine?, template?}` opens a
+  house; `/v2/town.html` frames the copy, says it is looked at every minute, and has saves kept (`/api/copies/:id/pull`, `keepSaved`: the next version here,
+  or the version that already says the same). A copy not looked at for `TOWN_COPY_IDLE_MS` (ten minutes) is closed, its saves kept first; what was not
+  saved goes with it, which is the Discard the owner asked for. With neither command set, a house opens in the site's own rows, as before.
+- **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
+  project build or a change to the app, or a copy runs yesterday's pages.
+- Tests: `town-copy.test.mjs`, `houses-open.test.mjs`. They use ports 438xx.
+
 ## The tests have a town of their own (2026-12-14)
 
 Version 1 is whatever town was last made the starting point (on 2026-12-14 the owner made a six-individual town version 1, and about thirty tests that

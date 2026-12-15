@@ -8,6 +8,9 @@ window.RulebookAdmin = (function () {
   // /admin.html ...). A reader who came in under /v1/ stays there: every link this header draws to a page of the
   // previous app wears the prefix the page itself was opened with.
   const V1 = location.pathname.startsWith('/v1/') ? '/v1' : '';
+  // The topmost window of THIS site. A copy of the site that runs one town is shown inside a page of another site (SAAS-PLAN.md): its pages must
+  // never reach for window.top, which is that other site's page.
+  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin) return w; } catch { return w; } w = w.parent; } })();
   // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
   // for the town's graph alone): it is the same page with the same header at work (its words, its engine, its
   // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
@@ -392,7 +395,7 @@ window.RulebookAdmin = (function () {
   };
   function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
-    let texts = {}, engines = [], defaultId = null, engineId = asked, state = null, shown = '', told = 0, saving = false;
+    let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
     const from = Number(new URLSearchParams(location.search).get('from'));
     const related = step ? 0 : (TABS[from] ? from : FORM_TAB[form]);
     const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${V1}${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
@@ -696,9 +699,10 @@ window.RulebookAdmin = (function () {
     function goSave() {
       if (saveText()) return;
       if (!state?.unsavedTotal) return say(T('admin-nothing-to-save'));
-      const here = window.top.location;
-      if (here.pathname === '/versions.html') { window.top.document.getElementById('version-name')?.focus(); return; }
-      window.top.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
+      if (copy) return saveOpen(true);            // a copy has no page of versions: the version is named right here
+      const here = ROOT.location;
+      if (here.pathname === '/versions.html') { ROOT.document.getElementById('version-name')?.focus(); return; }
+      ROOT.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
     }
     $('save').addEventListener('click', goSave);
     $('save-caret').addEventListener('click', () => { if (!state?.unsavedTotal) return say(T('admin-nothing-to-save')); saveOpen($('save-pop').hidden); });
@@ -876,6 +880,14 @@ window.RulebookAdmin = (function () {
       texts = f.texts;
       engines = f.engines;
       defaultId = f.defaultId;
+      // A copy of the site that runs one town, inside a page of the site that started it: there are no versions to go to here (the houses are that
+      // page's), the logo asks that page to show them, and that page is told when a version is saved (it then keeps it in the person's own list).
+      copy = f.copy;
+      if (copy) {
+        for (const a of el.querySelectorAll('a[href*="versions.html"], a[href="/v2/towns.html"]:not(#brand)')) (a.id === 'version' ? a.removeAttribute('href') : a.remove());
+        $('brand').addEventListener('click', (e) => { e.preventDefault(); ROOT.parent.postMessage({ type: 'town-home' }, copy.front); });
+        savedVersion = f.version;
+      }
       // The engine is the one the town runs on (the app's own; a version is opened on the one it was saved with), unless this visit names one.
       engineId ??= f.engine;
       const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === defaultId && e.ok) || engines.find((e) => e.ok);
@@ -932,6 +944,7 @@ window.RulebookAdmin = (function () {
       if (!state) return;
       try {
         const now = await api('GET', '/api/admin/changes');
+        if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) { savedVersion = now.version; ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front); }
         if (!asked && now.engine && now.engine !== engineId && engines.some((e) => e.id === now.engine && e.ok)) await choose(now.engine, { told: true });   // chosen on another page
         if (mark(now) === shown) return;
         if (typing() || quiet()) return;
@@ -958,7 +971,7 @@ window.RulebookAdmin = (function () {
       ready,
       engine: () => engineId,
       defaultId: () => defaultId,
-      T, say, refresh, look,
+      T, say, refresh, look, copy: () => copy,
       timing: (ms) => { took = ms; renderEngines(); if (FRAME) parent.postMessage({ type: 'erb-timing', ms }, location.origin); },
     };
   }

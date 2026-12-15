@@ -47,6 +47,10 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
   const app = await startApp({ engine: ENGINE, port: PORT, env: { RULEBOOK_PATH: copyOfHub(), XLSX_IMPORT_TIMEOUT_MS: '120000',
     SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const api = app.api;
+  // The app is stopped when every step has run, and each stop is handed what is expected AS OF that stop (stop() copies the two lists). Node 24's
+  // t.test() does not wait for its subtest (the runner queues the subtests and runs them in order after this function returns), so with the app
+  // stopped in a finally and one growing list shared by every stop, the first step was asked for the last step's facts of an app already stopped.
+  t.after(() => app.stop());
   // How the town stands: what is stated (her page), what is concluded (the town's own list), and what there is to save.
   const state = async () => {
     const page = await api('GET', '/api/page'), town = await api('GET', '/api/sdlaf');
@@ -94,7 +98,8 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     }
   }
   // One stop: its change, what the town then says, and the three round trips.
-  async function stop(name, change, expect) {
+  async function stop(name, change, { stated, concluded }) {
+    const expect = { stated: [...stated], concluded: [...concluded] };
     await t.test(`${name}: the change`, async () => {
       await change();
       const now = await state();
@@ -107,9 +112,11 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     await roundTrips(name);
   }
 
-  try {
+  {
     const stated = [], concluded = [];
-    await stop('Start blank', () => api('POST', '/api/scenarios/blank/run'), { stated, concluded });
+    // How version 1 stands before anything is changed: the tests' own town (lib.mjs townHub), which the last step goes back to.
+    let first = null;
+    await stop('Start blank', async () => { first = await state(); await api('POST', '/api/scenarios/blank/run'); }, { stated, concluded });
 
     stated.push('Marvin isParentOf Randy');
     await stop('2 Graph', () => api('POST', '/api/facts', { subject: 'Marvin', property: 'isParentOf', object: 'Randy' }), { stated, concluded });
@@ -163,13 +170,15 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
       assert.equal(res.status, 200);
     });
 
-    await t.test('the lap can be saved as a version, and version 1 is still her town', async () => {
+    await t.test('the lap can be saved as a version, and version 1 is still the town it started from', async () => {
       const saved = await api('POST', '/api/admin/save', { name: 'The lap' });
       assert.equal(await unsaved(), 0, saved.message);
       const mine = await state();
       assert.deepEqual(mine.stated, [...stated].sort());
       await api('POST', '/api/versions/1/switch');
-      assert.equal((await state()).stated.length, 10, 'version 1 has her ten facts');
+      // Version 1 is the tests' own town (testing/fixtures/full-town.json: 22 stated facts, every rule on), not the lap's five facts.
+      assert.equal(first.stated.length, 22, `the town the lap started from states its 22 facts (${first.stated.join('; ')})`);
+      assert.deepEqual(await state(), first, 'version 1 says what it said before the lap: its facts, its conclusions and its rules');
     });
 
     // What a stop cannot do yet. Each is a test to write when the thing is built; until then it is listed, not hidden.
@@ -180,5 +189,5 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
       'an upload is a merge that leaves what the file does not name': 'today each file is the whole town',
     };
     for (const [what, why] of Object.entries(notYet)) await t.test(what, { todo: why }, () => { assert.fail(why); });
-  } finally { app.stop(); }
+  }
 });

@@ -4719,6 +4719,27 @@ VALUES ('towns-engine-now', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('settings-engine-hint', 'The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-open-title', 'Your town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-open-opening', 'Opening your town…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-open-kept', 'Saved: it is house v{number} at home now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('towns-opening', 'Opening v{number}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('towns-opening-mix', 'Opening the mix…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('towns-opening-template', 'Starting from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('towns-copies-hint', 'A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------

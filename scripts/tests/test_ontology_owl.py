@@ -151,8 +151,13 @@ class SouthParkComesBack(unittest.TestCase):
         meta = {r["MetaKey"]: r["StringValue"] for r in self.book["__meta__"]["data"]}
         p = meta["model_prefix"]
         graphs = self.book["Graphs"]["data"][0]
+        # The rulebook file is version 1, whatever town was last made the starting point (until 2026-12-14 this edited
+        # Marvin's line, and Marvin left town). So the new fact is stated of the first individual the file names, whoever
+        # that is, in a statement of its own before that individual's block.
+        subject = next(line.split(" ")[0] for line in self.turtle.split("\n") if " a owl:NamedIndividual" in line)
+        parent = subject.split(":")[1]
         edited = self.turtle.replace(
-            f'{p}:isParentOf {p}:Randy .', f'{p}:isParentOf {p}:Randy, {p}:Jimbo .') + f"""
+            f'{subject} a owl:NamedIndividual', f'{subject} {p}:isParentOf {p}:Jimbo .\n\n{subject} a owl:NamedIndividual', 1) + f"""
 {p}:Jimbo a owl:NamedIndividual ; rdfs:label "Jimbo" ; {p}:isRelatedTo {p}:Randy .
 {p}:isRelatedTo a owl:ObjectProperty, owl:TransitiveProperty, owl:SymmetricProperty ; rdfs:label "is related to" .
 {p}:isChildOf rdfs:subPropertyOf {p}:isRelatedTo .
@@ -164,11 +169,11 @@ class SouthParkComesBack(unittest.TestCase):
             "Things": {"added": ["Jimbo"], "removed": [], "changed": []},
             "Properties": {"added": ["isRelatedTo"], "removed": [], "changed": []},
             "PropertyAxioms": {"added": ["subproperty:isChildOf~isRelatedTo"], "removed": [], "changed": []},
-            "Statements": {"added": ["Jimbo|isRelatedTo|Randy", "Marvin|isParentOf|Jimbo"], "removed": [], "changed": []}})
+            "Statements": {"added": sorted(["Jimbo|isRelatedTo|Randy", f"{parent}|isParentOf|Jimbo"]), "removed": [], "changed": []}})
         related = stored(back["Properties"])["isRelatedTo"]
         self.assertEqual((related["PropertyKind"], related["Label"], related["IsTransitive"], related["IsSymmetric"],
                           related["HasOneCurrentValue"]), ("object", "is related to", True, True, False))
-        fact = stored(back["Statements"])["Marvin|isParentOf|Jimbo"]
+        fact = stored(back["Statements"])[f"{parent}|isParentOf|Jimbo"]
         # Stated at the rulebook's own next numbers: its computed values, never a count made here.
         self.assertEqual((fact["IsStated"], fact["IsListed"]), (True, True))
         self.assertIn(fact["ActivationSeq"], (graphs["NextActivationSeq"], graphs["NextActivationSeq"] + 1))

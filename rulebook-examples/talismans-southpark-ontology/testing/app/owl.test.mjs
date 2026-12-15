@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, committedTown, tempDir } from '../her-app/lib.mjs';
 
 const PORT = 43292;
 const REPO = path.resolve(PROJECT, '../..');
@@ -28,8 +28,11 @@ const importTurtle = async (text) => {
   return { ok: res.ok, ...(await res.json()) };
 };
 
+// This one test is about the committed files: the app's download, from the rows of version 1, is the file the build writes from the committed
+// rulebook. So its app runs on the committed files (lib.mjs committedTown), not on the tests' own town as every other test here does: the build
+// has no ontology/ file of that town to hold a download against, and the tool refuses a rulebook file with no computed values.
 test('the download is the platform tool\'s own writing of the rows, in her IRIs and ours', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: committedTown() } });
   try {
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);

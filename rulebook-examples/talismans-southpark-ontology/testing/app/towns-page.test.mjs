@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const PORT = 43655;
+const PORT = 43855;
 // Three saves on top of the tests' town: Butters comes, the Chain rule goes off, Kenny comes. Then the saves are spread over two days, in the app's own
 // database (the test's own copy), so the page has "minutes ago", "hours ago" and "days ago" to say.
 async function threeSaves(app) {
@@ -165,6 +165,9 @@ test('each version runs on the engine it was saved with; another can be picked o
     assert.equal((await app.api('GET', '/api/engines')).engine, 'postgres', 'version 2 is open on Postgres');
     assert.equal((await app.api('GET', '/api/admin/changes')).engine, 'postgres', 'and every page is told so');
     // the header of the town has no engine switch in its band any more: it is in More, and follows the app
+    // (looked at on a stop of the ontology's own form: its engines are the ontology's)
+    await page.run(`location.href = '/v2/?stop=graph'; true`);
+    await page.until(`new URLSearchParams(location.search).get('stop') === 'graph' && document.querySelector('#more-menu #engines [data-engine]')`, 'the Graph stop');
     await page.until(`document.querySelector('#more-menu #engines [data-engine][aria-pressed="true"]')`, 'the engine, in More');
     assert.equal(await page.run(`!!document.querySelector('.band .hdr-in > .bar')`), false, 'the band has no Computed by row');
     assert.equal(await page.run(`document.querySelector('#more-menu #engines [aria-pressed="true"]').dataset.engine`), 'postgres');

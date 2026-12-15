@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
+import { PROJECT, herOpening, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
@@ -28,6 +28,7 @@ const noError = async (page) => assert.equal(await page.run(`document.getElement
 
 test('the town: tick a rule, state a fact from a card, and her page shows both', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await herOpening(app.api);   // her ten facts and every rule off: what this test's counts are of (the tests' town opens with every rule on)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 8`, 'a card for each of the eight individuals');
@@ -68,6 +69,7 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
 // each rule and it can highlight those rows"): the cards' concluded chips and the rows of What follows.
 test('the town: hovering a rule lights its conclusions on the cards and in What follows, and only its own', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await herOpening(app.api);   // her ten facts and every rule off: what this test's counts are of (the tests' town opens with every rule on)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 8`);
@@ -122,15 +124,21 @@ test('the town: a count of one reads in the singular, on the profiles and in the
 // cards, in the list of what follows, on the Relationships tab and on her page.
 test('the town: the two added rules stand apart from her five, and the ancestors they conclude show here and on her page', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await herOpening(app.api);   // her ten facts and every rule off: what this test's counts are of (the tests' town opens with every rule on)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 8`);
-    // Her five switches, a line saying whose the next ones are, then the three (Subclass since 2026-12-04: a Student is a kind of Person).
+    // Her five switches, a line saying whose the next ones are, then the three (Subclass since 2026-12-04: a Student is a kind of Person),
+    // and the town's settings, which are values the rules read (2026-12-03). Which they are is known here; the order they stand in is the order
+    // of the model's own pattern rows (FactPatterns: the page is drawn from them), never an order kept here.
+    const patterns = (await app.api('GET', '/api/sdlaf')).tables.FactPatterns.rows;
+    const inOrder = (kind, added) => patterns.filter((r) => r.Kind === kind && (added === undefined || (r.IsAddition === true) === added)).map((r) => r.ObjectField);
+    assert.deepEqual([inOrder('switch', false).slice().sort(), inOrder('switch', true).slice().sort(), inOrder('setting')],
+      [['ChainIsOn', 'DisjointIsOn', 'DomainRangeIsOn', 'InverseIsOn', 'SymmetricIsOn'], ['SubclassIsOn', 'SubpropertyIsOn', 'TransitiveIsOn'], ['BigSchoolMinSize']], 'her five, this rebuild\'s three, and the one setting');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
-      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
-        // and the town's settings, which are values the rules read (2026-12-03)
-        "The town's settings: values the rules read, never lines of code", 'BigSchoolMinSize']);
+      [...inOrder('switch', false), 'Three more rules, added by this rebuild', ...inOrder('switch', true),
+        "The town's settings: values the rules read, never lines of code", ...inOrder('setting')]);
 
     await page.run(`document.querySelector('#rules input[data-rule="SubpropertyIsOn"]').click()`);
     await page.until(`${concluded} === 3`, 'a parent is an ancestor: three');
@@ -162,15 +170,18 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     await noError(page);
     const stated = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
     assert.ok(stated.includes('Kyle|isAncestorOf|Marvin'), 'her fact list states it');
-    // Relationships: of the 42 pairs there could be, the nine that say something, and no more.
+    // Relationships: of the pairs there could be (56 among the town's eight), the nine that say something, and no more.
     await page.run(`document.querySelector('#tabs [data-tab="relationships"]').click()`);
     const listed = await page.run(`[...document.querySelectorAll('#relationships section.rel')].find((s) => s.querySelector('h3').textContent === 'Ancestries')?.querySelectorAll('.linkrow').length`);
     assert.equal(listed, 9);
-    // The whole model: the 210 candidate paths are folded until they are opened.
+    // The whole model: the candidate paths (one for each way through a third individual: 8 x 7 x 6 = 336 in a town of eight; 210 when the
+    // town had seven, before North Park High) are folded until they are opened.
+    const cast = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length;
+    assert.equal(cast, 8, 'the town of this test has eight individuals');
     await page.run(`document.querySelector('#tabs [data-tab="model"]').click()`);
     assert.equal(await page.run(`document.querySelectorAll('table[data-table="AncestryPaths"] tbody tr').length`), 0);
     await page.run(`document.querySelector('details[data-grid="AncestryPaths"] summary').click()`);
-    await page.until(`document.querySelectorAll('table[data-table="AncestryPaths"] tbody tr').length === 210`, 'the candidate paths, once opened');
+    await page.until(`document.querySelectorAll('table[data-table="AncestryPaths"] tbody tr').length === ${cast * (cast - 1) * (cast - 2)}`, 'the candidate paths, once opened');
     await noError(page);
   } finally {
     app.stop();
@@ -182,6 +193,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
 // page on that engine, so every later click failed too.
 test('the town: an engine that fails is said, and the page stays on the one that works', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await herOpening(app.api);   // her ten facts and every rule off: what this test's counts are of (the tests' town opens with every rule on)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 8`);
@@ -284,6 +296,7 @@ test('the town: a property added from a card, for a person or for a school, is o
 // until the Symmetric or the Inverse rule concludes it.) Held on every card, with each rule off and then on.
 test('the town: a card counts exactly the links it lists, with each rule off and on', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await herOpening(app.api);   // her ten facts and every rule off: what this test's counts are of (the tests' town opens with every rule on)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   // Each count on a card, and the line of the card it counts.
   const LINES = { FriendCount: 'is friend of', SpouseCount: 'is spouse of', ChildCount: 'is parent of', ParentCount: 'is child of',

@@ -117,7 +117,7 @@
   }
 
   function houseCard(v) {
-    const here = v.number === V.current && !V.pending, locked = !!V.pending, off = locked ? ' disabled' : '';
+    const here = !V.copies && v.number === V.current && !V.pending, locked = !!V.pending, off = locked ? ' disabled' : '';
     const inRules = mix.rules === v.number, inFacts = mix.facts === v.number;
     return `<article class="house-card${here ? ' here' : ''}${v.number === fresh ? ' fresh' : ''}${inRules || inFacts ? ' in-mix' : ''}" data-version="${v.number}">
       <button type="button" class="house-open" data-open="${v.number}" title="${esc(here ? T('towns-here-hint') : T('towns-open-hint'))}" aria-label="${esc(`${T('towns-open')} v${v.number} ${nameOf(v)}`)}"${here ? ' disabled' : off}>${houseSvg(v)}</button>
@@ -131,7 +131,7 @@
           <button type="button" class="take small${inRules ? ' on' : ''}" data-take="rules" data-of="${v.number}" aria-pressed="${inRules}" title="${esc(T('towns-take-rules-hint'))}"${off}>${ICON.rules}${esc(T('towns-take-rules'))}</button>
           <button type="button" class="take small${inFacts ? ' on' : ''}" data-take="facts" data-of="${v.number}" aria-pressed="${inFacts}" title="${esc(T('towns-take-facts-hint'))}"${off}>${ICON.facts}${esc(T('towns-take-facts'))}</button>
           <details class="house-more"><summary aria-label="${esc(T('towns-more'))}" title="${esc(T('towns-more'))}">⋯</summary><div class="house-more-body">
-            <button type="button" class="small" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${here ? ' disabled' : off}>${esc(T('versions-pull'))}</button>
+            ${V.copies ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${here ? ' disabled' : off}>${esc(T('versions-pull'))}</button>`}
             ${v.number === 1 ? '' : `<button type="button" class="small" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`}
           </div></details>
         </div>
@@ -166,6 +166,8 @@
     document.title = T('towns-title', { town: V.town || '' });
     $('title').textContent = T('towns-title', { town: V.town || '' });
     $('count').textContent = V.versions.length === 1 ? T('towns-count-one') : T('towns-count', { count: V.versions.length });
+    $('to-town').hidden = !!V.copies;
+    $('copies-hint').hidden = !V.copies;
     $('locked').hidden = !V.pending;
     $('locked').textContent = V.pending ? T('towns-locked') : '';
     // Newest first is highest number first: a version's number is given when it is first saved, and version 1 is where the town started, whenever its file was last written.
@@ -184,7 +186,7 @@
     $('street').innerHTML = html;
     // The rail: the same houses as a line of moments, newest first. A press goes to the house.
     $('rail').innerHTML = (V.pending ? `<button type="button" class="moment pending here" data-goto="pending"><span class="dot"></span>${esc(T('towns-pending-title'))}</button>` : '') +
-      newestFirst.map((v) => `<button type="button" class="moment${v.number === V.current && !V.pending ? ' here' : ''}" data-goto="${v.number}" title="${esc(`v${v.number} ${nameOf(v)}${v.savedAt ? ` · ${exactly(v.savedAt)}` : ''}`)}"><span class="dot" style="background:${WALLS[v.number % WALLS.length]}"></span>${esc(whenOf(v))}</button>`).join('');
+      newestFirst.map((v) => `<button type="button" class="moment${!V.copies && v.number === V.current && !V.pending ? ' here' : ''}" data-goto="${v.number}" title="${esc(`v${v.number} ${nameOf(v)}${v.savedAt ? ` · ${exactly(v.savedAt)}` : ''}`)}"><span class="dot" style="background:${WALLS[v.number % WALLS.length]}"></span>${esc(whenOf(v))}</button>`).join('');
     const name = $('town-name');
     if (name) {
       const ready = () => { $('save-town').disabled = !name.value.trim(); };
@@ -211,17 +213,25 @@
       const v = V.versions.find((o) => o.number === mix[part]);
       return `<span class="mix-slot${v ? ' filled' : ''}">${ICON[part]}<span class="mix-label">${esc(label)}</span> ${v
         ? `<b>v${v.number}</b> ${esc(nameOf(v))} <span class="when">${esc(whenOf(v))} · ${esc(brings[part](v))}</span><button type="button" class="mix-drop" data-drop="${part}" aria-label="${esc(T('towns-mix-clear'))}">×</button>`
-        : `<i>${esc(T('towns-mix-now'))}</i>`}</span>`;
+        : `<i>${esc(V.copies && part === 'facts' ? T('towns-take-facts-hint') : T('towns-mix-now'))}</i>`}</span>`;
     };
     bar.innerHTML = `<b class="mix-title">${esc(T('towns-mix-title'))}</b>${slot('rules', T('towns-mix-rules-slot'))}<span class="mix-plus" aria-hidden="true">+</span>${slot('facts', T('towns-mix-facts-slot'))}
       ${engineSwitch(mix.engine ?? V.engine, 'data-mix-engine')}
-      <span class="mix-actions"><button type="button" class="primary" id="mix-go"${V.pending ? ' disabled' : ''}>${esc(T('towns-mix-go'))}</button><button type="button" class="linkish" id="mix-clear">${esc(T('towns-mix-clear'))}</button></span>
+      <span class="mix-actions"><button type="button" class="primary" id="mix-go"${V.pending || (V.copies && mix.facts === null) ? ' disabled' : ''}>${esc(T('towns-mix-go'))}</button><button type="button" class="linkish" id="mix-clear">${esc(T('towns-mix-clear'))}</button></span>
       <p class="mix-hint">${esc(T('towns-mix-hint'))}</p>`;
   }
 
   // In the line of stops an opened town is seen on its first stop, the street.
   async function toTheTown() { const { stops } = await api('GET', '/api/stops'); location.href = `/v2/?stop=${encodeURIComponent(stops[0].StopId)}`; }
-  async function load() { V = await api('GET', '/api/versions'); for (const part of ['rules', 'facts']) if (mix[part] !== null && !V.versions.some((v) => v.number === mix[part])) mix[part] = null; render(); }
+  // A house opened in a copy of its own (the front, SAAS-PLAN.md): the copy is started and handed its town, then shown by town.html.
+  async function openInCopy(what, words) {
+    const veil = document.createElement('div');
+    veil.className = 'opening-veil'; veil.setAttribute('role', 'status'); veil.textContent = words;
+    document.body.append(veil);
+    try { const r = await api('POST', '/api/houses/open', what); location.href = `/v2/town.html#${encodeURIComponent(JSON.stringify(r))}`; }
+    catch (e) { veil.remove(); throw e; }
+  }
+  async function load() { V = await api('GET', '/api/versions'); if (V.copies) V.pending = null; for (const part of ['rules', 'facts']) if (mix[part] !== null && !V.versions.some((v) => v.number === mix[part])) mix[part] = null; render(); }
 
   document.addEventListener('click', async (e) => {
     const t = e.target;
@@ -233,6 +243,7 @@
       if (runNow && !runNow.disabled) { await api('POST', '/api/engine', { id: runNow.dataset.runNow }); await H.refresh(); return load(); }
       const mixEngine = t.closest('[data-mix-engine]');
       if (mixEngine && !mixEngine.disabled) { mix.engine = mixEngine.dataset.mixEngine; return render(); }
+      if (open && !open.disabled && V.copies) { const n = Number(open.dataset.open); return openInCopy({ facts: n, engine: picked.get(n) }, T('towns-opening', { number: n })); }
       if (open && !open.disabled) { open.disabled = true; const n = Number(open.dataset.open); await api('POST', `/api/versions/${n}/switch`, picked.has(n) ? { engine: picked.get(n) } : undefined); await H.refresh(); return toTheTown(); }
       const take = t.closest('[data-take]');
       if (take && !take.disabled) { const part = take.dataset.take, n = Number(take.dataset.of); mix[part] = mix[part] === n ? null : n; return render(); }
@@ -243,6 +254,7 @@
       const drop = t.closest('[data-drop]');
       if (drop) { mix[drop.dataset.drop] = null; return render(); }
       if (t.closest('#mix-clear')) { mix = { rules: null, facts: null, engine: null }; return render(); }
+      if (t.closest('#mix-go') && V.copies) return openInCopy({ facts: mix.facts, rules: mix.rules, engine: mix.engine }, T('towns-opening-mix'));
       if (t.closest('#mix-go')) {
         t.closest('#mix-go').disabled = true;
         const r = await api('POST', '/api/versions/mix', { rules: mix.rules, facts: mix.facts, engine: mix.engine });
@@ -263,6 +275,7 @@
       }
       if (t.closest('#discard-town')) { await api('POST', '/api/admin/discard'); await H.refresh(); return load(); }
       const model = t.closest('[data-model]');
+      if (model && !model.disabled && V.copies) return openInCopy({ facts: 1, template: model.dataset.model }, T('towns-opening-template', { label: models.find((m) => m.id === model.dataset.model).label }));
       if (model && !model.disabled) { model.disabled = true; await api('POST', `/api/town/reset/${encodeURIComponent(model.dataset.model)}`); await H.refresh(); return toTheTown(); }
       const first = t.closest('[data-first]');
       if (first && !first.disabled) {

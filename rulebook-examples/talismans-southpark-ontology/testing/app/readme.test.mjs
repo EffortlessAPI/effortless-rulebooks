@@ -95,8 +95,18 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   syncCandidates(ws, 500000);
   assert.deepEqual([Number(moreStatements), Number(moreFirings)], [ws.rows('Statements').length - before.s, ws.rows('Firings').length - before.f]);
   // The same two numbers, where the README explains candidate rows.
-  const [, again, againFirings] = said(/An? (?:eighth|ninth) name adds (\d+) candidate facts and (\d+) ways to conclude them/, 'what a new name adds, under Candidate rows');
-  assert.deepEqual([Number(again), Number(againFirings)], [Number(moreStatements), Number(moreFirings)]);
+  const [, whichAgain, again, againFirings] = said(/An? (\w+) name adds (\d+) candidate facts and (\d+) ways to conclude them/, 'what a new name adds, under Candidate rows');
+  assert.deepEqual([ORDINALS.indexOf(whichAgain), Number(again), Number(againFirings)], [individuals + 1, Number(moreStatements), Number(moreFirings)]);
+});
+
+// Version 1 is whatever town was last made the starting point (2026-12-14: a town of six with three rules on, where the README still said
+// "the ten teaching facts on, every rule off"). The sentence that says what the seed data is, is held to the rulebook like every count.
+test('the seed data: version 1\'s cast, its stated facts and the rules that are on', () => {
+  const [, cast, facts, on] = said(/The seed data \(version 1\) is a town of (\w+): (\w+) facts stated, with (.*?) rules? on\./, 'what the seed data is');
+  const enabled = rows('Rules').filter((r) => r.IsEnabled).map((r) => r.Label);
+  const listed = enabled.length ? `the ${enabled.length > 1 ? `${enabled.slice(0, -1).join(', ')} and ${enabled.at(-1)}` : enabled[0]}` : 'no';
+  assert.deepEqual([number(cast), number(facts), on],
+    [rows('Things').filter((t) => t.Kind === 'individual').length, rows('Statements').filter((s) => s.IsStated).length, listed]);
 });
 
 test('the local tools the README counts are the folders there are', () => {

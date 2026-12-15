@@ -336,6 +336,9 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.ok([park[0], park[1], park[3]].every((p) => p.hx === -1 && p.hy === 0), 'its nose west');
     const U = await page.run(`[street.layout().RX, street.layout().DY]`);
     assert.ok(park[2].y >= 300 && park[2].y <= 352 + U[1] && park[2].x <= U[0] + 26, `and on the street (the U round the right side) when it is carrying children: ${JSON.stringify(park[2])}`);
+    // The school was big from its third student, so the street may have looked at the town between the third enrollment and the fourth (Randy's):
+    // the day below is told of all four, once the street has all four. (On 2026-12-14 a run found Randy at home while the other three rode.)
+    await page.until(`street.plan().schools[0].students.length === 4`, 'the street has all four students');
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));

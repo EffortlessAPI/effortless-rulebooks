@@ -2040,7 +2040,14 @@
       {"PageTextId": "towns-engine", "Text": "Runs on", "Name": "towns-engine"},
       {"PageTextId": "towns-engine-hint", "Text": "The engine that computes this town when it is opened. A saved version remembers the engine it was saved with; pick another to open it on that one.", "Name": "towns-engine-hint"},
       {"PageTextId": "towns-engine-now", "Text": "Computed by", "Name": "towns-engine-now"},
-      {"PageTextId": "settings-engine-hint", "Text": "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.", "Name": "settings-engine-hint"}
+      {"PageTextId": "settings-engine-hint", "Text": "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.", "Name": "settings-engine-hint"},
+      {"PageTextId": "town-open-title", "Text": "Your town", "Name": "town-open-title"},
+      {"PageTextId": "town-open-opening", "Text": "Opening your town…", "Name": "town-open-opening"},
+      {"PageTextId": "town-open-kept", "Text": "Saved: it is house v{number} at home now.", "Name": "town-open-kept"},
+      {"PageTextId": "towns-opening", "Text": "Opening v{number}…", "Name": "towns-opening"},
+      {"PageTextId": "towns-opening-mix", "Text": "Opening the mix…", "Name": "towns-opening-mix"},
+      {"PageTextId": "towns-opening-template", "Text": "Starting from {label}…", "Name": "towns-opening-template"},
+      {"PageTextId": "towns-copies-hint", "Text": "A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it.", "Name": "towns-copies-hint"}
     ]
   },
   "Engines": {

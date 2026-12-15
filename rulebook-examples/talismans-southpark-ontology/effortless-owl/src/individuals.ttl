@@ -9233,6 +9233,41 @@ talismans-south-park-ontology-explainer:settings-engine-hint a talismans-south-p
     talismans-south-park-ontology-explainer:pageTextId "settings-engine-hint" ;
     talismans-south-park-ontology-explainer:text "The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other." .
 
+talismans-south-park-ontology-explainer:town-open-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "town-open-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "town-open-title" ;
+    talismans-south-park-ontology-explainer:text "Your town" .
+
+talismans-south-park-ontology-explainer:town-open-opening a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "town-open-opening" ;
+    talismans-south-park-ontology-explainer:pageTextId "town-open-opening" ;
+    talismans-south-park-ontology-explainer:text "Opening your town…" .
+
+talismans-south-park-ontology-explainer:town-open-kept a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "town-open-kept" ;
+    talismans-south-park-ontology-explainer:pageTextId "town-open-kept" ;
+    talismans-south-park-ontology-explainer:text "Saved: it is house v{number} at home now." .
+
+talismans-south-park-ontology-explainer:towns-opening a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-opening" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-opening" ;
+    talismans-south-park-ontology-explainer:text "Opening v{number}…" .
+
+talismans-south-park-ontology-explainer:towns-opening-mix a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-opening-mix" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-opening-mix" ;
+    talismans-south-park-ontology-explainer:text "Opening the mix…" .
+
+talismans-south-park-ontology-explainer:towns-opening-template a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-opening-template" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-opening-template" ;
+    talismans-south-park-ontology-explainer:text "Starting from {label}…" .
+
+talismans-south-park-ontology-explainer:towns-copies-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "towns-copies-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "towns-copies-hint" ;
+    talismans-south-park-ontology-explainer:text "A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it." .
+
 # === Individuals: PortraitAliases ===
 
 talismans-south-park-ontology-explainer:marvin a talismans-south-park-ontology-explainer:PortraitAliases ;
