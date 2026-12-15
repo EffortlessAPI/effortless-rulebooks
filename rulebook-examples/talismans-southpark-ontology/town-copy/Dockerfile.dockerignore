@@ -23,6 +23,7 @@
 !effortless.json
 !effortless-app.json
 !town-copy/entrypoint.sh
+!town-copy/boot-status.mjs
 
 # Never, wherever they are: keys and settings of this machine, packages (installed in the image for its own
 # platform), the compiled TypeScript (compiled in the image from the sources), and what a run leaves behind.

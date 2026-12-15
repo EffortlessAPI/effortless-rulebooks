@@ -9777,6 +9777,11 @@ talismans-south-park-ontology-explainer:home-intro a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:pageTextId "home-intro" ;
     talismans-south-park-ontology-explainer:text "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens." .
 
+talismans-south-park-ontology-explainer:home-open-failed a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-open-failed" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-open-failed" ;
+    talismans-south-park-ontology-explainer:text "This house could not be opened: {reason}" .
+
 # === Individuals: PortraitAliases ===
 
 talismans-south-park-ontology-explainer:marvin a talismans-south-park-ontology-explainer:PortraitAliases ;

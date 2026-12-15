@@ -2069,7 +2069,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-town-made", "Text": "{label} is yours: open its first house.", "Name": "home-town-made"},
       {"PageTextId": "home-town-rename", "Text": "Rename", "Name": "home-town-rename"},
       {"PageTextId": "home-is-template", "Text": "Template", "Name": "home-is-template"},
-      {"PageTextId": "home-intro", "Text": "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.", "Name": "home-intro"}
+      {"PageTextId": "home-intro", "Text": "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.", "Name": "home-intro"},
+      {"PageTextId": "home-open-failed", "Text": "This house could not be opened: {reason}", "Name": "home-open-failed"}
     ]
   },
   "Engines": {
@@ -82101,4 +82102,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "df41652cdf0d7eac" };
+}, stamp: "6e2d7d422e16f605" };

@@ -7,7 +7,7 @@
 //
 // Every statement is run by `run`, which is the sign-in seed's asSystem: on a published stage the app's connection is held to
 // row-level security, and only a statement run that way is let through. Who may see what is decided HERE, in the WHERE of each
-// statement and by the callers in server.js (a person's own towns; a template is everybody's to read), never by the page.
+// statement and by the callers in server.js (a person's own towns; a template, an admin's town at its newest, is everybody's to read), never by the page.
 import crypto from 'node:crypto';
 import { openTable } from './dbtable.mjs';
 
@@ -16,7 +16,8 @@ const TOWNS = ['TownId', 'Label', 'AppUser', 'CreatedAt', 'StartedFrom'];
 const VERSIONS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'Town', 'IsTemplate', 'SetAsideAt', 'RowsJson'];
 const iso = (v) => (v ? new Date(v).toISOString() : null);
 
-export function createPeople({ databaseUrl, run }) {
+export function createPeople({ databaseUrl, run, adminRole }) {
+  if (!adminRole) throw new Error('createPeople needs adminRole: the role whose towns are the templates');
   const tables = { u: openTable({ databaseUrl, table: 'AppUsers', fields: USERS }), t: openTable({ databaseUrl, table: 'Towns', fields: TOWNS }), v: openTable({ databaseUrl, table: 'RulebookVersions', fields: VERSIONS }) };
   const names = async () => ({ u: await tables.u.mapping(), t: await tables.t.mapping(), v: await tables.v.mapping() });
   const rows = async (sql, params) => (await run(sql, params)).rows;
@@ -51,17 +52,28 @@ export function createPeople({ databaseUrl, run }) {
       const r = await run(`UPDATE ${t.base} SET ${t.col.Label} = $3 WHERE ${t.col.TownId} = $1 AND ${t.col.AppUser} = $2`, [town, person, label]);
       if (r.rowCount !== 1) throw new Error('That is not one of your towns');
     },
+    // A town of the person's own goes, with every version of it (owner, 2026-12-15: "It should be easy to delete towns"; the page asks first).
+    async deleteTown({ person, town }) {
+      const { t, v } = await names();
+      const mine = await rows(`SELECT 1 FROM ${t.view} WHERE ${t.col.TownId} = $1 AND ${t.col.AppUser} = $2`, [town, person]);
+      if (!mine.length) throw new Error('That is not one of your towns');
+      await run(`DELETE FROM ${v.base} WHERE ${v.col.Town} = $1`, [town]);
+      await run(`DELETE FROM ${t.base} WHERE ${t.col.TownId} = $1 AND ${t.col.AppUser} = $2`, [town, person]);
+    },
     // Every version of a person's towns, oldest first within each town.
     async housesOf(person) {
       const { t, v } = await names();
       return (await rows(`SELECT ${houseColumns(v)} FROM ${v.view} WHERE ${v.col.SetAsideAt} IS NULL AND ${v.col.Town} IN (SELECT ${t.col.TownId} FROM ${t.view} WHERE ${t.col.AppUser} = $1) ORDER BY ${v.col.Number}`, [person])).map(house);
     },
-    // The versions offered to everybody to start a town from, with whose they are.
+    // The versions offered to everybody to start a town from: every town of an admin, at its newest version (owner, 2026-12-15: "that user's towns could
+    // potentially serve as the templates ... the most recent version of the dev admin users"), with the town's name and whose it is. Oldest town first.
     async templates() {
       const { u, t, v } = await names();
-      return (await rows(`SELECT ${houseColumns(v)}, (SELECT ${t.col.Label} FROM ${t.view} WHERE ${t.col.TownId} = ${v.view}.${v.col.Town}) AS town_label,
-          (SELECT ${u.col.DisplayName} FROM ${u.view} WHERE ${u.col.AppUserId} = (SELECT ${t.col.AppUser} FROM ${t.view} WHERE ${t.col.TownId} = ${v.view}.${v.col.Town})) AS by
-        FROM ${v.view} WHERE ${v.col.SetAsideAt} IS NULL AND ${v.col.IsTemplate} IS TRUE AND ${v.col.Town} IS NOT NULL ORDER BY ${v.col.SavedAt}`, []))
+      return (await rows(`SELECT DISTINCT ON (${v.col.Town}) ${houseColumns(v)}, tw.${t.col.Label} AS town_label, tw.${t.col.CreatedAt} AS town_made, us.${u.col.DisplayName} AS by
+        FROM ${v.view} JOIN ${t.view} tw ON tw.${t.col.TownId} = ${v.view}.${v.col.Town} JOIN ${u.view} us ON us.${u.col.AppUserId} = tw.${t.col.AppUser}
+        WHERE ${v.view}.${v.col.SetAsideAt} IS NULL AND us.${u.col.AppRole} = $1
+        ORDER BY ${v.col.Town}, ${v.view}.${v.col.Number} DESC`, [adminRole]))
+        .sort((a, b) => new Date(a.town_made) - new Date(b.town_made) || String(a.town).localeCompare(String(b.town)))
         .map((r) => ({ ...house(r), townLabel: r.town_label, by: r.by }));
     },
     // One version and whose it is; null when there is none.
@@ -86,11 +98,6 @@ export function createPeople({ databaseUrl, run }) {
         VALUES ($1, (SELECT coalesce(max(${v.col.Number}), 0) + 1 FROM ${v.base} WHERE ${v.col.Town} = $2), $3, $4, now(), $5, $6, $2, false, $7) RETURNING ${v.col.Number} AS number`,
       [id, town, name || null, hash, baseNumber ?? null, engine ?? null, JSON.stringify(kept)]);
       return { key: id, town, number: Number(made[0].number), name: name || null, hash, baseNumber: baseNumber ?? null, engine: engine ?? null, isTemplate: false, kept: true };
-    },
-    async setTemplate(key, on) {
-      const { v } = await names();
-      const r = await run(`UPDATE ${v.base} SET ${v.col.IsTemplate} = $2 WHERE ${v.col.RulebookVersionId} = $1 AND ${v.col.Town} IS NOT NULL`, [key, !!on]);
-      if (r.rowCount !== 1) throw new Error('There is no such version');
     },
   };
 }

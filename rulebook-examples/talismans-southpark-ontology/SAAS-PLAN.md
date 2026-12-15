@@ -17,17 +17,27 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    settings, rule switches and the street's own settings.
 3. **The versions are houses.** A person sees their towns as house cards, each version a house with its date, newest
    first. They click a house to open it.
-4. **Opening a house starts a copy of the town.** The front starts a new workload (Control Plane when published,
-   Docker on this machine) from the SAME build of the site, running as a town: no sign-in and no version picker, only
-   today's whole experience (the ten stops, the three engines, the rulebook editors). The front then posts that
-   version's rulebook to the copy, and shows the copy inside its own page, in a frame.
+4. **Each person has ONE town engine, started as soon as they sign in** (owner, 2026-12-15: "the user themselves is
+   what the workload is connected to, and it should start up as soon as they log in"). It is a copy of the SAME build
+   of the site (a Control Plane workload when published, Docker on this machine), running as a town: no sign-in and no
+   version picker, only today's whole experience. While it starts, a status bar at the bottom of home lists what it is
+   putting in place, as the engine itself checks each: moving you in; Postgres, TypeScript, OWL and SHACL, the ontology
+   and concept editors, Excel, documentation, street view. Opening a house lays that version's rulebook into it, in
+   place of the town that was there, and the front shows it inside its own page, in a frame. Going home leaves it
+   running; another browser the person signs in from finds the same engine. Home has Restart and Stop for it.
+   **An admin's towns run in the site itself, on every stage** (owner, 2026-12-15: "it is REALLY slow to have it
+   startup a whole other engine ... I need dev changes immediately for debugging"): no engine, a house is laid into
+   the front's own rows in memory, and a change to the code is there as soon as the site restarts.
+   **On Dev everybody's towns run in the site itself** (owner, 2026-12-15): an engine runs a published image, so on Dev it
+   ran yesterday's pages. `TOWN_ENGINES=copies` gives members engines there (the engine tests, `./start.sh --front`).
 5. **Save writes the next version to the person's own list**, in the front. Inside a town, Save adds a house at the top.
-6. **A copy is thrown away.** It is not a publish. It goes away after about ten minutes with nobody using it, and that
-   is a Discard: unsaved changes are gone, exactly as the Discard button does today. Discard stays as a button.
+6. **An engine is thrown away.** It is not a publish. It is switched off after thirty minutes with no page of the
+   site in view as that person, and that is a Discard: what was saved is kept first, unsaved changes are gone. While it
+   runs, a town left for another keeps its unsaved changes, and they come back when its house is opened again.
 7. **Nothing of the town is remembered in the browser.** A person can come in through a private window, or on
    another device, and find the same town.
-8. **A new town starts from a template, and a template is a version we marked.** Effortless marks any of its own
-   versions as a template; the marked ones are what "start a new town" offers. There is no fixed list in code.
+8. **A new town starts from a template, and the templates are the admins' towns** (owner, 2026-12-15): every town of
+   an admin, at its newest version, plus the rulebook file's version 1. Nothing is marked; there is no fixed list in code.
 
 ## Decided (owner, 2026-12-14)
 
@@ -44,7 +54,9 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 ## Not decided
 
 - Billing. Nobody has asked for it; nothing is built for it.
-- How many copies one person may have open at once. Assumed: one; opening another house closes the first.
+- Nothing about the engines: one per person, one town at a time in it (owner, 2026-12-15).
+- The rulebook editors for an admin's town in the site itself: the front answers `/editor/...` before it knows who
+  asks, so they do not run there yet.
 
 ## How it is to be built (not built yet)
 
@@ -91,10 +103,17 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
   first. `town-copy/cpln/` holds the two commands and the access they need (`access.yaml`: the service account
   `southpark-town-copies`, allowed workloads in that one GVC). `effortless-app.json` names them, so on the platform
   (Dev and every stage) the site IS the front.
-- **One Secret is the owner's to add**, on Dev and on each stage: `TOWN_COPY_CPLN_TOKEN`, a key of that service
-  account (`cpln serviceaccount add-key southpark-town-copies --org effortlessapi`). Whether the account's policy is
-  enough has not been tried with a key of its own: a refusal shows as "Control Plane ... answered 403" when a house
-  is opened.
+- **One Secret, per stage**: `TOWN_COPY_CPLN_TOKEN`, a key of that service account
+  (`cpln serviceaccount add-key southpark-town-copies --org effortlessapi`). **Dev has it** (2026-12-15, added under
+  the project's Settings > Secrets): from the Build Engine's preview a house opened as a workload with the account's
+  own key (85 s), showed the town to its one browser, refused anybody else and was deleted on the way home, so the
+  policy in `access.yaml` is enough. **Production does not have it yet**: it is the owner's to add before the publish.
+  Dev's app gets a Secret when it starts again, which is after the next build of the rules, not when it is saved.
+- **The Build Engine's pane can say "The build stopped" while Dev is fine** (2026-12-15): its database step ends
+  after a time limit, and loading this rulebook's 1,781 rows takes about that long in the container, because the
+  generated load works every remembered value out again after each row (the `erb_memo_refill` trigger fires at each
+  row's commit; about 0.2 s a row). The load carries on and finishes, the views answer and the app is up at its own
+  address. The fix is the Postgres tool's (one recomputation after the load), not this project's.
 - **The copy's image is published by hand** (`town-copy/publish-image.sh <tag>`, then the tag in
   `effortless-app.json`), after every change to the app or the build: a house runs the image, the site the release.
 - **The people a stage starts with** are migration `0004-people-who-sign-in` (the two roles, and the owner as admin).

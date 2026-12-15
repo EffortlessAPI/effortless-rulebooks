@@ -14,7 +14,12 @@ set -euo pipefail
 
 STARTED=$SECONDS
 say()  { printf '[town-copy +%ss] %s\n' "$((SECONDS - STARTED))" "$*"; }
-fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; exit 1; }
+# The steps the front shows the person while the copy gets ready (boot-status.mjs answers them until the app starts, and the app after it):
+# one JSON line a step, the last line of an id is how it stands.
+export TOWN_BOOT_LOG=/var/lib/southpark/boot.jsonl
+step() { node -e 'console.log(JSON.stringify({ id: process.argv[1], state: process.argv[2], note: process.argv[3] || "" }))' "$1" "$2" "${3:-}" >>"$TOWN_BOOT_LOG" 2>/dev/null || true; }
+BOOT_STATUS_PID=""
+fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; step postgres failed "$*"; exit 1; }
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SDLAF="$PROJECT/talismans-southpark-sdlaf"
@@ -46,6 +51,12 @@ TOWN_FILE="${TOWN_FILE:-}"
 if [[ -n "$TOWN_FILE" ]]; then
   [[ -f "$TOWN_FILE" && -r "$TOWN_FILE" ]] || fail "TOWN_FILE is $TOWN_FILE, which is not a file this user ($(id -un)) can read inside the container. Mount the town's rulebook JSON there (-v <town.json>:$TOWN_FILE:ro) or leave TOWN_FILE unset to run the image's own town."
 fi
+
+# ---------------------------------------------------------------------------------------------- 0. say how it is going
+: >"$TOWN_BOOT_LOG"
+step postgres working "$(printf 'starting Postgres and loading the town\x27s two databases')"
+PORT=8080 HOST=0.0.0.0 node "$PROJECT/town-copy/boot-status.mjs" &
+BOOT_STATUS_PID=$!
 
 # ---------------------------------------------------------------------------------------------- 1. Postgres
 # A fresh cluster at every start: Undo's record and the versions saved in a copy must not outlive it (SAAS-PLAN.md,
@@ -105,6 +116,7 @@ load_database() {
     || { tail -n 20 "$log" >&2; fail "could not read the views of $name after loading it."; }
   [[ "$views" =~ ^[0-9]+$ && "$views" -gt 0 ]] || fail "$name was loaded but has no vw_* views (expected the views of $folder/postgres-bootstrap/03-create-views.sql)."
   say "loaded $name ($views views)"
+  step postgres working "loaded $name ($views views)"
 }
 load_database "$ONTOLOGY_DB" "$PROJECT"
 load_database "$SDLAF_DB" "$SDLAF"
@@ -126,6 +138,8 @@ export PORT=8080
 export NODE_ENV=production
 export DATABASE_URL="$(url_of "$ONTOLOGY_DB")"
 export SDLAF_DATABASE_URL="$(url_of "$SDLAF_DB")"
+# The status answer gives the port to the app.
+if [[ -n "$BOOT_STATUS_PID" ]]; then kill "$BOOT_STATUS_PID" 2>/dev/null || true; wait "$BOOT_STATUS_PID" 2>/dev/null || true; fi
 say "starting the app on $HOST:$PORT"
 cd "$PROJECT/app"
 exec node server.js

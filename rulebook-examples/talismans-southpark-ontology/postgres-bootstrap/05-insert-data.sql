@@ -4803,6 +4803,9 @@ VALUES ('home-is-template', 'Template') ON CONFLICT (page_text_id) DO UPDATE SET
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-intro', 'Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-open-failed', 'This house could not be opened: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------

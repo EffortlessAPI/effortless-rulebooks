@@ -51485,6 +51485,11 @@
         "PageTextId": "home-intro",
         "Text": "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.",
         "Name": "home-intro"
+      },
+      {
+        "PageTextId": "home-open-failed",
+        "Text": "This house could not be opened: {reason}",
+        "Name": "home-open-failed"
       }
     ]
   },

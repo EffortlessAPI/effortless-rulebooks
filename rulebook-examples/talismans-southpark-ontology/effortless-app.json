@@ -8,14 +8,14 @@
   ],
   "notes": [
     "The app is app/server.js (Express), started the way start.sh starts it. Its rulebook editors link to the ports pinned in start.sh (43612, 43622, 43632), not to the preview's editor.",
-    "The site runs as the front (SAAS-PLAN.md): people sign in, and a house they open runs in a copy of the site of its own, a Control Plane workload in the GVC talismans-southpark-ontology (env TOWN_COPY_*). Starting and deleting those needs the Secret TOWN_COPY_CPLN_TOKEN on Dev and on every stage: a key of the service account southpark-town-copies. The copy's image (TOWN_COPY_IMAGE) is built and pushed by town-copy/publish-image.sh whenever the app or the build changes."
+    "The site runs as the front (SAAS-PLAN.md): people sign in, and each person has one town engine, a copy of the site that is a Control Plane workload in the GVC talismans-southpark-ontology (env TOWN_COPY_*), started when they are home and switched off after thirty minutes with no page in view; an admin's towns run in the site itself. Starting and deleting engines needs the Secret TOWN_COPY_CPLN_TOKEN on Dev and on every stage: a key of the service account southpark-town-copies. The copy's image (TOWN_COPY_IMAGE) is built and pushed by town-copy/publish-image.sh whenever the app or the build changes."
   ],
   "env": {
     "TOWN_COPY_START": "../town-copy/cpln/start-copy.mjs",
     "TOWN_COPY_STOP": "../town-copy/cpln/stop-copy.mjs",
     "TOWN_COPY_CPLN_ORG": "effortlessapi",
     "TOWN_COPY_CPLN_GVC": "talismans-southpark-ontology",
-    "TOWN_COPY_IMAGE": "//image/southpark-town-copy:2026-12-14b",
+    "TOWN_COPY_IMAGE": "//image/southpark-town-copy:2026-12-15c",
     "TOWN_COPY_START_LIMIT_MS": "420000"
   }
 }

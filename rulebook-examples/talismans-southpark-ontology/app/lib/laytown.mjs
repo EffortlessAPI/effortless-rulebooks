@@ -47,10 +47,9 @@ export function dropOrphans(ws, tables) {
   return dropped;
 }
 
-// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath and sdlafPath: this build's
-// two files, written in place. Returns what was laid.
-export function layTown({ hubPath, sdlafPath, town }) {
-  const ws = new Workspace(hubPath);
+// A town laid over the rows of a workspace (ws), in memory: the same as layTown below without the files. The front lays an admin's house into its own
+// running rows this way (server.js: an admin's towns run in the site itself, and its files stay the build's). Returns what was laid.
+export function layTownInto(ws, town) {
   const tables = townTables(ws);
   const missing = tables.filter((name) => !Array.isArray(town[name]?.data));
   if (missing.length) throw new Error(`The town to lay has no rows for ${missing.join(', ')}: a town is the rows of ${tables.join(', ')}`);
@@ -67,9 +66,17 @@ export function layTown({ hubPath, sdlafPath, town }) {
   for (const name of tables) for (const row of ws.rows(name)) ws.checkLinks(name, row);
   const candidates = syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => r.SortOrder)) + 1);
   if (candidates.lostStated?.length) throw new Error(`The town states ${candidates.lostStated.length} fact(s) about a thing or a property it does not have: ${candidates.lostStated.slice(0, 4).join(', ')}`);
+  return { tables, individuals: ws.rows('Things').length, statements: ws.rows('Statements').length, candidates, dropped };
+}
+
+// town: a rulebook (each table { data: [rows] }), whole or only its town tables. hubPath and sdlafPath: this build's
+// two files, written in place. Returns what was laid.
+export function layTown({ hubPath, sdlafPath, town }) {
+  const ws = new Workspace(hubPath);
+  const laid = layTownInto(ws, town);
   ws.writeFile();
   const model = new Workspace(sdlafPath);
   model.replaceAll(project(ws, model));
   model.writeFile();
-  return { tables, individuals: ws.rows('Things').length, statements: ws.rows('Statements').length, candidates, dropped };
+  return laid;
 }

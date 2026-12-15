@@ -130,6 +130,9 @@ html.framed-graph .rulebox { display: none; }
 .join-item img, .join-item .join-blank { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px dashed var(--quiet); background: var(--snow); }
 .join-item:hover, .join-item:focus-visible { border-color: var(--fx, var(--flare)); background: var(--snow); }
 .join-item:hover img { border-style: solid; border-color: var(--fx, var(--flare)); }
+.join-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.8rem; }
+.join-foot .all-leave { color: var(--quiet); }
+.join-foot.armed span { margin-right: auto; font-weight: 600; }
 .marquee { fill: color-mix(in srgb, var(--fx, var(--flare)) 12%, transparent); stroke: var(--fx, var(--flare)); stroke-width: 1.5; stroke-dasharray: 5 3; pointer-events: none; }
 .node text { font-family: var(--body); font-weight: 600; font-size: 12.5px; fill: var(--ink); pointer-events: none; paint-order: stroke;
   stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
@@ -712,9 +715,11 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 .props-chip input { margin: 0; width: 12px; height: 12px; accent-color: var(--fx); }
 .props-chip.on { border-color: var(--fx); }
 
-/* The graph's thumbnail gear lives in the bottom right corner of the frame and opens upward. */
-.props-corner { position: fixed; right: 12px; bottom: 30px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.props-corner .props-pop { position: static; width: min(340px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; }
-.props-gear { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--panel); color: var(--ink); font-size: 1rem; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); }
-.props-gear:hover, .props-gear[aria-expanded="true"] { background: var(--ink); color: var(--panel); }
+/* (The graph's thumbnail gear is in the graph's bar, beside the plus: `.pop-open.gear` above. Its pop-up opens under the bar, at the right, as the plus's does.) */
 .props-chip.works { border-style: dashed; }
+
+/* A locked pick, clicked: what holds it lights up for a moment, and it says so under itself (sdlaf.js, heldAttr). */
+li.held { cursor: help; }
+li.held .held-note { display: block; margin: 4px 0 0 2px; font-size: 0.78rem; font-weight: 600; color: var(--alarm, #b3261e); }
+.holds-it { animation: holds-it 0.8s ease-in-out 3; border-radius: 10px; }
+@keyframes holds-it { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 3px var(--alarm, #b3261e); } }
