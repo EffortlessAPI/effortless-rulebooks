@@ -1,3 +1,6 @@
+-- Memoised fields: refill once at the end of the seed, not after every row.
+SET erb.memo_seeding = 'on';
+
 -- ============================================================================
 -- INSERT DATA - Load data from rulebook
 -- ============================================================================
@@ -696,6 +699,12 @@ VALUES ('defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool', 'defined:isA
 INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
 VALUES ('defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool', 'defined:isA:BigSchoolStudent', 'needs', 'defined:isA:BigSchool', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
 
+INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
+VALUES ('isGrandparentOf|needs|rule:chain', 'isGrandparentOf', 'needs', 'rule:chain', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
+
+INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
+VALUES ('isGrandparentOf|reads|isParentOf', 'isGrandparentOf', 'reads', 'isParentOf', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
+
 -- ----------------------------------------------------------------------------
 -- StreetFeatures: Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's.
 -- ----------------------------------------------------------------------------
@@ -1226,6 +1235,15 @@ VALUES ('leave-all-title', 'Take everybody out of the town. Undo brings them bac
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('leave-all-done', 'Everyone has left town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-all-confirm', 'Take all {count} out of town? Undo brings them back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-all-yes', 'Yes, everyone leaves') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-all-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('join-open', 'Move to town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -1813,6 +1831,12 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-group-none-title', 'Switch off everything in {group}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('props-all-title', 'Switch on every relationship and class listed here, with the rules each needs.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('props-none-title', 'Switch off every relationship and class listed here. The rules stay as they are.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-needs', 'needs {rules}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -2142,3 +2166,7 @@ VALUES ('disjoint-contradiction', 'A contradiction', 'What if Randy is also stat
 INSERT INTO world_cases (world_case_id, title, question, edits, open_world_says, closed_world_says, lesson, sort_order)
 VALUES ('a-student-is-a-person', 'A kind of a kind', 'What if a new boy, Butters, moves to town, and all that is stated about him is that his role is Student?', '[{"op": "insert", "table": "Individuals", "values": {"IndividualId": "Butters", "Label": "Butters", "Reasoning": "south-park"}}, {"op": "insert", "table": "RoleRecords", "values": {"RoleRecordId": "Butters|hasRole|case-1", "Individual": "Butters", "Role": "Student", "StatedSeq": 1, "IsOn": true, "Reasoning": "south-park"}}]', 'Butters is a Student (whoever has a role is a Student: the domain of hasRole), and so a Person: a Student is a kind of Person (rdfs:subClassOf), and a reasoner concludes both.', 'Nothing new to check: the rows hold one role for Butters, the one in effect.', 'A class hierarchy carries membership upward: say what someone does in the words of the town (a role), and the class follows, and the broader class after it.', 6) ON CONFLICT (world_case_id) DO UPDATE SET title = EXCLUDED.title, question = EXCLUDED.question, edits = EXCLUDED.edits, open_world_says = EXCLUDED.open_world_says, closed_world_says = EXCLUDED.closed_world_says, lesson = EXCLUDED.lesson, sort_order = EXCLUDED.sort_order;
 
+
+-- The seed is done: refill the memos once.
+RESET erb.memo_seeding;
+DO $$ BEGIN IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF; END $$;

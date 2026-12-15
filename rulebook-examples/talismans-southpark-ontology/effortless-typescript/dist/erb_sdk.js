@@ -670,6 +670,8 @@ const firingsFieldTypes = {
     second_holds: "*bool",
     target_holds: "*bool",
     target_property: "*string",
+    target_property_is_out_of_ontology: "*bool",
+    applies: "*bool",
     first_snap_position: "*float64",
     second_snap_position: "*float64",
     fired_in_round1_unit: "*int",
@@ -685,23 +687,29 @@ const firingsFieldTypes = {
     card_text: "*string",
     name: "*string",
 };
+/** Computes the Applies calculated field.
+ *  Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off).
+ *  Formula: =AND({{RuleEnabled}}, NOT({{TargetPropertyIsOutOfOntology}})) */
+export function calcFiringsApplies(tc) {
+    return toBoolPtr(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(erbNot(erbBool3(vBool(tc.target_property_is_out_of_ontology))))));
+}
 /** Computes the FiredInRound1Unit calculated field.
  *  Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round.
- *  Formula: =IF(AND({{RuleEnabled}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0) */
+ *  Formula: =IF(AND({{Applies}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0) */
 export function calcFiringsFiredInRound1Unit(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_is_in_effect)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_is_in_effect)))))), () => vI(1), () => vI(0))));
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.applies)), erbBool3(vBool(tc.first_is_in_effect)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_is_in_effect)))))), () => vI(1), () => vI(0))));
 }
 /** Computes the FiredInRound2Unit calculated field.
  *  Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round.
- *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0) */
+ *  Formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0) */
 export function calcFiringsFiredInRound2Unit(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_holds_after_round1)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds_after_round1)))))), () => vI(1), () => vI(0))));
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.applies)), erbBool3(vBool(tc.first_holds_after_round1)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds_after_round1)))))), () => vI(1), () => vI(0))));
 }
 /** Computes the FiredInRound3Unit calculated field.
  *  Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round.
- *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0) */
+ *  Formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0) */
 export function calcFiringsFiredInRound3Unit(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_holds_after_round2)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds_after_round2)))))), () => vI(1), () => vI(0))));
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.applies)), erbBool3(vBool(tc.first_holds_after_round2)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds_after_round2)))))), () => vI(1), () => vI(0))));
 }
 /** Computes the RoundOneSingleFiredUnit calculated field.
  *  Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
@@ -717,9 +725,9 @@ export function calcFiringsRoundOneOrderKey(tc) {
 }
 /** Computes the PendingUnit calculated field.
  *  Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it.
- *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0) */
+ *  Formula: =IF(AND({{Applies}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0) */
 export function calcFiringsPendingUnit(tc) {
-    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.rule_enabled)), erbBool3(vBool(tc.first_holds)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds)))), erbBool3(erbNot(erbBool3(vBool(tc.target_holds)))))), () => vI(1), () => vI(0))));
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.applies)), erbBool3(vBool(tc.first_holds)), erbBool3(erbOr(erbBool3(erbIsBlank(vStr(tc.second))), erbBool3(vBool(tc.second_holds)))), erbBool3(erbNot(erbBool3(vBool(tc.target_holds)))))), () => vI(1), () => vI(0))));
 }
 /** Computes the FiredUnit calculated field.
  *  Order 14. 1 when this application fires in one of the three rounds.
@@ -760,21 +768,23 @@ export function calcFiringsName(tc) {
 /** Computes every calculated field of the row in dependency order. */
 export function computeFirings(tc) {
     // Level 1
+    calcGuard(tc, firingsFieldTypes, "applies", () => { tc.applies = calcFiringsApplies(tc); });
+    calcGuard(tc, firingsFieldTypes, "round_one_order_key", () => { tc.round_one_order_key = calcFiringsRoundOneOrderKey(tc); });
+    calcGuard(tc, firingsFieldTypes, "name", () => { tc.name = calcFiringsName(tc); });
+    // Level 2
     calcGuard(tc, firingsFieldTypes, "fired_in_round1_unit", () => { tc.fired_in_round1_unit = calcFiringsFiredInRound1Unit(tc); });
     calcGuard(tc, firingsFieldTypes, "fired_in_round2_unit", () => { tc.fired_in_round2_unit = calcFiringsFiredInRound2Unit(tc); });
     calcGuard(tc, firingsFieldTypes, "fired_in_round3_unit", () => { tc.fired_in_round3_unit = calcFiringsFiredInRound3Unit(tc); });
-    calcGuard(tc, firingsFieldTypes, "round_one_order_key", () => { tc.round_one_order_key = calcFiringsRoundOneOrderKey(tc); });
     calcGuard(tc, firingsFieldTypes, "pending_unit", () => { tc.pending_unit = calcFiringsPendingUnit(tc); });
-    calcGuard(tc, firingsFieldTypes, "name", () => { tc.name = calcFiringsName(tc); });
-    // Level 2
+    // Level 3
     calcGuard(tc, firingsFieldTypes, "round_one_single_fired_unit", () => { tc.round_one_single_fired_unit = calcFiringsRoundOneSingleFiredUnit(tc); });
     calcGuard(tc, firingsFieldTypes, "fired_unit", () => { tc.fired_unit = calcFiringsFiredUnit(tc); });
     calcGuard(tc, firingsFieldTypes, "round", () => { tc.round = calcFiringsRound(tc); });
-    // Level 3
-    calcGuard(tc, firingsFieldTypes, "order_key", () => { tc.order_key = calcFiringsOrderKey(tc); });
     // Level 4
-    calcGuard(tc, firingsFieldTypes, "is_chosen", () => { tc.is_chosen = calcFiringsIsChosen(tc); });
+    calcGuard(tc, firingsFieldTypes, "order_key", () => { tc.order_key = calcFiringsOrderKey(tc); });
     // Level 5
+    calcGuard(tc, firingsFieldTypes, "is_chosen", () => { tc.is_chosen = calcFiringsIsChosen(tc); });
+    // Level 6
     calcGuard(tc, firingsFieldTypes, "card_text", () => { tc.card_text = calcFiringsCardText(tc); });
     return tc;
 }
@@ -1017,7 +1027,7 @@ const scenarioPicksFieldTypes = {
     name: "*string",
 };
 /** Computes the Name calculated field.
- *  The row's key.
+ *  Order 1. The row's key.
  *  Formula: ={{ScenarioPickId}} */
 export function calcScenarioPicksName(tc) {
     return toStringPtr(vStrPlain(tc.scenario_pick_id));
@@ -1039,7 +1049,7 @@ const scenarioDeparturesFieldTypes = {
     name: "*string",
 };
 /** Computes the Name calculated field.
- *  The row's key.
+ *  Order 1. The row's key.
  *  Formula: ={{ScenarioDepartureId}} */
 export function calcScenarioDeparturesName(tc) {
     return toStringPtr(vStrPlain(tc.scenario_departure_id));
@@ -1626,7 +1636,7 @@ const appUsersFieldTypes = {
     name: "*string",
 };
 /** Computes the Name calculated field.
- *  Display label for this person.
+ *  Order 1. Display label for this person.
  *  Formula: ={{DisplayName}} */
 export function calcAppUsersName(tc) {
     return toStringPtr(vStr(tc.display_name));
@@ -1648,7 +1658,7 @@ const appRolesFieldTypes = {
     name: "*string",
 };
 /** Computes the Name calculated field.
- *  Display label for this role.
+ *  Order 1. Display label for this role.
  *  Formula: ={{Title}} */
 export function calcAppRolesName(tc) {
     return toStringPtr(vStr(tc.title));
@@ -1703,7 +1713,7 @@ export function loadTownsRows(file) {
     return loadRows(file, { fields: townsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 84;
+export const calculatedFieldCount = 85;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
@@ -1884,16 +1894,17 @@ export const erbTables = [
             { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },
         ] },
     { name: "Firings", file: "firings", rulebookRows: 528, fields: firingsFieldTypes,
-        columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
+        columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", target_property_is_out_of_ontology: "TargetPropertyIsOutOfOntology", applies: "Applies", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
         stored: ["firing_id", "kind", "rule", "target", "first", "second"],
         compute: (row) => computeFirings(row),
         calcs: [
-            { field: "fired_in_round1_unit", deps: ["rule_enabled", "first_is_in_effect", "second", "second_is_in_effect"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round1_unit", () => { tc.fired_in_round1_unit = calcFiringsFiredInRound1Unit(tc); }) },
-            { field: "fired_in_round2_unit", deps: ["rule_enabled", "first_holds_after_round1", "second", "second_holds_after_round1"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round2_unit", () => { tc.fired_in_round2_unit = calcFiringsFiredInRound2Unit(tc); }) },
-            { field: "fired_in_round3_unit", deps: ["rule_enabled", "first_holds_after_round2", "second", "second_holds_after_round2"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round3_unit", () => { tc.fired_in_round3_unit = calcFiringsFiredInRound3Unit(tc); }) },
+            { field: "applies", deps: ["rule_enabled", "target_property_is_out_of_ontology"], run: (tc) => calcGuard(tc, firingsFieldTypes, "applies", () => { tc.applies = calcFiringsApplies(tc); }) },
             { field: "round_one_order_key", deps: ["first_sort_order", "kind_sort_order"], run: (tc) => calcGuard(tc, firingsFieldTypes, "round_one_order_key", () => { tc.round_one_order_key = calcFiringsRoundOneOrderKey(tc); }) },
-            { field: "pending_unit", deps: ["rule_enabled", "first_holds", "second", "second_holds", "target_holds"], run: (tc) => calcGuard(tc, firingsFieldTypes, "pending_unit", () => { tc.pending_unit = calcFiringsPendingUnit(tc); }) },
             { field: "name", deps: ["firing_id"], run: (tc) => calcGuard(tc, firingsFieldTypes, "name", () => { tc.name = calcFiringsName(tc); }) },
+            { field: "fired_in_round1_unit", deps: ["applies", "first_is_in_effect", "second", "second_is_in_effect"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round1_unit", () => { tc.fired_in_round1_unit = calcFiringsFiredInRound1Unit(tc); }) },
+            { field: "fired_in_round2_unit", deps: ["applies", "first_holds_after_round1", "second", "second_holds_after_round1"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round2_unit", () => { tc.fired_in_round2_unit = calcFiringsFiredInRound2Unit(tc); }) },
+            { field: "fired_in_round3_unit", deps: ["applies", "first_holds_after_round2", "second", "second_holds_after_round2"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_in_round3_unit", () => { tc.fired_in_round3_unit = calcFiringsFiredInRound3Unit(tc); }) },
+            { field: "pending_unit", deps: ["applies", "first_holds", "second", "second_holds", "target_holds"], run: (tc) => calcGuard(tc, firingsFieldTypes, "pending_unit", () => { tc.pending_unit = calcFiringsPendingUnit(tc); }) },
             { field: "round_one_single_fired_unit", deps: ["fired_in_round1_unit", "second"], run: (tc) => calcGuard(tc, firingsFieldTypes, "round_one_single_fired_unit", () => { tc.round_one_single_fired_unit = calcFiringsRoundOneSingleFiredUnit(tc); }) },
             { field: "fired_unit", deps: ["fired_in_round3_unit"], run: (tc) => calcGuard(tc, firingsFieldTypes, "fired_unit", () => { tc.fired_unit = calcFiringsFiredUnit(tc); }) },
             { field: "round", deps: ["fired_in_round1_unit", "fired_in_round2_unit", "fired_in_round3_unit"], run: (tc) => calcGuard(tc, firingsFieldTypes, "round", () => { tc.round = calcFiringsRound(tc); }) },
@@ -1928,6 +1939,7 @@ export const erbTables = [
             { field: "second_holds", target: "statements", ret: "holds", key: "second", match: "statement_id" },
             { field: "target_holds", target: "statements", ret: "holds", key: "target", match: "statement_id" },
             { field: "target_property", target: "statements", ret: "property", key: "target", match: "statement_id" },
+            { field: "target_property_is_out_of_ontology", target: "statements", ret: "property_is_out_of_ontology", key: "target", match: "statement_id" },
             { field: "first_snap_position", target: "statements", ret: "snap_position", key: "first", match: "statement_id" },
             { field: "second_snap_position", target: "statements", ret: "snap_position", key: "second", match: "statement_id" },
         ],
@@ -2046,7 +2058,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 537, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 583, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),

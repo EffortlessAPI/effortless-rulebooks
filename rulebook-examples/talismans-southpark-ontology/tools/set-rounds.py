@@ -123,7 +123,7 @@ def write_rounds(rulebook, n):
         second = "{{SecondIsInEffect}}" if r == 1 else f"{{{{SecondHoldsAfterRound{r - 1}}}}}"
         known = "facts that are in effect" if r == 1 else f"what holds after the {ORDINAL[r - 1]} round"
         fired.append(field(f"FiredInRound{r}Unit", "calculated", "integer",
-                           f'=IF(AND({{{{RuleEnabled}}}}, {first}, OR({{{{Second}}}} = "", {second})), 1, 0)',
+                           f'=IF(AND({{{{Applies}}}}, {first}, OR({{{{Second}}}} = "", {second})), 1, 0)',
                            f"1 when the rule is on and this application's premises are among {known}: it fires in the {ORDINAL[r]} round.",
                            nullable=False))
         if r < n:
@@ -145,7 +145,7 @@ def write_rounds(rulebook, n):
     set_formula(rulebook, "Firings", "FiredUnit", f"={{{{FiredInRound{n}Unit}}}}", f"1 when this application fires in one of the {NUMBER[n]} rounds.")
     set_formula(rulebook, "Firings", "Round", "=" + "".join(f"IF({{{{FiredInRound{r}Unit}}}} = 1, {r}, " for r in range(1, n + 1)) + "0" + ")" * n)
     set_formula(rulebook, "Firings", "PendingUnit",
-                '=IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)',
+                '=IF(AND({{Applies}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)',
                 f"1 when the rule is on and the premises hold, and the conclusion does not: {NUMBER[n]} rounds were not enough to reach it.")
     set_formula(rulebook, "Graphs", "CountOfPendingConclusions", "=SUMIFS(Statements!{{PendingUnit}}, Statements!{{Graph}}, {{GraphId}})",
                 f"Facts the rules that are on conclude and {NUMBER[n]} rounds did not reach.")

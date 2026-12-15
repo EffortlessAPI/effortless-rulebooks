@@ -506,6 +506,34 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())
+      CountOfDefinedGrandparent:
+        description: 1 when isGrandparentOf is in the town's ontology.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(PropertyDefinitions!{{GrandparentDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})
+      GrandparentIsDefined:
+        description: 'isGrandparentOf is in the town''s ontology: switched off, the Property chain concludes no grandparent.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{CountOfDefinedGrandparent}} > 0
+      CountOfDefinedAncestor:
+        description: 1 when isAncestorOf is in the town's ontology.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(PropertyDefinitions!{{AncestorDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})
+      AncestorIsDefined:
+        description: 'isAncestorOf is in the town''s ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{CountOfDefinedAncestor}} > 0
       IsComplete:
         description: 'True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.'
         range: boolean
@@ -1361,12 +1389,18 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      GrandparentIsDefined:
+        description: Whether isGrandparentOf is in the town's ontology.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{GrandparentIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
       Holds:
-        description: 'This path makes a grandparent: the rule is on, both parenthoods hold and they meet.'
+        description: 'This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{Links}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())
+          erb:formula: =IF(AND({{Links}}, {{ChainIsOn}}, {{GrandparentIsDefined}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())
       HoldsUnit:
         description: 1 when the path holds.
         range: integer
@@ -1443,6 +1477,12 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      AncestorIsDefined:
+        description: Whether isAncestorOf is in the town's ontology.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{AncestorIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
       PairKey:
         description: 'The pair as a parenthood names it: ancestor|descendant.'
         range: string
@@ -1457,12 +1497,12 @@ classes:
           erb:nullable: false
           erb:formula: =COUNTIFS(Parenthoods!{{ParentChildKey}}, {{PairKey}}, Parenthoods!{{ParentOfHolds}}, TRUE())
       FollowsFromParenthood:
-        description: 'The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second''s parent.'
+        description: 'The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second''s parent.'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =AND({{SubpropertyIsOn}}, {{HoldingParenthoodCount}} > 0)
+          erb:formula: =AND({{SubpropertyIsOn}}, {{AncestorIsDefined}}, {{HoldingParenthoodCount}} > 0)
       HoldsDirectly:
         description: 'TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.'
         range: boolean
@@ -1952,6 +1992,20 @@ classes:
         description: The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.
         range: boolean
         required: true
+      GrandparentDefinedUnit:
+        description: 1 when this row is isGrandparentOf and it is in the town's ontology.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = "isGrandparentOf"), 1, 0)
+      AncestorDefinedUnit:
+        description: 1 when this row is isAncestorOf and it is in the town's ontology.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = "isAncestorOf"), 1, 0)
       PickGroup:
         description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
         range: string

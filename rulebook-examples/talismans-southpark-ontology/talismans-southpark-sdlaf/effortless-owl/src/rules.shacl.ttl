@@ -83,6 +83,25 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_SubpropertyIsOn a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Ancestries_AncestorIsDefined a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Ancestries_AncestorIsDefined" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:ancestorIsDefined ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Ancestries .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:ancestorIsDefined ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_PairKey a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
     sh:order 1 ;
@@ -134,7 +153,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_HoldingParenthoodCount a sh:NodeS
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_FollowsFromParenthood a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 4 ;
+    sh:order 5 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_FollowsFromParenthood" ;
@@ -145,15 +164,16 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_FollowsFromParenthood a sh:NodeSh
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Ancestries .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:ancestorIsDefined ?ancestor_is_defined . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:holdingParenthoodCount ?holding_parenthood_count . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:subpropertyIsOn ?subproperty_is_on . }
-                BIND((COALESCE(?subproperty_is_on, false) && COALESCE((COALESCE(?holding_parenthood_count, 0) > 0), false)) AS ?_result)
+                BIND((COALESCE(?subproperty_is_on, false) && COALESCE(?ancestor_is_defined, false) && COALESCE((COALESCE(?holding_parenthood_count, 0) > 0), false)) AS ?_result)
             }
         """ ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsDirectly a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 5 ;
+    sh:order 6 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_HoldsDirectly" ;
@@ -172,7 +192,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsDirectly a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound1 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 8 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_CountOfPathsInRound1" ;
@@ -201,7 +221,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound1 a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound1 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 9 ;
+    sh:order 10 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_HoldsAfterRound1" ;
@@ -220,7 +240,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound1 a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound2 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 12 ;
+    sh:order 13 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_CountOfPathsInRound2" ;
@@ -249,7 +269,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound2 a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound2 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 13 ;
+    sh:order 14 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_HoldsAfterRound2" ;
@@ -268,7 +288,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound2 a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound3 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 16 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_CountOfPathsInRound3" ;
@@ -297,7 +317,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPathsInRound3 a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound3 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 17 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_HoldsAfterRound3" ;
@@ -316,7 +336,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_HoldsAfterRound3 a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_Holds a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 18 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_Holds" ;
@@ -334,7 +354,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_Holds a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcluded a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_IsConcluded" ;
@@ -353,7 +373,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcluded a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcludedFromParenthood a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 20 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_IsConcludedFromParenthood" ;
@@ -372,7 +392,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcludedFromParenthood a sh:No
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcludedThroughOthers a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 20 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_IsConcludedThroughOthers" ;
@@ -391,7 +411,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_IsConcludedThroughOthers a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPendingPaths a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 21 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_CountOfPendingPaths" ;
@@ -420,7 +440,7 @@ south-park-ontology-in-sdlaf-shapes:Ancestries_CountOfPendingPaths a sh:NodeShap
     ] .
 south-park-ontology-in-sdlaf-shapes:Ancestries_IsPending a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Ancestries ;
-    sh:order 22 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Ancestries_IsPending" ;
@@ -537,7 +557,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_TransitiveIsOn a sh:NodeShape 
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsDirectly a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 6 ;
+    sh:order 7 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_UpperHoldsDirectly" ;
@@ -556,7 +576,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsDirectly a sh:NodeSh
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsDirectly a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 6 ;
+    sh:order 7 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_LowerHoldsDirectly" ;
@@ -575,7 +595,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsDirectly a sh:NodeSh
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsAfterRound1 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 10 ;
+    sh:order 11 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_UpperHoldsAfterRound1" ;
@@ -594,7 +614,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsAfterRound1 a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsAfterRound1 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 10 ;
+    sh:order 11 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_LowerHoldsAfterRound1" ;
@@ -613,7 +633,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsAfterRound1 a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsAfterRound2 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 14 ;
+    sh:order 15 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_UpperHoldsAfterRound2" ;
@@ -632,7 +652,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHoldsAfterRound2 a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsAfterRound2 a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 14 ;
+    sh:order 15 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_LowerHoldsAfterRound2" ;
@@ -651,7 +671,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHoldsAfterRound2 a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHolds a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_UpperHolds" ;
@@ -670,7 +690,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_UpperHolds a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHolds a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_LowerHolds" ;
@@ -689,7 +709,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_LowerHolds a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_WholeHolds a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_WholeHolds" ;
@@ -708,7 +728,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_WholeHolds a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound1Unit a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 7 ;
+    sh:order 8 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_FiresInRound1Unit" ;
@@ -728,7 +748,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound1Unit a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound2Unit a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 11 ;
+    sh:order 12 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_FiresInRound2Unit" ;
@@ -748,7 +768,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound2Unit a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound3Unit a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 15 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_FiresInRound3Unit" ;
@@ -768,7 +788,7 @@ south-park-ontology-in-sdlaf-shapes:AncestryPaths_FiresInRound3Unit a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:AncestryPaths_PendingUnit a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:AncestryPaths ;
-    sh:order 20 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_AncestryPaths_PendingUnit" ;
@@ -1387,9 +1407,28 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_ChainIsOn a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Grandparenthoods_Holds a sh:NodeShape ;
+south-park-ontology-in-sdlaf-shapes:Grandparenthoods_GrandparentIsDefined a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Grandparenthoods ;
     sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Grandparenthoods_GrandparentIsDefined" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:grandparentIsDefined ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Grandparenthoods .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:grandparentIsDefined ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Grandparenthoods_Holds a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Grandparenthoods ;
+    sh:order 5 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Grandparenthoods_Holds" ;
@@ -1401,16 +1440,17 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_Holds a sh:NodeShape ;
             WHERE {
     $this a south-park-ontology-in-sdlaf:Grandparenthoods .
     OPTIONAL { $this south-park-ontology-in-sdlaf:chainIsOn ?chain_is_on . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:grandparentIsDefined ?grandparent_is_defined . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:links ?links . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:lowerHolds ?lower_holds . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:upperHolds ?upper_holds . }
-                BIND(IF(COALESCE((COALESCE(?links, false) && COALESCE(?chain_is_on, false) && COALESCE(?upper_holds, false) && COALESCE(?lower_holds, false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?links, false) && COALESCE(?chain_is_on, false) && COALESCE(?grandparent_is_defined, false) && COALESCE(?upper_holds, false) && COALESCE(?lower_holds, false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Grandparenthoods_HoldsUnit a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Grandparenthoods ;
-    sh:order 5 ;
+    sh:order 6 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Grandparenthoods_HoldsUnit" ;
@@ -1449,7 +1489,7 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_PairKey a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Grandparenthoods_FirstHoldingPath a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Grandparenthoods ;
-    sh:order 6 ;
+    sh:order 7 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Grandparenthoods_FirstHoldingPath" ;
@@ -1484,7 +1524,7 @@ south-park-ontology-in-sdlaf-shapes:Grandparenthoods_FirstHoldingPath a sh:NodeS
     ] .
 south-park-ontology-in-sdlaf-shapes:Grandparenthoods_IsConcluded a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Grandparenthoods ;
-    sh:order 7 ;
+    sh:order 8 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Grandparenthoods_IsConcluded" ;
@@ -2255,7 +2295,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_ParentCount a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_GrandchildCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 8 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_GrandchildCount" ;
@@ -2284,7 +2324,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_GrandchildCount a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_GrandparentCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 8 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_GrandparentCount" ;
@@ -2313,7 +2353,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_GrandparentCount a sh:NodeShape 
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_DescendantCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_DescendantCount" ;
@@ -2340,7 +2380,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_DescendantCount a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_AncestorCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 19 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_AncestorCount" ;
@@ -3586,6 +3626,46 @@ south-park-ontology-in-sdlaf-shapes:PropertyDefinitions_Name a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:PropertyDefinitions_GrandparentDefinedUnit a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PropertyDefinitions_GrandparentDefinedUnit" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:grandparentDefinedUnit ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:PropertyDefinitions .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isDefined ?is_defined . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:propertyDefinitionId ?property_definition_id . OPTIONAL { ?property_definition_id erb:key ?property_definition_id__key . } }
+                BIND(ROUND(IF(COALESCE((COALESCE(?is_defined, false) && COALESCE((COALESCE(?property_definition_id__key, COALESCE(IF(isIRI(?property_definition_id), REPLACE(STR(?property_definition_id), "^.*[#/]", ""), STR(?property_definition_id)), "")) = "isGrandparentOf"), false)), false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:PropertyDefinitions_AncestorDefinedUnit a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PropertyDefinitions_AncestorDefinedUnit" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:ancestorDefinedUnit ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:PropertyDefinitions .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isDefined ?is_defined . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:propertyDefinitionId ?property_definition_id . OPTIONAL { ?property_definition_id erb:key ?property_definition_id__key . } }
+                BIND(ROUND(IF(COALESCE((COALESCE(?is_defined, false) && COALESCE((COALESCE(?property_definition_id__key, COALESCE(IF(isIRI(?property_definition_id), REPLACE(STR(?property_definition_id), "^.*[#/]", ""), STR(?property_definition_id)), "")) = "isAncestorOf"), false)), false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for Reasoning ===
 south-park-ontology-in-sdlaf-shapes:Reasoning_Name a sh:NodeShape ;
@@ -4084,7 +4164,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfMirroredOtherFacts a sh:Nod
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfGrandparentConclusions a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 8 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfGrandparentConclusions" ;
@@ -4192,7 +4272,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfSchoolConclusions a sh:Node
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAncestorsFromParenthoods a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 21 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfAncestorsFromParenthoods" ;
@@ -4219,7 +4299,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAncestorsFromParenthoods a 
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAncestorsThroughOthers a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 21 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfAncestorsThroughOthers" ;
@@ -4246,7 +4326,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAncestorsThroughOthers a sh
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfConclusions a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 22 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfConclusions" ;
@@ -4504,7 +4584,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_IsConsistent a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPendingAncestries a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 23 ;
+    sh:order 24 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfPendingAncestries" ;
@@ -4529,9 +4609,103 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPendingAncestries a sh:Node
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfDefinedGrandparent a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfDefinedGrandparent" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfDefinedGrandparent ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:PropertyDefinitions .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:grandparentDefinedUnit ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_GrandparentIsDefined a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_GrandparentIsDefined" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:grandparentIsDefined ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfDefinedGrandparent ?count_of_defined_grandparent . }
+                BIND((COALESCE(?count_of_defined_grandparent, 0) > 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfDefinedAncestor a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfDefinedAncestor" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfDefinedAncestor ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:PropertyDefinitions .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:ancestorDefinedUnit ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_AncestorIsDefined a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_AncestorIsDefined" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:ancestorIsDefined ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfDefinedAncestor ?count_of_defined_ancestor . }
+                BIND((COALESCE(?count_of_defined_ancestor, 0) > 0) AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_IsComplete a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 24 ;
+    sh:order 25 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IsComplete" ;
@@ -4549,7 +4723,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_IsComplete a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_Summary a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 23 ;
+    sh:order 24 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_Summary" ;
@@ -4746,4 +4920,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 215 SHACL rules
+# Generated 223 SHACL rules

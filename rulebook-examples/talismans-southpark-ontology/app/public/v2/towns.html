@@ -18,9 +18,27 @@
 <div id="app-header"></div>
 <!-- The front: who is signed in, and the sign-in itself (the platform's sign-in seed draws it; on this machine it is "pick who you are"). -->
 <div id="front" hidden>
-  <header class="front-band"><a class="front-brand" href="/v2/towns.html"><b id="front-name"></b><span id="front-sub"></span></a></header>
-  <form id="join" class="join" hidden><b id="join-title"></b><span id="join-hint"></span><input type="email" id="join-email" required autocomplete="email" placeholder="you@example.org"><button type="submit" class="primary small" id="join-go"></button><span id="join-said" role="status"></span></form>
-  <ml-gate id="gate"></ml-gate>
+  <!-- The band: the brand; at the right, the person's town designer (one line; its steps and Restart / Stop under it) and their account (who, sign out). -->
+  <header class="front-band"><a class="front-brand" href="/v2/towns.html"><b id="front-name"></b><span id="front-sub"></span></a>
+    <div class="front-right">
+      <div id="engine-status" class="engine-status" hidden role="status" aria-live="polite"></div>
+      <div class="account" id="account" hidden><button type="button" id="account-open" class="account-open" aria-expanded="false" aria-controls="account-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg></button><div id="account-pop" class="front-pop account-pop" hidden></div></div>
+    </div></header>
+  <!-- The landing page, before anybody is signed in (owner, 2026-12-15): what the designer is, its film and its shorts, and the sign-in beside them. Every
+       word and every film is a PageTexts row (landing-*), handed over with the health check; home.js draws it and hides it once somebody is signed in. -->
+  <section id="landing" class="landing">
+    <div class="landing-hero">
+      <div class="landing-copy">
+        <h1 id="landing-title"></h1>
+        <p id="landing-lead" class="landing-lead"></p>
+        <h2 id="landing-sign-in" class="landing-sign-in"></h2>
+        <ml-gate id="gate"></ml-gate>
+        <form id="join" class="join" hidden><b id="join-title"></b><span id="join-hint"></span><input type="email" id="join-email" required autocomplete="email" placeholder="you@example.org"><button type="submit" class="primary small" id="join-go"></button><span id="join-said" role="status"></span></form>
+      </div>
+      <figure class="landing-film" id="landing-film"></figure>
+    </div>
+    <section class="landing-shorts-wrap"><h2 id="landing-shorts-title"></h2><div id="landing-shorts" class="landing-shorts"></div></section>
+  </section>
 </div>
 <div class="wrap wide">
   <header class="towns-head">
@@ -31,8 +49,6 @@
     <p class="towns-intro" id="copies-hint" data-text="towns-copies-hint" hidden></p>
     <nav id="rail" class="rail" aria-label="Snapshots, newest first"></nav>
   </header>
-  <!-- The person's town engine (home.js): what it is putting in place while it starts, then one line that it is ready. In the page, never over it. -->
-  <section id="engine-status" class="engine-status" hidden role="status" aria-live="polite"></section>
   <p id="locked" class="hint towns-locked" hidden></p>
   <main id="street" class="street-of-houses" aria-live="polite"></main>
   <section class="models" id="models" hidden>

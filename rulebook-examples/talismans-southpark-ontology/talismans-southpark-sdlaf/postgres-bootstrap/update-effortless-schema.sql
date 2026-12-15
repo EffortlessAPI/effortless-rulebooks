@@ -1341,6 +1341,46 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (COALESCE((calc_ancestries_count_of_pending_paths(erb_r1.ancestry_id))::NUMERIC, 0) > 0)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_defined_grandparent
+-- Field: Reasoning.CountOfDefinedGrandparent
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_defined_grandparent(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_defined, FALSE), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property_definition_id, ''), '') = 'isGrandparentOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM property_definitions erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_grandparent_is_defined
+-- Field: Reasoning.GrandparentIsDefined
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_grandparent_is_defined(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_reasoning_count_of_defined_grandparent(p_reasoning_id))::NUMERIC, 0) > 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_defined_ancestor
+-- Field: Reasoning.CountOfDefinedAncestor
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_defined_ancestor(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_defined, FALSE), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property_definition_id, ''), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM property_definitions erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_ancestor_is_defined
+-- Field: Reasoning.AncestorIsDefined
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_ancestor_is_defined(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_reasoning_count_of_defined_ancestor(p_reasoning_id))::NUMERIC, 0) > 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_is_complete
 -- Field: Reasoning.IsComplete
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -2805,6 +2845,17 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_grandparenthoods_grandparent_is_defined
+-- Field: Grandparenthoods.GrandparentIsDefined
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: GrandparentIsDefined from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_grandparenthoods_grandparent_is_defined(p_grandparenthood_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_reasoning_grandparent_is_defined(reasoning_id) FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+$$ LANGUAGE sql STABLE;
+
 -- get_parenthoods_is_stated_as_parent_of
 -- Helper function: Get IsStatedAsParentOf from Parenthoods by ParenthoodId
 -- Used for join-free cross-table references in aggregations
@@ -2850,7 +2901,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_holds(p_grandparenthood_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_grandparenthoods_links(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_chain_is_on(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_upper_holds(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_lower_holds(p_grandparenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_grandparenthoods_links(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_chain_is_on(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_grandparent_is_defined(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_upper_holds(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_lower_holds(p_grandparenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_holds_unit
@@ -2926,6 +2977,17 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestries WHERE ancestry_id = p_ancestry_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_ancestries_ancestor_is_defined
+-- Field: Ancestries.AncestorIsDefined
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: AncestorIsDefined from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_ancestor_is_defined(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_reasoning_ancestor_is_defined(reasoning_id) FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestries WHERE ancestry_id = p_ancestry_id));
+$$ LANGUAGE sql STABLE;
+
 -- calc_ancestries_name
 -- Field: Ancestries.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2963,7 +3025,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestries_follows_from_parenthood(p_ancestry_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_ancestries_subproperty_is_on(p_ancestry_id), FALSE) AND COALESCE(COALESCE((calc_ancestries_holding_parenthood_count(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)));
+  SELECT ((COALESCE(calc_ancestries_subproperty_is_on(p_ancestry_id), FALSE) AND COALESCE(calc_ancestries_ancestor_is_defined(p_ancestry_id), FALSE) AND COALESCE(COALESCE((calc_ancestries_holding_parenthood_count(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestries_holds_directly
@@ -3596,6 +3658,26 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_property_definitions_grandparent_defined_unit
+-- Field: PropertyDefinitions.GrandparentDefinedUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_grandparent_defined_unit(p_property_definition_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_defined FROM property_definitions WHERE property_definition_id = p_property_definition_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property_definition_id, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id), '') = 'isGrandparentOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_property_definitions_ancestor_defined_unit
+-- Field: PropertyDefinitions.AncestorDefinedUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_ancestor_defined_unit(p_property_definition_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_defined FROM property_definitions WHERE property_definition_id = p_property_definition_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property_definition_id, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_pick_groups_name
 -- Field: PickGroups.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -3869,6 +3951,10 @@ SELECT
   calc_reasoning_count_of_big_schools(t.reasoning_id) AS count_of_big_schools,  -- How many big schools the town has.
   calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.
   calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).
+  calc_reasoning_count_of_defined_grandparent(t.reasoning_id) AS count_of_defined_grandparent,-- 1 when isGrandparentOf is in the town's ontology.
+  calc_reasoning_grandparent_is_defined(t.reasoning_id) AS grandparent_is_defined,-- isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent.
+  calc_reasoning_count_of_defined_ancestor(t.reasoning_id) AS count_of_defined_ancestor,-- 1 when isAncestorOf is in the town's ontology.
+  calc_reasoning_ancestor_is_defined(t.reasoning_id) AS ancestor_is_defined,    -- isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).
   calc_reasoning_is_complete(t.reasoning_id) AS is_complete,                    -- True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
   calc_reasoning_summary(t.reasoning_id) AS summary                             -- The whole world in one line.
 FROM reasoning t;
@@ -4078,7 +4164,8 @@ SELECT
   calc_grandparenthoods_lower_holds(t.grandparenthood_id) AS lower_holds,       -- The lower isParentOf fact holds.
   calc_grandparenthoods_links(t.grandparenthood_id) AS links,                   -- The two parenthoods meet in one person, and lead from one person to another.
   calc_grandparenthoods_chain_is_on(t.grandparenthood_id) AS chain_is_on,       -- The Property chain rule's switch.
-  calc_grandparenthoods_holds(t.grandparenthood_id) AS holds,                   -- This path makes a grandparent: the rule is on, both parenthoods hold and they meet.
+  calc_grandparenthoods_grandparent_is_defined(t.grandparenthood_id) AS grandparent_is_defined,-- Whether isGrandparentOf is in the town's ontology.
+  calc_grandparenthoods_holds(t.grandparenthood_id) AS holds,                   -- This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.
   calc_grandparenthoods_holds_unit(t.grandparenthood_id) AS holds_unit,         -- 1 when the path holds.
   calc_grandparenthoods_pair_key(t.grandparenthood_id) AS pair_key,             -- Her isGrandparentOf fact this path would conclude.
   calc_grandparenthoods_first_holding_path(t.grandparenthood_id) AS first_holding_path,-- The lowest-numbered path that holds between the same two people.
@@ -4102,9 +4189,10 @@ SELECT
   calc_ancestries_ancestor_label(t.ancestry_id) AS ancestor_label,              -- The ancestor's name.
   calc_ancestries_descendant_label(t.ancestry_id) AS descendant_label,          -- The descendant's name.
   calc_ancestries_subproperty_is_on(t.ancestry_id) AS subproperty_is_on,        -- The Subproperty rule's switch.
+  calc_ancestries_ancestor_is_defined(t.ancestry_id) AS ancestor_is_defined,    -- Whether isAncestorOf is in the town's ontology.
   calc_ancestries_pair_key(t.ancestry_id) AS pair_key,                          -- The pair as a parenthood names it: ancestor|descendant.
   calc_ancestries_holding_parenthood_count(t.ancestry_id) AS holding_parenthood_count,-- Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on.
-  calc_ancestries_follows_from_parenthood(t.ancestry_id) AS follows_from_parenthood,-- The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.
+  calc_ancestries_follows_from_parenthood(t.ancestry_id) AS follows_from_parenthood,-- The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent.
   calc_ancestries_holds_directly(t.ancestry_id) AS holds_directly,              -- TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.
   calc_ancestries_count_of_paths_in_round1(t.ancestry_id) AS count_of_paths_in_round1,-- Paths that conclude this ancestry in the first round.
   calc_ancestries_holds_after_round1(t.ancestry_id) AS holds_after_round1,      -- TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE.
@@ -4249,6 +4337,8 @@ SELECT
   t.reasoning,                                                                  -- The world this row belongs to.
   t.label,                                                                      -- How the page words the property.
   t.is_defined,                                                                 -- The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.
+  calc_property_definitions_grandparent_defined_unit(t.property_definition_id) AS grandparent_defined_unit,-- 1 when this row is isGrandparentOf and it is in the town's ontology.
+  calc_property_definitions_ancestor_defined_unit(t.property_definition_id) AS ancestor_defined_unit,-- 1 when this row is isAncestorOf and it is in the town's ontology.
   t.pick_group,                                                                 -- The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.
   t.sort_order                                                                  -- Position among her properties.
 FROM property_definitions t;

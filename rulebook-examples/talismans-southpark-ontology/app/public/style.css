@@ -709,6 +709,9 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 .props-pop { width: min(330px, calc(100vw - 20px)); padding: 6px 10px 8px; }
 .props-pop h3 { margin: 2px 0 4px; font-size: 0.74rem; }
 .props-pop h3 .sum { margin-left: 4px; font-weight: 400; }
+.props-pop h3 { display: flex; align-items: baseline; gap: 4px; }
+.props-pop h3 .pick-bulk { margin-left: auto; }
+.props-pop h3 { cursor: move; user-select: none; touch-action: none; }
 .props-group { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; margin: 4px 0 0; }
 .props-name { flex: 0 0 100%; font-size: 0.58rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
 .props-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px 0 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 0.7rem; line-height: 1.55; cursor: pointer; }

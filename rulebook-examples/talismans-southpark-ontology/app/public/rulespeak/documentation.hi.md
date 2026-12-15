@@ -356,14 +356,16 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Second Holds | तब सत्य, जब firing के “second” का “holds” है। | _Order 16. Whether the second premise holds._ |
 | Target Holds | तब सत्य, जब firing के “target” का “holds” है। | _Order 16. Whether the concluded fact holds._ |
 | Target Property | लिंक किए गए “target” से लिया जाता है। | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
+| Target Property is Out of Ontology | तब सत्य, जब firing के “target” का “out of ontology” है। | _Order 2. Whether the concluded fact's property is taken out of the town's ontology._ |
+| Applies | तब सत्य, जब निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है और “target property is out of ontology” ध्वज लगा हुआ नहीं है। | _Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)._ |
 | First Snap Position | लिंक किए गए “first” से लिया जाता है। | _Order 18. Where the reasoner meets the premise._ |
 | Second Snap Position | लिंक किए गए “second” से लिया जाता है। | _Order 18. Where the reasoner meets the second premise._ |
-| Fired in Round1 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
-| Fired in Round2 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
-| Fired in Round3 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
+| Fired in Round1 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
+| Fired in Round2 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
+| Fired in Round3 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
 | Round One Single Fired Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है; अन्य सभी स्थितियों में, 0। | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
 | Fired Unit | उसके “fired in round3 unit” के समान। | _Order 14. 1 when this application fires in one of the three rounds._ |
 | Round | प्राथमिकता से निर्धारित: 1, यदि fired in round1 unit 1 है; 2, यदि fired in round2 unit 1 है; 3, यदि fired in round3 unit 1 है; अन्य सभी स्थितियों में, 0। | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
 | Order Key | round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
@@ -374,11 +376,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | inverse rule | 1 | Sharon | is child of | Randy | — | Sharon | Randy | 0.0 | Randy is parent of Sharon | — | false | isParentOf | — | — | 100007 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000071.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Randy\|isParentOf\|Sharon>Sharon\|isChildOf\|Randy |
-| true | inverse rule | 1 | Stan | is child of | Randy | true | Stan | Randy | 1000000210000000.0 | Randy is parent of Stan | — | true | isParentOf | — | — | 2 | — | true | — | true | — | true | — | true | isChildOf | 2.0 | — | 1 | 1 | 1 | 1 | 21.0 | 0 | 1 | 1 | 1000000210000000.0 | true | Worked out by the inverse rule from “Randy is parent of Stan”. | inverse:Randy\|isParentOf\|Stan>Stan\|isChildOf\|Randy |
-| true | inverse rule | 1 | Shelly | is child of | Randy | true | Shelly | Randy | 1000000310000000.0 | Randy is parent of Shelly | — | true | isParentOf | — | — | 3 | — | true | — | true | — | true | — | true | isChildOf | 3.0 | — | 1 | 1 | 1 | 1 | 31.0 | 0 | 1 | 1 | 1000000310000000.0 | true | Worked out by the inverse rule from “Randy is parent of Shelly”. | inverse:Randy\|isParentOf\|Shelly>Shelly\|isChildOf\|Randy |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | Target Property is Out of Ontology ƒ | Applies ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | inverse rule | 1 | Sharon | is child of | Randy | — | Sharon | Randy | 0.0 | Randy is parent of Sharon | — | false | isParentOf | — | — | 100007 | — | — | — | — | — | — | — | — | isChildOf | false | true | 0.0 | — | 0 | 0 | 0 | 0 | 1000071.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Randy\|isParentOf\|Sharon>Sharon\|isChildOf\|Randy |
+| true | inverse rule | 1 | Stan | is child of | Randy | true | Stan | Randy | 1000000210000000.0 | Randy is parent of Stan | — | true | isParentOf | — | — | 2 | — | true | — | true | — | true | — | true | isChildOf | false | true | 2.0 | — | 1 | 1 | 1 | 1 | 21.0 | 0 | 1 | 1 | 1000000210000000.0 | true | Worked out by the inverse rule from “Randy is parent of Stan”. | inverse:Randy\|isParentOf\|Stan>Stan\|isChildOf\|Randy |
+| true | inverse rule | 1 | Shelly | is child of | Randy | true | Shelly | Randy | 1000000310000000.0 | Randy is parent of Shelly | — | true | isParentOf | — | — | 3 | — | true | — | true | — | true | — | true | isChildOf | false | true | 3.0 | — | 1 | 1 | 1 | 1 | 31.0 | 0 | 1 | 1 | 1000000310000000.0 | true | Worked out by the inverse rule from “Randy is parent of Shelly”. | inverse:Randy\|isParentOf\|Shelly>Shelly\|isChildOf\|Randy |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -572,7 +574,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Pick Kind | एक परिभाषित विशेषता। | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | एक परिभाषित विशेषता। | _The key of the pick, by its kind._ |
 | Is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
-| Name | उसके “scenario pick ID” के समान। | _The row's key._ |
+| Name | उसके “scenario pick ID” के समान। | _Order 1. The row's key._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -592,7 +594,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
 | Scenario | एक परिभाषित विशेषता। | _The scenario._ |
 | Thing | एक परिभाषित विशेषता। | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
-| Name | उसके “scenario departure ID” के समान। | _The row's key._ |
+| Name | उसके “scenario departure ID” के समान। | _Order 1. The row's key._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1108,7 +1110,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Display Name | एक परिभाषित विशेषता। | _How the app shows this person._ |
 | App Role | एक परिभाषित विशेषता। | _What the person may do: a row of AppRoles (admin, member, ...)._ |
 | Is Active | तब सत्य, जब एक खाली स्ट्रिंग। | _False keeps the row but lets the person in no more, open sessions included._ |
-| Name | उसके “display name” के समान। | _Display label for this person._ |
+| Name | उसके “display name” के समान। | _Order 1. Display label for this person._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1128,7 +1130,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **App Role** | What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own. | — |
 | Title | एक परिभाषित विशेषता। | _How the app shows the role._ |
 | Description | एक परिभाषित विशेषता। | _What someone holding it does._ |
-| Name | उसके “title” के समान। | _Display label for this role._ |
+| Name | उसके “title” के समान। | _Order 1. Display label for this role._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
@@ -1413,53 +1415,55 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-114 Second Holds** | firing का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
 | **DR-115 Target Holds** | firing का “target holds” तब सत्य होता है, जब लिंक किए गए “target” का “holds” है। |
 | **DR-116 Target Property** | firing का “target property” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-117 First Snap Position** | firing का “first snap position” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-118 Second Snap Position** | firing का “second snap position” — लिंक किए गए “second” से लिया जाता है। |
-| **DR-119 Fired in Round1 Unit** | Firing का “fired in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-120 Fired in Round2 Unit** | Firing का “fired in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-121 Fired in Round3 Unit** | Firing का “fired in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-122 Round One Single Fired Unit** | Firing का “round one single fired unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-123 Round One Order Key** | firing का “round one order key” first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। |
-| **DR-124 Pending Unit** | Firing का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-125 Fired Unit** | firing का “fired unit” उसके “fired in round3 unit” के समान है। |
-| **DR-126 Round** | Firing का “round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि fired in round1 unit 1 है;<br>2. 2, यदि fired in round2 unit 1 है;<br>3. 3, यदि fired in round3 unit 1 है;<br>4. अन्य सभी स्थितियों में, 0। |
-| **DR-127 Order Key** | firing का “order key” round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। |
-| **DR-128 Is Chosen** | यदि निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है, तो firing “chosen” माना जाता है। |
-| **DR-129 Card Text** | Firing का “card text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
-| **DR-130 Name** | firing का “name” उसके “firing ID” के समान है। |
-| **DR-131 Rule Enabled** | disjoint check का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
-| **DR-132 First Holds** | disjoint check का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
-| **DR-133 Second Holds** | disjoint check का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
-| **DR-134 Subject Label** | disjoint check का “subject label” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-135 Object Label** | disjoint check का “object label” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-136 Violation Unit** | Disjoint check का “violation unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-137 Alarm Text** | Disjoint check का “alarm text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
-| **DR-138 Name** | disjoint check का “name” उसके “disjoint check ID” के समान है। |
-| **DR-139 Name** | vocabulary का “name” उसके “label” के समान है। |
-| **DR-140 Namespace** | vocabulary link का “namespace” — लिंक किए गए “vocabulary” से लिया जाता है। |
-| **DR-141 Thing Label** | vocabulary link का “thing label” — लिंक किए गए “thing” से लिया जाता है। |
-| **DR-142 Property Label** | vocabulary link का “property label” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-143 Curie** | vocabulary link का “curie” vocabulary, उसके बाद “:”, उसके बाद local name के रूप में गणना किया जाता है। |
-| **DR-144 Term Label** | Vocabulary link का “term label” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. property label, यदि thing खाली है;<br>2. अन्य सभी स्थितियों में, thing label। |
-| **DR-145 Name** | vocabulary link का “name” term label, उसके बाद एक रिक्त स्थान, उसके बाद relation, उसके बाद एक रिक्त स्थान, उसके बाद curie के रूप में गणना किया जाता है। |
-| **DR-146 Name** | scenario का “name” उसके “label” के समान है। |
-| **DR-147 Graph Has Facts to Add** | scenario का “graph has facts to add” तब सत्य होता है, जब लिंक किए गए “graph” का “facts to add” रखता है। |
-| **DR-148 Is Available** | यदि निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है, तो scenario “available” माना जाता है। |
-| **DR-149 Name** | scenario fact change का “name” उसके “scenario fact change ID” के समान है। |
-| **DR-150 Name** | scenario rule setting का “name” उसके “scenario rule setting ID” के समान है। |
-| **DR-151 Name** | scenario pick का “name” उसके “scenario pick ID” के समान है। |
-| **DR-152 Name** | scenario departure का “name” उसके “scenario departure ID” के समान है। |
-| **DR-153 Name** | node layout का “name” उसके “node layout ID” के समान है। |
-| **DR-154 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
-| **DR-155 Name** | page text का “name” उसके “page text ID” के समान है। |
-| **DR-156 Name** | engine का “name” उसके “label” के समान है। |
-| **DR-157 Name** | rulebook tool का “name” उसके “label” के समान है। |
-| **DR-158 Name** | stop का “name” उसके “label” के समान है। |
-| **DR-159 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
-| **DR-160 Name** | rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। |
-| **DR-161 Name** | app user का “name” उसके “display name” के समान है। |
-| **DR-162 Name** | app role का “name” उसके “title” के समान है। |
-| **DR-163 Name** | town का “name” उसके “label” के समान है। |
+| **DR-117 Target Property is Out of Ontology** | firing का “target property is out of ontology” तब सत्य होता है, जब लिंक किए गए “target” का “out of ontology” है। |
+| **DR-118 Applies** | यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है और “target property is out of ontology” ध्वज लगा हुआ नहीं है, तो firing “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-119 First Snap Position** | firing का “first snap position” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-120 Second Snap Position** | firing का “second snap position” — लिंक किए गए “second” से लिया जाता है। |
+| **DR-121 Fired in Round1 Unit** | Firing का “fired in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-122 Fired in Round2 Unit** | Firing का “fired in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-123 Fired in Round3 Unit** | Firing का “fired in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-124 Round One Single Fired Unit** | Firing का “round one single fired unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-125 Round One Order Key** | firing का “round one order key” first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। |
+| **DR-126 Pending Unit** | Firing का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “applies” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-127 Fired Unit** | firing का “fired unit” उसके “fired in round3 unit” के समान है। |
+| **DR-128 Round** | Firing का “round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि fired in round1 unit 1 है;<br>2. 2, यदि fired in round2 unit 1 है;<br>3. 3, यदि fired in round3 unit 1 है;<br>4. अन्य सभी स्थितियों में, 0। |
+| **DR-129 Order Key** | firing का “order key” round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। |
+| **DR-130 Is Chosen** | यदि निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है, तो firing “chosen” माना जाता है। |
+| **DR-131 Card Text** | Firing का “card text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
+| **DR-132 Name** | firing का “name” उसके “firing ID” के समान है। |
+| **DR-133 Rule Enabled** | disjoint check का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
+| **DR-134 First Holds** | disjoint check का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
+| **DR-135 Second Holds** | disjoint check का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
+| **DR-136 Subject Label** | disjoint check का “subject label” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-137 Object Label** | disjoint check का “object label” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-138 Violation Unit** | Disjoint check का “violation unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-139 Alarm Text** | Disjoint check का “alarm text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
+| **DR-140 Name** | disjoint check का “name” उसके “disjoint check ID” के समान है। |
+| **DR-141 Name** | vocabulary का “name” उसके “label” के समान है। |
+| **DR-142 Namespace** | vocabulary link का “namespace” — लिंक किए गए “vocabulary” से लिया जाता है। |
+| **DR-143 Thing Label** | vocabulary link का “thing label” — लिंक किए गए “thing” से लिया जाता है। |
+| **DR-144 Property Label** | vocabulary link का “property label” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-145 Curie** | vocabulary link का “curie” vocabulary, उसके बाद “:”, उसके बाद local name के रूप में गणना किया जाता है। |
+| **DR-146 Term Label** | Vocabulary link का “term label” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. property label, यदि thing खाली है;<br>2. अन्य सभी स्थितियों में, thing label। |
+| **DR-147 Name** | vocabulary link का “name” term label, उसके बाद एक रिक्त स्थान, उसके बाद relation, उसके बाद एक रिक्त स्थान, उसके बाद curie के रूप में गणना किया जाता है। |
+| **DR-148 Name** | scenario का “name” उसके “label” के समान है। |
+| **DR-149 Graph Has Facts to Add** | scenario का “graph has facts to add” तब सत्य होता है, जब लिंक किए गए “graph” का “facts to add” रखता है। |
+| **DR-150 Is Available** | यदि निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है, तो scenario “available” माना जाता है। |
+| **DR-151 Name** | scenario fact change का “name” उसके “scenario fact change ID” के समान है। |
+| **DR-152 Name** | scenario rule setting का “name” उसके “scenario rule setting ID” के समान है। |
+| **DR-153 Name** | scenario pick का “name” उसके “scenario pick ID” के समान है। |
+| **DR-154 Name** | scenario departure का “name” उसके “scenario departure ID” के समान है। |
+| **DR-155 Name** | node layout का “name” उसके “node layout ID” के समान है। |
+| **DR-156 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
+| **DR-157 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-158 Name** | engine का “name” उसके “label” के समान है। |
+| **DR-159 Name** | rulebook tool का “name” उसके “label” के समान है। |
+| **DR-160 Name** | stop का “name” उसके “label” के समान है। |
+| **DR-161 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
+| **DR-162 Name** | rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। |
+| **DR-163 Name** | app user का “name” उसके “display name” के समान है। |
+| **DR-164 Name** | app role का “name” उसके “title” के समान है। |
+| **DR-165 Name** | town का “name” उसके “label” के समान है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1584,14 +1588,16 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Firings.SecondHolds** | संदर्भ-मान | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | संदर्भ-मान | `Lookup(Statements.Holds via Target)` |
 | **Firings.TargetProperty** | संदर्भ-मान | `Lookup(Statements.Property via Target)` |
+| **Firings.TargetPropertyIsOutOfOntology** | संदर्भ-मान | `Lookup(Statements.PropertyIsOutOfOntology via Target)` |
+| **Firings.Applies** | सूत्र | `And(RuleEnabled, Not(TargetPropertyIsOutOfOntology))` |
 | **Firings.FirstSnapPosition** | संदर्भ-मान | `Lookup(Statements.SnapPosition via First)` |
 | **Firings.SecondSnapPosition** | संदर्भ-मान | `Lookup(Statements.SnapPosition via Second)` |
-| **Firings.FiredInRound1Unit** | सूत्र | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
-| **Firings.FiredInRound2Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
-| **Firings.FiredInRound3Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
+| **Firings.FiredInRound1Unit** | सूत्र | `If(And(Applies, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
+| **Firings.FiredInRound2Unit** | सूत्र | `If(And(Applies, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
+| **Firings.FiredInRound3Unit** | सूत्र | `If(And(Applies, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | सूत्र | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | सूत्र | `FirstSortOrder * 10 + KindSortOrder` |
-| **Firings.PendingUnit** | सूत्र | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
+| **Firings.PendingUnit** | सूत्र | `If(And(Applies, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
 | **Firings.FiredUnit** | सूत्र | `FiredInRound3Unit` |
 | **Firings.Round** | सूत्र | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | सूत्र | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |

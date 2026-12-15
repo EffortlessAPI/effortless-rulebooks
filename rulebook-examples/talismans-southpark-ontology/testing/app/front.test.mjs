@@ -50,6 +50,9 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     const health = await stranger.ok('GET', '/api/health');
     assert.deepEqual([health.front, health.door.mode], [true, 'dev'], 'the health check is open and says this site is the front');
     assert.equal(health.door.words.brand, 'Effortless Town Designer');
+    // the landing page's words and films come with it (owner, 2026-12-15): the film, and a short for each landing-short-<n> row
+    assert.match(health.door.words['landing-video-url'], /youtu\.be\/cT7leHvBPu0/);
+    assert.deepEqual(Object.keys(health.door.words).filter((k) => /^landing-short-\d+-url$/.test(k)).length, 3, 'three shorts');
     assert.equal((await stranger.ask('GET', '/api/home')).status, 401, 'home needs somebody');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401);
     for (const page of ['/', '/v2/', '/v1/index.html', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/v2/towns.html'], `${page} is home`);
@@ -242,6 +245,51 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
   } finally { for (const id of open) await wendy?.ok('POST', `/api/copies/${id}/close`).catch(() => {}); app.stop(); }
 });
 
+test('a house dropped on another: the town is the house dropped on, with the facts ticked from the one dropped, and its settings only when asked', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 12, env: launcher() });
+  try {
+    const admin = await signedIn(PORT + 12, 'admin@southpark.test', { join: false });
+    const one = (await admin.ok('GET', '/api/home')).towns[0].houses[0];
+    await admin.ok('POST', '/api/houses/open', { facts: one.key });
+    await admin.ok('POST', '/api/rules/chain/switch', { on: false });
+    await admin.ok('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
+    await admin.ok('POST', '/api/admin/save', { name: 'Kenny, and no chain' });
+    await admin.ok('POST', '/api/copies/site/pull');
+    const two = (await admin.ok('GET', '/api/home')).towns[0].houses.find((h) => h.number === 2);
+    assert.ok(two.data.people.some((p) => p.id === 'Kenny') && !two.rules.on.includes('chain'));
+    const allPeople = two.data.people.map((p) => p.id), allKinds = two.data.kinds.map((k) => k.id);
+    assert.equal((await admin.ask('POST', '/api/houses/open', { into: one.key, from: one.key })).status, 400, 'a house dropped on itself brings nothing');
+
+    // by default: the rules of the house dropped on (chain on), the facts of the one dropped (Kenny), less the kind unticked
+    await admin.ok('POST', '/api/houses/open', { into: one.key, from: two.key, take: { people: allPeople, kinds: allKinds.filter((k) => k !== 'isFriendOf'), settings: false } });
+    let p = (await admin.ok('GET', '/api/versions')).pending;
+    assert.ok(p, 'the mix is not saved yet');
+    assert.deepEqual(p.rules.on, one.rules.on, 'the rules are the house dropped on\'s');
+    assert.ok(p.data.people.some((x) => x.id === 'Kenny'), 'the people are the dropped house\'s');
+    assert.ok(!p.data.kinds.some((k) => k.id === 'isFriendOf'), 'a kind left unticked is not stated');
+
+    // a person left out goes, with what is stated about them; the settings asked for come too
+    await admin.ok('POST', '/api/admin/discard');
+    await admin.ok('POST', '/api/houses/open', { into: one.key, from: two.key, take: { people: allPeople.filter((x) => x !== 'Kenny'), kinds: allKinds, settings: true } });
+    p = (await admin.ok('GET', '/api/versions')).pending;
+    assert.ok(!p.data.people.some((x) => x.id === 'Kenny'), 'Kenny was left out');
+    assert.deepEqual(p.rules.on, two.rules.on, 'the dropped house\'s settings, asked for');
+    await admin.ok('POST', '/api/admin/discard');
+
+    // (owner, 2026-12-15: "The versions are the things that should also be deletable, and then when the last version is deleted, then the town should be
+    // deleted too.") A house goes by itself; the last one takes its town with it. Nobody deletes a house that is not theirs.
+    const town = one.town;
+    const wendy = await signedIn(PORT + 12, 'wendy@example.org');
+    assert.equal((await wendy.ask('DELETE', `/api/houses/${encodeURIComponent(two.key)}`)).status, 400, 'not hers');
+    assert.deepEqual(await admin.ok('DELETE', `/api/houses/${encodeURIComponent(two.key)}`), { ok: true, townDeleted: false });
+    let home = await admin.ok('GET', '/api/home');
+    assert.deepEqual(home.towns.find((t) => t.id === town).houses.map((h) => h.number), [1], 'house 2 is gone, the town stays');
+    assert.deepEqual(await admin.ok('DELETE', `/api/houses/${encodeURIComponent(one.key)}`), { ok: true, townDeleted: true });
+    home = await admin.ok('GET', '/api/home');
+    assert.equal(home.towns.some((t) => t.id === town), false, 'its last house gone, the town is gone too');
+  } finally { app.stop(); }
+});
+
 test('getting a designer ready: Control Plane\'s phases are the first steps, the ones after are paced over the address\'s wait, moving everyone in is last and done only when the designer is ready (owner, 2026-12-15)', async () => {
   // ("Do it by control plane, but showing our friendly names - and time out the last few steps in the address assignment.")
   const app = await startApp({ engine: 'typescript', port: PORT + 8, env: launcher({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy-phased.mjs'), TOWN_COPY_ADDRESS_WAIT_MS: '3000', PHASE_PAUSE_MS: '1500', ADDRESS_PAUSE_MS: '4000' }) });
@@ -315,19 +363,24 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.equal(await page.run(`location.pathname`), '/v2/towns.html', 'the bare address is home');
     assert.equal(await page.run(`document.querySelectorAll('.house-card').length`), 0, 'no house is shown to nobody');
     assert.equal(await page.run(`document.getElementById('join').hidden`), false, 'somebody new can join here');
+    // (owner, 2026-12-15: "that landing page should be a landing page for the Effortless Towns designer itself") the door is a landing page: what the
+    // designer is, its film and its three shorts, with the sign-in beside them; once signed in it is gone
+    assert.equal(await page.run(`document.getElementById('landing').hidden`), false, 'the landing page is shown before sign-in');
+    assert.match(await page.run(`document.querySelector('#landing-film iframe').src`), /youtube-nocookie\.com\/embed\/cT7leHvBPu0/, 'the film is embedded');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#landing-shorts iframe')].map((f) => f.src.split('/').pop())`), ['cRDlDqvWHgc', 'ggjto1l6zW8', 'tMLIRYlTS0s'], 'the three shorts');
+    assert.ok(await page.run(`document.getElementById('landing').contains(document.getElementById('gate'))`), 'the sign-in is on the landing page');
     await page.run(gate(`[...r.querySelectorAll('button')].find((b) => /Stan/.test(b.textContent)).click()`));
     await page.until(`document.querySelectorAll('.town .house-card').length === 1`, 'Stan\'s starter town, one house');
+    assert.equal(await page.run(`document.getElementById('landing').hidden`), true, 'signed in: the landing page is gone');
     await page.until(`document.querySelectorAll('#engine-status li[data-step]').length === 5`, 'his designer\'s five steps');
-    // (owner, 2026-12-15: fixed at the bottom of the window, the panel covered the add-town card and the sign-in's own pill: it is in the page)
-    const covers = `(() => { const a = document.getElementById('engine-status').getBoundingClientRect(); return [...document.querySelectorAll('#add-town, .town .house-card, ml-gate')].some((el) => {
-      const b = el.getBoundingClientRect(); return b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }); })()`;
-    assert.equal(await page.run(`getComputedStyle(document.getElementById('engine-status')).position`), 'static', 'the engine panel is in the page');
-    // (owner, 2026-12-15: "The footer is also still covering up the bottom of the landing page": the sign-in's own pill is fixed at the bottom left)
-    await page.run(`window.scrollTo(0, document.documentElement.scrollHeight)`);
-    await new Promise((r) => setTimeout(r, 300));
-    const pill = `(() => { const r = document.getElementById('gate').shadowRoot; const el = [...r.querySelectorAll('*')].find((x) => getComputedStyle(x).position === 'fixed' && x.getBoundingClientRect().height > 0); return el ? el.getBoundingClientRect().top : innerHeight; })()`;
-    assert.ok(await page.run(`document.getElementById('add-town').getBoundingClientRect().bottom <= ${pill}`), 'scrolled to the end, the last card is above the sign-in\'s pill');
-    assert.equal(await page.run(covers), false, 'and covers nothing');
+    // (owner, 2026-12-15: "This should move up into title bar next to an account/logout icon in the top right corner") the designer is one line in the band,
+    // beside the account; the sign-in's own pill at the foot is not shown, so nothing covers the page
+    const box = (sel) => `(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; })()`;
+    const band = await page.run(box('.front-band')), pill = await page.run(box('#engine-open')), account = await page.run(box('#account-open'));
+    assert.ok(pill.t >= band.t && pill.b <= band.b && account.t >= band.t && account.b <= band.b, 'both are in the band');
+    assert.ok(account.l >= pill.r && account.r > band.r - 60, 'the account is at the top right, the designer just left of it');
+    assert.equal(await page.run(`document.getElementById('engine-pop').hidden`), true, 'its steps are under it, once asked');
+    assert.equal(await page.run(`(() => { const b = document.getElementById('gate').shadowRoot.querySelector('[part=badge]'); return !b || getComputedStyle(b).display === 'none'; })()`), true, 'the sign-in\'s own pill is not shown');
     assert.equal(await page.run(`document.querySelector('.town .house-card .when').textContent`), 'v1 · saved just now');
     assert.equal(await page.run(`document.getElementById('join').hidden`), true);
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
@@ -337,10 +390,45 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.run(`(() => { document.querySelector('.new-town-name').value = 'Second town'; document.querySelector('#model-list [data-start]').click(); })()`);
     await page.until(`document.querySelectorAll('.town').length === 2`, 'two towns');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('.town-name')].map((h) => h.firstChild.textContent)`), ['Second town', 'My first town'], 'the town saved last is first (owner, 2026-12-15)');
-    // the engine a house runs on is one line, under its buttons
+    // the engine a house runs on is one line; a house has no Open button and no buttons for a mix: it is opened by a click on the house, and dragged onto another
     const card = `document.querySelector('.town .house-card')`;
-    assert.ok(await page.run(`${card}.querySelector('.runs-on').getBoundingClientRect().top >= ${card}.querySelector('.house-actions').getBoundingClientRect().bottom - 1`), 'under the buttons');
     assert.ok(await page.run(`${card}.querySelector('.runs-on').getBoundingClientRect().height < 32`), 'on one line');
+    // (owner, 2026-12-15: "Switching the runtime environment for a version should be saved with that version - so that the next time we refresh the same
+    // engine would be used for that version") the engine picked on a house is the house's, kept with it
+    const other = await page.run(`[...${card}.querySelectorAll('[data-run]')].find((b) => !b.disabled && b.getAttribute('aria-checked') !== 'true')?.dataset.run`);
+    assert.ok(other, 'another engine to pick');
+    await page.run(`${card}.querySelector('[data-run="${other}"]').click()`);
+    await page.until(`fetch('/api/home').then((r) => r.json()).then((h) => h.towns.flatMap((t) => t.houses).some((x) => x.engine === '${other}'))`, 'kept with the house');
+    await page.run(`location.reload()`);
+    await page.until(`document.querySelector('.town .house-card [data-run="${other}"]')?.getAttribute('aria-checked') === 'true'`, 'picked again after a refresh');
+    assert.deepEqual(await page.run(`[...${card}.querySelectorAll('[data-open]')].map((b) => b.className)`), ['house-open'], 'the house is the one way to open it');
+    assert.equal(await page.run(`document.querySelectorAll('[data-take], #mix-go').length + (document.getElementById('mix').hidden ? 0 : 1)`), 0, 'no mix buttons and no mix box');
+    // (owner, 2026-12-15: "make the cards draggable ... when we drop a card onto another card it should offer to drop those facts into the rules from the card
+    // that was dropped onto ... By default - the settings should NOT be included")
+    const drag = (fromTown, intoTown) => `(() => { const c = (label) => [...document.querySelectorAll('.town')].find((t) => t.querySelector('.town-name').firstChild.textContent === label).querySelector('.house-card');
+      const from = c(${JSON.stringify(fromTown)}), into = c(${JSON.stringify(intoTown)}), dt = new DataTransfer();
+      from.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: dt }));
+      const over = new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt }); into.dispatchEvent(over);
+      const hint = into.classList.contains('drop-here') && over.defaultPrevented;
+      into.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); from.dispatchEvent(new DragEvent('dragend', { bubbles: true }));
+      return hint; })()`;
+    assert.equal(await page.run(drag('Second town', 'My first town')), true, 'the house it is over takes the drop');
+    await page.until(`document.querySelector('#drop-pop [data-person]')`, 'what the dropped house brings');
+    const ticks = (sel) => `[...document.querySelectorAll('#drop-pop ${sel}')].map((i) => i.checked)`;
+    assert.ok((await page.run(ticks('[data-person]'))).every(Boolean) && (await page.run(ticks('[data-kind]'))).every(Boolean), 'its people and every kind of its facts are ticked');
+    assert.ok((await page.run(ticks('[data-kind]'))).length > 0);
+    assert.deepEqual(await page.run(ticks('[data-settings]')), [false], 'its settings are not: the rules are the house dropped on\'s');
+    await page.run(`document.querySelector('#drop-pop [data-kind]').click()`);
+    const left = await page.run(`document.querySelector('#drop-pop [data-kind]').dataset.kind`);
+    await page.run(`(() => { window.sent = null; const real = window.fetch; window.fetch = (url, o) => { if (url === '/api/houses/open') { window.sent = JSON.parse(o.body); return Promise.reject(new Error('held by the test')); } return real(url, o); }; document.getElementById('drop-go').click(); })()`);
+    await page.until(`window.sent`, 'the mix is asked for');
+    const sent = await page.run(`window.sent`), houses = await page.run(`fetch('/api/home').then((r) => r.json())`);
+    const keyOf = (label) => houses.towns.find((t) => t.label === label).houses[0];
+    assert.deepEqual([sent.into, sent.from, sent.take.settings], [keyOf('My first town').key, keyOf('Second town').key, false]);
+    assert.deepEqual(sent.take.kinds, keyOf('Second town').data.kinds.map((k) => k.id).filter((k) => k !== left), 'all its kinds of facts but the one unticked');
+    assert.deepEqual(sent.take.people, keyOf('Second town').data.people.map((p) => p.id));
+    await page.run(`location.reload()`);
+    await page.until(`document.querySelectorAll('.town').length === 2`, 'home again');
     // open the first house: the town, in a frame, in a copy of its own
     await page.run(`document.querySelector('.town .house-card [data-open]').click()`);
     await page.until(`location.pathname === '/v2/town.html' && !document.getElementById('town').hidden`, 'the opened house, in its frame');
@@ -351,14 +439,24 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.until(`location.pathname === '/v2/towns.html' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');
     await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'Open in your designer now'`, 'the house in it says so');
-    assert.equal(await page.run(`document.querySelector('#engine-status .es-head span').textContent`), 'Your town designer is ready', 'the page says the designer is ready');
+    assert.equal(await page.run(`document.querySelector('#engine-open .es-text').textContent`), 'Your town designer is ready', 'the band says the designer is ready');
     // a town is deleted from its bin, after the page asks
-    await page.run(`(() => { window.confirm = () => true; [...document.querySelectorAll('.town')].find((t) => t.querySelector('.town-name').firstChild.textContent === 'Second town').querySelector('[data-delete-town]').click(); })()`);
+    // a house has a bin of its own; the last house of a town takes the town with it, after the page says so
+    await page.run(`(() => { window.asked = null; window.confirm = (q) => { window.asked = q; return true; }; [...document.querySelectorAll('.town')].find((t) => t.querySelector('.town-name').firstChild.textContent === 'Second town').querySelector('.house-card [data-delete-house]').click(); })()`);
+    await page.until(`window.asked`, 'the page asks first');
+    assert.match(await page.run(`window.asked`), /Second town/, 'and says the town goes with its last house');
     await page.until(`document.querySelectorAll('.town').length === 1`, 'one town left');
     assert.equal(await page.run(`document.querySelector('.town-name').firstChild.textContent`), 'My first town');
-    await page.run(`document.getElementById('engine-steps').click()`);
+    await page.run(`document.getElementById('engine-open').click()`);
+    assert.equal(await page.run(`document.getElementById('engine-pop').hidden`), false, 'a click on it shows what it did');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-pop [data-engine]')].map((b) => b.dataset.engine)`), ['restart', 'stop']);
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-status li[data-step]')].map((li) => li.querySelector('span:not(.mark)').firstChild.textContent)`), ['Breaking ground', 'Laying the foundations', 'Teaching the town its rules', 'Putting in the tools', 'Moving everyone in'], 'and what it did, once asked, in five friendly steps');
     await page.run(`fetch('/api/copies/${shown.copy}/close', { method: 'POST' })`);
+    // the account: who is signed in, and the way out
+    await page.run(`document.getElementById('account-open').click()`);
+    assert.match(await page.run(`document.getElementById('account-pop').textContent`), /Stan/);
+    await page.run(`document.getElementById('account-out').click()`);
+    await page.until(gate(`return [...r.querySelectorAll('button')].some((b) => /Stan/.test(b.textContent))`), 'signed out: the door again');
   } finally { await page.close(); app.stop(); }
 });
 

@@ -911,29 +911,13 @@ def compute_statements_fields(record: dict) -> dict:
 
 # Level 1
 
-def calc_firings_fired_in_round1_unit(rule_enabled, first_is_in_effect, second, second_is_in_effect):
+def calc_firings_applies(rule_enabled, target_property_is_out_of_ontology):
     """
-    Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round.
+    Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off).
     
-    Formula: =IF(AND({{RuleEnabled}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0)
+    Formula: =AND({{RuleEnabled}}, NOT({{TargetPropertyIsOutOfOntology}}))
     """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(rule_enabled), _erb.erb_bool3(first_is_in_effect), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_is_in_effect))))) else 0))
-
-def calc_firings_fired_in_round2_unit(rule_enabled, first_holds_after_round1, second, second_holds_after_round1):
-    """
-    Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round.
-    
-    Formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(rule_enabled), _erb.erb_bool3(first_holds_after_round1), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds_after_round1))))) else 0))
-
-def calc_firings_fired_in_round3_unit(rule_enabled, first_holds_after_round2, second, second_holds_after_round2):
-    """
-    Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round.
-    
-    Formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(rule_enabled), _erb.erb_bool3(first_holds_after_round2), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds_after_round2))))) else 0))
+    return _erb.erb_and(_erb.erb_bool3(rule_enabled), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(target_property_is_out_of_ontology))))
 
 def calc_firings_round_one_order_key(first_sort_order, kind_sort_order):
     """
@@ -942,14 +926,6 @@ def calc_firings_round_one_order_key(first_sort_order, kind_sort_order):
     Formula: =({{FirstSortOrder}} * 10) + {{KindSortOrder}}
     """
     return _erb.erb_add(_erb.erb_mul(first_sort_order, 10), kind_sort_order)
-
-def calc_firings_pending_unit(rule_enabled, first_holds, second, second_holds, target_holds):
-    """
-    Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it.
-    
-    Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(rule_enabled), _erb.erb_bool3(first_holds), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds))), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(target_holds))))) else 0))
 
 def calc_firings_name(firing_id):
     """
@@ -960,6 +936,40 @@ def calc_firings_name(firing_id):
     return firing_id
 
 # Level 2
+
+def calc_firings_fired_in_round1_unit(applies, first_is_in_effect, second, second_is_in_effect):
+    """
+    Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round.
+    
+    Formula: =IF(AND({{Applies}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(applies), _erb.erb_bool3(first_is_in_effect), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_is_in_effect))))) else 0))
+
+def calc_firings_fired_in_round2_unit(applies, first_holds_after_round1, second, second_holds_after_round1):
+    """
+    Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round.
+    
+    Formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(applies), _erb.erb_bool3(first_holds_after_round1), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds_after_round1))))) else 0))
+
+def calc_firings_fired_in_round3_unit(applies, first_holds_after_round2, second, second_holds_after_round2):
+    """
+    Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round.
+    
+    Formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(applies), _erb.erb_bool3(first_holds_after_round2), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds_after_round2))))) else 0))
+
+def calc_firings_pending_unit(applies, first_holds, second, second_holds, target_holds):
+    """
+    Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it.
+    
+    Formula: =IF(AND({{Applies}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(applies), _erb.erb_bool3(first_holds), _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3((second is None or second == "")), _erb.erb_bool3(second_holds))), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(target_holds))))) else 0))
+
+# Level 3
 
 def calc_firings_round_one_single_fired_unit(fired_in_round1_unit, second):
     """
@@ -985,7 +995,7 @@ def calc_firings_round(fired_in_round1_unit, fired_in_round2_unit, fired_in_roun
     """
     return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_eq(fired_in_round1_unit, 1)) else (2 if _erb.erb_bool3(_erb.erb_eq(fired_in_round2_unit, 1)) else (3 if _erb.erb_bool3(_erb.erb_eq(fired_in_round3_unit, 1)) else 0))))
 
-# Level 3
+# Level 4
 
 def calc_firings_order_key(round, first_snap_position, kind_sort_order, second, second_snap_position):
     """
@@ -995,7 +1005,7 @@ def calc_firings_order_key(round, first_snap_position, kind_sort_order, second, 
     """
     return _erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_mul(round, 1000000000000000), _erb.erb_mul(first_snap_position, 100000000)), _erb.erb_mul(kind_sort_order, 10000000)), (0 if _erb.erb_bool3((second is None or second == "")) else second_snap_position))
 
-# Level 4
+# Level 5
 
 def calc_firings_is_chosen(fired_unit, target_is_conclusion, order_key, target_first_fired_order_key):
     """
@@ -1005,7 +1015,7 @@ def calc_firings_is_chosen(fired_unit, target_is_conclusion, order_key, target_f
     """
     return _erb.erb_and(_erb.erb_bool3(_erb.erb_eq(fired_unit, 1)), _erb.erb_bool3(target_is_conclusion), _erb.erb_bool3(_erb.erb_eq(order_key, target_first_fired_order_key)))
 
-# Level 5
+# Level 6
 
 def calc_firings_card_text(is_chosen, kind_wording, first_words, kind, second_words, first_property, first_property_domain_class, first_property_range_class, target_property):
     """
@@ -1026,30 +1036,15 @@ def compute_firings_fields(record: dict) -> dict:
 
     # Level 1 calculations
     try:
-        result['fired_in_round1_unit'] = calc_firings_fired_in_round1_unit(result.get('rule_enabled'), result.get('first_is_in_effect'), result.get('second'), result.get('second_is_in_effect'))
+        result['applies'] = calc_firings_applies(result.get('rule_enabled'), result.get('target_property_is_out_of_ontology'))
     except Exception as _field_exc:
-        result['fired_in_round1_unit'] = None
-        result.setdefault('_erb_errors', {})['fired_in_round1_unit'] = str(_field_exc)
-    try:
-        result['fired_in_round2_unit'] = calc_firings_fired_in_round2_unit(result.get('rule_enabled'), result.get('first_holds_after_round1'), result.get('second'), result.get('second_holds_after_round1'))
-    except Exception as _field_exc:
-        result['fired_in_round2_unit'] = None
-        result.setdefault('_erb_errors', {})['fired_in_round2_unit'] = str(_field_exc)
-    try:
-        result['fired_in_round3_unit'] = calc_firings_fired_in_round3_unit(result.get('rule_enabled'), result.get('first_holds_after_round2'), result.get('second'), result.get('second_holds_after_round2'))
-    except Exception as _field_exc:
-        result['fired_in_round3_unit'] = None
-        result.setdefault('_erb_errors', {})['fired_in_round3_unit'] = str(_field_exc)
+        result['applies'] = None
+        result.setdefault('_erb_errors', {})['applies'] = str(_field_exc)
     try:
         result['round_one_order_key'] = calc_firings_round_one_order_key(result.get('first_sort_order'), result.get('kind_sort_order'))
     except Exception as _field_exc:
         result['round_one_order_key'] = None
         result.setdefault('_erb_errors', {})['round_one_order_key'] = str(_field_exc)
-    try:
-        result['pending_unit'] = calc_firings_pending_unit(result.get('rule_enabled'), result.get('first_holds'), result.get('second'), result.get('second_holds'), result.get('target_holds'))
-    except Exception as _field_exc:
-        result['pending_unit'] = None
-        result.setdefault('_erb_errors', {})['pending_unit'] = str(_field_exc)
     try:
         result['name'] = calc_firings_name(result.get('firing_id'))
     except Exception as _field_exc:
@@ -1057,6 +1052,28 @@ def compute_firings_fields(record: dict) -> dict:
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
 
     # Level 2 calculations
+    try:
+        result['fired_in_round1_unit'] = calc_firings_fired_in_round1_unit(result.get('applies'), result.get('first_is_in_effect'), result.get('second'), result.get('second_is_in_effect'))
+    except Exception as _field_exc:
+        result['fired_in_round1_unit'] = None
+        result.setdefault('_erb_errors', {})['fired_in_round1_unit'] = str(_field_exc)
+    try:
+        result['fired_in_round2_unit'] = calc_firings_fired_in_round2_unit(result.get('applies'), result.get('first_holds_after_round1'), result.get('second'), result.get('second_holds_after_round1'))
+    except Exception as _field_exc:
+        result['fired_in_round2_unit'] = None
+        result.setdefault('_erb_errors', {})['fired_in_round2_unit'] = str(_field_exc)
+    try:
+        result['fired_in_round3_unit'] = calc_firings_fired_in_round3_unit(result.get('applies'), result.get('first_holds_after_round2'), result.get('second'), result.get('second_holds_after_round2'))
+    except Exception as _field_exc:
+        result['fired_in_round3_unit'] = None
+        result.setdefault('_erb_errors', {})['fired_in_round3_unit'] = str(_field_exc)
+    try:
+        result['pending_unit'] = calc_firings_pending_unit(result.get('applies'), result.get('first_holds'), result.get('second'), result.get('second_holds'), result.get('target_holds'))
+    except Exception as _field_exc:
+        result['pending_unit'] = None
+        result.setdefault('_erb_errors', {})['pending_unit'] = str(_field_exc)
+
+    # Level 3 calculations
     try:
         result['round_one_single_fired_unit'] = calc_firings_round_one_single_fired_unit(result.get('fired_in_round1_unit'), result.get('second'))
     except Exception as _field_exc:
@@ -1073,21 +1090,21 @@ def compute_firings_fields(record: dict) -> dict:
         result['round'] = None
         result.setdefault('_erb_errors', {})['round'] = str(_field_exc)
 
-    # Level 3 calculations
+    # Level 4 calculations
     try:
         result['order_key'] = calc_firings_order_key(result.get('round'), result.get('first_snap_position'), result.get('kind_sort_order'), result.get('second'), result.get('second_snap_position'))
     except Exception as _field_exc:
         result['order_key'] = None
         result.setdefault('_erb_errors', {})['order_key'] = str(_field_exc)
 
-    # Level 4 calculations
+    # Level 5 calculations
     try:
         result['is_chosen'] = calc_firings_is_chosen(result.get('fired_unit'), result.get('target_is_conclusion'), result.get('order_key'), result.get('target_first_fired_order_key'))
     except Exception as _field_exc:
         result['is_chosen'] = None
         result.setdefault('_erb_errors', {})['is_chosen'] = str(_field_exc)
 
-    # Level 5 calculations
+    # Level 6 calculations
     try:
         result['card_text'] = calc_firings_card_text(result.get('is_chosen'), result.get('kind_wording'), result.get('first_words'), result.get('kind'), result.get('second_words'), result.get('first_property'), result.get('first_property_domain_class'), result.get('first_property_range_class'), result.get('target_property'))
     except Exception as _field_exc:
@@ -1427,7 +1444,7 @@ def compute_scenario_rule_settings_fields(record: dict) -> dict:
 
 def calc_scenario_picks_name(scenario_pick_id):
     """
-    The row's key.
+    Order 1. The row's key.
     
     Formula: ={{ScenarioPickId}}
     """
@@ -1465,7 +1482,7 @@ def compute_scenario_picks_fields(record: dict) -> dict:
 
 def calc_scenario_departures_name(scenario_departure_id):
     """
-    The row's key.
+    Order 1. The row's key.
     
     Formula: ={{ScenarioDepartureId}}
     """
@@ -2127,7 +2144,7 @@ def compute_erb_discount_tiers_fields(record: dict) -> dict:
 
 def calc_app_users_name(display_name):
     """
-    Display label for this person.
+    Order 1. Display label for this person.
     
     Formula: ={{DisplayName}}
     """
@@ -2165,7 +2182,7 @@ def compute_app_users_fields(record: dict) -> dict:
 
 def calc_app_roles_name(title):
     """
-    Display label for this role.
+    Order 1. Display label for this role.
     
     Formula: ={{Title}}
     """
@@ -2378,7 +2395,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 84
+CALCULATED_FIELD_COUNT = 85
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2497,9 +2514,9 @@ ERB_TABLES = [
         {'field': 'count_of_pending_firings', 'op': 'SUM', 'table': 'firings', 'target': 'pending_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},]},
     {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 528, 'key': 'firing_id',
      'compute': compute_firings_fields,
-     'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
-     'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
-     'calculated': {'card_text', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_unit', 'is_chosen', 'name', 'order_key', 'pending_unit', 'round', 'round_one_order_key', 'round_one_single_fired_unit'},
+     'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'target_property_is_out_of_ontology', 'applies', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
+     'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'target_property_is_out_of_ontology': 'boolean', 'applies': 'boolean', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
+     'calculated': {'applies', 'card_text', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_unit', 'is_chosen', 'name', 'order_key', 'pending_unit', 'round', 'round_one_order_key', 'round_one_single_fired_unit'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'kind_wording', 'target': 'firing_kinds', 'return': 'wording', 'key': 'kind', 'match': 'firing_kind_id'},
@@ -2527,6 +2544,7 @@ ERB_TABLES = [
         {'field': 'second_holds', 'target': 'statements', 'return': 'holds', 'key': 'second', 'match': 'statement_id'},
         {'field': 'target_holds', 'target': 'statements', 'return': 'holds', 'key': 'target', 'match': 'statement_id'},
         {'field': 'target_property', 'target': 'statements', 'return': 'property', 'key': 'target', 'match': 'statement_id'},
+        {'field': 'target_property_is_out_of_ontology', 'target': 'statements', 'return': 'property_is_out_of_ontology', 'key': 'target', 'match': 'statement_id'},
         {'field': 'first_snap_position', 'target': 'statements', 'return': 'snap_position', 'key': 'first', 'match': 'statement_id'},
         {'field': 'second_snap_position', 'target': 'statements', 'return': 'snap_position', 'key': 'second', 'match': 'statement_id'},],
      'aggregations': []},
@@ -2616,7 +2634,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 537, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 583, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

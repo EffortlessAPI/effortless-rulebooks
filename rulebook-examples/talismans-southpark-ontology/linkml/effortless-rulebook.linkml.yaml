@@ -1379,6 +1379,19 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{Property}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetPropertyIsOutOfOntology:
+        description: Order 2. Whether the concluded fact's property is taken out of the town's ontology.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{PropertyIsOutOfOntology}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      Applies:
+        description: 'Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{RuleEnabled}}, NOT({{TargetPropertyIsOutOfOntology}}))
       FirstSnapPosition:
         description: Order 18. Where the reasoner meets the premise.
         range: float
@@ -1397,21 +1410,21 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0)
+          erb:formula: =IF(AND({{Applies}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0)
       FiredInRound2Unit:
         description: 'Order 9. 1 when the rule is on and this application''s premises are among what holds after the first round: it fires in the second round.'
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0)
+          erb:formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0)
       FiredInRound3Unit:
         description: 'Order 13. 1 when the rule is on and this application''s premises are among what holds after the second round: it fires in the third round.'
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
+          erb:formula: =IF(AND({{Applies}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
       RoundOneSingleFiredUnit:
         description: Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
         range: integer
@@ -1432,7 +1445,7 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
+          erb:formula: =IF(AND({{Applies}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
       FiredUnit:
         description: Order 14. 1 when this application fires in one of the three rounds.
         range: integer
@@ -1848,7 +1861,7 @@ classes:
         range: boolean
         required: true
       Name:
-        description: The row's key.
+        description: Order 1. The row's key.
         range: string
         annotations:
           erb:fieldType: calculated
@@ -1870,7 +1883,7 @@ classes:
         range: string
         required: true
       Name:
-        description: The row's key.
+        description: Order 1. The row's key.
         range: string
         annotations:
           erb:fieldType: calculated
@@ -2767,7 +2780,7 @@ classes:
         range: boolean
         required: true
       Name:
-        description: Display label for this person.
+        description: Order 1. Display label for this person.
         range: string
         annotations:
           erb:fieldType: calculated
@@ -2786,7 +2799,7 @@ classes:
         description: What someone holding it does.
         range: string
       Name:
-        description: Display label for this role.
+        description: Order 1. Display label for this role.
         range: string
         annotations:
           erb:fieldType: calculated

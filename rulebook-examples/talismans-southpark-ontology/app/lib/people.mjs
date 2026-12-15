@@ -60,6 +60,25 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       await run(`DELETE FROM ${v.base} WHERE ${v.col.Town} = $1`, [town]);
       await run(`DELETE FROM ${t.base} WHERE ${t.col.TownId} = $1 AND ${t.col.AppUser} = $2`, [town, person]);
     },
+    // One house of the person's own goes (owner, 2026-12-15: "The versions are the things that should also be deletable, and then when the last version is
+    // deleted, then the town should be deleted too"). Returns the town and whether it went with it.
+    async deleteHouse({ person, key }) {
+      const { t, v } = await names();
+      const found = await rows(`SELECT ${v.col.Town} AS town, ${v.col.Number} AS number FROM ${v.view} WHERE ${v.col.RulebookVersionId} = $1 AND ${v.col.Town} IN (SELECT ${t.col.TownId} FROM ${t.view} WHERE ${t.col.AppUser} = $2)`, [key, person]);
+      if (!found.length) throw new Error('That is not one of your houses');
+      const { town, number } = found[0];
+      await run(`DELETE FROM ${v.base} WHERE ${v.col.RulebookVersionId} = $1`, [key]);
+      const left = await rows(`SELECT 1 FROM ${v.view} WHERE ${v.col.Town} = $1 AND ${v.col.SetAsideAt} IS NULL LIMIT 1`, [town]);
+      if (!left.length) await this.deleteTown({ person, town });
+      return { town, number: Number(number), townDeleted: !left.length };
+    },
+    // The engine a house of the person's own is opened on (owner, 2026-12-15: "Switching the runtime environment for a version should be saved with that
+    // version"): its Engine, the one a Save records.
+    async setEngine({ person, key, engine }) {
+      const { t, v } = await names();
+      const r = await run(`UPDATE ${v.base} SET ${v.col.Engine} = $3 WHERE ${v.col.RulebookVersionId} = $1 AND ${v.col.Town} IN (SELECT ${t.col.TownId} FROM ${t.view} WHERE ${t.col.AppUser} = $2)`, [key, person, engine]);
+      if (r.rowCount !== 1) throw new Error('That is not one of your houses');
+    },
     // Every version of a person's towns, oldest first within each town.
     async housesOf(person) {
       const { t, v } = await names();

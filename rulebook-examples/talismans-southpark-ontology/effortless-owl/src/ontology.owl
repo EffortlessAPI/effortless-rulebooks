@@ -364,6 +364,12 @@ talismans-south-park-ontology-explainer:appUserId a owl:DatatypeProperty ;
     rdfs:label "AppUserId" ;
     rdfs:comment "Stable id of the person. The seed uses the lower-cased email address." .
 
+talismans-south-park-ontology-explainer:applies a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "Applies" ;
+    rdfs:comment "Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)." .
+
 talismans-south-park-ontology-explainer:baseNumber a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
     rdfs:range xsd:integer ;
@@ -2317,6 +2323,12 @@ talismans-south-park-ontology-explainer:targetProperty a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "TargetProperty" ;
     rdfs:comment "Order 1. The concluded fact's property key, as the card's axiom names it." .
+
+talismans-south-park-ontology-explainer:targetPropertyIsOutOfOntology a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TargetPropertyIsOutOfOntology" ;
+    rdfs:comment "Order 2. Whether the concluded fact's property is taken out of the town's ontology." .
 
 talismans-south-park-ontology-explainer:targetPropertyLabel a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;

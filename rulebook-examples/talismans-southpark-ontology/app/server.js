@@ -319,7 +319,7 @@ if (FRONT) {
       next();
     } catch (e) { next(e); }
   });
-  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/open$/, /^\/api\/copies\//];
+  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/[^/]+(\/engine)?$/, /^\/api\/copies\//];
   const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose towns run in the site itself: every page and route is theirs
@@ -344,10 +344,14 @@ const action = (fn) => route((req) => write(async () => {
 }));
 
 // ------------------------------------------------------------------ the explainer
-// (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.)
+// (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.) The landing page around the
+// door (owner, 2026-12-15: the designer's own landing page, with its film and its shorts) is every PageTexts row whose key starts landing-: a short more is
+// a row (landing-short-<n>-title and -url), never code.
 const DOOR_WORDS = ['brand', 'brand-v2', 'home-join-title', 'home-join-hint', 'home-join-go', 'home-join-done'];
+const doorWords = () => ({ ...Object.fromEntries(DOOR_WORDS.map((k) => [k, explainer.text(k)])),
+  ...Object.fromEntries(ws.rows('PageTexts').filter((r) => r.PageTextId.startsWith('landing-')).map((r) => [r.PageTextId, r.Text])) });
 app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list(), front: FRONT,
-  ...(FRONT ? { door: { mode: signIn.mode, words: Object.fromEntries(DOOR_WORDS.map((k) => [k, explainer.text(k)])) } } : {}) })));
+  ...(FRONT ? { door: { mode: signIn.mode, words: doorWords() } } : {}) })));
 app.get('/api/page', route(async (req) => { await takeFiles(engineOf(req)); return explainer.page(engineOf(req)); }));
 app.get('/api/rows', route(async () => ws.data));        // stored rows, for the explainer's witness
 app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId(), engine: runningEngine() })));
@@ -1674,6 +1678,24 @@ app.delete('/api/towns/:id', route(async (req) => {
   }
   return { ok: true };
 }));
+// The engine a house is opened on, picked on the house at home and kept with it.
+app.post('/api/houses/:key/engine', route(async (req) => {
+  const engine = String(req.body?.engine ?? '');
+  if (!(await engines.list()).some((e) => e.id === engine && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine, reason: (await engines.list()).find((e) => e.id === engine)?.reason ?? 'the rulebook has no such engine' }));
+  await people.setEngine({ person: whoIs(req).id, key: req.params.key, engine });
+  return { ok: true, engine };
+}));
+// A house of one's own deleted; its town goes with its last house. The engine forgets it (what was parked for it, and that it holds it).
+app.delete('/api/houses/:key', route(async (req) => {
+  const who = whoIs(req);
+  const gone = await people.deleteHouse({ person: who.id, key: req.params.key });
+  const copy = engineFor(who, req, { start: false });
+  if (copy) {
+    if (copy.of?.town === gone.town && (gone.townDeleted || copy.of.at === gone.number)) copy.of = null;
+    for (const key of [...copy.parked.keys()]) if (gone.townDeleted ? key.startsWith(`${gone.town}#`) : key === parkKey(gone.town, gone.number)) copy.parked.delete(key);
+  }
+  return { ok: true, townDeleted: gone.townDeleted };
+}));
 app.post('/api/towns/:id/rename', route(async (req) => {
   const label = String(req.body?.label ?? '').trim();
   if (!label) throw new Error('A town needs a name');
@@ -1756,26 +1778,48 @@ app.post('/api/copies/mine/restart', route(async (req) => {
 }));
 // A house is opened: { facts: <a house of one's own>, rules?: <another house or a template, for a mix>, engine? }. It is laid into the person's engine (once the
 // engine is ready), unless it is the house already there on the same engine; the town there before is kept and parked (leave).
+// A house dropped on another (owner, 2026-12-15: "when we drop a card onto another card it should offer to drop those facts into the rules from the card
+// that was dropped onto ... By default - the settings should NOT be included"): { into: <the house dropped on>, from: <the house dropped>, take: { people,
+// kinds, settings }, engine? }. The town is the house dropped on, with the facts of the one dropped laid over it unsaved: of those, only the individuals
+// named in `people` and the stated facts of the properties named in `kinds` (a list left out takes them all); its settings (the rule tables) too only when
+// `settings` is true. Saved, it is the next house of the town dropped on.
+const listOf = (x) => (Array.isArray(x) ? new Set(x.map(String)) : null);
+function factsTaken(rows, take) {
+  const people = listOf(take?.people), kinds = listOf(take?.kinds);
+  const gone = new Set(people ? rows.Things.filter((t) => t.Kind === 'individual' && !people.has(t.ThingId)).map((t) => t.ThingId) : []);
+  const out = {};
+  for (const name of JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.data).JsonValue)) out[name] = { data: rows[name] };
+  out.Things = { data: rows.Things.filter((t) => !gone.has(t.ThingId)) };
+  out.Statements = { data: rows.Statements.filter((r) => !gone.has(r.Subject) && !gone.has(r.ObjectThing)).map((r) => (kinds && r.IsStated && !kinds.has(r.Property) ? { ...r, IsStated: false } : r)) };
+  return out;
+}
+const ruleTablesOf = (rows) => Object.fromEntries(JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.rules).JsonValue).map((name) => [name, { data: rows[name] }]));
 app.post('/api/houses/open', route(async (req) => {
   if (!FRONT) throw new Error('This site opens a house in its own rows: it starts no copies (TOWN_COPY_START and TOWN_COPY_STOP are not set)');
-  const who = whoIs(req);
-  const facts = await houseFor(who, req.body?.facts, { own: true }), rules = req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);
+  const who = whoIs(req), dropped = req.body?.into != null;
+  const facts = await houseFor(who, dropped ? req.body.into : req.body?.facts, { own: true });
+  const from = dropped ? await houseFor(who, req.body.from) : null;
+  if (dropped && from.key === facts.key) throw new Error(explainer.text('home-drop-self'));
+  const rules = dropped || req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);
   const engine = req.body?.engine ?? (rules ?? facts).engine ?? engines.defaultId();
   if (!(await engines.list()).some((e) => e.id === engine && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine, reason: (await engines.list()).find((e) => e.id === engine)?.reason ?? 'the rulebook has no such engine' }));
   const copy = engineFor(who, req), ops = siteOrCopy(copy);
   try {
     await ops.ready;
     await copies.inTurn(copy, async () => {
-      if (!rules && copy.of && copy.of.town === facts.town && copy.of.at === facts.number && copy.of.engine === engine) return;      // it is there already
+      if (!rules && !from && copy.of && copy.of.town === facts.town && copy.of.at === facts.number && copy.of.engine === engine) return;      // it is there already
       await leave(copy);
       const town = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(facts.key)));
       let changes = null;
-      if (rules) {
+      if (from) {
+        const theirs = fullRows(await people.rowsOf(from.key));
+        changes = { ...factsTaken(theirs, req.body.take), ...(req.body.take?.settings === true ? ruleTablesOf(theirs) : {}) };
+      } else if (rules) {
         const theirs = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(rules.key)));
-        changes = Object.fromEntries(JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.rules).JsonValue).map((name) => [name, { data: theirs[name].data }]));
+        changes = Object.fromEntries(Object.keys(ruleTablesOf(theirs)).map((name) => [name, { data: theirs[name].data }]));
       } else changes = copy.parked.get(parkKey(facts.town, facts.number)) ?? null;
       await ops.lay({ town, changes, engine, of: { town: facts.town, at: facts.number, numbers: { 1: facts.number }, engine } });
-      if (!rules) copy.parked.delete(parkKey(facts.town, facts.number));
+      if (!rules && !from) copy.parked.delete(parkKey(facts.town, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }
   return copy === SITE ? { copy: SITE.id, url: '/v2/', site: true } : { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}` };

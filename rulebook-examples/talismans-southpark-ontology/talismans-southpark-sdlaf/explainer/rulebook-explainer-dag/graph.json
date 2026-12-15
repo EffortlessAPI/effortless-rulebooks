@@ -584,6 +584,38 @@
         "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"
       },
       {
+        "name": "CountOfDefinedGrandparent",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "1 when isGrandparentOf is in the town's ontology.",
+        "formula": "=SUMIFS(PropertyDefinitions!{{GrandparentDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+      },
+      {
+        "name": "GrandparentIsDefined",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent.",
+        "formula": "={{CountOfDefinedGrandparent}} > 0"
+      },
+      {
+        "name": "CountOfDefinedAncestor",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "1 when isAncestorOf is in the town's ontology.",
+        "formula": "=SUMIFS(PropertyDefinitions!{{AncestorDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})"
+      },
+      {
+        "name": "AncestorIsDefined",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).",
+        "formula": "={{CountOfDefinedAncestor}} > 0"
+      },
+      {
         "name": "IsComplete",
         "datatype": "boolean",
         "type": "calculated",
@@ -2012,12 +2044,20 @@
         "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
       },
       {
+        "name": "GrandparentIsDefined",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether isGrandparentOf is in the town's ontology.",
+        "formula": "=INDEX(Reasoning!{{GrandparentIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
         "name": "Holds",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "Description": "This path makes a grandparent: the rule is on, both parenthoods hold and they meet.",
-        "formula": "=IF(AND({{Links}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())"
+        "Description": "This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.",
+        "formula": "=IF(AND({{Links}}, {{ChainIsOn}}, {{GrandparentIsDefined}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())"
       },
       {
         "name": "HoldsUnit",
@@ -2150,6 +2190,14 @@
         "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
       },
       {
+        "name": "AncestorIsDefined",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether isAncestorOf is in the town's ontology.",
+        "formula": "=INDEX(Reasoning!{{AncestorIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
         "name": "PairKey",
         "datatype": "string",
         "type": "calculated",
@@ -2170,8 +2218,8 @@
         "datatype": "boolean",
         "type": "calculated",
         "nullable": false,
-        "Description": "The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.",
-        "formula": "=AND({{SubpropertyIsOn}}, {{HoldingParenthoodCount}} > 0)"
+        "Description": "The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent.",
+        "formula": "=AND({{SubpropertyIsOn}}, {{AncestorIsDefined}}, {{HoldingParenthoodCount}} > 0)"
       },
       {
         "name": "HoldsDirectly",
@@ -4181,6 +4229,22 @@
         "Description": "The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it."
       },
       {
+        "name": "GrandparentDefinedUnit",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "1 when this row is isGrandparentOf and it is in the town's ontology.",
+        "formula": "=IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = \"isGrandparentOf\"), 1, 0)"
+      },
+      {
+        "name": "AncestorDefinedUnit",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "1 when this row is isAncestorOf and it is in the town's ontology.",
+        "formula": "=IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = \"isAncestorOf\"), 1, 0)"
+      },
+      {
         "name": "PickGroup",
         "datatype": "string",
         "type": "raw",
@@ -4487,6 +4551,22 @@
         "FromPick": "defined:isA:BigSchoolStudent",
         "Relation": "needs",
         "ToPick": "defined:isA:BigSchool",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "isGrandparentOf|needs|rule:chain",
+        "Name": null,
+        "FromPick": "isGrandparentOf",
+        "Relation": "needs",
+        "ToPick": "rule:chain",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "isGrandparentOf|reads|isParentOf",
+        "Name": null,
+        "FromPick": "isGrandparentOf",
+        "Relation": "reads",
+        "ToPick": "isParentOf",
         "IsRequired": true
       }
     ]
@@ -6950,6 +7030,18 @@
         "Text": "Everyone has left town"
       },
       {
+        "PageTextId": "leave-all-confirm",
+        "Text": "Take all {count} out of town? Undo brings them back."
+      },
+      {
+        "PageTextId": "leave-all-yes",
+        "Text": "Yes, everyone leaves"
+      },
+      {
+        "PageTextId": "leave-all-cancel",
+        "Text": "Cancel"
+      },
+      {
         "PageTextId": "join-open",
         "Text": "Move to town"
       },
@@ -7728,6 +7820,14 @@
       {
         "PageTextId": "town-group-none-title",
         "Text": "Switch off everything in {group}."
+      },
+      {
+        "PageTextId": "props-all-title",
+        "Text": "Switch on every relationship and class listed here, with the rules each needs."
+      },
+      {
+        "PageTextId": "props-none-title",
+        "Text": "Switch off every relationship and class listed here. The rules stay as they are."
       },
       {
         "PageTextId": "town-needs",

@@ -287,7 +287,11 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="InverseIsOn"]').disabled`), true, 'Inverse is held by is child of: the link that is its other end');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:inverse"] label').title`), /Needed by is child of: switch those off first/);
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').disabled`), true, 'and Domain and range by attends and the classes');
-    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="ChainIsOn"]').disabled`), false, 'an optional rule is free');
+    // (owner, 2026-12-15: grandparent "does not appear to be correctly linked to the property chain rule": the Property chain is what concludes it, so a
+    // ticked grandparent holds it on, and an optional rule nothing needs is free)
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="ChainIsOn"]').disabled`), true, 'Property chain is held by is grandparent of');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:chain"] label').title`), /Needed by is grandparent of/);
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DisjointIsOn"]').disabled`), false, 'an optional rule is free');
     // ticking a class switches on what it needs: Big school brings attends and Domain and range; At a big school brings Big school
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }, { op: 'patch', table: 'PropertyDefinitions', key: 'attends', values: { IsDefined: false } }] });
     await page.until(`!document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').checked`, 'the classes are off');
@@ -323,7 +327,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     assert.ok(place.gear.r > place.w - 90 && place.gear.t < 90, `the gear is in the top right corner (${JSON.stringify(place.gear)})`);
     assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && place.gear.l >= place.plus.r && place.gear.l - place.plus.r < 14, `right beside the plus, on its line (${JSON.stringify([place.plus, place.gear])})`);
     assert.ok(place.pop.t >= place.gear.b && place.pop.b <= place.h && place.pop.r <= place.w, `its pop-up opens under it, inside the frame (${JSON.stringify(place.pop)})`);
-    assert.ok(!props.includes('isGrandparentOf') && props.includes('isA'), 'is a can be stated, so it is in the list; what rules only conclude (is grandparent of) is not');
+    assert.ok(props.includes('isGrandparentOf') && props.includes('isA'), 'what a rule only concludes (is grandparent of) is in the list too: it can be switched off (owner, 2026-12-15)');
     const world = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
     await page.run(`document.querySelector('#props-pop input[data-prop="isParentOf"]').click()`);
     await page.until(`document.querySelector('#props-pop input[data-prop="isParentOf"]').checked`, 'parent of on');

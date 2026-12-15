@@ -71,15 +71,19 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Big Schools | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school’에 해당하는 것의 개수. | _How many big schools the town has._ |
 | Is Consistent | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of axiom violations’ 값이 0인 경우)에 참입니다. | _No contradiction of her disjoint rule, and nothing the ontology's axioms forbid._ |
 | Count of Pending Ancestries | 해당 ‘reasoning’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘pending’에 해당하는 것의 개수. | _Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)._ |
+| Count of Defined Grandparent | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘property definitions’ 레코드의 총 ‘grandparent defined unit’. | _1 when isGrandparentOf is in the town's ontology._ |
+| Grandparent is Defined | ‘count of defined grandparent’ 값이 0보다 큰 경우에 참입니다. | _isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent._ |
+| Count of Defined Ancestor | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘property definitions’ 레코드의 총 ‘ancestor defined unit’. | _1 when isAncestorOf is in the town's ontology._ |
+| Ancestor is Defined | ‘count of defined ancestor’ 값이 0보다 큰 경우에 참입니다. | _isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either)._ |
 | Is Complete | ‘count of pending ancestries’ 값이 0인 경우에 참입니다. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | 다음과 같이 계산됩니다: ‘count of stated facts’, 이어서 “ stated facts, ”, 이어서 ‘count of conclusions’, 이어서 “ conclusions, ”, 이어서 ‘count of contradictions’, 이어서 “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Count of Defined Grandparent ƒ | Grandparent is Defined ƒ | Count of Defined Ancestor ƒ | Ancestor is Defined ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 0 | false | 0 | false | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -321,7 +325,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Lower Holds | 연결된 ‘lower link’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. | _The lower isParentOf fact holds._ |
 | Links | 다음 모두에 해당하는 경우(‘upper child’ 값이 ‘lower parent’인 경우 및 ‘grandparent’ 값이 ‘grandchild’ 이외의 값인 경우)에 참입니다. | _The two parenthoods meet in one person, and lead from one person to another._ |
 | Chain is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _The Property chain rule's switch._ |
-| Holds | 다음 모두에 해당하는 경우(‘links’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우)에 참입니다. | _This path makes a grandparent: the rule is on, both parenthoods hold and they meet._ |
+| Grandparent is Defined | 연결된 ‘reasoning’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. | _Whether isGrandparentOf is in the town's ontology._ |
+| Holds | 다음 모두에 해당하는 경우(‘links’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘grandparent is defined’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우)에 참입니다. | _This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet._ |
 | Holds Unit | 우선순위에 따라 결정됩니다: ‘holds’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _1 when the path holds._ |
 | Pair Key | 우선순위에 따라 결정됩니다: ‘links’ 플래그가 설정된 경우에는 ‘grandparent’, 이어서 “|isGrandparentOf|”, 이어서 ‘grandchild’; 그 밖의 경우에는 빈 문자열. | _Her isGrandparentOf fact this path would conclude._ |
 | First Holding Path | 해당 ‘grandparenthood’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘holds unit’ 조건에 해당하는 것 전체의 최소 ‘path number’. | _The lowest-numbered path that holds between the same two people._ |
@@ -330,10 +335,10 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
-| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
+| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Grandparent is Defined ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | false | — | 0 | — | 0 | — |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -351,9 +356,10 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Ancestor Label | 연결된 ‘ancestor’ 레코드에서 가져온 값입니다. | _The ancestor's name._ |
 | Descendant Label | 연결된 ‘descendant’ 레코드에서 가져온 값입니다. | _The descendant's name._ |
 | Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _The Subproperty rule's switch._ |
+| Ancestor is Defined | 연결된 ‘reasoning’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. | _Whether isAncestorOf is in the town's ontology._ |
 | Pair Key | 다음과 같이 계산됩니다: ‘ancestor’, 이어서 “|”, 이어서 ‘descendant’. | _The pair as a parenthood names it: ancestor\|descendant._ |
 | Holding Parenthood Count | 해당 ‘ancestry’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수. | _Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on._ |
-| Follows From Parenthood | 다음 모두에 해당하는 경우(‘subproperty is on’ 플래그가 설정된 경우 및 ‘holding parenthood count’ 값이 0보다 큰 경우)에 참입니다. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent._ |
+| Follows From Parenthood | 다음 모두에 해당하는 경우(‘subproperty is on’ 플래그가 설정된 경우, ‘ancestor is defined’ 플래그가 설정된 경우 및 ‘holding parenthood count’ 값이 0보다 큰 경우)에 참입니다. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent._ |
 | Holds Directly | 다음 중 하나 이상에 해당하는 경우(‘stated’ 플래그가 설정된 경우 또는 ‘follows from parenthood’ 플래그가 설정된 경우)에 참입니다. | _TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE._ |
 | Count of Paths in Round1 | 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round1 unit’. | _Paths that conclude this ancestry in the first round._ |
 | Holds After Round1 | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 ‘count of paths in round1’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE._ |
@@ -371,11 +377,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Ancestor is Defined ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -534,17 +540,19 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Reasoning | 정의된 속성입니다. | _The world this row belongs to._ |
 | Label | 정의된 속성입니다. | _How the page words the property._ |
 | Is Defined | 빈 문자열에 참입니다. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Grandparent Defined Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘defined’ 플래그가 설정된 경우 및 ‘property definition ID’ 값이 “isGrandparentOf”인 경우)에는 1; 그 밖의 경우에는 0. | _1 when this row is isGrandparentOf and it is in the town's ontology._ |
+| Ancestor Defined Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘defined’ 플래그가 설정된 경우 및 ‘property definition ID’ 값이 “isAncestorOf”인 경우)에는 1; 그 밖의 경우에는 0. | _1 when this row is isAncestorOf and it is in the town's ontology._ |
 | Pick Group | 정의된 속성입니다. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | 정의된 속성입니다. | _Position among her properties._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
-|---|---|---|---|---|
-| is parent of | is parent of | true | family | 1 |
-| is child of | is child of | true | family | 2 |
-| is spouse of | is spouse of | true | family | 3 |
+| Name ƒ | Label | Is Defined | Grandparent Defined Unit ƒ | Ancestor Defined Unit ƒ | Pick Group | Sort Order |
+|---|---|---|---|---|---|---|
+| is parent of | is parent of | true | 0 | 0 | family | 1 |
+| is child of | is child of | true | 0 | 0 | family | 2 |
+| is spouse of | is spouse of | true | 0 | 0 | family | 3 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -957,185 +965,193 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-34 Count of Big Schools** | ‘reasoning’ 레코드의 ‘count of big schools’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘big school’에 해당하는 것의 개수입니다. |
 | **DR-35 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of axiom violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
 | **DR-36 Count of Pending Ancestries** | ‘reasoning’ 레코드의 ‘count of pending ancestries’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘pending’에 해당하는 것의 개수입니다. |
-| **DR-37 Is Complete** | ‘count of pending ancestries’ 값이 0인 경우, ‘reasoning’ 레코드는 ‘complete’에 해당하는 것으로 간주됩니다. |
-| **DR-38 Summary** | ‘reasoning’ 레코드의 ‘summary’ 값은 다음과 같이 계산됩니다: ‘count of stated facts’, 이어서 “ stated facts, ”, 이어서 ‘count of conclusions’, 이어서 “ conclusions, ”, 이어서 ‘count of contradictions’, 이어서 “ contradictions”. |
-| **DR-39 Name** | ‘portrait’ 레코드의 ‘name’ 값은 같은 레코드의 ‘display name’ 값과 같습니다. |
-| **DR-40 Name** | ‘individual’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-41 Portrait Image** | ‘individual’ 레코드의 ‘portrait image’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-42 Portrait Name** | ‘individual’ 레코드의 ‘portrait name’ 값은 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. |
-| **DR-43 Portrait Page** | ‘individual’ 레코드의 ‘portrait page’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-44 Symmetric is on** | ‘individual’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-45 Domain Range is on** | ‘individual’ 레코드의 ‘domain range is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-46 Subclass is on** | ‘individual’ 레코드의 ‘subclass is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-47 Has Age** | ‘age’ 값이 있는 경우, ‘individual’ 레코드는 ‘age’ 항목이 있는 것으로 간주됩니다. |
-| **DR-48 Stated Fact Count** | ‘individual’ 레코드의 ‘stated fact count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘asserted person’ 플래그가 설정된 경우, ‘asserted student’ 플래그가 설정된 경우, ‘asserted school’ 플래그가 설정된 경우 및 ‘age’ 플래그가 설정된 경우). |
-| **DR-49 Count of Grade Level Records** | ‘individual’ 레코드의 ‘count of grade level records’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grade level records’ 레코드의 개수입니다. |
-| **DR-50 Latest Grade Level Seq** | ‘individual’ 레코드의 ‘latest grade level seq’ 값은 해당 ‘individual’ 레코드에 연결된 모든 ‘grade level records’ 레코드의 최대 ‘stated seq’입니다. |
-| **DR-51 Latest Grade Level Record** | ‘individual’ 레코드의 ‘latest grade level record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of grade level records’ 값이 0보다 큰 경우: ‘individual ID’, 이어서 “|hasGradeLevel|”, 이어서 ‘latest grade level seq’<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-52 Has Grade Level** | ‘individual’ 레코드의 ‘has grade level’ 값은 연결된 ‘latest grade level record’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-53 Current Grade Level Record** | ‘individual’ 레코드의 ‘current grade level record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grade level’ 플래그가 설정된 경우: ‘latest grade level record’<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-54 Grade Level** | ‘individual’ 레코드의 ‘grade level’ 값은 연결된 ‘current grade level record’ 레코드에서 가져옵니다. |
-| **DR-55 Count of Role Records** | ‘individual’ 레코드의 ‘count of role records’ 값은 해당 ‘individual’ 레코드에 연결된 ‘role records’ 레코드의 개수입니다. |
-| **DR-56 Latest Role Seq** | ‘individual’ 레코드의 ‘latest role seq’ 값은 해당 ‘individual’ 레코드에 연결된 모든 ‘role records’ 레코드의 최대 ‘stated seq’입니다. |
-| **DR-57 Latest Role Record** | ‘individual’ 레코드의 ‘latest role record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of role records’ 값이 0보다 큰 경우: ‘individual ID’, 이어서 “|hasRole|”, 이어서 ‘latest role seq’<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-58 Has Role** | ‘individual’ 레코드의 ‘has role’ 값은 연결된 ‘latest role record’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-59 Current Role Record** | ‘individual’ 레코드의 ‘current role record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘role’ 플래그가 설정된 경우: ‘latest role record’<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-60 Role** | ‘individual’ 레코드의 ‘role’ 값은 연결된 ‘current role record’ 레코드에서 가져옵니다. |
-| **DR-61 School Count** | ‘individual’ 레코드의 ‘school count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드의 개수입니다. |
-| **DR-62 Student Count** | ‘individual’ 레코드의 ‘student count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드의 개수입니다. |
-| **DR-63 Has Student Evidence** | 다음 중 하나 이상에 해당하는 경우(‘school count’ 값이 0보다 큰 경우, ‘grade level’ 플래그가 설정된 경우 또는 ‘role’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student evidence’ 항목이 있는 것으로 간주됩니다. |
-| **DR-64 Is Student by Domain** | 다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 ‘student evidence’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student by domain’에 해당하는 것으로 간주됩니다. |
-| **DR-65 Is Student** | 다음 중 하나 이상에 해당하는 경우(‘asserted student’ 플래그가 설정된 경우 또는 ‘student by domain’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다. |
-| **DR-66 Is Student Concluded** | 다음 모두에 해당하는 경우(‘student by domain’ 플래그가 설정된 경우 및 ‘asserted student’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘student concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-67 Is Person by Subclass** | 다음 모두에 해당하는 경우(‘subclass is on’ 플래그가 설정된 경우 및 ‘student’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person by subclass’에 해당하는 것으로 간주됩니다. |
-| **DR-68 Is Person** | 다음 중 하나 이상에 해당하는 경우(‘asserted person’ 플래그가 설정된 경우 또는 ‘person by subclass’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다. |
-| **DR-69 Is Person Concluded** | 다음 모두에 해당하는 경우(‘person by subclass’ 플래그가 설정된 경우 및 ‘asserted person’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘person concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-70 Is School by Range** | 다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 ‘student count’ 값이 0보다 큰 경우), ‘individual’ 레코드는 ‘school by range’에 해당하는 것으로 간주됩니다. |
-| **DR-71 Is School** | 다음 중 하나 이상에 해당하는 경우(‘asserted school’ 플래그가 설정된 경우 또는 ‘school by range’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다. |
-| **DR-72 Is School Concluded** | 다음 모두에 해당하는 경우(‘school by range’ 플래그가 설정된 경우 및 ‘asserted school’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘school concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-73 Classes** | ‘individual’ 레코드의 ‘classes’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘person’ 플래그가 설정된 경우: ‘student’ 플래그가 설정된 경우에는 ‘school’ 플래그가 설정된 경우에는 “Person, Student, School”, 그 밖의 경우에는 “Person, Student”, 그 밖의 경우에는 ‘school’ 플래그가 설정된 경우에는 “Person, School”, 그 밖의 경우에는 “Person”<br>2. ‘student’ 플래그가 설정된 경우: ‘school’ 플래그가 설정된 경우에는 “Student, School”, 그 밖의 경우에는 “Student”<br>3. ‘school’ 플래그가 설정된 경우: “School”<br>4. 그 밖의 경우: 빈 문자열. |
-| **DR-74 Child Count** | ‘individual’ 레코드의 ‘child count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
-| **DR-75 Parent Count** | ‘individual’ 레코드의 ‘parent count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘child of holds’에 해당하는 것의 개수입니다. |
-| **DR-76 Grandchild Count** | ‘individual’ 레코드의 ‘grandchild count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘concluded’에 해당하는 것의 개수입니다. |
-| **DR-77 Grandparent Count** | ‘individual’ 레코드의 ‘grandparent count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘concluded’에 해당하는 것의 개수입니다. |
-| **DR-78 Descendant Count** | ‘individual’ 레코드의 ‘descendant count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘holds’ 조건에 해당하는 것의 개수입니다. |
-| **DR-79 Ancestor Count** | ‘individual’ 레코드의 ‘ancestor count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘holds’ 조건에 해당하는 것의 개수입니다. |
-| **DR-80 Stated Spouse Count** | ‘individual’ 레코드의 ‘stated spouse count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
-| **DR-81 Mirrored Spouse Count** | ‘individual’ 레코드의 ‘mirrored spouse count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘marriages’ 레코드 중 ‘mirror is concluded’에 해당하는 것의 개수입니다. |
-| **DR-82 Spouse Count** | ‘individual’ 레코드의 ‘spouse count’ 값은 다음과 같이 계산됩니다: ‘stated spouse count’ 더하기 ‘mirrored spouse count’. |
-| **DR-83 Stated Friend Count** | ‘individual’ 레코드의 ‘stated friend count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘friendships’ 레코드의 개수입니다. |
-| **DR-84 Mirrored Friend Count** | ‘individual’ 레코드의 ‘mirrored friend count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘friendships’ 레코드 중 ‘mirror is concluded’에 해당하는 것의 개수입니다. |
-| **DR-85 Friend Count** | ‘individual’ 레코드의 ‘friend count’ 값은 다음과 같이 계산됩니다: ‘stated friend count’ 더하기 ‘mirrored friend count’. |
-| **DR-86 Big School Min Size** | ‘individual’ 레코드의 ‘big school min size’ 값은 연결된 ‘reasoning’ 레코드에서 가져옵니다. |
-| **DR-87 Is Big School** | 다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘student count’ 값이 ‘big school min size’ 이상인 경우), ‘individual’ 레코드는 ‘big school’에 해당하는 것으로 간주됩니다. |
-| **DR-88 Is Empty Building** | 다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘student count’ 값이 0인 경우), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다. |
-| **DR-89 Big School Enrollment Count** | ‘individual’ 레코드의 ‘big school enrollment count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드 중 ‘school is big’에 해당하는 것의 개수입니다. |
-| **DR-90 Attends Big School** | ‘big school enrollment count’ 값이 0보다 큰 경우, ‘individual’ 레코드는 ‘attends big school’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-91 Is Person and School** | 다음 모두에 해당하는 경우(다음 중 하나 이상에 해당하는 경우(‘person’ 플래그가 설정된 경우 또는 ‘student’ 플래그가 설정된 경우) 및 ‘school’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person and school’에 해당하는 것으로 간주됩니다. |
-| **DR-92 Name** | ‘parenthood’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘parent label’, 이어서 “ is parent of ”, 이어서 ‘child label’. |
-| **DR-93 Parent Label** | ‘parenthood’ 레코드의 ‘parent label’ 값은 연결된 ‘parent’ 레코드에서 가져옵니다. |
-| **DR-94 Child Label** | ‘parenthood’ 레코드의 ‘child label’ 값은 연결된 ‘child’ 레코드에서 가져옵니다. |
-| **DR-95 Inverse is on** | ‘parenthood’ 레코드의 ‘inverse is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-96 Symmetric is on** | ‘parenthood’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-97 Disjoint is on** | ‘parenthood’ 레코드의 ‘disjoint is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-98 Parent of Holds** | 다음 중 하나 이상에 해당하는 경우(‘stated as parent of’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘inverse is on’ 플래그가 설정된 경우 및 ‘stated as child of’ 플래그가 설정된 경우)), ‘parenthood’ 레코드는 ‘parent of holds’에 해당하는 것으로 표시됩니다. |
-| **DR-99 Child of Holds** | 다음 중 하나 이상에 해당하는 경우(‘stated as child of’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘inverse is on’ 플래그가 설정된 경우 및 ‘stated as parent of’ 플래그가 설정된 경우)), ‘parenthood’ 레코드는 ‘child of holds’에 해당하는 것으로 표시됩니다. |
-| **DR-100 Parent of is Concluded** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘stated as parent of’ 플래그가 설정되지 않은 경우), ‘parenthood’ 레코드는 ‘parent of is concluded’에 해당하는 것으로 표시됩니다. |
-| **DR-101 Child of is Concluded** | 다음 모두에 해당하는 경우(‘child of holds’ 플래그가 설정된 경우 및 ‘stated as child of’ 플래그가 설정되지 않은 경우), ‘parenthood’ 레코드는 ‘child of is concluded’에 해당하는 것으로 표시됩니다. |
-| **DR-102 Parent Child Key** | ‘parenthood’ 레코드의 ‘parent child key’ 값은 다음과 같이 계산됩니다: ‘parent’, 이어서 “|”, 이어서 ‘child’. |
-| **DR-103 Child Parent Key** | ‘parenthood’ 레코드의 ‘child parent key’ 값은 다음과 같이 계산됩니다: ‘child’, 이어서 “|”, 이어서 ‘parent’. |
-| **DR-104 Spouse As Stated Count** | ‘parenthood’ 레코드의 ‘spouse as stated count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
-| **DR-105 Spouse As Mirrored Count** | ‘parenthood’ 레코드의 ‘spouse as mirrored count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
-| **DR-106 Parent is Spouse of Child** | 다음 중 하나 이상에 해당하는 경우(‘spouse as stated count’ 값이 0보다 큰 경우 또는 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘spouse as mirrored count’ 값이 0보다 큰 경우)), ‘parenthood’ 레코드는 ‘parent is spouse of child’에 해당하는 것으로 표시됩니다. |
-| **DR-107 Is Contradiction** | 다음 모두에 해당하는 경우(‘disjoint is on’ 플래그가 설정된 경우, ‘parent of holds’ 플래그가 설정된 경우 및 ‘parent is spouse of child’ 플래그가 설정된 경우), ‘parenthood’ 레코드는 ‘contradiction’에 해당하는 것으로 간주됩니다. |
-| **DR-108 Is Self Link** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘parent’ 값이 ‘child’인 경우), ‘parenthood’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
-| **DR-109 Reverse Row Count** | ‘parenthood’ 레코드의 ‘reverse row count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
-| **DR-110 Is Reversed** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우, ‘reverse row count’ 값이 0보다 큰 경우 및 ‘parent’ 값이 ‘child’ 이외의 값인 경우), ‘parenthood’ 레코드는 ‘reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-111 Name** | ‘marriage’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘partner a label’, 이어서 “ is spouse of ”, 이어서 ‘partner b label’. |
-| **DR-112 Partner a Label** | ‘marriage’ 레코드의 ‘partner a label’ 값은 연결된 ‘partner a’ 레코드에서 가져옵니다. |
-| **DR-113 Partner B Label** | ‘marriage’ 레코드의 ‘partner b label’ 값은 연결된 ‘partner b’ 레코드에서 가져옵니다. |
-| **DR-114 Symmetric is on** | ‘marriage’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-115 Pair Key** | ‘marriage’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘partner a’, 이어서 “|”, 이어서 ‘partner b’. |
-| **DR-116 Reverse Key** | ‘marriage’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘partner b’, 이어서 “|”, 이어서 ‘partner a’. |
-| **DR-117 Reverse Stated Count** | ‘marriage’ 레코드의 ‘reverse stated count’ 값은 해당 ‘marriage’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
-| **DR-118 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘marriage’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
-| **DR-119 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘marriage’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
-| **DR-120 Is Self Link** | ‘partner a’ 값이 ‘partner b’인 경우, ‘marriage’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
-| **DR-121 Name** | ‘friendship’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘friend a label’, 이어서 “ is friend of ”, 이어서 ‘friend b label’. |
-| **DR-122 Friend a Label** | ‘friendship’ 레코드의 ‘friend a label’ 값은 연결된 ‘friend a’ 레코드에서 가져옵니다. |
-| **DR-123 Friend B Label** | ‘friendship’ 레코드의 ‘friend b label’ 값은 연결된 ‘friend b’ 레코드에서 가져옵니다. |
-| **DR-124 Symmetric is on** | ‘friendship’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-125 Pair Key** | ‘friendship’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘friend a’, 이어서 “|”, 이어서 ‘friend b’. |
-| **DR-126 Reverse Key** | ‘friendship’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘friend b’, 이어서 “|”, 이어서 ‘friend a’. |
-| **DR-127 Reverse Stated Count** | ‘friendship’ 레코드의 ‘reverse stated count’ 값은 해당 ‘friendship’ 레코드에 연결된 ‘friendships’ 레코드의 개수입니다. |
-| **DR-128 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘friendship’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
-| **DR-129 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘friendship’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
-| **DR-130 Is Self Link** | ‘friend a’ 값이 ‘friend b’인 경우, ‘friendship’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
-| **DR-131 Name** | ‘enrollment’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘student label’, 이어서 “ attends ”, 이어서 ‘school label’. |
-| **DR-132 Student Label** | ‘enrollment’ 레코드의 ‘student label’ 값은 연결된 ‘student’ 레코드에서 가져옵니다. |
-| **DR-133 School Label** | ‘enrollment’ 레코드의 ‘school label’ 값은 연결된 ‘school’ 레코드에서 가져옵니다. |
-| **DR-134 School is Big** | ‘enrollment’ 레코드의 ‘school is big’ 값은 연결된 ‘school’ 레코드가 ‘big school’에 해당하는 경우에 참입니다. |
-| **DR-135 Name** | ‘grandparenthood’ 레코드의 ‘name’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘links’ 플래그가 설정된 경우: ‘grandparent label’, 이어서 “ is grandparent of ”, 이어서 ‘grandchild label’<br>2. 그 밖의 경우: “(”, 이어서 ‘upper link’, 이어서 “ does not lead to ”, 이어서 ‘lower link’, 이어서 “)”. |
-| **DR-136 Grandparent** | ‘grandparenthood’ 레코드의 ‘grandparent’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
-| **DR-137 Upper Child** | ‘grandparenthood’ 레코드의 ‘upper child’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
-| **DR-138 Lower Parent** | ‘grandparenthood’ 레코드의 ‘lower parent’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
-| **DR-139 Grandchild** | ‘grandparenthood’ 레코드의 ‘grandchild’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
-| **DR-140 Grandparent Label** | ‘grandparenthood’ 레코드의 ‘grandparent label’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
-| **DR-141 Grandchild Label** | ‘grandparenthood’ 레코드의 ‘grandchild label’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
-| **DR-142 Upper Holds** | ‘grandparenthood’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper link’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-143 Lower Holds** | ‘grandparenthood’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower link’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-144 Links** | 다음 모두에 해당하는 경우(‘upper child’ 값이 ‘lower parent’인 경우 및 ‘grandparent’ 값이 ‘grandchild’ 이외의 값인 경우), ‘grandparenthood’ 레코드는 ‘links’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-145 Chain is on** | ‘grandparenthood’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-146 Holds** | 다음 모두에 해당하는 경우(‘links’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘grandparenthood’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-147 Holds Unit** | ‘grandparenthood’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-148 Pair Key** | ‘grandparenthood’ 레코드의 ‘pair key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘links’ 플래그가 설정된 경우: ‘grandparent’, 이어서 “|isGrandparentOf|”, 이어서 ‘grandchild’<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-149 First Holding Path** | ‘grandparenthood’ 레코드의 ‘first holding path’ 값은 해당 ‘grandparenthood’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘holds unit’ 조건에 해당하는 것 전체의 최소 ‘path number’입니다. |
-| **DR-150 Is Concluded** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘path number’ 값이 ‘first holding path’인 경우), ‘grandparenthood’ 레코드는 ‘concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-151 Name** | ‘ancestry’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘ancestor label’, 이어서 “ is ancestor of ”, 이어서 ‘descendant label’. |
-| **DR-152 Ancestor Label** | ‘ancestry’ 레코드의 ‘ancestor label’ 값은 연결된 ‘ancestor’ 레코드에서 가져옵니다. |
-| **DR-153 Descendant Label** | ‘ancestry’ 레코드의 ‘descendant label’ 값은 연결된 ‘descendant’ 레코드에서 가져옵니다. |
-| **DR-154 Subproperty is on** | ‘ancestry’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-155 Pair Key** | ‘ancestry’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘ancestor’, 이어서 “|”, 이어서 ‘descendant’. |
-| **DR-156 Holding Parenthood Count** | ‘ancestry’ 레코드의 ‘holding parenthood count’ 값은 해당 ‘ancestry’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
-| **DR-157 Follows From Parenthood** | 다음 모두에 해당하는 경우(‘subproperty is on’ 플래그가 설정된 경우 및 ‘holding parenthood count’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘follows from parenthood’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-158 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘stated’ 플래그가 설정된 경우 또는 ‘follows from parenthood’ 플래그가 설정된 경우), ‘ancestry’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-159 Count of Paths in Round1** | ‘ancestry’ 레코드의 ‘count of paths in round1’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round1 unit’입니다. |
-| **DR-160 Holds After Round1** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 ‘count of paths in round1’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-161 Count of Paths in Round2** | ‘ancestry’ 레코드의 ‘count of paths in round2’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round2 unit’입니다. |
-| **DR-162 Holds After Round2** | 다음 중 하나 이상에 해당하는 경우(‘holds after round1’ 플래그가 설정된 경우 또는 ‘count of paths in round2’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-163 Count of Paths in Round3** | ‘ancestry’ 레코드의 ‘count of paths in round3’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round3 unit’입니다. |
-| **DR-164 Holds After Round3** | 다음 중 하나 이상에 해당하는 경우(‘holds after round2’ 플래그가 설정된 경우 또는 ‘count of paths in round3’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-165 Holds** | ‘ancestry’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주되는 경우에만 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-166 Is Concluded** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘ancestry’ 레코드는 ‘concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-167 Is Concluded From Parenthood** | 다음 모두에 해당하는 경우(‘concluded’ 플래그가 설정된 경우 및 ‘follows from parenthood’ 플래그가 설정된 경우), ‘ancestry’ 레코드는 ‘concluded from parenthood’에 해당하는 것으로 간주됩니다. |
-| **DR-168 Is Concluded Through Others** | 다음 모두에 해당하는 경우(‘concluded’ 플래그가 설정된 경우 및 ‘follows from parenthood’ 플래그가 설정되지 않은 경우), ‘ancestry’ 레코드는 ‘concluded through others’에 해당하는 것으로 간주됩니다. |
-| **DR-169 Count of Pending Paths** | ‘ancestry’ 레코드의 ‘count of pending paths’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘pending unit’입니다. |
-| **DR-170 Is Pending** | ‘count of pending paths’ 값이 0보다 큰 경우, ‘ancestry’ 레코드는 ‘pending’에 해당하는 것으로 간주됩니다. |
-| **DR-171 Name** | ‘ancestry path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘ancestor label’, 이어서 “ is ancestor of ”, 이어서 ‘descendant label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-172 Ancestor Label** | ‘ancestry path’ 레코드의 ‘ancestor label’ 값은 연결된 ‘upper’ 레코드에서 가져옵니다. |
-| **DR-173 Middle Label** | ‘ancestry path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘descendant label’ 값입니다. |
-| **DR-174 Descendant Label** | ‘ancestry path’ 레코드의 ‘descendant label’ 값은 연결된 ‘lower’ 레코드에서 가져옵니다. |
-| **DR-175 Transitive is on** | ‘ancestry path’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-176 Upper Holds Directly** | ‘ancestry path’ 레코드의 ‘upper holds directly’ 값은 연결된 ‘upper’ 레코드가 ‘holds directly’에 해당하는 경우에 참입니다. |
-| **DR-177 Lower Holds Directly** | ‘ancestry path’ 레코드의 ‘lower holds directly’ 값은 연결된 ‘lower’ 레코드가 ‘holds directly’에 해당하는 경우에 참입니다. |
-| **DR-178 Upper Holds After Round1** | ‘ancestry path’ 레코드의 ‘upper holds after round1’ 값은 연결된 ‘upper’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
-| **DR-179 Lower Holds After Round1** | ‘ancestry path’ 레코드의 ‘lower holds after round1’ 값은 연결된 ‘lower’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
-| **DR-180 Upper Holds After Round2** | ‘ancestry path’ 레코드의 ‘upper holds after round2’ 값은 연결된 ‘upper’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
-| **DR-181 Lower Holds After Round2** | ‘ancestry path’ 레코드의 ‘lower holds after round2’ 값은 연결된 ‘lower’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
-| **DR-182 Upper Holds** | ‘ancestry path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-183 Lower Holds** | ‘ancestry path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-184 Whole Holds** | ‘ancestry path’ 레코드의 ‘whole holds’ 값은 연결된 ‘whole’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-185 Fires in Round1 Unit** | ‘ancestry path’ 레코드의 ‘fires in round1 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds directly’ 플래그가 설정된 경우 및 ‘lower holds directly’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-186 Fires in Round2 Unit** | ‘ancestry path’ 레코드의 ‘fires in round2 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds after round1’ 플래그가 설정된 경우 및 ‘lower holds after round1’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-187 Fires in Round3 Unit** | ‘ancestry path’ 레코드의 ‘fires in round3 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds after round2’ 플래그가 설정된 경우 및 ‘lower holds after round2’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-188 Pending Unit** | ‘ancestry path’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘whole holds’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-189 Name** | ‘grade level record’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘individual label’, 이어서 “ has grade level ”, 이어서 ‘grade level’. |
-| **DR-190 Individual Label** | ‘grade level record’ 레코드의 ‘individual label’ 값은 연결된 ‘individual’ 레코드에서 가져옵니다. |
-| **DR-191 Individual Latest Seq** | ‘grade level record’ 레코드의 ‘individual latest seq’ 값은 연결된 ‘individual’ 레코드의 ‘latest grade level seq’ 값입니다. |
-| **DR-192 Is Current** | 다음 모두에 해당하는 경우(‘on’ 플래그가 설정된 경우 및 ‘stated seq’ 값이 ‘individual latest seq’인 경우), ‘grade level record’ 레코드는 ‘current’에 해당하는 것으로 간주됩니다. |
-| **DR-193 Name** | ‘role record’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘individual label’, 이어서 “ has role ”, 이어서 ‘role’. |
-| **DR-194 Individual Label** | ‘role record’ 레코드의 ‘individual label’ 값은 연결된 ‘individual’ 레코드에서 가져옵니다. |
-| **DR-195 Individual Latest Seq** | ‘role record’ 레코드의 ‘individual latest seq’ 값은 연결된 ‘individual’ 레코드의 ‘latest role seq’ 값입니다. |
-| **DR-196 Is Current** | 다음 모두에 해당하는 경우(‘on’ 플래그가 설정된 경우 및 ‘stated seq’ 값이 ‘individual latest seq’인 경우), ‘role record’ 레코드는 ‘current’에 해당하는 것으로 간주됩니다. |
-| **DR-197 Name** | ‘other fact’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 공백 한 칸, 이어서 ‘property’, 이어서 공백 한 칸, 이어서 ‘object text’. |
-| **DR-198 Symmetric is on** | ‘other fact’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-199 Property is Symmetric** | ‘other fact’ 레코드의 ‘property is symmetric’ 값은 연결된 ‘property’ 레코드가 ‘symmetric’에 해당하는 경우에 참입니다. |
-| **DR-200 Property is Individual** | ‘other fact’ 레코드의 ‘property is individual’ 값은 연결된 ‘property’ 레코드가 ‘individual’에 해당하는 경우에 참입니다. |
-| **DR-201 Pair Key** | ‘other fact’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘property’, 이어서 “|”, 이어서 ‘subject’, 이어서 “|”, 이어서 ‘object text’. |
-| **DR-202 Reverse Key** | ‘other fact’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘property’, 이어서 “|”, 이어서 ‘object text’, 이어서 “|”, 이어서 ‘subject’. |
-| **DR-203 Reverse Stated Count** | ‘other fact’ 레코드의 ‘reverse stated count’ 값은 해당 ‘other fact’ 레코드에 연결된 ‘other facts’ 레코드의 개수입니다. |
-| **DR-204 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘other fact’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
-| **DR-205 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우, ‘property is symmetric’ 플래그가 설정된 경우, ‘property is individual’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘other fact’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
-| **DR-206 Name** | ‘other property’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-207 Value is Individual** | ‘property kind’ 값이 “object”인 경우, ‘other property’ 레코드는 ‘value is individual’에 해당하는 것으로 표시됩니다. |
-| **DR-208 Count of Stated Facts** | ‘other property’ 레코드의 ‘count of stated facts’ 값은 해당 ‘other property’ 레코드에 연결된 ‘other facts’ 레코드의 개수입니다. |
-| **DR-209 Name** | ‘property definition’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-210 Name** | ‘pick group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-211 Name** | ‘pick link’ 레코드의 ‘name’ 값은 같은 레코드의 ‘pick link ID’ 값과 같습니다. |
-| **DR-212 Name** | ‘street feature’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-213 Name** | ‘street feature group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-214 Name** | ‘fact pattern’ 레코드의 ‘name’ 값은 같은 레코드의 ‘fact pattern ID’ 값과 같습니다. |
-| **DR-215 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
+| **DR-37 Count of Defined Grandparent** | ‘reasoning’ 레코드의 ‘count of defined grandparent’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘property definitions’ 레코드의 총 ‘grandparent defined unit’입니다. |
+| **DR-38 Grandparent is Defined** | ‘count of defined grandparent’ 값이 0보다 큰 경우, ‘reasoning’ 레코드는 ‘grandparent is defined’에 해당하는 것으로 표시됩니다. |
+| **DR-39 Count of Defined Ancestor** | ‘reasoning’ 레코드의 ‘count of defined ancestor’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘property definitions’ 레코드의 총 ‘ancestor defined unit’입니다. |
+| **DR-40 Ancestor is Defined** | ‘count of defined ancestor’ 값이 0보다 큰 경우, ‘reasoning’ 레코드는 ‘ancestor is defined’에 해당하는 것으로 표시됩니다. |
+| **DR-41 Is Complete** | ‘count of pending ancestries’ 값이 0인 경우, ‘reasoning’ 레코드는 ‘complete’에 해당하는 것으로 간주됩니다. |
+| **DR-42 Summary** | ‘reasoning’ 레코드의 ‘summary’ 값은 다음과 같이 계산됩니다: ‘count of stated facts’, 이어서 “ stated facts, ”, 이어서 ‘count of conclusions’, 이어서 “ conclusions, ”, 이어서 ‘count of contradictions’, 이어서 “ contradictions”. |
+| **DR-43 Name** | ‘portrait’ 레코드의 ‘name’ 값은 같은 레코드의 ‘display name’ 값과 같습니다. |
+| **DR-44 Name** | ‘individual’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-45 Portrait Image** | ‘individual’ 레코드의 ‘portrait image’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
+| **DR-46 Portrait Name** | ‘individual’ 레코드의 ‘portrait name’ 값은 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. |
+| **DR-47 Portrait Page** | ‘individual’ 레코드의 ‘portrait page’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
+| **DR-48 Symmetric is on** | ‘individual’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-49 Domain Range is on** | ‘individual’ 레코드의 ‘domain range is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-50 Subclass is on** | ‘individual’ 레코드의 ‘subclass is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-51 Has Age** | ‘age’ 값이 있는 경우, ‘individual’ 레코드는 ‘age’ 항목이 있는 것으로 간주됩니다. |
+| **DR-52 Stated Fact Count** | ‘individual’ 레코드의 ‘stated fact count’ 값은 다음과 같이 계산됩니다: 다음 경우 중 해당하는 경우의 개수(‘asserted person’ 플래그가 설정된 경우, ‘asserted student’ 플래그가 설정된 경우, ‘asserted school’ 플래그가 설정된 경우 및 ‘age’ 플래그가 설정된 경우). |
+| **DR-53 Count of Grade Level Records** | ‘individual’ 레코드의 ‘count of grade level records’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grade level records’ 레코드의 개수입니다. |
+| **DR-54 Latest Grade Level Seq** | ‘individual’ 레코드의 ‘latest grade level seq’ 값은 해당 ‘individual’ 레코드에 연결된 모든 ‘grade level records’ 레코드의 최대 ‘stated seq’입니다. |
+| **DR-55 Latest Grade Level Record** | ‘individual’ 레코드의 ‘latest grade level record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of grade level records’ 값이 0보다 큰 경우: ‘individual ID’, 이어서 “|hasGradeLevel|”, 이어서 ‘latest grade level seq’<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-56 Has Grade Level** | ‘individual’ 레코드의 ‘has grade level’ 값은 연결된 ‘latest grade level record’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-57 Current Grade Level Record** | ‘individual’ 레코드의 ‘current grade level record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘grade level’ 플래그가 설정된 경우: ‘latest grade level record’<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-58 Grade Level** | ‘individual’ 레코드의 ‘grade level’ 값은 연결된 ‘current grade level record’ 레코드에서 가져옵니다. |
+| **DR-59 Count of Role Records** | ‘individual’ 레코드의 ‘count of role records’ 값은 해당 ‘individual’ 레코드에 연결된 ‘role records’ 레코드의 개수입니다. |
+| **DR-60 Latest Role Seq** | ‘individual’ 레코드의 ‘latest role seq’ 값은 해당 ‘individual’ 레코드에 연결된 모든 ‘role records’ 레코드의 최대 ‘stated seq’입니다. |
+| **DR-61 Latest Role Record** | ‘individual’ 레코드의 ‘latest role record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of role records’ 값이 0보다 큰 경우: ‘individual ID’, 이어서 “|hasRole|”, 이어서 ‘latest role seq’<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-62 Has Role** | ‘individual’ 레코드의 ‘has role’ 값은 연결된 ‘latest role record’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-63 Current Role Record** | ‘individual’ 레코드의 ‘current role record’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘role’ 플래그가 설정된 경우: ‘latest role record’<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-64 Role** | ‘individual’ 레코드의 ‘role’ 값은 연결된 ‘current role record’ 레코드에서 가져옵니다. |
+| **DR-65 School Count** | ‘individual’ 레코드의 ‘school count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드의 개수입니다. |
+| **DR-66 Student Count** | ‘individual’ 레코드의 ‘student count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드의 개수입니다. |
+| **DR-67 Has Student Evidence** | 다음 중 하나 이상에 해당하는 경우(‘school count’ 값이 0보다 큰 경우, ‘grade level’ 플래그가 설정된 경우 또는 ‘role’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student evidence’ 항목이 있는 것으로 간주됩니다. |
+| **DR-68 Is Student by Domain** | 다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 ‘student evidence’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student by domain’에 해당하는 것으로 간주됩니다. |
+| **DR-69 Is Student** | 다음 중 하나 이상에 해당하는 경우(‘asserted student’ 플래그가 설정된 경우 또는 ‘student by domain’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘student’에 해당하는 것으로 간주됩니다. |
+| **DR-70 Is Student Concluded** | 다음 모두에 해당하는 경우(‘student by domain’ 플래그가 설정된 경우 및 ‘asserted student’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘student concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-71 Is Person by Subclass** | 다음 모두에 해당하는 경우(‘subclass is on’ 플래그가 설정된 경우 및 ‘student’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person by subclass’에 해당하는 것으로 간주됩니다. |
+| **DR-72 Is Person** | 다음 중 하나 이상에 해당하는 경우(‘asserted person’ 플래그가 설정된 경우 또는 ‘person by subclass’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person’에 해당하는 것으로 간주됩니다. |
+| **DR-73 Is Person Concluded** | 다음 모두에 해당하는 경우(‘person by subclass’ 플래그가 설정된 경우 및 ‘asserted person’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘person concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-74 Is School by Range** | 다음 모두에 해당하는 경우(‘domain range is on’ 플래그가 설정된 경우 및 ‘student count’ 값이 0보다 큰 경우), ‘individual’ 레코드는 ‘school by range’에 해당하는 것으로 간주됩니다. |
+| **DR-75 Is School** | 다음 중 하나 이상에 해당하는 경우(‘asserted school’ 플래그가 설정된 경우 또는 ‘school by range’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘school’에 해당하는 것으로 간주됩니다. |
+| **DR-76 Is School Concluded** | 다음 모두에 해당하는 경우(‘school by range’ 플래그가 설정된 경우 및 ‘asserted school’ 플래그가 설정되지 않은 경우), ‘individual’ 레코드는 ‘school concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-77 Classes** | ‘individual’ 레코드의 ‘classes’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘person’ 플래그가 설정된 경우: ‘student’ 플래그가 설정된 경우에는 ‘school’ 플래그가 설정된 경우에는 “Person, Student, School”, 그 밖의 경우에는 “Person, Student”, 그 밖의 경우에는 ‘school’ 플래그가 설정된 경우에는 “Person, School”, 그 밖의 경우에는 “Person”<br>2. ‘student’ 플래그가 설정된 경우: ‘school’ 플래그가 설정된 경우에는 “Student, School”, 그 밖의 경우에는 “Student”<br>3. ‘school’ 플래그가 설정된 경우: “School”<br>4. 그 밖의 경우: 빈 문자열. |
+| **DR-78 Child Count** | ‘individual’ 레코드의 ‘child count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
+| **DR-79 Parent Count** | ‘individual’ 레코드의 ‘parent count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘child of holds’에 해당하는 것의 개수입니다. |
+| **DR-80 Grandchild Count** | ‘individual’ 레코드의 ‘grandchild count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘concluded’에 해당하는 것의 개수입니다. |
+| **DR-81 Grandparent Count** | ‘individual’ 레코드의 ‘grandparent count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘concluded’에 해당하는 것의 개수입니다. |
+| **DR-82 Descendant Count** | ‘individual’ 레코드의 ‘descendant count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘holds’ 조건에 해당하는 것의 개수입니다. |
+| **DR-83 Ancestor Count** | ‘individual’ 레코드의 ‘ancestor count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘ancestries’ 레코드 중 ‘holds’ 조건에 해당하는 것의 개수입니다. |
+| **DR-84 Stated Spouse Count** | ‘individual’ 레코드의 ‘stated spouse count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
+| **DR-85 Mirrored Spouse Count** | ‘individual’ 레코드의 ‘mirrored spouse count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘marriages’ 레코드 중 ‘mirror is concluded’에 해당하는 것의 개수입니다. |
+| **DR-86 Spouse Count** | ‘individual’ 레코드의 ‘spouse count’ 값은 다음과 같이 계산됩니다: ‘stated spouse count’ 더하기 ‘mirrored spouse count’. |
+| **DR-87 Stated Friend Count** | ‘individual’ 레코드의 ‘stated friend count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘friendships’ 레코드의 개수입니다. |
+| **DR-88 Mirrored Friend Count** | ‘individual’ 레코드의 ‘mirrored friend count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘friendships’ 레코드 중 ‘mirror is concluded’에 해당하는 것의 개수입니다. |
+| **DR-89 Friend Count** | ‘individual’ 레코드의 ‘friend count’ 값은 다음과 같이 계산됩니다: ‘stated friend count’ 더하기 ‘mirrored friend count’. |
+| **DR-90 Big School Min Size** | ‘individual’ 레코드의 ‘big school min size’ 값은 연결된 ‘reasoning’ 레코드에서 가져옵니다. |
+| **DR-91 Is Big School** | 다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘student count’ 값이 ‘big school min size’ 이상인 경우), ‘individual’ 레코드는 ‘big school’에 해당하는 것으로 간주됩니다. |
+| **DR-92 Is Empty Building** | 다음 모두에 해당하는 경우(‘school’ 플래그가 설정된 경우 및 ‘student count’ 값이 0인 경우), ‘individual’ 레코드는 ‘empty building’에 해당하는 것으로 간주됩니다. |
+| **DR-93 Big School Enrollment Count** | ‘individual’ 레코드의 ‘big school enrollment count’ 값은 해당 ‘individual’ 레코드에 연결된 ‘enrollments’ 레코드 중 ‘school is big’에 해당하는 것의 개수입니다. |
+| **DR-94 Attends Big School** | ‘big school enrollment count’ 값이 0보다 큰 경우, ‘individual’ 레코드는 ‘attends big school’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-95 Is Person and School** | 다음 모두에 해당하는 경우(다음 중 하나 이상에 해당하는 경우(‘person’ 플래그가 설정된 경우 또는 ‘student’ 플래그가 설정된 경우) 및 ‘school’ 플래그가 설정된 경우), ‘individual’ 레코드는 ‘person and school’에 해당하는 것으로 간주됩니다. |
+| **DR-96 Name** | ‘parenthood’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘parent label’, 이어서 “ is parent of ”, 이어서 ‘child label’. |
+| **DR-97 Parent Label** | ‘parenthood’ 레코드의 ‘parent label’ 값은 연결된 ‘parent’ 레코드에서 가져옵니다. |
+| **DR-98 Child Label** | ‘parenthood’ 레코드의 ‘child label’ 값은 연결된 ‘child’ 레코드에서 가져옵니다. |
+| **DR-99 Inverse is on** | ‘parenthood’ 레코드의 ‘inverse is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-100 Symmetric is on** | ‘parenthood’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-101 Disjoint is on** | ‘parenthood’ 레코드의 ‘disjoint is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-102 Parent of Holds** | 다음 중 하나 이상에 해당하는 경우(‘stated as parent of’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘inverse is on’ 플래그가 설정된 경우 및 ‘stated as child of’ 플래그가 설정된 경우)), ‘parenthood’ 레코드는 ‘parent of holds’에 해당하는 것으로 표시됩니다. |
+| **DR-103 Child of Holds** | 다음 중 하나 이상에 해당하는 경우(‘stated as child of’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘inverse is on’ 플래그가 설정된 경우 및 ‘stated as parent of’ 플래그가 설정된 경우)), ‘parenthood’ 레코드는 ‘child of holds’에 해당하는 것으로 표시됩니다. |
+| **DR-104 Parent of is Concluded** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘stated as parent of’ 플래그가 설정되지 않은 경우), ‘parenthood’ 레코드는 ‘parent of is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-105 Child of is Concluded** | 다음 모두에 해당하는 경우(‘child of holds’ 플래그가 설정된 경우 및 ‘stated as child of’ 플래그가 설정되지 않은 경우), ‘parenthood’ 레코드는 ‘child of is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-106 Parent Child Key** | ‘parenthood’ 레코드의 ‘parent child key’ 값은 다음과 같이 계산됩니다: ‘parent’, 이어서 “|”, 이어서 ‘child’. |
+| **DR-107 Child Parent Key** | ‘parenthood’ 레코드의 ‘child parent key’ 값은 다음과 같이 계산됩니다: ‘child’, 이어서 “|”, 이어서 ‘parent’. |
+| **DR-108 Spouse As Stated Count** | ‘parenthood’ 레코드의 ‘spouse as stated count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
+| **DR-109 Spouse As Mirrored Count** | ‘parenthood’ 레코드의 ‘spouse as mirrored count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
+| **DR-110 Parent is Spouse of Child** | 다음 중 하나 이상에 해당하는 경우(‘spouse as stated count’ 값이 0보다 큰 경우 또는 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘spouse as mirrored count’ 값이 0보다 큰 경우)), ‘parenthood’ 레코드는 ‘parent is spouse of child’에 해당하는 것으로 표시됩니다. |
+| **DR-111 Is Contradiction** | 다음 모두에 해당하는 경우(‘disjoint is on’ 플래그가 설정된 경우, ‘parent of holds’ 플래그가 설정된 경우 및 ‘parent is spouse of child’ 플래그가 설정된 경우), ‘parenthood’ 레코드는 ‘contradiction’에 해당하는 것으로 간주됩니다. |
+| **DR-112 Is Self Link** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우 및 ‘parent’ 값이 ‘child’인 경우), ‘parenthood’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
+| **DR-113 Reverse Row Count** | ‘parenthood’ 레코드의 ‘reverse row count’ 값은 해당 ‘parenthood’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
+| **DR-114 Is Reversed** | 다음 모두에 해당하는 경우(‘parent of holds’ 플래그가 설정된 경우, ‘reverse row count’ 값이 0보다 큰 경우 및 ‘parent’ 값이 ‘child’ 이외의 값인 경우), ‘parenthood’ 레코드는 ‘reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-115 Name** | ‘marriage’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘partner a label’, 이어서 “ is spouse of ”, 이어서 ‘partner b label’. |
+| **DR-116 Partner a Label** | ‘marriage’ 레코드의 ‘partner a label’ 값은 연결된 ‘partner a’ 레코드에서 가져옵니다. |
+| **DR-117 Partner B Label** | ‘marriage’ 레코드의 ‘partner b label’ 값은 연결된 ‘partner b’ 레코드에서 가져옵니다. |
+| **DR-118 Symmetric is on** | ‘marriage’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-119 Pair Key** | ‘marriage’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘partner a’, 이어서 “|”, 이어서 ‘partner b’. |
+| **DR-120 Reverse Key** | ‘marriage’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘partner b’, 이어서 “|”, 이어서 ‘partner a’. |
+| **DR-121 Reverse Stated Count** | ‘marriage’ 레코드의 ‘reverse stated count’ 값은 해당 ‘marriage’ 레코드에 연결된 ‘marriages’ 레코드의 개수입니다. |
+| **DR-122 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘marriage’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
+| **DR-123 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘marriage’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-124 Is Self Link** | ‘partner a’ 값이 ‘partner b’인 경우, ‘marriage’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
+| **DR-125 Name** | ‘friendship’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘friend a label’, 이어서 “ is friend of ”, 이어서 ‘friend b label’. |
+| **DR-126 Friend a Label** | ‘friendship’ 레코드의 ‘friend a label’ 값은 연결된 ‘friend a’ 레코드에서 가져옵니다. |
+| **DR-127 Friend B Label** | ‘friendship’ 레코드의 ‘friend b label’ 값은 연결된 ‘friend b’ 레코드에서 가져옵니다. |
+| **DR-128 Symmetric is on** | ‘friendship’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-129 Pair Key** | ‘friendship’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘friend a’, 이어서 “|”, 이어서 ‘friend b’. |
+| **DR-130 Reverse Key** | ‘friendship’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘friend b’, 이어서 “|”, 이어서 ‘friend a’. |
+| **DR-131 Reverse Stated Count** | ‘friendship’ 레코드의 ‘reverse stated count’ 값은 해당 ‘friendship’ 레코드에 연결된 ‘friendships’ 레코드의 개수입니다. |
+| **DR-132 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘friendship’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
+| **DR-133 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘friendship’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-134 Is Self Link** | ‘friend a’ 값이 ‘friend b’인 경우, ‘friendship’ 레코드는 ‘self link’에 해당하는 것으로 간주됩니다. |
+| **DR-135 Name** | ‘enrollment’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘student label’, 이어서 “ attends ”, 이어서 ‘school label’. |
+| **DR-136 Student Label** | ‘enrollment’ 레코드의 ‘student label’ 값은 연결된 ‘student’ 레코드에서 가져옵니다. |
+| **DR-137 School Label** | ‘enrollment’ 레코드의 ‘school label’ 값은 연결된 ‘school’ 레코드에서 가져옵니다. |
+| **DR-138 School is Big** | ‘enrollment’ 레코드의 ‘school is big’ 값은 연결된 ‘school’ 레코드가 ‘big school’에 해당하는 경우에 참입니다. |
+| **DR-139 Name** | ‘grandparenthood’ 레코드의 ‘name’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘links’ 플래그가 설정된 경우: ‘grandparent label’, 이어서 “ is grandparent of ”, 이어서 ‘grandchild label’<br>2. 그 밖의 경우: “(”, 이어서 ‘upper link’, 이어서 “ does not lead to ”, 이어서 ‘lower link’, 이어서 “)”. |
+| **DR-140 Grandparent** | ‘grandparenthood’ 레코드의 ‘grandparent’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
+| **DR-141 Upper Child** | ‘grandparenthood’ 레코드의 ‘upper child’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
+| **DR-142 Lower Parent** | ‘grandparenthood’ 레코드의 ‘lower parent’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
+| **DR-143 Grandchild** | ‘grandparenthood’ 레코드의 ‘grandchild’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
+| **DR-144 Grandparent Label** | ‘grandparenthood’ 레코드의 ‘grandparent label’ 값은 연결된 ‘upper link’ 레코드에서 가져옵니다. |
+| **DR-145 Grandchild Label** | ‘grandparenthood’ 레코드의 ‘grandchild label’ 값은 연결된 ‘lower link’ 레코드에서 가져옵니다. |
+| **DR-146 Upper Holds** | ‘grandparenthood’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper link’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-147 Lower Holds** | ‘grandparenthood’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower link’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-148 Links** | 다음 모두에 해당하는 경우(‘upper child’ 값이 ‘lower parent’인 경우 및 ‘grandparent’ 값이 ‘grandchild’ 이외의 값인 경우), ‘grandparenthood’ 레코드는 ‘links’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-149 Chain is on** | ‘grandparenthood’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-150 Grandparent is Defined** | ‘grandparenthood’ 레코드의 ‘grandparent is defined’ 값은 연결된 ‘reasoning’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. |
+| **DR-151 Holds** | 다음 모두에 해당하는 경우(‘links’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘grandparent is defined’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘grandparenthood’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-152 Holds Unit** | ‘grandparenthood’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-153 Pair Key** | ‘grandparenthood’ 레코드의 ‘pair key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘links’ 플래그가 설정된 경우: ‘grandparent’, 이어서 “|isGrandparentOf|”, 이어서 ‘grandchild’<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-154 First Holding Path** | ‘grandparenthood’ 레코드의 ‘first holding path’ 값은 해당 ‘grandparenthood’ 레코드에 연결된 ‘grandparenthoods’ 레코드 중 ‘holds unit’ 조건에 해당하는 것 전체의 최소 ‘path number’입니다. |
+| **DR-155 Is Concluded** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘path number’ 값이 ‘first holding path’인 경우), ‘grandparenthood’ 레코드는 ‘concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-156 Name** | ‘ancestry’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘ancestor label’, 이어서 “ is ancestor of ”, 이어서 ‘descendant label’. |
+| **DR-157 Ancestor Label** | ‘ancestry’ 레코드의 ‘ancestor label’ 값은 연결된 ‘ancestor’ 레코드에서 가져옵니다. |
+| **DR-158 Descendant Label** | ‘ancestry’ 레코드의 ‘descendant label’ 값은 연결된 ‘descendant’ 레코드에서 가져옵니다. |
+| **DR-159 Subproperty is on** | ‘ancestry’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-160 Ancestor is Defined** | ‘ancestry’ 레코드의 ‘ancestor is defined’ 값은 연결된 ‘reasoning’ 레코드가 ‘defined’에 해당하는 경우에 참입니다. |
+| **DR-161 Pair Key** | ‘ancestry’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘ancestor’, 이어서 “|”, 이어서 ‘descendant’. |
+| **DR-162 Holding Parenthood Count** | ‘ancestry’ 레코드의 ‘holding parenthood count’ 값은 해당 ‘ancestry’ 레코드에 연결된 ‘parenthoods’ 레코드 중 ‘parent of holds’에 해당하는 것의 개수입니다. |
+| **DR-163 Follows From Parenthood** | 다음 모두에 해당하는 경우(‘subproperty is on’ 플래그가 설정된 경우, ‘ancestor is defined’ 플래그가 설정된 경우 및 ‘holding parenthood count’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘follows from parenthood’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-164 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘stated’ 플래그가 설정된 경우 또는 ‘follows from parenthood’ 플래그가 설정된 경우), ‘ancestry’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-165 Count of Paths in Round1** | ‘ancestry’ 레코드의 ‘count of paths in round1’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round1 unit’입니다. |
+| **DR-166 Holds After Round1** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 ‘count of paths in round1’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-167 Count of Paths in Round2** | ‘ancestry’ 레코드의 ‘count of paths in round2’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round2 unit’입니다. |
+| **DR-168 Holds After Round2** | 다음 중 하나 이상에 해당하는 경우(‘holds after round1’ 플래그가 설정된 경우 또는 ‘count of paths in round2’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-169 Count of Paths in Round3** | ‘ancestry’ 레코드의 ‘count of paths in round3’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘fires in round3 unit’입니다. |
+| **DR-170 Holds After Round3** | 다음 중 하나 이상에 해당하는 경우(‘holds after round2’ 플래그가 설정된 경우 또는 ‘count of paths in round3’ 값이 0보다 큰 경우), ‘ancestry’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-171 Holds** | ‘ancestry’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주되는 경우에만 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-172 Is Concluded** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘ancestry’ 레코드는 ‘concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-173 Is Concluded From Parenthood** | 다음 모두에 해당하는 경우(‘concluded’ 플래그가 설정된 경우 및 ‘follows from parenthood’ 플래그가 설정된 경우), ‘ancestry’ 레코드는 ‘concluded from parenthood’에 해당하는 것으로 간주됩니다. |
+| **DR-174 Is Concluded Through Others** | 다음 모두에 해당하는 경우(‘concluded’ 플래그가 설정된 경우 및 ‘follows from parenthood’ 플래그가 설정되지 않은 경우), ‘ancestry’ 레코드는 ‘concluded through others’에 해당하는 것으로 간주됩니다. |
+| **DR-175 Count of Pending Paths** | ‘ancestry’ 레코드의 ‘count of pending paths’ 값은 해당 ‘ancestry’ 레코드에 연결된 모든 ‘ancestry paths’ 레코드의 총 ‘pending unit’입니다. |
+| **DR-176 Is Pending** | ‘count of pending paths’ 값이 0보다 큰 경우, ‘ancestry’ 레코드는 ‘pending’에 해당하는 것으로 간주됩니다. |
+| **DR-177 Name** | ‘ancestry path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘ancestor label’, 이어서 “ is ancestor of ”, 이어서 ‘descendant label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-178 Ancestor Label** | ‘ancestry path’ 레코드의 ‘ancestor label’ 값은 연결된 ‘upper’ 레코드에서 가져옵니다. |
+| **DR-179 Middle Label** | ‘ancestry path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘descendant label’ 값입니다. |
+| **DR-180 Descendant Label** | ‘ancestry path’ 레코드의 ‘descendant label’ 값은 연결된 ‘lower’ 레코드에서 가져옵니다. |
+| **DR-181 Transitive is on** | ‘ancestry path’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-182 Upper Holds Directly** | ‘ancestry path’ 레코드의 ‘upper holds directly’ 값은 연결된 ‘upper’ 레코드가 ‘holds directly’에 해당하는 경우에 참입니다. |
+| **DR-183 Lower Holds Directly** | ‘ancestry path’ 레코드의 ‘lower holds directly’ 값은 연결된 ‘lower’ 레코드가 ‘holds directly’에 해당하는 경우에 참입니다. |
+| **DR-184 Upper Holds After Round1** | ‘ancestry path’ 레코드의 ‘upper holds after round1’ 값은 연결된 ‘upper’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
+| **DR-185 Lower Holds After Round1** | ‘ancestry path’ 레코드의 ‘lower holds after round1’ 값은 연결된 ‘lower’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
+| **DR-186 Upper Holds After Round2** | ‘ancestry path’ 레코드의 ‘upper holds after round2’ 값은 연결된 ‘upper’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
+| **DR-187 Lower Holds After Round2** | ‘ancestry path’ 레코드의 ‘lower holds after round2’ 값은 연결된 ‘lower’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
+| **DR-188 Upper Holds** | ‘ancestry path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-189 Lower Holds** | ‘ancestry path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-190 Whole Holds** | ‘ancestry path’ 레코드의 ‘whole holds’ 값은 연결된 ‘whole’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-191 Fires in Round1 Unit** | ‘ancestry path’ 레코드의 ‘fires in round1 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds directly’ 플래그가 설정된 경우 및 ‘lower holds directly’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-192 Fires in Round2 Unit** | ‘ancestry path’ 레코드의 ‘fires in round2 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds after round1’ 플래그가 설정된 경우 및 ‘lower holds after round1’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-193 Fires in Round3 Unit** | ‘ancestry path’ 레코드의 ‘fires in round3 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds after round2’ 플래그가 설정된 경우 및 ‘lower holds after round2’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-194 Pending Unit** | ‘ancestry path’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘whole holds’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-195 Name** | ‘grade level record’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘individual label’, 이어서 “ has grade level ”, 이어서 ‘grade level’. |
+| **DR-196 Individual Label** | ‘grade level record’ 레코드의 ‘individual label’ 값은 연결된 ‘individual’ 레코드에서 가져옵니다. |
+| **DR-197 Individual Latest Seq** | ‘grade level record’ 레코드의 ‘individual latest seq’ 값은 연결된 ‘individual’ 레코드의 ‘latest grade level seq’ 값입니다. |
+| **DR-198 Is Current** | 다음 모두에 해당하는 경우(‘on’ 플래그가 설정된 경우 및 ‘stated seq’ 값이 ‘individual latest seq’인 경우), ‘grade level record’ 레코드는 ‘current’에 해당하는 것으로 간주됩니다. |
+| **DR-199 Name** | ‘role record’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘individual label’, 이어서 “ has role ”, 이어서 ‘role’. |
+| **DR-200 Individual Label** | ‘role record’ 레코드의 ‘individual label’ 값은 연결된 ‘individual’ 레코드에서 가져옵니다. |
+| **DR-201 Individual Latest Seq** | ‘role record’ 레코드의 ‘individual latest seq’ 값은 연결된 ‘individual’ 레코드의 ‘latest role seq’ 값입니다. |
+| **DR-202 Is Current** | 다음 모두에 해당하는 경우(‘on’ 플래그가 설정된 경우 및 ‘stated seq’ 값이 ‘individual latest seq’인 경우), ‘role record’ 레코드는 ‘current’에 해당하는 것으로 간주됩니다. |
+| **DR-203 Name** | ‘other fact’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 공백 한 칸, 이어서 ‘property’, 이어서 공백 한 칸, 이어서 ‘object text’. |
+| **DR-204 Symmetric is on** | ‘other fact’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-205 Property is Symmetric** | ‘other fact’ 레코드의 ‘property is symmetric’ 값은 연결된 ‘property’ 레코드가 ‘symmetric’에 해당하는 경우에 참입니다. |
+| **DR-206 Property is Individual** | ‘other fact’ 레코드의 ‘property is individual’ 값은 연결된 ‘property’ 레코드가 ‘individual’에 해당하는 경우에 참입니다. |
+| **DR-207 Pair Key** | ‘other fact’ 레코드의 ‘pair key’ 값은 다음과 같이 계산됩니다: ‘property’, 이어서 “|”, 이어서 ‘subject’, 이어서 “|”, 이어서 ‘object text’. |
+| **DR-208 Reverse Key** | ‘other fact’ 레코드의 ‘reverse key’ 값은 다음과 같이 계산됩니다: ‘property’, 이어서 “|”, 이어서 ‘object text’, 이어서 “|”, 이어서 ‘subject’. |
+| **DR-209 Reverse Stated Count** | ‘other fact’ 레코드의 ‘reverse stated count’ 값은 해당 ‘other fact’ 레코드에 연결된 ‘other facts’ 레코드의 개수입니다. |
+| **DR-210 Reverse is Stated** | ‘reverse stated count’ 값이 0보다 큰 경우, ‘other fact’ 레코드는 ‘reverse is stated’에 해당하는 것으로 표시됩니다. |
+| **DR-211 Mirror is Concluded** | 다음 모두에 해당하는 경우(‘symmetric is on’ 플래그가 설정된 경우, ‘property is symmetric’ 플래그가 설정된 경우, ‘property is individual’ 플래그가 설정된 경우 및 ‘reverse is stated’ 플래그가 설정되지 않은 경우), ‘other fact’ 레코드는 ‘mirror is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-212 Name** | ‘other property’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-213 Value is Individual** | ‘property kind’ 값이 “object”인 경우, ‘other property’ 레코드는 ‘value is individual’에 해당하는 것으로 표시됩니다. |
+| **DR-214 Count of Stated Facts** | ‘other property’ 레코드의 ‘count of stated facts’ 값은 해당 ‘other property’ 레코드에 연결된 ‘other facts’ 레코드의 개수입니다. |
+| **DR-215 Name** | ‘property definition’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-216 Grandparent Defined Unit** | ‘property definition’ 레코드의 ‘grandparent defined unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘defined’ 플래그가 설정된 경우 및 ‘property definition ID’ 값이 “isGrandparentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-217 Ancestor Defined Unit** | ‘property definition’ 레코드의 ‘ancestor defined unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘defined’ 플래그가 설정된 경우 및 ‘property definition ID’ 값이 “isAncestorOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-218 Name** | ‘pick group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-219 Name** | ‘pick link’ 레코드의 ‘name’ 값은 같은 레코드의 ‘pick link ID’ 값과 같습니다. |
+| **DR-220 Name** | ‘street feature’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-221 Name** | ‘street feature group’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-222 Name** | ‘fact pattern’ 레코드의 ‘name’ 값은 같은 레코드의 ‘fact pattern ID’ 값과 같습니다. |
+| **DR-223 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
 
 ## 5 스키마 추적성
 
@@ -1180,6 +1196,10 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.CountOfBigSchools** | 집계 | `Count(Individuals via Reasoning)` |
 | **Reasoning.IsConsistent** | 수식 | `And(CountOfContradictions = 0, CountOfAxiomViolations = 0)` |
 | **Reasoning.CountOfPendingAncestries** | 집계 | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfDefinedGrandparent** | 집계 | `Sum(PropertyDefinitions.GrandparentDefinedUnit via Reasoning)` |
+| **Reasoning.GrandparentIsDefined** | 수식 | `CountOfDefinedGrandparent > 0` |
+| **Reasoning.CountOfDefinedAncestor** | 집계 | `Sum(PropertyDefinitions.AncestorDefinedUnit via Reasoning)` |
+| **Reasoning.AncestorIsDefined** | 수식 | `CountOfDefinedAncestor > 0` |
 | **Reasoning.IsComplete** | 수식 | `CountOfPendingAncestries = 0` |
 | **Reasoning.Summary** | 수식 | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | 수식 | `DisplayName` |
@@ -1289,7 +1309,8 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Grandparenthoods.LowerHolds** | 조회 | `Lookup(Parenthoods.ParentOfHolds via LowerLink)` |
 | **Grandparenthoods.Links** | 수식 | `And(UpperChild = LowerParent, Grandparent <> Grandchild)` |
 | **Grandparenthoods.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **Grandparenthoods.Holds** | 수식 | `If(And(Links, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **Grandparenthoods.GrandparentIsDefined** | 조회 | `Lookup(Reasoning.GrandparentIsDefined via Reasoning)` |
+| **Grandparenthoods.Holds** | 수식 | `If(And(Links, ChainIsOn, GrandparentIsDefined, UpperHolds, LowerHolds), True())` |
 | **Grandparenthoods.HoldsUnit** | 수식 | `If(Holds, 1, 0)` |
 | **Grandparenthoods.PairKey** | 수식 | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
 | **Grandparenthoods.FirstHoldingPath** | 집계 | `Min(Grandparenthoods.PathNumber via PairKey)` |
@@ -1298,9 +1319,10 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Ancestries.AncestorLabel** | 조회 | `Lookup(Individuals.Label via Ancestor)` |
 | **Ancestries.DescendantLabel** | 조회 | `Lookup(Individuals.Label via Descendant)` |
 | **Ancestries.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **Ancestries.AncestorIsDefined** | 조회 | `Lookup(Reasoning.AncestorIsDefined via Reasoning)` |
 | **Ancestries.PairKey** | 수식 | `Concat(Ancestor, "\|", Descendant)` |
 | **Ancestries.HoldingParenthoodCount** | 집계 | `Count(Parenthoods via ParentChildKey)` |
-| **Ancestries.FollowsFromParenthood** | 수식 | `And(SubpropertyIsOn, HoldingParenthoodCount > 0)` |
+| **Ancestries.FollowsFromParenthood** | 수식 | `And(SubpropertyIsOn, AncestorIsDefined, HoldingParenthoodCount > 0)` |
 | **Ancestries.HoldsDirectly** | 수식 | `If(Or(IsStated, FollowsFromParenthood), True())` |
 | **Ancestries.CountOfPathsInRound1** | 집계 | `Sum(AncestryPaths.FiresInRound1Unit via Whole)` |
 | **Ancestries.HoldsAfterRound1** | 수식 | `If(Or(HoldsDirectly, CountOfPathsInRound1 > 0), True())` |
@@ -1353,6 +1375,8 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **OtherProperties.ValueIsIndividual** | 수식 | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | 집계 | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | 수식 | `Label` |
+| **PropertyDefinitions.GrandparentDefinedUnit** | 수식 | `If(And(IsDefined, PropertyDefinitionId = "isGrandparentOf"), 1, 0)` |
+| **PropertyDefinitions.AncestorDefinedUnit** | 수식 | `If(And(IsDefined, PropertyDefinitionId = "isAncestorOf"), 1, 0)` |
 | **PickGroups.Name** | 수식 | `Label` |
 | **PickLinks.Name** | 수식 | `PickLinkId` |
 | **StreetFeatures.Name** | 수식 | `Label` |
