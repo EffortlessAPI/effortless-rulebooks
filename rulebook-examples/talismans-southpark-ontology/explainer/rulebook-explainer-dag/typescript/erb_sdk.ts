@@ -180,6 +180,28 @@ export interface GraphsRow {
   big_school_student_is_on: boolean;
   /** The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version. */
   empty_building_is_on: boolean;
+  /** Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_friends_play_is_on: boolean;
+  /** Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_juggler_is_on: boolean;
+  /** Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_sibling_fights_is_on: boolean;
+  /** Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_favorite_color_is_on: boolean;
+  /** Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_address_is_on: boolean;
+  /** Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_student_cap_is_on: boolean;
+  /** Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_big_school_is_on: boolean;
+  /** Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_school_bus_is_on: boolean;
+  /** Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_empty_school_is_on: boolean;
+  /** How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version. */
+  street_speed: number;
+  /** Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version. */
+  street_note_is_closed: boolean;
   /** Order 1. Display name of the graph. */
   name: string | null;
   /** Order 5. Facts that are switched on and in effect. */
@@ -230,6 +252,17 @@ const graphsFieldTypes: Record<string, FieldType> = {
   big_school_is_on: "bool",
   big_school_student_is_on: "bool",
   empty_building_is_on: "bool",
+  street_friends_play_is_on: "bool",
+  street_juggler_is_on: "bool",
+  street_sibling_fights_is_on: "bool",
+  street_favorite_color_is_on: "bool",
+  street_address_is_on: "bool",
+  street_student_cap_is_on: "bool",
+  street_big_school_is_on: "bool",
+  street_school_bus_is_on: "bool",
+  street_empty_school_is_on: "bool",
+  street_speed: "int",
+  street_note_is_closed: "bool",
   name: "*string",
   count_of_stated_facts: "*int",
   count_of_conclusions: "*int",
@@ -2381,6 +2414,12 @@ export interface RulebookVersionsRow {
   saved_at: string | null;
   /** The version the rows were changed from when this one was saved. */
   base_number: number | null;
+  /** The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine. */
+  engine: string | null;
+  /** The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town. */
+  town: string | null;
+  /** Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one. */
+  is_template: boolean | null;
   /** Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them. */
   set_aside_at: string | null;
   /** The version's stored rows as JSON text: each table's name and its rows, stored fields only. */
@@ -2397,6 +2436,9 @@ const rulebookVersionsFieldTypes: Record<string, FieldType> = {
   hash: "*string",
   saved_at: "*string",
   base_number: "*int",
+  engine: "*string",
+  town: "*string",
+  is_template: "*bool",
   set_aside_at: "*string",
   rows_json: "*string",
   name: "*string",
@@ -3414,8 +3456,190 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
   return loadRows(file, { fields: eRBDiscountTiersFieldTypes }) as unknown as ERBDiscountTiersRow[];
 }
 
+// =============================================================================
+// APPUSERS TABLE
+// The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.
+// =============================================================================
+
+/** A row in the AppUsers table. */
+export interface AppUsersRow {
+  /** Stable id of the person. The seed uses the lower-cased email address. */
+  app_user_id: string;
+  /** The address the person signs in with. Matched case-blind against the email they prove. */
+  email_address: string;
+  /** How the app shows this person. */
+  display_name: string | null;
+  /** What the person may do: a row of AppRoles (admin, member, ...). */
+  app_role: string | null;
+  /** False keeps the row but lets the person in no more, open sessions included. */
+  is_active: boolean;
+  /** Display label for this person. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const appUsersFieldTypes: Record<string, FieldType> = {
+  app_user_id: "string",
+  email_address: "string",
+  display_name: "*string",
+  app_role: "*string",
+  is_active: "bool",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Display label for this person.
+ *  Formula: ={{DisplayName}} */
+export function calcAppUsersName(tc: AppUsersRow): string | null {
+  return toStringPtr(vStr(tc.display_name));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeAppUsers(tc: AppUsersRow): AppUsersRow {
+  // Level 1
+  calcGuard(tc, appUsersFieldTypes, "name", () => { tc.name = calcAppUsersName(tc); });
+  return tc;
+}
+
+/** Reads AppUsers rows from a JSON array file. */
+export function loadAppUsersRows(file: string): AppUsersRow[] {
+  return loadRows(file, { fields: appUsersFieldTypes }) as unknown as AppUsersRow[];
+}
+
+// =============================================================================
+// APPROLES TABLE
+// What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+// =============================================================================
+
+/** A row in the AppRoles table. */
+export interface AppRolesRow {
+  /** The role's key, as policies name it: admin, member, ... */
+  app_role_id: string;
+  /** How the app shows the role. */
+  title: string | null;
+  /** What someone holding it does. */
+  description: string | null;
+  /** Display label for this role. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const appRolesFieldTypes: Record<string, FieldType> = {
+  app_role_id: "string",
+  title: "*string",
+  description: "*string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Display label for this role.
+ *  Formula: ={{Title}} */
+export function calcAppRolesName(tc: AppRolesRow): string | null {
+  return toStringPtr(vStr(tc.title));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeAppRoles(tc: AppRolesRow): AppRolesRow {
+  // Level 1
+  calcGuard(tc, appRolesFieldTypes, "name", () => { tc.name = calcAppRolesName(tc); });
+  return tc;
+}
+
+/** Reads AppRoles rows from a JSON array file. */
+export function loadAppRolesRows(file: string): AppRolesRow[] {
+  return loadRows(file, { fields: appRolesFieldTypes }) as unknown as AppRolesRow[];
+}
+
+// =============================================================================
+// ERBCUSTOMIZATIONS TABLE
+// SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL.
+// =============================================================================
+
+/** A row in the ERBCustomizations table. */
+export interface ERBCustomizationsRow {
+  /** Stable id of the customization. */
+  erb_customization_id: string;
+  /** The file it becomes (02b-customize-functions.sql, 04b-customize-policies.sql, ...) or the object an override replaces. */
+  name: string;
+  /** FunctionOverride or SchemaOverride for an override; anything for a named file. */
+  customization_type: string | null;
+  /** The SQL. */
+  sql_code: string | null;
+  /** Empty or Postgres. */
+  sql_target: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBCustomizationsFieldTypes: Record<string, FieldType> = {
+  erb_customization_id: "string",
+  name: "string",
+  customization_type: "*string",
+  sql_code: "*string",
+  sql_target: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBCustomizations(tc: ERBCustomizationsRow): ERBCustomizationsRow {
+  return tc;
+}
+
+/** Reads ERBCustomizations rows from a JSON array file. */
+export function loadERBCustomizationsRows(file: string): ERBCustomizationsRow[] {
+  return loadRows(file, { fields: eRBCustomizationsFieldTypes }) as unknown as ERBCustomizationsRow[];
+}
+
+// =============================================================================
+// TOWNS TABLE
+// A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+// =============================================================================
+
+/** A row in the Towns table. */
+export interface TownsRow {
+  /** Key of the town: made when the town is. */
+  town_id: string;
+  /** Order 1. The town as it is named. */
+  name: string | null;
+  /** The town's name, as its owner sees it at home. */
+  label: string;
+  /** The person whose town it is (an AppUsers row). Only that person sees it and opens its versions. */
+  app_user: string;
+  /** When the town was made. */
+  created_at: string;
+  /** What the town was started from: the name of the template its first version was copied from. */
+  started_from: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const townsFieldTypes: Record<string, FieldType> = {
+  town_id: "string",
+  name: "*string",
+  label: "string",
+  app_user: "string",
+  created_at: "string",
+  started_from: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The town as it is named.
+ *  Formula: ={{Label}} */
+export function calcTownsName(tc: TownsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeTowns(tc: TownsRow): TownsRow {
+  // Level 1
+  calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc); });
+  return tc;
+}
+
+/** Reads Towns rows from a JSON array file. */
+export function loadTownsRows(file: string): TownsRow[] {
+  return loadRows(file, { fields: townsFieldTypes }) as unknown as TownsRow[];
+}
+
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 81;
+export const calculatedFieldCount = 84;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3428,8 +3652,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on"],
+    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed"],
     compute: (row: any) => computeGraphs(row as GraphsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc as GraphsRow); }) },
@@ -3468,7 +3692,7 @@ export const erbTables: TableSpec[] = [
     lookups: [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
-  { name: "Things", file: "things", rulebookRows: 11, fields: thingsFieldTypes,
+  { name: "Things", file: "things", rulebookRows: 9, fields: thingsFieldTypes,
     columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
     stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of"],
     compute: (row: any) => computeThings(row as ThingsRow),
@@ -3520,7 +3744,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["property_axiom_id"], run: (tc: any) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc as PropertyAxiomsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Statements", file: "statements", rulebookRows: 486, fields: statementsFieldTypes,
+  { name: "Statements", file: "statements", rulebookRows: 271, fields: statementsFieldTypes,
     columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_is_out_of_ontology: "PropertyIsOutOfOntology", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
     stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
     compute: (row: any) => computeStatements(row as StatementsRow),
@@ -3580,7 +3804,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_violations_as_first", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "first", kind: "field", field: "statement_id" }] },
       { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
       { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },] },
-  { name: "Firings", file: "firings", rulebookRows: 1197, fields: firingsFieldTypes,
+  { name: "Firings", file: "firings", rulebookRows: 528, fields: firingsFieldTypes,
     columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
     stored: ["firing_id", "kind", "rule", "target", "first", "second"],
     compute: (row: any) => computeFirings(row as FiringsRow),
@@ -3627,7 +3851,7 @@ export const erbTables: TableSpec[] = [
       { field: "first_snap_position", target: "statements", ret: "snap_position", key: "first", match: "statement_id" },
       { field: "second_snap_position", target: "statements", ret: "snap_position", key: "second", match: "statement_id" },],
     aggregations: [] },
-  { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 56, fields: disjointChecksFieldTypes,
+  { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 30, fields: disjointChecksFieldTypes,
     columns: { disjoint_check_id: "DisjointCheckId", graph: "Graph", rule: "Rule", first: "First", second: "Second", rule_enabled: "RuleEnabled", first_holds: "FirstHolds", second_holds: "SecondHolds", subject_label: "SubjectLabel", object_label: "ObjectLabel", violation_unit: "ViolationUnit", alarm_text: "AlarmText", name: "Name" },
     stored: ["disjoint_check_id", "graph", "rule", "first", "second"],
     compute: (row: any) => computeDisjointChecks(row as DisjointChecksRow),
@@ -3663,7 +3887,7 @@ export const erbTables: TableSpec[] = [
       { field: "thing_label", target: "things", ret: "label", key: "thing", match: "thing_id" },
       { field: "property_label", target: "properties", ret: "label", key: "property", match: "property_id" },],
     aggregations: [] },
-  { name: "CompetencyQuestions", file: "competency_questions", rulebookRows: 8, fields: competencyQuestionsFieldTypes,
+  { name: "CompetencyQuestions", file: "competency_questions", rulebookRows: 6, fields: competencyQuestionsFieldTypes,
     columns: { competency_question_id: "CompetencyQuestionId", question: "Question", subject: "Subject", property: "Property", object: "Object", expected: "Expected", rules_on: "RulesOn", source: "Source", sort_order: "SortOrder" },
     stored: ["competency_question_id", "question", "subject", "property", "object", "expected", "rules_on", "source", "sort_order"],
     compute: (row: any) => computeCompetencyQuestions(row as CompetencyQuestionsRow),
@@ -3728,7 +3952,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 437, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 536, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3761,8 +3985,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,
-    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
-    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "set_aside_at", "rows_json"],
+    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", town: "Town", is_template: "IsTemplate", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
+    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "town", "is_template", "set_aside_at", "rows_json"],
     compute: (row: any) => computeRulebookVersions(row as RulebookVersionsRow),
     calcs: [
       { field: "name", deps: ["number"], run: (tc: any) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc as RulebookVersionsRow); }) },],
@@ -3914,6 +4138,37 @@ export const erbTables: TableSpec[] = [
     stored: ["erb_discount_tier_id", "title", "minimum_amount", "percent", "sort_order"],
     compute: (row: any) => computeERBDiscountTiers(row as ERBDiscountTiersRow),
     calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "AppUsers", file: "app_users", rulebookRows: 3, fields: appUsersFieldTypes,
+    columns: { app_user_id: "AppUserId", email_address: "EmailAddress", display_name: "DisplayName", app_role: "AppRole", is_active: "IsActive", name: "Name" },
+    stored: ["app_user_id", "email_address", "display_name", "app_role", "is_active"],
+    compute: (row: any) => computeAppUsers(row as AppUsersRow),
+    calcs: [
+      { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, appUsersFieldTypes, "name", () => { tc.name = calcAppUsersName(tc as AppUsersRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "AppRoles", file: "app_roles", rulebookRows: 2, fields: appRolesFieldTypes,
+    columns: { app_role_id: "AppRoleId", title: "Title", description: "Description", name: "Name" },
+    stored: ["app_role_id", "title", "description"],
+    compute: (row: any) => computeAppRoles(row as AppRolesRow),
+    calcs: [
+      { field: "name", deps: ["title"], run: (tc: any) => calcGuard(tc, appRolesFieldTypes, "name", () => { tc.name = calcAppRolesName(tc as AppRolesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBCustomizations", file: "erb_customizations", rulebookRows: 2, fields: eRBCustomizationsFieldTypes,
+    columns: { erb_customization_id: "ERBCustomizationId", name: "Name", customization_type: "CustomizationType", sql_code: "SQLCode", sql_target: "SQLTarget" },
+    stored: ["erb_customization_id", "name", "customization_type", "sql_code", "sql_target"],
+    compute: (row: any) => computeERBCustomizations(row as ERBCustomizationsRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Towns", file: "towns", rulebookRows: 0, fields: townsFieldTypes,
+    columns: { town_id: "TownId", name: "Name", label: "Label", app_user: "AppUser", created_at: "CreatedAt", started_from: "StartedFrom" },
+    stored: ["town_id", "label", "app_user", "created_at", "started_from"],
+    compute: (row: any) => computeTowns(row as TownsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc as TownsRow); }) },],
     lookups: [],
     aggregations: [] },
 ];

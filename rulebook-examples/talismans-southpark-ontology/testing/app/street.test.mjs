@@ -275,14 +275,20 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(await speedOf(), '1,1', 'and after the fastest it is back to 1x');
     assert.equal(await badge(), '', 'with nothing shown again');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
-    // The hands are the time of the day, and the pace is not remembered: every visit starts at 1x.
+    // The hands are the time of the day, and the pace is the town's (Reasoning.StreetSpeed): another visit runs at the speed the town says.
+    const townSpeed = async (n) => { for (let i = 0; i < 80; i++) { if ((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].StreetSpeed === n) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(`the town never said the day goes by at ${n}x`); };
+    await townSpeed(1);
     await page.run(`street.setTime(0.3)`);                                      // 8:30
     await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
     assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
     await press();                                                              // 2x
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    assert.equal(await speedOf(), '1,1', 'a visit starts at 1x again');
+    await townSpeed(2);
+    await page.until(`street.speed() === 2`, 'another visit runs at 2x: the town says so');
+    await press(); await press(); await press();                                // 4x, 10x and back to its own pace
+    assert.equal(await speedOf(), '1,1');
+    await townSpeed(1);
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
@@ -330,6 +336,9 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.ok([park[0], park[1], park[3]].every((p) => p.hx === -1 && p.hy === 0), 'its nose west');
     const U = await page.run(`[street.layout().RX, street.layout().DY]`);
     assert.ok(park[2].y >= 300 && park[2].y <= 352 + U[1] && park[2].x <= U[0] + 26, `and on the street (the U round the right side) when it is carrying children: ${JSON.stringify(park[2])}`);
+    // The school was big from its third student, so the street may have looked at the town between the third enrollment and the fourth (Randy's):
+    // the day below is told of all four, once the street has all four. (On 2026-12-14 a run found Randy at home while the other three rode.)
+    await page.until(`street.plan().schools[0].students.length === 4`, 'the street has all four students');
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
@@ -769,8 +778,8 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 });
 
 // What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
-// a juggler, or a bus rider." Each drawing the street can do is a feature of the town's StreetFeatures catalog (key); which are off is the street view's own,
-// remembered in the browser (the gear): plan(view, { off }) takes the ids. An off feature is not drawn and has no effect on the plan, while the fact is still in the model.
+// a juggler, or a bus rider." Each drawing the street can do is a feature of the town's StreetFeatures catalog (key); which are off is the town's (a field of
+// its world row each; the street's gear writes them): plan(view, { off }) takes the ids. An off feature is not drawn and has no effect on the plan, while the fact is still in the model.
 const FEATURES = ['friendsPlay', 'juggler', 'siblingFights', 'favoriteColor', 'address', 'studentCap', 'bigSchool', 'schoolBus', 'emptySchool'];
 function featureTown() {
   const view = town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle', 'Gerald'], schools: ['Elementary', 'NorthPark'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']],

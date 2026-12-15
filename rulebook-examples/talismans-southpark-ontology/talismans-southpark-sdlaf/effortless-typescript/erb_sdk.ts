@@ -170,6 +170,28 @@ export interface ReasoningRow {
   big_school_student_is_on: boolean;
   /** A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version. */
   empty_building_is_on: boolean;
+  /** Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_friends_play_is_on: boolean;
+  /** Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_juggler_is_on: boolean;
+  /** Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_sibling_fights_is_on: boolean;
+  /** Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_favorite_color_is_on: boolean;
+  /** Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_address_is_on: boolean;
+  /** Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_student_cap_is_on: boolean;
+  /** Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_big_school_is_on: boolean;
+  /** Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_school_bus_is_on: boolean;
+  /** Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says. */
+  street_empty_school_is_on: boolean;
+  /** How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version. */
+  street_speed: number;
+  /** Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version. */
+  street_note_is_closed: boolean;
   /** Her Inverse rule: a parenthood stated from one end is also true from the other. */
   inverse_is_on: boolean;
   /** Her Symmetric rule: a marriage or a friendship is true for both people. */
@@ -271,6 +293,17 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   big_school_is_on: "bool",
   big_school_student_is_on: "bool",
   empty_building_is_on: "bool",
+  street_friends_play_is_on: "bool",
+  street_juggler_is_on: "bool",
+  street_sibling_fights_is_on: "bool",
+  street_favorite_color_is_on: "bool",
+  street_address_is_on: "bool",
+  street_student_cap_is_on: "bool",
+  street_big_school_is_on: "bool",
+  street_school_bus_is_on: "bool",
+  street_empty_school_is_on: "bool",
+  street_speed: "int",
+  street_note_is_closed: "bool",
   inverse_is_on: "bool",
   symmetric_is_on: "bool",
   chain_is_on: "bool",
@@ -2273,7 +2306,7 @@ export function loadPickLinksRows(file: string): PickLinksRow[] {
 
 // =============================================================================
 // STREETFEATURES TABLE
-// Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+// Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's.
 // =============================================================================
 
 /** A row in the StreetFeatures table. */
@@ -2290,6 +2323,8 @@ export interface StreetFeaturesRow {
   description: string;
   /** The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other. */
   street_feature_group: string | null;
+  /** The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false. */
+  switch_field: string;
   /** Position in the list. */
   sort_order: number;
   _erb_errors?: Record<string, string>;
@@ -2302,6 +2337,7 @@ const streetFeaturesFieldTypes: Record<string, FieldType> = {
   label: "string",
   description: "string",
   street_feature_group: "*string",
+  switch_field: "string",
   sort_order: "int",
 };
 
@@ -2326,7 +2362,7 @@ export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
 
 // =============================================================================
 // STREETFEATUREGROUPS TABLE
-// The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.
+// The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField).
 // =============================================================================
 
 /** A row in the StreetFeatureGroups table. */
@@ -2373,7 +2409,7 @@ export function loadStreetFeatureGroupsRows(file: string): StreetFeatureGroupsRo
 
 // =============================================================================
 // FACTPATTERNS TABLE
-// Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+// Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 // =============================================================================
 
 /** A row in the FactPatterns table. */
@@ -2382,7 +2418,7 @@ export interface FactPatternsRow {
   fact_pattern_id: string;
   /** The pattern's key. */
   name: string | null;
-  /** things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total. */
+  /** things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks. */
   kind: string;
   /** Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other). */
   property: string | null;
@@ -2398,7 +2434,7 @@ export interface FactPatternsRow {
   subject_field: string | null;
   /** The field holding the fact's object or value. */
   object_field: string | null;
-  /** The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. */
+  /** The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row. */
   flag_field: string | null;
   /** For a record: the yes/no field that says this is the one in effect. */
   in_effect_field: string | null;
@@ -2849,8 +2885,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_mirrored_other_facts: "CountOfMirroredOtherFacts", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
-    stored: ["reasoning_id", "label", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
+    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_mirrored_other_facts: "CountOfMirroredOtherFacts", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
+    stored: ["reasoning_id", "label", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
     compute: (row: any) => computeReasoning(row as ReasoningRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "name", () => { tc.name = calcReasoningName(tc as ReasoningRow); }) },
@@ -2901,7 +2937,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Individuals", file: "individuals", rulebookRows: 8, fields: individualsFieldTypes,
+  { name: "Individuals", file: "individuals", rulebookRows: 6, fields: individualsFieldTypes,
     columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_min_size: "BigSchoolMinSize", is_big_school: "IsBigSchool", is_empty_building: "IsEmptyBuilding", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
@@ -2960,7 +2996,7 @@ export const erbTables: TableSpec[] = [
       { field: "stated_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_a", kind: "field", field: "individual_id" }] },
       { field: "mirrored_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "big_school_enrollment_count", op: "COUNTIFS", table: "enrollments", criteria: [{ range: "student", kind: "field", field: "individual_id" }, { range: "school_is_big", kind: "literal", literal: vB(true) }] },] },
-  { name: "Parenthoods", file: "parenthoods", rulebookRows: 3, fields: parenthoodsFieldTypes,
+  { name: "Parenthoods", file: "parenthoods", rulebookRows: 2, fields: parenthoodsFieldTypes,
     columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction", is_self_link: "IsSelfLink", reverse_row_count: "ReverseRowCount", is_reversed: "IsReversed" },
     stored: ["parenthood_id", "reasoning", "parent", "child", "is_stated_as_parent_of", "is_stated_as_child_of"],
     compute: (row: any) => computeParenthoods(row as ParenthoodsRow),
@@ -3020,7 +3056,7 @@ export const erbTables: TableSpec[] = [
       { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "Enrollments", file: "enrollments", rulebookRows: 1, fields: enrollmentsFieldTypes,
+  { name: "Enrollments", file: "enrollments", rulebookRows: 2, fields: enrollmentsFieldTypes,
     columns: { enrollment_id: "EnrollmentId", name: "Name", reasoning: "Reasoning", student: "Student", school: "School", student_label: "StudentLabel", school_label: "SchoolLabel", school_is_big: "SchoolIsBig" },
     stored: ["enrollment_id", "reasoning", "student", "school"],
     compute: (row: any) => computeEnrollments(row as EnrollmentsRow),
@@ -3031,7 +3067,7 @@ export const erbTables: TableSpec[] = [
       { field: "school_label", target: "individuals", ret: "label", key: "school", match: "individual_id" },
       { field: "school_is_big", target: "individuals", ret: "is_big_school", key: "school", match: "individual_id" },],
     aggregations: [] },
-  { name: "Grandparenthoods", file: "grandparenthoods", rulebookRows: 6, fields: grandparenthoodsFieldTypes,
+  { name: "Grandparenthoods", file: "grandparenthoods", rulebookRows: 2, fields: grandparenthoodsFieldTypes,
     columns: { grandparenthood_id: "GrandparenthoodId", name: "Name", reasoning: "Reasoning", upper_link: "UpperLink", lower_link: "LowerLink", path_number: "PathNumber", grandparent: "Grandparent", upper_child: "UpperChild", lower_parent: "LowerParent", grandchild: "Grandchild", grandparent_label: "GrandparentLabel", grandchild_label: "GrandchildLabel", upper_holds: "UpperHolds", lower_holds: "LowerHolds", links: "Links", chain_is_on: "ChainIsOn", holds: "Holds", holds_unit: "HoldsUnit", pair_key: "PairKey", first_holding_path: "FirstHoldingPath", is_concluded: "IsConcluded" },
     stored: ["grandparenthood_id", "reasoning", "upper_link", "lower_link", "path_number"],
     compute: (row: any) => computeGrandparenthoods(row as GrandparenthoodsRow),
@@ -3054,7 +3090,7 @@ export const erbTables: TableSpec[] = [
       { field: "chain_is_on", target: "reasoning", ret: "chain_is_on", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "first_holding_path", op: "MIN", table: "grandparenthoods", target: "path_number", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "holds_unit", kind: "literal", literal: vI(1) }] },] },
-  { name: "Ancestries", file: "ancestries", rulebookRows: 56, fields: ancestriesFieldTypes,
+  { name: "Ancestries", file: "ancestries", rulebookRows: 30, fields: ancestriesFieldTypes,
     columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
     stored: ["ancestry_id", "reasoning", "ancestor", "descendant", "pair_number", "is_stated"],
     compute: (row: any) => computeAncestries(row as AncestriesRow),
@@ -3081,7 +3117,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_paths_in_round2", op: "SUM", table: "ancestry_paths", target: "fires_in_round2_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round3", op: "SUM", table: "ancestry_paths", target: "fires_in_round3_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_pending_paths", op: "SUM", table: "ancestry_paths", target: "pending_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },] },
-  { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 336, fields: ancestryPathsFieldTypes,
+  { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 120, fields: ancestryPathsFieldTypes,
     columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", pending_unit: "PendingUnit" },
     stored: ["ancestry_path_id", "reasoning", "upper", "lower", "whole", "path_number"],
     compute: (row: any) => computeAncestryPaths(row as AncestryPathsRow),
@@ -3128,7 +3164,7 @@ export const erbTables: TableSpec[] = [
       { field: "individual_label", target: "individuals", ret: "label", key: "individual", match: "individual_id" },
       { field: "individual_latest_seq", target: "individuals", ret: "latest_role_seq", key: "individual", match: "individual_id" },],
     aggregations: [] },
-  { name: "OtherFacts", file: "other_facts", rulebookRows: 11, fields: otherFactsFieldTypes,
+  { name: "OtherFacts", file: "other_facts", rulebookRows: 1, fields: otherFactsFieldTypes,
     columns: { other_fact_id: "OtherFactId", name: "Name", reasoning: "Reasoning", subject: "Subject", property: "Property", object_text: "ObjectText", stated_seq: "StatedSeq", symmetric_is_on: "SymmetricIsOn", property_is_symmetric: "PropertyIsSymmetric", property_is_individual: "PropertyIsIndividual", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded" },
     stored: ["other_fact_id", "reasoning", "subject", "property", "object_text", "stated_seq"],
     compute: (row: any) => computeOtherFacts(row as OtherFactsRow),
@@ -3179,8 +3215,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "StreetFeatures", file: "street_features", rulebookRows: 9, fields: streetFeaturesFieldTypes,
-    columns: { street_feature_id: "StreetFeatureId", name: "Name", reasoning: "Reasoning", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", sort_order: "SortOrder" },
-    stored: ["street_feature_id", "reasoning", "label", "description", "street_feature_group", "sort_order"],
+    columns: { street_feature_id: "StreetFeatureId", name: "Name", reasoning: "Reasoning", label: "Label", description: "Description", street_feature_group: "StreetFeatureGroup", switch_field: "SwitchField", sort_order: "SortOrder" },
+    stored: ["street_feature_id", "reasoning", "label", "description", "street_feature_group", "switch_field", "sort_order"],
     compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
@@ -3194,7 +3230,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeatureGroupsFieldTypes, "name", () => { tc.name = calcStreetFeatureGroupsName(tc as StreetFeatureGroupsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 53, fields: factPatternsFieldTypes,
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 55, fields: factPatternsFieldTypes,
     columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", badge: "Badge", switch_field: "SwitchField", axiom_column: "AxiomColumn", is_required: "IsRequired", rule_glyph: "RuleGlyph", pick_group: "PickGroup", is_addition: "IsAddition", sort_order: "SortOrder" },
     stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "badge", "switch_field", "axiom_column", "is_required", "rule_glyph", "pick_group", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
@@ -3202,7 +3238,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 338, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 337, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

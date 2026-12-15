@@ -9,6 +9,7 @@ import path from 'node:path';
 import net from 'node:net';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { layTown } from '../../app/lib/laytown.mjs';
 
 export const APP_URL = 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/';
 export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -137,18 +138,20 @@ export function readOurs(o) {
 const psql = (db, q) => execFileSync('psql', ['-d', db, '-v', 'ON_ERROR_STOP=1', '-qAt', '-c', q], { encoding: 'utf8' }).trim();
 // The test database, loaded from the current build (reloaded when the build's SQL changes). No app
 // runs on it: it is what each app's own database is made from (freshDatabase).
-export function ensureTestDatabase() {
+export const ensureTestDatabase = () => ensureBuildDatabase(TEST_DB, PROJECT);
+// A database loaded from a project's build (dir/postgres-bootstrap), made again only when the build's SQL changed.
+function ensureBuildDatabase(db, dir) {
   const sql = ['01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql']
-    .map((f) => fs.readFileSync(path.join(PROJECT, 'postgres-bootstrap', f), 'utf8')).join('\n');
+    .map((f) => fs.readFileSync(path.join(dir, 'postgres-bootstrap', f), 'utf8')).join('\n');
   const stamp = `build:${crypto.createHash('sha256').update(sql).digest('hex').slice(0, 16)}`;
-  const exists = psql('postgres', `SELECT 1 FROM pg_database WHERE datname = '${TEST_DB}'`) === '1';
-  const loaded = exists && psql('postgres', `SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = '${TEST_DB}'`) === stamp;
+  const exists = psql('postgres', `SELECT 1 FROM pg_database WHERE datname = '${db}'`) === '1';
+  const loaded = exists && psql('postgres', `SELECT shobj_description(oid, 'pg_database') FROM pg_database WHERE datname = '${db}'`) === stamp;
   if (loaded) return;
-  console.log(`(loading the test database ${TEST_DB} from this build)`);
-  if (exists) psql('postgres', `DROP DATABASE ${TEST_DB} WITH (FORCE)`);
-  execFileSync('createdb', [TEST_DB]);
-  execFileSync('bash', [path.join(PROJECT, 'postgres-bootstrap', 'reset-rulebook-db.sh'), TEST_DATABASE_URL], { cwd: PROJECT, stdio: 'ignore' });
-  psql('postgres', `COMMENT ON DATABASE ${TEST_DB} IS '${stamp}'`);
+  console.log(`(loading the test database ${db} from this build)`);
+  if (exists) psql('postgres', `DROP DATABASE ${db} WITH (FORCE)`);
+  execFileSync('createdb', [db]);
+  execFileSync('bash', [path.join(dir, 'postgres-bootstrap', 'reset-rulebook-db.sh'), `postgresql://postgres@localhost:5432/${db}`], { cwd: dir, stdio: 'ignore' });
+  psql('postgres', `COMMENT ON DATABASE ${db} IS '${stamp}'`);
 }
 
 // A database as the build loads it from the rulebook file, made again under this name (a copy of the
@@ -159,6 +162,23 @@ export function freshDatabase(name) {
   ensureTestDatabase();
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', ['-T', TEST_DB, name]);
+  return `postgresql://postgres@localhost:5432/${name}`;
+}
+// The town model computes for itself, and its Postgres engine mirrors the live rows into a database of the model's own. The project's is
+// erb_talismans_southpark_sdlaf, which the owner's running app keeps level with its rows, and it is what the server takes when it is told nothing.
+// So a test app is never left to that default (startApp). An app whose requests go to Postgres gets freshModelDatabase(port): a copy of the model's
+// build, as freshDatabase is of the ontology's. Any other app gets SDLAF_NEVER, a database that is not there, so reading the model on Postgres
+// fails by name until the test names a database. (Until 2026-12-14 answers-are-for-the-rows, empty-building and graph-badges read the model on
+// Postgres with no database named, and so mirrored their towns into the project's own.)
+export const SDLAF_NEVER = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
+const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
+const MODEL_BUILD_DB = 'erb_talismans_southpark_sdlaf_test_build';
+export function freshModelDatabase(port) {
+  if (!Number.isInteger(port)) throw new Error(`A test's model database is named for its app's port, and ${port} is no port`);
+  const name = `erb_talismans_southpark_sdlaf_test_${port}`;
+  ensureBuildDatabase(MODEL_BUILD_DB, SDLAF_DIR);
+  psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+  execFileSync('createdb', ['-T', MODEL_BUILD_DB, name]);
   return `postgresql://postgres@localhost:5432/${name}`;
 }
 // The same database made again the slow way, as a build's database step does it (scripts/erb_project.py
@@ -194,14 +214,17 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   // The app's own database, as the build loads it (one per port, made again each time), unless the test names one.
   const databaseUrl = env.DATABASE_URL || freshDatabase(`${TEST_DB}_${port}`);
   const base = `http://127.0.0.1:${port}`;
-  // The app runs on a copy of the committed rulebook unless the test names one: never on the project's own file.
-  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(committedHub()) };
+  // The app runs on a copy of the tests' own town (townHub) unless the test names a rulebook: never on the project's own file.
+  const rulebook = env.RULEBOOK_PATH ? {} : { RULEBOOK_PATH: copyOf(townHub()) };
   // And on the committed model beside it. The server copies the project's own model file beside a hub
   // named by RULEBOOK_PATH when none is there, and that file holds whatever the running app last saved
   // (2026-11-28: version 8 of the owner's town, so a fresh test app opened with 3 rows to save).
   const besideHub = path.join(path.dirname(env.RULEBOOK_PATH || rulebook.RULEBOOK_PATH), path.basename(SDLAF_RULEBOOK));
-  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(committed(SDLAF_RULEBOOK), besideHub);
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...env, DATABASE_URL: databaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // The model beside it is the tests' town too: the town's file is where the facts come from, so the committed one would lay version 1's facts over the hub's.
+  if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(fullTown().sdlaf, besideHub);
+  // The model's database is never the project's own (see SDLAF_NEVER): the one the test names, one of this app's own when its requests go to Postgres, or one that is not there.
+  const modelDatabaseUrl = env.SDLAF_DATABASE_URL || (engine === 'postgres' ? freshModelDatabase(port) : SDLAF_NEVER);
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...env, DATABASE_URL: databaseUrl, SDLAF_DATABASE_URL: modelDatabaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });
@@ -225,6 +248,21 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   if (mine && !mine.ok) { server.kill(); throw new Error(`Engine ${engine} is not available: ${mine.reason}`); }
   return { api, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
 }
+
+// The tests' own town has every rule on. A test of what one rule concludes by itself switches them all off first, the way a reader does on the
+// page (her five in rules, this rebuild's in addedRules): it never assumes version 1 starts with them off.
+export async function everyRuleOff(api) {
+  const page = await api('GET', '/api/page');
+  for (const r of [...page.rules, ...page.addedRules]) if (r.is_enabled) await api('POST', `/api/rules/${encodeURIComponent(r.rule_id)}/switch`, { on: false });
+  const still = await api('GET', '/api/page');
+  const left = [...still.rules, ...still.addedRules].filter((r) => r.is_enabled).map((r) => r.rule_id);
+  if (left.length) throw new Error(`Every rule was switched off and ${left.join(', ')} still on`);
+}
+
+// Her page as it opens, in the tests' own town: her own Reset button (the reset-original scenario), which switches her ten facts on, keeps the
+// town's own facts listed and switched off, and switches every rule off. For a test written of her opening state (three child links from the
+// Inverse rule, two mirrored links from the Symmetric one): until 2026-12-13 that state was version 1 itself. It is left unsaved, as her button leaves it.
+export const herOpening = (api) => api('POST', '/api/scenarios/reset-original/run');
 
 // ------------------------------------------------------------------ a seeded random generator
 export function seeded(seed) {
@@ -258,8 +296,62 @@ export function committed(relative) {
   }
   return committedFiles[relative];
 }
-export const committedHub = () => committed('effortless-rulebook/effortless-rulebook.json');
+const HUB_RULEBOOK = 'effortless-rulebook/effortless-rulebook.json';
+// The committed rulebook file itself: version 1 as it is today. Only for a test that is ABOUT the committed files (the README's counts, the files being
+// level, what is published). A test of how the app behaves starts from townHub().
+export const committedHub = () => committed(HUB_RULEBOOK);
 const SDLAF_RULEBOOK = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
+// The town the tests start from (owner, 2026-12-14, after making a six-person town the new version 1: thirty tests that expected Marvin failed). Version 1
+// is whatever town was last made the starting point, and it will change again; what a test checks is how the app behaves on a town it knows. So the tests
+// have a town of their own, testing/fixtures/full-town.json (her eight individuals and two schools' worth of facts, every rule on: version 1 as it was
+// until that day), laid over the COMMITTED build's rulebook files by the app's own layTown (the fields, the words and the pages are today's; a field added
+// since keeps the build's value). Made once for a test's process: the two files, the ontology's and the model's beside it.
+let town = null;
+export function fullTown() {
+  if (!town) {
+    const dir = tempDir('southpark-town-');
+    const hub = path.join(dir, path.basename(HUB_RULEBOOK)), sdlaf = path.join(dir, path.basename(SDLAF_RULEBOOK));
+    fs.copyFileSync(committed(HUB_RULEBOOK), hub);
+    fs.copyFileSync(committed(SDLAF_RULEBOOK), sdlaf);
+    layTown({ hubPath: hub, sdlafPath: sdlaf, town: JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'full-town.json'), 'utf8')) });
+    town = { hub, sdlaf };
+  }
+  return town;
+}
+export const townHub = () => fullTown().hub;
+export const townModel = () => fullTown().sdlaf;
+// The concept form of the tests' town, as the file the app writes for it (Make v1, and "write the concept file"). There is no committed one: the
+// committed concept file is the concept form of the committed version 1, and beside the tests' town it is a file that "already said something other
+// than the rulebook when this app started". The concept form is made from computed values, so the app itself makes it: an app on the tests' town is
+// asked for its concept rulebook (GET /api/concepts/rulebook.json, the text writeConceptFile writes). Made once for a test's process.
+let townConceptFile = null;
+export async function townConcepts() {
+  if (!townConceptFile) {
+    const port = 43261, engine = 'typescript';
+    const app = await startApp({ engine, port });
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}/api/concepts/rulebook.json`, { headers: { 'X-ERB-Backend': engine } });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`The concept form of the tests' town could not be made: ${text}`);
+      if (!JSON.parse(text).Things?.data?.length) throw new Error('The concept form of the tests\' town has no individuals');
+      const file = path.join(tempDir('southpark-town-concepts-'), 'talismans-southpark-ontology-concepts.json');
+      fs.writeFileSync(file, text);
+      townConceptFile = file;
+    } finally { app.stop(); }
+  }
+  return townConceptFile;
+}
+// The committed files themselves, for an app to run on: a copy of the committed rulebook (version 1 as the build left it, every computed value
+// baked in) with the committed model beside it, so that the town's file lays version 1's own facts and nothing of the tests' town. Only for a test
+// that is ABOUT the files as the build writes them (the download that must be the build's ontology/ file, the file page's view of a built file):
+// the tests' town is written by the app's own writer, which stores no computed value. Returns the rulebook's path, for RULEBOOK_PATH.
+export function committedTown() {
+  const dir = tempDir('southpark-committed-town-');
+  const hub = path.join(dir, path.basename(HUB_RULEBOOK));
+  fs.copyFileSync(committed(HUB_RULEBOOK), hub);
+  fs.copyFileSync(committed(SDLAF_RULEBOOK), path.join(dir, path.basename(SDLAF_RULEBOOK)));
+  return hub;
+}
 // A copy of a file in a folder of its own, for an app to save into (and keep its versions beside).
 function copyOf(file) {
   const copy = path.join(tempDir('southpark-app-'), path.basename(file));

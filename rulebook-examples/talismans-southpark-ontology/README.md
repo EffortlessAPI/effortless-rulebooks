@@ -45,13 +45,14 @@ The first stop, **South Park**, is South Park Street: a purely client-side page 
 live together, with their children who go to school; grandparents, children with no parent in town and children who are not
 in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
 model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
-street rearranges itself. The street is two rows with a U of street round the right side (houses on top, schools and buildings below, zebra crossings at the sides of the buildings); the bus keeps to the street, turns at the corners and round the ends, and backs into its place in front of the school; at school the children stand at the front, go in through the door and show at the windows on their way to the playground; the day has three speeds and the button says the one it is at (> is 2x, >> is 4x, >>> is 10x). People have bodies: at home they are small versions of themselves inside their house, and they come out of the front door growing a body, and walk. The day runs at 4x and an FF button makes it 10x (the choice is kept in the browser); you can drag anybody onto a school or any other building, which makes them attend it in the town at once (and works out again which schools are big and which are empty); a child at a big school wears a little bus on their picture; a grandparent lives alone (a child who is a parent lives with their own family); one parent walks with the children who do not ride a bus, there, home, back at the bell and home with them; drag a spouse out of a house and they get a house of their own (the street keeps that in the browser), with the children at one house or the other by chance, and drag them onto their spouse's house to live together again; every thing that is not a person is a building on the street (a place somebody attends is a plain building until something says it is a school), and a school has a playground beside it (a big school is a bigger building, two floors and wider, with a parking lot in front of the playground where its bus waits whenever it is not carrying children); a school that is big wears a neon BIG sign in the middle of the building, which flickers (1.5 seconds of quick on and off, not a blink) when the school becomes or stops being big. Docs is the model's documentation in all 16 languages, with a language picker.
+street rearranges itself. The street is two rows with a U of street round the right side (houses on top, schools and buildings below, zebra crossings at the sides of the buildings); the bus keeps to the street, turns at the corners and round the ends, and backs into its place in front of the school; at school the children stand at the front, go in through the door and show at the windows on their way to the playground; the day has three speeds and the button says the one it is at (> is 2x, >> is 4x, >>> is 10x). People have bodies: at home they are small versions of themselves inside their house, and they come out of the front door growing a body, and walk. The day runs at its own pace, and a press of the clock makes it 2x, 4x or 10x (the speed is the town's: saved with a version, like what the street draws and its note); you can drag anybody onto a school or any other building, which makes them attend it in the town at once (and works out again which schools are big and which are empty); a child at a big school wears a little bus on their picture; a grandparent lives alone (a child who is a parent lives with their own family); one parent walks with the children who do not ride a bus, there, home, back at the bell and home with them; drag a spouse out of a house and they get a house of their own (the street keeps that in the browser), with the children at one house or the other by chance, and drag them onto their spouse's house to live together again; every thing that is not a person is a building on the street (a place somebody attends is a plain building until something says it is a school), and a school has a playground beside it (a big school is a bigger building, two floors and wider, with a parking lot in front of the playground where its bus waits whenever it is not carrying children); a school that is big wears a neon BIG sign in the middle of the building, which flickers (1.5 seconds of quick on and off, not a blink) when the school becomes or stops being big. Docs is the model's documentation in all 16 languages, with a language picker.
 The **Discuss** button at the right end of the line is a conversation, in a small panel under it that goes as soon as anything else is clicked: say in words what should change (a person, a fact, a rule switched on, a
 setting, a kind of fact schools should have) and a language model changes the model with the same operations the pages use,
 while the town editor beside it shows the change (the conversation is kept for the browser tab). It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card
 in the town editor can also add a property (text, number or a link) for people or for schools, and every card then shows it.
 
-This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
+The line of ten stops is built. What is being built now is a town per signed-in person ([SAAS-PLAN.md](SAAS-PLAN.md) is the
+design and says what is done). Today the
 line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page
 (Apply the text) and the SHACL is only read; on the LinkML stop the data is edited on the page beside its schema;
 the Excel stop sends its file out and takes it back with the buttons under it; the other stops show the page the app already had for that form.
@@ -93,7 +94,7 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
 ## For ontologists
 
-This is a small ontology (eight individuals, three classes, fifteen properties) held as data in one rulebook. Every
+This is a small ontology (six individuals, three classes, fifteen properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -108,7 +109,7 @@ they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL
 
 | In the file | Is, in [`effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json) |
 |---|---|
-| `owl:NamedIndividual` | A row of `Things` with `Kind` `individual` (Marvin, Stan, South Park Elementary) |
+| `owl:NamedIndividual` | A row of `Things` with `Kind` `individual` (Randy, Stan, South Park Elementary) |
 | `owl:Class` | A row of `Things` with `Kind` `class` (Person, School, Student). Membership is a statement whose property is `isA`, written `rdf:type` |
 | `owl:ObjectProperty`, `owl:DatatypeProperty` | A row of `Properties` (`PropertyKind`; a datatype property's `rdfs:range` is its `Datatype`, `xsd:integer` or `xsd:string`) |
 | A triple | A row of `Statements` that is in effect: `Subject`, `Property`, and `ObjectThing` or `ObjectValue` |
@@ -204,8 +205,8 @@ the answer key and never an engine: nothing it says goes into the rulebook.
 
 **Competency questions.** HermiT agreeing with the rulebook shows the rules are compiled faithfully, not that they
 mean what the town means. So the rulebook also carries the questions an ontologist would ask (its `CompetencyQuestions`
-table), written from what Talisman's explainer teaches, not from the axioms: is Stan a child of Randy, is Marvin Stan's
-grandparent, is South Park Elementary a school, is Randy Stan's spouse (no: he is his parent, and her disjoint rule
+table), written from what Talisman's explainer teaches, not from the axioms: is Stan a child of Randy, is Kyle Stan's
+friend, is South Park Elementary a school, is Randy Stan's spouse (no: he is his parent, and her disjoint rule
 says no one is both), is Sharon Stan's parent (not known: nothing says so either way). Each says the answer it expects
 (holds, does not hold, not known) and the rules it is asked with. `POST /api/owl/ask` (and `python3
 orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
@@ -217,7 +218,8 @@ orchestration/owl_reasoner.py ask <ontology.json>`) answers each three ways:
   not graded: the closed world has no "not known", and South Park Elementary is absent as a school until the range
   rule has run, which is the point of asking it.
 
-With her five rules on, all eight agree on each engine ([`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs)).
+[`testing/app/owl-reasoner.test.mjs`](testing/app/owl-reasoner.test.mjs) asks them of the tests' own town, which has eight: version 1's six, and two
+about Marvin, Stan's grandfather, who is not in version 1's town. With her five rules on, all eight agree on each engine.
 
 **Her model, exactly.** The town model writes, beside its own ontology, the Turtle her page offers and nothing else
 (`talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.explainer.ttl`, from `rulebook-to-ontology -p
@@ -304,8 +306,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Eight individuals are 486 candidate facts and 1197 rule applications; a
-  ninth adds 131 and 481. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Six individuals are 271 candidate facts and 528 rule applications; a
+  seventh adds 99 and 289. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
@@ -634,7 +636,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). A ninth name adds 131 candidate facts and 481 ways to conclude them; the count grows with
+does). A seventh name adds 99 candidate facts and 289 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## How the model works
@@ -644,21 +646,21 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 11 | The individuals and classes; a new name becomes a row here |
+| `Things` | 9 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 15, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 486 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 1197 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
-| `DisjointChecks` | 56 | Every pair the disjoint rule watches |
+| `Statements` | 271 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 528 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `DisjointChecks` | 30 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 440 | Every string on the page and in the admin |
+| `PageTexts` | about 500 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
-The seed data is her page's starting state: the ten teaching facts on, every rule off. A
+The seed data (version 1) is a town of six: 20 facts stated, with the Inverse, Symmetric and Domain and range rules on. A
 value the page keeps one of per person (grade, role) is current when it was switched on
 most recently, so switching grade 5 on puts grade 4 out of effect without deleting it.
 
@@ -667,7 +669,7 @@ opposite is true"). A fact about the cast is TRUE when it is stated or an enable
 concludes it, and otherwise *not known*: `Statements.Holds`, each round's `HoldsAfterRound1`
 to `5` and `IsConclusion` are `IF(..., TRUE())`, TRUE or blank, never FALSE.
 Switching a fact off, or Stan leaving school, leaves it not known rather than false, and a
-candidate nothing concludes (Marvin is parent of Sharon) is not known either. The admin
+candidate nothing concludes (Kyle is parent of Sharon) is not known either. The admin
 shows such a value blank. A rule fires only from facts that are known: counts, cards and
 alarms read a blank as FALSE in a predicate (the project's `erbBlankLogic=coerce`), so the
 page behaves as hers does. What stays TRUE or FALSE is about this record, not about South

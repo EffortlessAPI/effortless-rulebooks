@@ -5,7 +5,8 @@
       "ClaudeInChromeDomain(localhost:43210)",
       "ClaudeInChromeDomain(127.0.0.1:43297)",
       "ClaudeInChromeDomain(127.0.0.1:43390)",
-      "ClaudeInChromeDomain(127.0.0.1:43210)"
+      "ClaudeInChromeDomain(127.0.0.1:43210)",
+      "ClaudeInChromeDomain(localhost:43399)"
     ]
   }
 }

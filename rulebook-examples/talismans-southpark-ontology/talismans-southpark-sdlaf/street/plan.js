@@ -23,7 +23,7 @@
 //
 // What the street can draw (owner, 2026-12-13: "The UI just shows what it is given ... it has no understanding of what gives someone a sibling, or what
 // makes someone a juggler, or a bus rider"): every drawing above is a feature of the town's StreetFeatures catalog (StreetFeatureId), and which are off is the
-// street view's own, remembered in the browser (street.js, the gear's settings): `plan(view, { off })` takes the ids of the features switched off. An off
+// town's (each row's SwitchField names a field of the one world row; street.js reads it and its gear writes it): `plan(view, { off })` takes the ids of the features switched off. An off
 // feature is not drawn and has no effect on this plan (no friends, no juggler, no fights, no colour, no address, no cap, no big school, no bus, no empty
 // sign); the fact stays in the model and on the graph, and the street decides nothing about it. With no `off`, everything is drawn.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {

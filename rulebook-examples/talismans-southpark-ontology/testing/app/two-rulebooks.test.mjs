@@ -24,12 +24,12 @@ import { createExplainer } from '../../app/lib/explainer.mjs';
 import { syncCandidates } from '../../app/lib/candidates.mjs';
 import { project, stated, state, outcome, createSdlaf, patterns } from '../../app/lib/sdlaf.mjs';
 import { spawnSync, execFileSync } from 'node:child_process';
-import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, herOpening, startApp, tempDir, townHub, townModel } from '../her-app/lib.mjs';
 
 const REPO = path.resolve(PROJECT, '../..');
 const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
-const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
-const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : committed('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json');
+const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : townHub();
+const SDLAF = process.env.SOUTHPARK_SDLAF ? path.resolve(process.env.SOUTHPARK_SDLAF) : townModel();
 // A folder with a copy of the ontology rulebook for an app to run on. The app copies the committed model beside it
 // by itself; a model named by SOUTHPARK_SDLAF is put there first, so the app runs on that one.
 function appFolder(name) {
@@ -362,6 +362,9 @@ test('a change made in any view of the app shows in the others, Save keeps it as
   const world = (town) => town.tables.Reasoning.rows[0];
   const keys = (town, table) => town.tables[table].rows.map((r) => r[town.tables[table].key]);
   try {
+    // Her page as it opens (her Reset button): her ten facts and every rule off, which is what the counts below are of. The tests' own town
+    // opens with every rule on and twelve facts more.
+    await herOpening(app.api);
     let town = await app.api('GET', '/api/sdlaf');
     assert.equal(world(town).Summary, '10 stated facts, 0 conclusions, 0 contradictions');
     assert.ok(fs.existsSync(modelFile), 'the model has a copy of its own beside the copy of the ontology');
@@ -450,6 +453,7 @@ test('the model on Postgres: the app reads it, and its engines agree on every va
   const app = await startApp({ port: 43299, engine: 'postgres', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: MODEL_TEST_DATABASE_URL } });
   const parenthood = (parent, child, fromParent = true) => ({ op: 'insert', table: 'Parenthoods', values: { ParenthoodId: `new-${parent}-${child}`, Reasoning: 'south-park', Parent: parent, Child: child, IsStatedAsParentOf: fromParent, IsStatedAsChildOf: !fromParent } });
   try {
+    await herOpening(app.api);   // her ten facts and every rule off: what the counts below are of (the tests' town opens with every rule on)
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true, SymmetricIsOn: true, ChainIsOn: true, DomainRangeIsOn: true, DisjointIsOn: true } },
       { op: 'insert', table: 'Marriages', values: { MarriageId: 'new', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
     let town = await app.api('GET', '/api/sdlaf');
@@ -521,6 +525,7 @@ test('the model goes to Excel and comes back: a cell changed there is a fact cha
   const port = 43299, base = `http://127.0.0.1:${port}`;
   const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubFile, XLSX_IMPORT_TIMEOUT_MS: '90000', SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {
+    const statedBefore = (await app.api('GET', '/api/page')).graph.count_of_stated_facts;
     // A fact whose words are nowhere else in the workbook, so that typing over it changes one cell.
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'hasRole', object: 'Goalkeeper' });
     const exported = await job(base, 'model-export');
@@ -542,7 +547,7 @@ test('the model goes to Excel and comes back: a cell changed there is a fact cha
     const town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').Role, 'Striker');
     assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Striker', 'Stan|hasRole|Student'], 'her page states the role the workbook gave');
-    assert.equal((await app.api('GET', '/api/page')).graph.count_of_stated_facts, 11);
+    assert.equal((await app.api('GET', '/api/page')).graph.count_of_stated_facts, statedBefore + 1, 'one fact more than the town had: the role, whichever it now is');
 
     // The workbook as it was exported puts the first role back; read a second time it changes nothing.
     const back = await job(base, 'model-import', bytes(original));

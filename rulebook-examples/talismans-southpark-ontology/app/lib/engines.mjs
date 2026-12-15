@@ -5,7 +5,7 @@
 // into this process and called with the live rows; OWL runs the generated rules
 // through the platform's orchestration/live_substrates.py, the same way the
 // conformance harness runs them.
-import pg from 'pg';
+import { openPool } from './dbpool.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -294,8 +294,7 @@ class PostgresEngine {
     this.ws = ws;
     this.databaseUrl = databaseUrl;
     this.slug = slug;
-    this.pool = new pg.Pool({ connectionString: databaseUrl, max: 4, connectionTimeoutMillis: 8000 });   // a database that does not answer is reported, never waited on
-    this.pool.on('error', () => {});   // a dropped idle connection is reported by the next query, not by crashing
+    this.pool = openPool({ connectionString: databaseUrl, max: 4, connectionTimeoutMillis: 8000 });   // a database that does not answer is reported, never waited on
     this.synced = {};                  // table -> the workspace version its base table holds
     this.filled = {};                  // base table -> the id it had in the database when this engine filled it
     this.names = null;                 // table -> { base, view, baseCols: {field: col}, viewCols: {field: col} }

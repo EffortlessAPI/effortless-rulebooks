@@ -8,6 +8,9 @@ window.RulebookAdmin = (function () {
   // /admin.html ...). A reader who came in under /v1/ stays there: every link this header draws to a page of the
   // previous app wears the prefix the page itself was opened with.
   const V1 = location.pathname.startsWith('/v1/') ? '/v1' : '';
+  // The topmost window of THIS site. A copy of the site that runs one town is shown inside a page of another site (SAAS-PLAN.md): its pages must
+  // never reach for window.top, which is that other site's page.
+  const ROOT = (() => { let w = window; for (;;) { try { if (w.parent === w || w.parent.location.origin !== location.origin) return w; } catch { return w; } w = w.parent; } })();
   // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
   // for the town's graph alone): it is the same page with the same header at work (its words, its engine, its
   // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
@@ -392,7 +395,7 @@ window.RulebookAdmin = (function () {
   };
   function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
-    let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
+    let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
     const from = Number(new URLSearchParams(location.search).get('from'));
     const related = step ? 0 : (TABS[from] ? from : FORM_TAB[form]);
     const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${V1}${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
@@ -426,14 +429,8 @@ window.RulebookAdmin = (function () {
     const card = (which, href) => `<a class="app-card" data-app="${which}" href="${href}"${which === app ? ' aria-current="page"' : ' data-kind="page"'}>${PICTURE[which]}
                   <b data-h="brand-${which}"></b><span data-h="app-${which}-text"></span><i data-h="${which === app ? 'app-here' : 'app-open'}"></i></a>`;
     el.innerHTML = `<div class="band"><div class="hdr-in">
-        <a class="brand" id="brand" href="${app === 'v2' ? '/v2/' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${app === 'v2' ? '' : `
+        <a class="brand" id="brand" href="${app === 'v2' ? '/v2/towns.html' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${app === 'v2' ? '' : `
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
-        <div class="bar" id="bar">
-          <span class="engine-label" data-h="engine-label"></span>
-          <span id="engines" class="engine-choices switch"></span>
-          <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
-          <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
-        </div>
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
           <span class="undoredo" id="undoredo">
@@ -441,7 +438,7 @@ window.RulebookAdmin = (function () {
             <button type="button" id="redo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button>
           </span>
           <span id="unsaved" class="savegroup">
-            <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
+            <a class="version" id="version" href="${app === 'v2' ? '/v2/towns.html' : withFrom('/versions.html')}" data-kind="page"></a>
             <span class="save-wrap">
               <button type="button" class="primary" id="save"><span id="save-label"></span></button>
               <button type="button" class="primary caret" id="save-caret" aria-expanded="false" aria-controls="save-pop"><span class="caret-mark" aria-hidden="true"></span><span id="save-badge" class="badge" hidden></span></button>
@@ -465,6 +462,15 @@ window.RulebookAdmin = (function () {
                 <h3 data-h="apps-heading"></h3>
                 <div class="app-cards">${card('v2', '/v2/')}${card('v1', '/v1/')}</div>
               </section>
+              <section class="more-engine" id="more-engine">
+                <h3 data-h="towns-engine-now"></h3>
+                <div class="bar-settings" id="bar">
+                  <span id="engines" class="engine-choices switch"></span>
+                  <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
+                  <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
+                </div>
+                <p class="hint" data-h="settings-engine-hint"></p>
+              </section>
               <p class="more-blank"><button type="button" id="blank" data-h="bar-blank"></button><span data-h="bar-blank-hint"></span></p>
               <h3 id="more-heading"></h3>
               <section class="more-quick" id="excel-menu">
@@ -487,6 +493,7 @@ window.RulebookAdmin = (function () {
               <div class="pop-actions" id="form-actions">${
                 form === 'ontology' ? '<button type="button" id="rebuild" data-h="admin-rebuild"></button>'
                 : form === 'concept' ? '<button type="button" id="load-file" data-h="concepts-load-file"></button>' : ''}
+                ${app === 'v2' ? '<a href="/v2/towns.html" id="to-towns" data-kind="page" data-h="towns-link"></a>' : ''}
                 <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
             </div>
@@ -631,14 +638,15 @@ window.RulebookAdmin = (function () {
       if (e.target.closest('[data-close-conformance]')) { $('conformance').className = ''; $('conformance').textContent = ''; }
       if (e.target.closest('#peek')) peekOpen(!peek);
     });
-    async function choose(id) {
+    // told: the app already runs on it (another page chose it); otherwise the app is told, so every page and the next visit follow.
+    async function choose(id, { told = false } = {}) {
       const was = engineId;
       engineId = id;
       took = null;
       renderEngines();
       $('conformance').className = ''; $('conformance').textContent = '';
       say('');
-      try { await onEngine(id); localStorage.setItem('erb.backend', id); peekRedraw(); }
+      try { if (!told && !asked) await api('POST', '/api/engine', { id }); await onEngine(id); peekRedraw(); }
       catch (e) { console.error(e); engineId = was; renderEngines(); say(e.message, true); }
     }
     $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: form === 'sdlaf' ? '/api/sdlaf/conformance' : '/api/conformance' }));
@@ -691,9 +699,10 @@ window.RulebookAdmin = (function () {
     function goSave() {
       if (saveText()) return;
       if (!state?.unsavedTotal) return say(T('admin-nothing-to-save'));
-      const here = window.top.location;
-      if (here.pathname === '/versions.html') { window.top.document.getElementById('version-name')?.focus(); return; }
-      window.top.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
+      if (copy) return saveOpen(true);            // a copy has no page of versions: the version is named right here
+      const here = ROOT.location;
+      if (here.pathname === '/versions.html') { ROOT.document.getElementById('version-name')?.focus(); return; }
+      ROOT.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
     }
     $('save').addEventListener('click', goSave);
     $('save-caret').addEventListener('click', () => { if (!state?.unsavedTotal) return say(T('admin-nothing-to-save')); saveOpen($('save-pop').hidden); });
@@ -871,6 +880,16 @@ window.RulebookAdmin = (function () {
       texts = f.texts;
       engines = f.engines;
       defaultId = f.defaultId;
+      // A copy of the site that runs one town, inside a page of the site that started it: there are no versions to go to here (the houses are that
+      // page's), the logo asks that page to show them, and that page is told when a version is saved (it then keeps it in the person's own list).
+      copy = f.copy;
+      if (copy) {
+        for (const a of el.querySelectorAll('a[href*="versions.html"], a[href="/v2/towns.html"]:not(#brand)')) (a.id === 'version' ? a.removeAttribute('href') : a.remove());
+        $('brand').addEventListener('click', (e) => { e.preventDefault(); ROOT.parent.postMessage({ type: 'town-home' }, copy.front); });
+        savedVersion = f.version;
+      }
+      // The engine is the one the town runs on (the app's own; a version is opened on the one it was saved with), unless this visit names one.
+      engineId ??= f.engine;
       const mine = engines.find((e) => e.id === engineId && e.ok) || engines.find((e) => e.id === defaultId && e.ok) || engines.find((e) => e.ok);
       if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
       engineId = mine.id;
@@ -879,7 +898,7 @@ window.RulebookAdmin = (function () {
       $('save-caret').title = T('bar-save-list-hint');
       $('undo').title = T('undo-none'); $('redo').title = T('redo-none');
       $('brand-app').textContent = T(`brand-${app}`);
-      $('brand').title = T('brand-home-hint', { app: T(`brand-${app}`) });
+      $('brand').title = app === 'v2' ? T('brand-home-towns') : T('brand-home-hint', { app: T(`brand-${app}`) });
       if ($('to-v2')) { $('to-v2').textContent = T('brand-to-v2', { app: T('brand-v2') }); }
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
@@ -925,6 +944,8 @@ window.RulebookAdmin = (function () {
       if (!state) return;
       try {
         const now = await api('GET', '/api/admin/changes');
+        if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) { savedVersion = now.version; ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front); }
+        if (!asked && now.engine && now.engine !== engineId && engines.some((e) => e.id === now.engine && e.ok)) await choose(now.engine, { told: true });   // chosen on another page
         if (mark(now) === shown) return;
         if (typing() || quiet()) return;
         await reload();
@@ -943,14 +964,14 @@ window.RulebookAdmin = (function () {
       // A look asks whether the rows moved on; a forced one (the street changed a setting of the town, which the mark of the rows does not count) draws again.
       if (e.data?.type === 'erb-look') { if (e.data.force) ready.then(again); else look(); }
       if (e.data?.type === 'erb-select') (window.erbReveal || reveal)(e.data);
-      if (e.data?.type === 'erb-engine' && e.data.engine !== engineId) ready.then(() => choose(e.data.engine));
+      if (e.data?.type === 'erb-engine' && e.data.engine !== engineId) ready.then(() => choose(e.data.engine, { told: true }));
     });
 
     return {
       ready,
       engine: () => engineId,
       defaultId: () => defaultId,
-      T, say, refresh, look,
+      T, say, refresh, look, copy: () => copy,
       timing: (ms) => { took = ms; renderEngines(); if (FRAME) parent.postMessage({ type: 'erb-timing', ms }, location.origin); },
     };
   }

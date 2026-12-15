@@ -22,10 +22,10 @@
       {"MetaKey": "reference_note", "ValueType": "string", "StringValue": "The model follows the explainer page's own script as read on 2026-11-26: its ten facts, five rules, property wiring, provenance wording and the one-current-grade-and-role policy. Her starting state is the seed: facts on, rules off.", "JsonValue": null, "Name": "reference_note"},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null, "Name": "image_credit"},
       {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
-      {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]", "Name": "version-fact-tables"},
+      {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
-      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "The full town: siblings, a juggler, colours and addresses", "JsonValue": null, "Name": "version-name"},
+      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
   },
@@ -39,14 +39,12 @@
       {"name": "SubClassOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."}
     ],
     "data": [
-      {"ThingId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Portrait": "Marvin", "SubClassOf": null},
       {"ThingId": "Randy", "Label": "Randy", "SortOrder": 2, "Portrait": "Randy", "SubClassOf": null},
       {"ThingId": "Stan", "Label": "Stan", "SortOrder": 3, "Portrait": "Stan", "SubClassOf": null},
       {"ThingId": "Sharon", "Label": "Sharon", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null},
       {"ThingId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null},
       {"ThingId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null},
-      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null},
-      {"ThingId": "NorthParkHigh", "Label": "North Park High", "SortOrder": 8, "Portrait": "NorthParkHigh", "SubClassOf": null}
+      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null}
     ]
   },
   "Person": {
@@ -60,12 +58,8 @@
       {"name": "isJuggler", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row."}
     ],
     "data": [
-      {"PersonId": "Marvin", "Thing": "Marvin", "IsAsserted": false, "hasFavoriteColor": null, "hasAddress": "101 Main St", "isJuggler": null},
-      {"PersonId": "Randy", "Thing": "Randy", "IsAsserted": false, "hasFavoriteColor": null, "hasAddress": "102 Main St", "isJuggler": null},
-      {"PersonId": "Stan", "Thing": "Stan", "IsAsserted": true, "hasFavoriteColor": "royalblue", "hasAddress": "102 Main St", "isJuggler": null},
-      {"PersonId": "Sharon", "Thing": "Sharon", "IsAsserted": false, "hasFavoriteColor": null, "hasAddress": "102 Main St", "isJuggler": null},
-      {"PersonId": "Shelly", "Thing": "Shelly", "IsAsserted": false, "hasFavoriteColor": "hotpink", "hasAddress": "102 Main St", "isJuggler": true},
-      {"PersonId": "Kyle", "Thing": "Kyle", "IsAsserted": false, "hasFavoriteColor": "green", "hasAddress": "103 Main St", "isJuggler": null}
+      {"PersonId": "Stan", "Thing": "Stan", "IsAsserted": true, "hasFavoriteColor": null, "hasAddress": null, "isJuggler": null},
+      {"PersonId": "Shelly", "Thing": "Shelly", "IsAsserted": false, "hasFavoriteColor": null, "hasAddress": null, "isJuggler": true}
     ]
   },
   "School": {
@@ -76,8 +70,7 @@
       {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."}
     ],
     "data": [
-      {"SchoolId": "SouthParkElementary", "Thing": "SouthParkElementary", "IsAsserted": false},
-      {"SchoolId": "NorthParkHigh", "Thing": "NorthParkHigh", "IsAsserted": true}
+      {"SchoolId": "SouthParkElementary", "Thing": "SouthParkElementary", "IsAsserted": false}
     ]
   },
   "Student": {
@@ -90,7 +83,8 @@
       {"name": "hasRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row."}
     ],
     "data": [
-      {"StudentId": "Stan", "Thing": "Stan", "IsAsserted": false, "hasGradeLevel": 4, "hasRole": "Student"}
+      {"StudentId": "Stan", "Thing": "Stan", "IsAsserted": false, "hasGradeLevel": 4, "hasRole": "Student"},
+      {"StudentId": "Kyle", "Thing": "Kyle", "IsAsserted": false, "hasGradeLevel": null, "hasRole": null}
     ]
   },
   "isParentOf": {
@@ -101,7 +95,6 @@
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": [
-      {"isParentOfId": "Marvin|isParentOf|Randy", "Subject": "Marvin", "Object": "Randy"},
       {"isParentOfId": "Randy|isParentOf|Stan", "Subject": "Randy", "Object": "Stan"},
       {"isParentOfId": "Randy|isParentOf|Shelly", "Subject": "Randy", "Object": "Shelly"}
     ]
@@ -145,7 +138,8 @@
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "School"}
     ],
     "data": [
-      {"attendsId": "Stan|attends|SouthParkElementary", "Subject": "Stan", "Object": "SouthParkElementary"}
+      {"attendsId": "Stan|attends|SouthParkElementary", "Subject": "Stan", "Object": "SouthParkElementary"},
+      {"attendsId": "Kyle|attends|SouthParkElementary", "Subject": "Kyle", "Object": "SouthParkElementary"}
     ]
   },
   "hasAge": {
@@ -155,9 +149,7 @@
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
       {"name": "Value", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The value."}
     ],
-    "data": [
-      {"hasAgeId": "Stan|hasAge|10", "Subject": "Stan", "Value": 10}
-    ]
+    "data": []
   },
   "isGrandparentOf": {
     "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -184,9 +176,7 @@
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
-    "data": [
-      {"isSiblingOfId": "Stan|isSiblingOf|Shelly", "Subject": "Stan", "Object": "Shelly"}
-    ]
+    "data": []
   },
   "Portraits": {
     "Description": "The page's Fandom portraits, including those for characters a reader may add.",
@@ -255,10 +245,10 @@
       {"ERBTableId": "isSpouseOf", "TableName": "isSpouseOf", "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 3, "Label": "is spouse of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isFriendOf", "TableName": "isFriendOf", "Description": "is friend of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 4, "Label": "is friend of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "friends", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "attends", "TableName": "attends", "Description": "attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 5, "Label": "attends", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "school", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "hasAge", "TableName": "hasAge", "Description": "has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 6, "Label": "has age", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "person", "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "isGrandparentOf", "TableName": "isGrandparentOf", "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "is grandparent of", "Portrait": null, "SubClassOf": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "family", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "isParentOf", "ChainSecond": "isParentOf", "DisjointWith": null},
-      {"ERBTableId": "isAncestorOf", "TableName": "isAncestorOf", "Description": "is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "is ancestor of", "Portrait": null, "SubClassOf": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": false, "PickGroup": "family", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBTableId": "isSiblingOf", "TableName": "isSiblingOf", "Description": "is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 15, "Label": "is sibling of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "friends", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "hasAge", "TableName": "hasAge", "Description": "has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 6, "Label": "has age", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "person", "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "isGrandparentOf", "TableName": "isGrandparentOf", "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "is grandparent of", "Portrait": null, "SubClassOf": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "family", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "isParentOf", "ChainSecond": "isParentOf", "DisjointWith": null},
+      {"ERBTableId": "isAncestorOf", "TableName": "isAncestorOf", "Description": "is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "is ancestor of", "Portrait": null, "SubClassOf": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "IsOutOfOntology": true, "PickGroup": "family", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "isSiblingOf", "TableName": "isSiblingOf", "Description": "is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 15, "Label": "is sibling of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "friends", "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "Portraits", "TableName": "Portraits", "Description": "The page's Fandom portraits, including those for characters a reader may add.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "ERBTables", "TableName": "ERBTables", "Description": "One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.", "IsMetaTable": true, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "ERBFields", "TableName": "ERBFields", "Description": "One row per field of every table (the platform's Schema module), and on it the same attributes for a property that is a column: a property with one current value, on its domain's class table (on Things when it has no domain class).", "IsMetaTable": true, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null}
@@ -301,8 +291,8 @@
       {"ERBFieldId": "Person.PersonId", "ERBTable": "Person", "FieldName": "PersonId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.Thing", "ERBTable": "Person", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.IsAsserted", "ERBTable": "Person", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Person.hasFavoriteColor", "ERBTable": "Person", "FieldName": "hasFavoriteColor", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has favorite color", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "person", "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Person.hasAddress", "ERBTable": "Person", "FieldName": "hasAddress", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has address", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "person", "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Person.hasFavoriteColor", "ERBTable": "Person", "FieldName": "hasFavoriteColor", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has favorite color", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "person", "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Person.hasAddress", "ERBTable": "Person", "FieldName": "hasAddress", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has address", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": true, "PickGroup": "person", "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.isJuggler", "ERBTable": "Person", "FieldName": "isJuggler", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "is juggler", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "IsOutOfOntology": false, "PickGroup": "person", "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.SchoolId", "ERBTable": "School", "FieldName": "SchoolId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.Thing", "ERBTable": "School", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "PickGroup": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},

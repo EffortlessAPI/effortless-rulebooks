@@ -8,6 +8,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import pg from 'pg';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +23,10 @@ import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
 import { createDiscuss } from './lib/discuss.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
-import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
+import { layTown, dropOrphans, townTables } from './lib/laytown.mjs';
+import { createCopies } from './lib/copies.mjs';
+import { createPeople } from './lib/people.mjs';
+import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT = path.resolve(HERE, '..');
@@ -72,13 +76,15 @@ const ws = new Workspace(HUB);
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
 function remember() {
-  first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null };
+  first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
+// When version 1 was made the starting point: when its file was last written (a Make v1, a build, a release). The houses page says how long ago.
+const writtenAt = () => fs.statSync(HUB).mtime.toISOString();
 // The rulebook file as the version 1 of a file taken in with the rows here kept (a conflict kept as mine).
 function rememberFile(hub) {
   const rows = storedRows(hub);
   rows.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = '1';
-  first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null };
+  first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
 // (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
@@ -88,9 +94,6 @@ const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
-// What the street can draw (FactPatterns kind features) is the picture's, not the town's: no unsaved change, no part of a version (owner,
-// 2026-12-13: a remembered setting of the street view, in the browser, and nothing else).
-model.apart = new Set(patterns(model).of('features').map((p) => p.TableName));
 // A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
 // the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
 // again when the file changes; the words it has (and any a reader changed) are never replaced.
@@ -174,14 +177,25 @@ function startFromFiles() {
 startFromFiles();
 // The versions there are: 1 (the file) and those kept in the database. The version that says what
 // a hash says, if one does.
-const versionList = async () => [{ number: 1, name: first.name, hash: first.hash, savedAt: null, isOriginal: true },
-  ...(await versions.list()).map((v) => ({ number: v.number, name: v.name, hash: v.hash, savedAt: v.savedAt, isOriginal: false }))];
+const versionList = async () => [{ number: 1, name: first.name, hash: first.hash, savedAt: first.savedAt, engine: engines.defaultId(), isOriginal: true },
+  ...(await versions.list()).map((v) => ({ number: v.number, name: v.name, hash: v.hash, savedAt: v.savedAt, baseNumber: v.baseNumber, engine: v.engine ?? engines.defaultId(), isOriginal: false }))];
 const versionOfHash = async (hash) => (await versionList()).find((v) => v.hash === hash) ?? null;
 
 // Tables whose rows decide which candidate facts exist.
 const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'FiringKinds', 'Statements']);
 
-const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
+// The engine the town runs on (owner, 2026-12-14: "each version having an associated (default) runtime ... so that we can reclaim that whole top computed by
+// section"). It is the running app's, never the browser's: every page that names no engine is answered by it, a version is opened on the engine it was saved
+// with (or on one picked on its house), and a Save records it with the version. A request may still name an engine itself (Compare, a test, a film's address).
+let running = null;
+const runningEngine = () => running ?? engines.defaultId();
+function runOn(id) {
+  if (id === null || id === undefined || id === '') return runningEngine();
+  engines.get(String(id));                      // refuses an engine the rulebook does not have, by name
+  running = String(id);
+  return running;
+}
+const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || runningEngine());
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
 // Writes run one at a time, and a write that fails is undone. A write that changed the rows is an edit, recorded so
@@ -206,6 +220,54 @@ function write(fn, { log = true } = {}) {
 }
 
 const app = express();
+// ------------------------------------------------------------------ running as a town (SAAS-PLAN.md)
+// One build, run two ways. With RUN_AS unset it is the site as it always was. RUN_AS=town is a thrown-away copy of the site that a signed-in person's
+// house opened: the front (the published site) started it, hands it the town to run, shows it inside its own page, and pulls what is saved in it. A copy
+// has no sign-in of its own, so it answers nobody but:
+//   - the front's own server, which says TOWN_TOKEN (a header; never sent to a browser), and
+//   - the one browser the front gave TOWN_TICKET to, in the address the frame is opened at; the copy keeps it as a cookie from then on.
+// The three are made by the front for this one copy and handed to it when it starts; a copy with none of them does not start.
+const RUN_AS = process.env.RUN_AS || '';
+if (!['', 'town'].includes(RUN_AS)) throw new Error(`RUN_AS is ${JSON.stringify(RUN_AS)}: it is "town" for a copy of the site that runs one town, or not set`);
+const AS_TOWN = RUN_AS === 'town';
+const TOWN = AS_TOWN ? { token: process.env.TOWN_TOKEN, ticket: process.env.TOWN_TICKET, front: process.env.TOWN_FRONT_ORIGIN } : null;
+if (AS_TOWN) for (const [name, value] of [['TOWN_TOKEN', TOWN.token], ['TOWN_TICKET', TOWN.ticket], ['TOWN_FRONT_ORIGIN', TOWN.front]]) {
+  if (!value || (name !== 'TOWN_FRONT_ORIGIN' && value.length < 24)) throw new Error(`RUN_AS=town needs ${name}${name === 'TOWN_FRONT_ORIGIN' ? ' (the address of the site that shows this copy, e.g. https://example.org)' : ' (at least 24 characters, made by the front for this one copy)'}`);
+}
+// The other way: the FRONT. With the two commands that start and stop a copy set (lib/copies.mjs), this site keeps towns for the people who sign in
+// (lib/people.mjs) and runs none itself: a house opened at home runs in a copy. Sign-in is the platform's sign-in seed (server/magic-links), mounted
+// where requests enter, below; on this machine it is "pick who you are", on a published stage an emailed code.
+// (a command named relative to the app's own folder is found there, wherever the app was started from: effortless-app.json names them so)
+const commandAt = (value) => (value ? path.resolve(HERE, value) : value);
+const LAUNCH = { start: commandAt(process.env.TOWN_COPY_START), stop: commandAt(process.env.TOWN_COPY_STOP) };
+if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('TOWN_COPY_START and TOWN_COPY_STOP go together: the command that starts a copy of the site and the one that stops it');
+if (AS_TOWN && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=town) starts no copies of its own');
+const FRONT = !!LAUNCH.start;
+// (the front runs no town of its own, so it has no rulebook editors to pass requests on to)
+if (FRONT) app.use('/editor', (req, res) => res.status(404).type('text/plain').send('The rulebook editors are inside a town: open a house.'));
+const sameText = (a, b) => typeof a === 'string' && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+const fromFront = (req) => AS_TOWN && sameText(req.get('X-Town-Token'), TOWN.token);
+if (AS_TOWN) {
+  app.use((req, res, next) => {
+    if (req.path === '/api/health') return next();                              // the front waits on it; it says nothing of the town
+    if (fromFront(req)) return next();
+    const secure = req.secure || req.get('X-Forwarded-Proto') === 'https';
+    if (typeof req.query.ticket === 'string') {
+      if (!sameText(req.query.ticket, TOWN.ticket)) return res.status(403).type('text/plain').send('This town is not open to you.');
+      // Inside the front's page the copy is another site: there a cookie is kept only when it is partitioned to that page (and sent over https).
+      res.setHeader('Set-Cookie', `town=${TOWN.ticket}; Path=/; HttpOnly; ${secure ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax'}`);
+      const url = new URL(req.originalUrl, 'http://copy');
+      url.searchParams.delete('ticket');
+      return res.redirect(url.pathname + url.search);
+    }
+    const kept = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === 'town')?.[1];
+    if (sameText(kept, TOWN.ticket)) return next();
+    return res.status(403).type('text/plain').send('This town is not open to you: open it from your houses.');
+  });
+  // The front shows this copy in a frame of its own page, and nobody else may. (The copy's own pages frame each other too: a stop holds the street and the
+  // graph in frames, and every page above a frame must be allowed, so the copy itself is named with the front.)
+  app.use((req, res, next) => { res.setHeader('Content-Security-Policy', `frame-ancestors 'self' ${TOWN.front}`); next(); });
+}
 // Without Docker the rulebook editors run here, each under /editor/<form>/ (EDITORS, below). A
 // request there goes on to that editor as it came, body and all, and its answer comes back as
 // it is sent (the build log is a stream). An editor that is not running yet: a page asks for it,
@@ -226,6 +288,31 @@ app.use('/editor/:form', (req, res, next) => {
   req.pipe(upstream);
 });
 app.use(express.json({ limit: '5mb' }));
+// The front's door. Everything under /api needs a session but the two paths the seed's settings name as public (the health check, and joining).
+// Anyone with an email may have a town (owner, 2026-12-14), and the seed sends a code only to somebody it knows: so an address that asks for a code is
+// made a person first, a member. What the front answers is listed (FRONT_API): the rest of the site's routes change a town, and the front has none.
+const MEMBER = 'member';                 // the AppRoles row a person who joins is given
+let signIn = null, people = null;
+if (FRONT) {
+  const { magicLinks } = await import(new URL('../server/magic-links/server/index.js', import.meta.url));
+  signIn = magicLinks({ pool: new pg.Pool({ connectionString: DATABASE_URL, max: 4, connectionTimeoutMillis: 8000 }) });
+  people = createPeople({ databaseUrl: DATABASE_URL, run: signIn.asSystem });
+  const anAddress = (x) => typeof x === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim());
+  app.post('/api/auth/request-code', async (req, res, next) => {
+    try { if (anAddress(req.body?.email)) await people.join({ email: req.body.email, role: MEMBER }); next(); } catch (e) { console.error(e.message); res.status(500).json({ error: e.message }); }
+  });
+  app.post('/api/join', async (req, res) => {
+    try { const r = await people.join({ email: req.body?.email, name: req.body?.name, role: MEMBER }); res.json({ joined: r.created, mode: signIn.mode }); } catch (e) { res.status(400).json({ error: e.message }); }
+  });
+  app.use(signIn.middleware);
+  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/open$/, /^\/api\/copies\//, /^\/api\/versions\/[^/]+\/template$/];
+  const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps towns for the people who sign in, and runs none itself: open a house to change a town.' });
+    if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/v2/towns.html');
+    return next();
+  });
+}
 // Before the first request that reads or changes rows is answered, the concept rulebook file gets its first look (see firstLook).
 app.use('/api', (req, res, next) => {
   if (conceptFileSeen !== undefined || req.path === '/health') return next();
@@ -242,10 +329,56 @@ const action = (fn) => route((req) => write(async () => {
 }));
 
 // ------------------------------------------------------------------ the explainer
-app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list() })));
+// (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.)
+const DOOR_WORDS = ['brand', 'brand-v2', 'home-join-title', 'home-join-hint', 'home-join-go', 'home-join-done'];
+app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list(), front: FRONT,
+  ...(FRONT ? { door: { mode: signIn.mode, words: Object.fromEntries(DOOR_WORDS.map((k) => [k, explainer.text(k)])) } } : {}) })));
 app.get('/api/page', route(async (req) => { await takeFiles(engineOf(req)); return explainer.page(engineOf(req)); }));
 app.get('/api/rows', route(async () => ws.data));        // stored rows, for the explainer's witness
-app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId() })));
+app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId(), engine: runningEngine() })));
+// A copy is handed its town by the front: a rulebook (a version of a person's town) laid over this build's own files as their version 1, by the one
+// function that does that (laytown.mjs), and the app begins again from its files. Whatever was saved or changed in the copy before is gone: it is that town now.
+app.post('/api/town', route(async (req) => {
+  if (!fromFront(req)) throw new Error('Only the site that started this copy hands it a town');
+  const { town: handed, changes, engine: asked } = req.body ?? {};
+  if (!handed || typeof handed !== 'object') throw new Error('No town was handed over: the request is { town: <a rulebook>, changes?: <tables to lay over it, unsaved>, engine?: <an engine> }');
+  const laid = await write(async () => {
+    await versions.forgetAll();
+    const result = layTown({ hubPath: HUB, sdlafPath: SDLAF_FILE, town: handed });
+    startFromFiles();
+    engines.forgetSchema();
+    looked = null; conceptFileSeen = undefined;                                 // the first look is taken again, on the new files
+    if (asked) runOn(asked);
+    return result;
+  }, { log: false });
+  await firstLook();
+  // A mix: the tables of another version (its rules, say) laid over the town, not saved. The town is then version 1 with changes, as a mix is at home,
+  // and it is the person's to name and save.
+  let unsaved = 0;
+  if (changes && typeof changes === 'object') {
+    unsaved = await write(async () => {
+      const sources = new Map(Object.entries(changes).filter(([name, t]) => ws.tables[name] && Array.isArray(t?.data)).map(([name, t]) => [name, t.data]));
+      if (!sources.size) throw new Error('The changes handed over name no table of this rulebook');
+      return layRows(sources, engineOf(req), { part: [...sources.keys()].join(', '), number: 'the mix' });
+    });
+  }
+  return { ok: true, individuals: laid.individuals, statements: laid.statements, engine: runningEngine(), version: ws.rulebookVersion(), unsaved };
+}));
+// What was saved in this copy since it was handed its town: each version after 1, with its rows, for the front to keep in the person's own list.
+app.get('/api/town/saved', route(async (req) => {
+  if (!fromFront(req)) throw new Error('Only the site that started this copy reads what was saved in it');
+  const after = Number(req.query.after ?? 1);
+  const list = (await versions.list()).filter((v) => v.number > after);
+  return { current: ws.rulebookVersion(), unsaved: ws.changes().total, engine: runningEngine(),
+    saved: await Promise.all(list.map(async (v) => ({ ...v, rulebook: rulebookWithRows(ws.hub, await versions.read(v.number)) }))) };
+}));
+// The engine the town runs on from now on (the header's settings, a house's own pick). An engine that is not available is refused, with its reason.
+app.post('/api/engine', route(async (req) => {
+  const id = String(req.body?.id ?? ''), mine = (await engines.list()).find((e) => e.id === id);
+  if (!mine) throw new Error(`The rulebook has no engine ${JSON.stringify(id)}`);
+  if (!mine.ok) throw new Error(fill(explainer.text('engine-unavailable'), { engine: mine.label, reason: mine.reason }));
+  return { engine: runOn(id) };
+}));
 app.post('/api/facts/:id/switch', action((req, engine) => explainer.switchFact(engine, req.params.id, !!req.body.on)));
 app.post('/api/facts/:id/remove', action((req, engine) => explainer.removeFact(engine, req.params.id)));
 app.post('/api/facts', action((req, engine) => explainer.addFact(engine, req.body)));
@@ -273,7 +406,7 @@ const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key
 // ontology's changed rows and the model's that follow them (one Save keeps both, in the database).
 const fileState = () => {
   const changes = ws.changes(), model = modelFileState();
-  return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news };
+  return { changes, unsavedTotal: changes.total + model.changes, hubChangedOnDisk: ws.hubChangedOnDisk(), version: ws.rulebookVersion(), file: conceptFileState(), model, conflict: conflict(), revision: ws.version, news, engine: runningEngine() };
 };
 // The model's rows (which follow the ontology's) against the version they are at: how many differ, and the version.
 const modelFileName = path.relative(PROJECT, SDLAF_FILE);
@@ -355,7 +488,9 @@ app.get('/api/frame', route(async (req) => {
   await takeFiles(engineOf(req));
   return { texts: textsOf(ws, HUB),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion() };
+    tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion(),
+    // A copy says so, and where the page that shows it lives: its header has no versions of its own to go to, and tells that page of a Save.
+    copy: AS_TOWN ? { front: TOWN.front } : null };
 }));
 // A Save makes the next version; req.body.name names it (a version saved with no name has none).
 function nameVersion(name) {
@@ -403,7 +538,7 @@ async function saveAll(req, { force = false } = {}) {
   if (!same) {
     const kept = structuredClone(ws.data);
     kept.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = String(number);
-    await versions.record({ number, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, hash, baseNumber: was, rows: kept });
+    await versions.record({ number, name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, hash, baseNumber: was, engine: runningEngine(), rows: kept });
   }
   const modelRows = town.level().changes().total;
   ws.settle(number);
@@ -717,6 +852,8 @@ function firstLook() {
     }
     const hash = hashOfFile(CONCEPT_FILE);
     conceptFileSeen = null;
+    // A copy was handed its town over the build's files, so the build's concept file says another town: the copy writes its own, and holds nothing.
+    if (AS_TOWN) { if (concepts.available()) await writeConceptFile(engine); else conceptFileSeen = hash; return; }
     if (hash === null) return;
     if (!concepts.available()) { conceptFileSeen = hash; return; }
     const snapshot = ws.snapshot();
@@ -895,7 +1032,7 @@ const modelText = (key) => {
   if (text == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
   return text;
 };
-const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
+const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || runningEngine());
 const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
 async function townView(req) {
   const engine = modelEngineOf(req);
@@ -925,7 +1062,7 @@ async function townView(req) {
       }) };
   }
   const said = outcome(s, raw);
-  const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
+  const id = req.get('X-ERB-Backend') || req.query.backend || runningEngine();
   return {
     texts: textsOf(s, SDLAF_FILE),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
@@ -1202,23 +1339,32 @@ async function becomeVersion(n, engine) {
 // the new combination's, and Save names it as the next version (or goes to the version that already says the same).
 const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
 // part: data, rules, or both (a reset of the town: both at once, so neither is laid over the other's leftovers).
-async function takeFromVersion(n, part, engine) {
-  const parts = part === 'both' ? Object.keys(PARTS) : [part];
-  const taken = new Set();
-  for (const one of parts) {
+const takeFromVersion = (n, part, engine) => takeParts(part === 'both' ? { data: n, rules: n } : { [part]: n }, engine);
+// The facts of one version and the rules of another, laid at once (owner, 2026-12-14: "take the rules from 42 minutes ago, and then the facts from 2 days
+// ago, and see what happens"): from says which version each part comes from; a part it does not name stays as it is now. Laid together, so a fact of one
+// is never refused for a property only the other's rules bring.
+async function takeParts(from, engine) {
+  const sources = new Map();          // table -> the rows it takes
+  for (const [one, n] of Object.entries(from)) {
     const key = PARTS[one];
     if (!key) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
     const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
     if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${one} a version holds`);
-    for (const t of JSON.parse(declared.JsonValue)) taken.add(t);
+    const theirs = n === 1 ? first.rows : await versions.read(n);
+    for (const t of JSON.parse(declared.JsonValue)) {
+      if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
+      if (theirs[t]) sources.set(t, theirs[t]);
+    }
   }
-  for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
-  const theirs = n === 1 ? first.rows : await versions.read(n);
-  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
+  return layRows(sources, engine, { part: Object.keys(from).map((one) => explainer.text(`versions-part-${one}`)).join(' and '), number: [...new Set(Object.values(from))].join(' and v') });
+}
+// Rows laid over the town as it is, table by table, with the candidate rows the rules read brought in line. Refused, by name, when a stated fact would be
+// left with no person or property to stand on. Unsaved, like any change. said: the words for that refusal ({part} of version {number}).
+async function layRows(sources, engine, said) {
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)])));
+  dropOrphans(ws, townTables(ws));                // what names somebody or something the mix does not have goes (laytown.mjs)
   const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
-  if (lostStated.length) {
-    throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text(`versions-part-${part}`), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
-  }
+  if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { ...said, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
   engines.forgetSchema();
   town.forget();
   town.level();
@@ -1227,12 +1373,28 @@ async function takeFromVersion(n, part, engine) {
 // What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
 // with a person or a school (a take of version 1 over a town with Ike said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
 const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
+// What a version changed since another: who came and went, which rules were switched, how many more facts. Both sides are what the engine said of each.
+function changedSince(v, was) {
+  const ids = (side) => new Set(side.data.people.map((x) => x.id)), before = ids(was), after = ids(v), wasOn = new Set(was.rules.on);
+  return { number: was.number,
+    came: v.data.people.filter((x) => !before.has(x.id)).map((x) => x.label), left: was.data.people.filter((x) => !after.has(x.id)).map((x) => x.label),
+    rulesOn: v.rules.all.filter((r) => r.on && !wasOn.has(r.id)).map((r) => r.label), rulesOff: v.rules.all.filter((r) => !r.on && wasOn.has(r.id)).map((r) => r.label),
+    facts: v.data.facts - was.data.facts, bigSchoolMinSize: v.rules.bigSchoolMinSize !== was.rules.bigSchoolMinSize ? v.rules.bigSchoolMinSize : null };
+}
 const versionsView = async () => {
   const list = await versionList(), pending = await pendingVersion();
-  for (const v of list) Object.assign(v, await saysOfSchools(v.number === 1 ? first.rows : await versions.read(v.number)));
-  if (pending) Object.assign(pending, await saysOfSchools(ws.data));
+  for (const v of list) Object.assign(v, await saysOfSchools(() => (v.number === 1 ? first.rows : versions.read(v.number)), v.hash));
+  if (pending) Object.assign(pending, await saysOfSchools(ws.data, contentHash(ws.hub, ws.data)), { baseNumber: ws.rulebookVersion(), mix: mixed && mixed.baseline === ws.baseline ? { rules: mixed.rules, facts: mixed.facts } : null });
+  // What each version changed since the one it was saved from (its BaseNumber): who came and went, which rules were switched, how many more facts.
+  // The houses page says it under each house. Both sides are what the engine said of each version; nothing is worked out about the town here.
+  for (const v of [...list, ...(pending ? [pending] : [])]) {
+    const was = list.find((o) => o.number === v.baseNumber && o !== v);
+    if (!was) continue;
+    v.since = changedSince(v, was);
+  }
   return { current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-    unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending };
+    unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending, town: ws.rows('Graphs')[0]?.Label ?? null,
+    engine: runningEngine(), engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
 };
 // What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
 // of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolMinSize; Graphs is one of the
@@ -1243,7 +1405,17 @@ const versionsView = async () => {
 // Since 2026-12-13 it also says the whole of what a version picks (the town's one pop-up shows it beside each version, and Pull facts
 // offers its kinds): the rules on, the relationships in the ontology, the defined classes on (the switches the town's defined patterns
 // name), who is in the town, how many facts are stated, and the kinds of stated facts (a property each, with its count).
-async function saysOfSchools(rows) {
+// What a version says is a function of its rows alone, and a version's rows are named by their hash: asked again for the same hash (every look at the list
+// of versions, every few seconds) it is not computed again. The key is the hash of the rows and of the rulebook's own text, so nothing here can go stale.
+const said = new Map();
+async function saysOfSchools(rows, hash) {
+  const key = hash ? `${ws.hub.hash}:${hash}` : null;
+  if (key && said.has(key)) return said.get(key);
+  const says = await computeSays(typeof rows === 'function' ? await rows() : rows);
+  if (key) { said.set(key, says); if (said.size > 300) said.delete(said.keys().next().value); }
+  return says;
+}
+async function computeSays(rows) {
   const engine = engines.get(engines.defaultId());
   if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
@@ -1256,9 +1428,10 @@ async function saysOfSchools(rows) {
   for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
   return {
     rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
+      all: rules.map((r) => ({ id: r.RuleId, label: r.Label, on: !!r.IsEnabled })),
       properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
     data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
-      people: people.map((t) => ({ id: t.ThingId, label: t.Label })), facts: stated.length,
+      people: people.map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })), facts: stated.length, concluded: world.CountOfConclusions ?? null,
       kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
   };
 }
@@ -1316,8 +1489,149 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   const n = Number(req.params.number);
   await needVersion(n, req.params.number);
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
-  await becomeVersion(n, engineOf(req));
+  // A version is opened on the engine picked on its house, or else on the one it was saved with.
+  const picked = req.body?.engine ?? (await versionList()).find((v) => v.number === n).engine;
+  if (!(await engines.list()).some((e) => e.id === picked && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine: picked, reason: (await engines.list()).find((e) => e.id === picked)?.reason ?? 'the rulebook has no such engine' }));
+  await becomeVersion(n, engines.get(runOn(picked)));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
+})));
+// (an unsaved town that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
+let mixed = null;
+// ------------------------------------------------------------------ the front: people, their towns, and a house opened in a copy of its own (SAAS-PLAN.md)
+// A person's towns are streets of houses at home (/v2/towns.html): each house a version of that town, a whole rulebook's rows. A house is opened in a copy
+// of the site started for it (lib/copies.mjs) and shown in a frame (/v2/town.html); what is saved in the copy is pulled and kept as the town's next
+// version; what is not saved goes with the copy. A new town starts from a template: the rulebook file's own version 1, or a version an admin marked.
+const whoIs = (req) => {
+  const c = req.signIn?.claims;
+  if (!c) throw new Error('Sign in first');
+  return { id: c.sub, email: c.email, name: c.name, admin: (c.roles || []).includes(signIn.config.adminRole) };
+};
+// A version's rows as a whole rulebook of this build (a table this build has and the version does not is as version 1 has it).
+const fullRows = (rows) => Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? first.rows[name]]));
+const FILE_TEMPLATE = 'file';            // the template every site has: the rulebook file's version 1
+// A town of a person's own, begun from a template's rows as its version 1.
+async function newTown(who, { rows, label, from, name, engine }) {
+  const town = await people.createTown({ person: who.id, label, startedFrom: from });
+  await people.record({ town, name, hash: contentHash(ws.hub, fullRows(rows)), baseNumber: null, engine: engine ?? engines.defaultId(), rows: fullRows(rows) });
+  return town;
+}
+// Somebody who has no town yet is given one (owner, 2026-12-14: "they start with one starter town, and a 1st version of it"). One at a time for a person.
+const starting = new Map();
+function ensureStarter(who) {
+  const run = (starting.get(who.id) ?? Promise.resolve()).catch(() => {}).then(async () => {
+    if ((await people.townsOf(who.id)).length) return;
+    await newTown(who, { rows: first.rows, label: explainer.text('home-starter-name'), from: explainer.text('home-template-file'), name: explainer.text('home-starter-version') });
+  });
+  starting.set(who.id, run);
+  return run;
+}
+// A version a person may read: one of their own towns', or a template.
+async function houseFor(who, key, { own = false } = {}) {
+  const h = await people.house(String(key));
+  if (!h || (h.owner !== who.id && (own || !h.isTemplate))) throw new Error('That is not one of your houses');
+  return h;
+}
+app.get('/api/home', route(async (req) => {
+  const who = whoIs(req);
+  await ensureStarter(who);
+  const towns = await people.townsOf(who.id), templates = await people.templates();
+  const say = async (h) => ({ ...h, ...(await saysOfSchools(() => people.rowsOf(h.key).then(fullRows), h.hash)) });
+  const houses = [];
+  for (const h of await people.housesOf(who.id)) houses.push(await say(h));
+  for (const h of houses) { const was = houses.find((o) => o.town === h.town && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
+  const offered = [{ key: FILE_TEMPLATE, name: explainer.text('home-template-file'), builtIn: true, savedAt: first.savedAt, engine: engines.defaultId(), ...(await saysOfSchools(first.rows, first.hash)) }];
+  for (const t of templates) offered.push(await say(t));
+  return { who, mode: signIn.mode, towns: towns.map((t) => ({ ...t, houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
+    engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
+}));
+// A new town, from a template: its first house is the template's rows.
+app.post('/api/towns', route(async (req) => {
+  const who = whoIs(req), from = String(req.body?.from ?? '');
+  const label = String(req.body?.label ?? '').trim();
+  if (!label) throw new Error('A town needs a name');
+  if (from === FILE_TEMPLATE) return { town: await newTown(who, { rows: first.rows, label, from: explainer.text('home-template-file'), name: explainer.text('home-template-file') }) };
+  const t = await houseFor(who, from);
+  return { town: await newTown(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
+}));
+app.post('/api/towns/:id/rename', route(async (req) => {
+  const label = String(req.body?.label ?? '').trim();
+  if (!label) throw new Error('A town needs a name');
+  await people.renameTown({ person: whoIs(req).id, town: req.params.id, label });
+  return { ok: true };
+}));
+// An admin offers a version of their own to everybody as a template, or stops offering it.
+app.post('/api/versions/:key/template', route(async (req) => {
+  const who = whoIs(req);
+  if (!who.admin) throw new Error('Only an admin offers a version as a template');
+  const h = await houseFor(who, req.params.key, { own: true });
+  await people.setTemplate(h.key, !!req.body?.on);
+  return { ok: true };
+}));
+// Keeps what was saved in a copy as the next versions of the town it was opened from. Returns the numbers kept.
+async function keepSaved(copy, saved) {
+  const kept = [];
+  for (const v of [...saved].sort((a, b) => a.number - b.number)) {
+    const rows = storedRows(parseHub(JSON.stringify(v.rulebook), `copy ${copy.id}`));
+    for (const name of Object.keys(ws.tables)) if (!rows[name]) throw new Error(`The version saved in the copy has no table ${name}: it is not a version of this rulebook`);
+    const made = await people.record({ town: copy.of.town, name: v.name, hash: contentHash(ws.hub, rows), baseNumber: copy.of.numbers[v.baseNumber] ?? null, engine: v.engine, rows });
+    copy.of.numbers[v.number] = made.number;
+    kept.push(made.number);
+  }
+  return kept;
+}
+const copies = FRONT ? createCopies({ ...LAUNCH, idleMs: Number(process.env.TOWN_COPY_IDLE_MS || 10 * 60 * 1000), onClose: keepSaved }) : null;
+const myCopy = (req) => { const copy = copies.get(req.params.id); return copy && copy.of.person === whoIs(req).id ? copy : null; };
+// A house is opened: { facts: <a house of one's own>, rules?: <another house or a template, for a mix>, engine? }.
+app.post('/api/houses/open', route(async (req) => {
+  if (!FRONT) throw new Error('This site opens a house in its own rows: it starts no copies (TOWN_COPY_START and TOWN_COPY_STOP are not set)');
+  const who = whoIs(req);
+  const facts = await houseFor(who, req.body?.facts, { own: true }), rules = req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);
+  const engine = req.body?.engine ?? (rules ?? facts).engine ?? engines.defaultId();
+  if (!(await engines.list()).some((e) => e.id === engine && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine, reason: (await engines.list()).find((e) => e.id === engine)?.reason ?? 'the rulebook has no such engine' }));
+  const town = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(facts.key)));
+  let changes = null;
+  if (rules) {
+    const theirs = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(rules.key)));
+    changes = Object.fromEntries(JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.rules).JsonValue).map((name) => [name, { data: theirs[name].data }]));
+  }
+  const front = `${req.get('X-Forwarded-Proto') || req.protocol}://${req.get('host')}`;
+  const copy = await copies.open({ town, changes, engine, front, of: { person: who.id, town: facts.town, numbers: { 1: facts.number } } });
+  return { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}` };
+}));
+// The page that shows a copy says it is still looked at; asks for what was saved in it to be kept; and closes it (what is not saved goes with it).
+app.post('/api/copies/:id/touch', route(async (req) => { const copy = myCopy(req); if (copy) copies.touch(copy.id); return { open: !!copy }; }));
+app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
+app.post('/api/copies/:id/pull', route(async (req) => {
+  const copy = myCopy(req);
+  if (!copy) throw new Error('That town is not open any more');
+  copies.touch(copy.id);
+  return { kept: await keepSaved(copy, await copies.pull(copy.id)) };
+}));
+app.post('/api/copies/:id/close', route(async (req) => {
+  const copy = myCopy(req);
+  if (!copy) return { kept: [], closed: false };
+  const kept = await keepSaved(copy, await copies.pull(copy.id));
+  await copies.close(copy.id);
+  return { kept, closed: true };
+}));
+for (const signal of ['SIGINT', 'SIGTERM']) if (copies) process.on(signal, () => { copies.closeAll().finally(() => process.exit(0)); });
+
+// A mix: the rules of one version with the facts of another (either may be left out: that part stays as it is now). Unsaved, like any change: it is the
+// next version once it is named and saved, and Discard or Undo takes it back. Refused over unsaved changes, as a switch is.
+app.post('/api/versions/mix', route((req) => write(async () => {
+  const from = {};
+  for (const [part, given] of [['rules', req.body?.rules], ['data', req.body?.facts]]) {
+    if (given === null || given === undefined || given === '') continue;
+    const n = Number(given);
+    await needVersion(n, given);
+    from[part] = n;
+  }
+  if (!Object.keys(from).length) throw new Error(explainer.text('towns-mix-nothing'));
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  if (req.body?.engine) runOn(req.body.engine);
+  const changed = await takeParts(from, engineOf(req));
+  mixed = changed ? { rules: from.rules ?? null, facts: from.data ?? null, baseline: ws.baseline } : null;
+  return { ...(await versionsView()), changed, message: changed ? explainer.text('towns-mix-done') : explainer.text('towns-mix-same') };
 })));
 // Just Rules and Just Data are gone (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"): Pull facts is what is left.
 app.post('/api/versions/:number/pull', route((req) => write(async () => {
@@ -1506,6 +1820,8 @@ app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/
 // /rulespeak (the documentation) is app/public/rulespeak: its build step writes inside the app's folder, so a published
 // stage, which has no generated file from outside it, makes the page at publish (effortless.json, rulebooktorulespeak).
 app.use('/effortless-xlsx', express.static(path.join(PROJECT, 'effortless-xlsx')));
+// (the rulebook file the app runs on, wherever it is: a test's copy, a town's; the folder beside it is the project's)
+app.get(`/rulebook/${path.basename(HUB)}`, (req, res) => res.sendFile(HUB));
 app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 // The concept rulebook's folder: its file, its documentation and its explainer, as the build wrote them.
 app.use('/concept-rulebook', express.static(path.join(PROJECT, 'concept-rulebook'), { maxAge: 0 }));
@@ -1524,8 +1840,14 @@ for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/s
 // pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
 // the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
 // anything after it: /?step=1, /?embed=1), so a link of before and a film's address still answer.
-app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/')));
+// The bare address is home (owner, 2026-12-14: "The landing page should show a single town version ... when they click it THEN and only then would it show
+// this full page"): the town's saved versions as houses, and a new town from a template. A house opens the line of stops.
+// (A copy has no home of its own: its houses are the front's. Its bare address, and the pages of versions, are the town.)
+if (AS_TOWN) app.get(['/', '/v2/towns.html', '/versions.html', '/v1/versions.html'], (req, res, next) => (req.path === '/' && Object.keys(req.query).length ? next() : res.redirect('/v2/')));
+app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/towns.html')));
 app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
-app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));
+// The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (SAAS-PLAN.md) is reached from
+// outside the container, so it is started with HOST=0.0.0.0.
+app.listen(PORT, process.env.HOST || '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));

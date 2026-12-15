@@ -8,10 +8,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, committedTown, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
+const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('southpark-admin-page-');
   const file = path.join(dir, 'effortless-rulebook.json');
@@ -384,17 +384,24 @@ test('The concept form keeps each table in one order, by its key: an edit or a n
 
 test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
   const port = 43296;
-  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  // This test is about a rulebook file as a build leaves it, every computed value baked in, so its app runs on the committed files (lib.mjs
+  // committedTown), not on the tests' own town, whose file the app's own writer made (stored rows only). The file the page's link opens is the
+  // project's own (the server serves its effortless-rulebook/ folder at /rulebook, whatever file the app was started on), which is version 1
+  // too; the fact looked at is one that file states, whichever town version 1 is (until 2026-12-14 it was Marvin's, and Marvin left town).
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: committedTown() } });
   // (The file as it is saved, where computed values are baked in: the page shows the rows here unless it is asked for the file.)
   const page = await openPage(`http://127.0.0.1:${port}/file.html?form=ontology&saved`);
-  const fact = `[...document.querySelectorAll('#code .j-line code')].map((c) => c.textContent).find((t) => t.includes('"StatementId": "Marvin|isParentOf|Randy"'))`;
-  const keys = async () => Object.keys(JSON.parse((await page.run(fact)).trim().replace(/,$/, '')));
+  let id = null;
+  const fact = () => `[...document.querySelectorAll('#code .j-line code')].map((c) => c.textContent).find((t) => t.includes(${JSON.stringify(`"StatementId": ${JSON.stringify(id)}`)}))`;
+  const keys = async () => Object.keys(JSON.parse((await page.run(fact())).trim().replace(/,$/, '')));
   try {
     await page.until(`document.querySelectorAll('#code .j-line').length > 100`, 'the file, shown');
     // what the page shows is the file its own link opens
     const file = JSON.parse(await (await fetch(await page.run(`document.getElementById('raw').href`))).text());
     const stored = file.Statements.schema.filter((f) => ['raw', 'relationship'].includes(f.type || 'raw')).map((f) => f.name);
-    const row = file.Statements.data.find((r) => r.StatementId === 'Marvin|isParentOf|Randy');
+    const row = file.Statements.data.find((r) => r.IsStated === true && r.ObjectThing);
+    assert.ok(row, 'the file states a fact that links two things');
+    id = row.StatementId;
     assert.ok(stored.length <= 15 && Object.keys(row).length > 40, `the file's row has ${Object.keys(row).length} values, ${stored.length} of them stored`);
 
     assert.deepEqual(await keys(), stored, 'the fact is shown by its stored fields, in the file\'s order');

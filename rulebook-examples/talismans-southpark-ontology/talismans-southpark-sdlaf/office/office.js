@@ -2,7 +2,7 @@
 // engine picked in the app's header answers it; the page sorts and groups rows for display and decides nothing.
 (function () {
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const engine = () => localStorage.getItem('erb.backend') || '';
+  const engine = () => new URLSearchParams(location.search).get('backend') || '';      // the app's own engine, unless the address names one
   const say = (text, bad) => { const m = document.getElementById('message'); m.textContent = text || ''; m.className = bad ? 'bad' : ''; };
   async function api(method, url, body) {
     const headers = { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) };

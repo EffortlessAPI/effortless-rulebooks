@@ -19,8 +19,8 @@
     dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/0086e5aa68cd5e90> ;
-    owl:versionInfo "0086e5aa68cd5e90" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/2b7a08b26f621cf2> ;
+    owl:versionInfo "2b7a08b26f621cf2" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -122,52 +122,34 @@ schema:spouse a owl:ObjectProperty .
 
 # Individuals, and the facts stated about each
 
-southpark:Marvin a owl:NamedIndividual ;
-    rdfs:label "Marvin" ;
-    rdfs:seeAlso <https://southpark.fandom.com/wiki/Marvin_Marsh> ;
-    southpark:isParentOf southpark:Randy ;
-    southpark:hasAddress "101 Main St"^^xsd:string .
-
 southpark:Randy a owl:NamedIndividual ;
     rdfs:label "Randy" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/Randy_Marsh> ;
     southpark:isParentOf explainer:Stan, southpark:Shelly ;
-    southpark:isSpouseOf southpark:Sharon ;
-    southpark:hasAddress "102 Main St"^^xsd:string .
+    southpark:isSpouseOf southpark:Sharon .
 
 explainer:Stan a owl:NamedIndividual, explainer:Person ;
     rdfs:label "Stan" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> ;
     southpark:isFriendOf southpark:Kyle ;
     explainer:attends explainer:SouthParkElementary ;
-    southpark:hasAge "10"^^xsd:integer ;
     explainer:hasGradeLevel "4"^^xsd:integer ;
-    explainer:hasRole "Student"^^xsd:string ;
-    southpark:isSiblingOf southpark:Shelly ;
-    southpark:hasFavoriteColor "royalblue"^^xsd:string ;
-    southpark:hasAddress "102 Main St"^^xsd:string .
+    explainer:hasRole "Student"^^xsd:string .
 
 southpark:Sharon a owl:NamedIndividual ;
     rdfs:label "Sharon" ;
-    rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> ;
-    southpark:hasAddress "102 Main St"^^xsd:string .
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
 
 southpark:Shelly a owl:NamedIndividual ;
     rdfs:label "Shelly" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> ;
-    southpark:isJuggler "true"^^xsd:boolean ;
-    southpark:hasFavoriteColor "hotpink"^^xsd:string ;
-    southpark:hasAddress "102 Main St"^^xsd:string .
+    southpark:isJuggler "true"^^xsd:boolean .
 
 southpark:Kyle a owl:NamedIndividual ;
     rdfs:label "Kyle" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> ;
-    southpark:hasFavoriteColor "green"^^xsd:string ;
-    southpark:hasAddress "103 Main St"^^xsd:string .
+    explainer:attends explainer:SouthParkElementary .
 
 explainer:SouthParkElementary a owl:NamedIndividual ;
     rdfs:label "South Park Elementary" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .
-
-southpark:NorthParkHigh a owl:NamedIndividual, explainer:School ;
-    rdfs:label "North Park High" .

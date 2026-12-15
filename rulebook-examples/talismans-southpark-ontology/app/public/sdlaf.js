@@ -970,6 +970,15 @@
     renderTownPop();
   }
   const townSection = (id, title, summary, body, extra = '') => `<details class="town-sec" data-sec="${id}"${townOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
+  // The town's one big setting as the numbers 1 to 5 (a value the rules read). Drawn in the Town panel and in the graph's relationships pop-up: one markup.
+  function settingsHtml() {
+    const w = world(), fields = worldTable().fields;
+    return kind('setting').map((p) => {
+      const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
+      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
+        `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
+    }).join('');
+  }
   function renderTownPop() {
     let pop = document.getElementById('town-pop');
     if (!pop && TOWN) { pop = document.createElement('div'); pop.id = 'town-pop'; pop.className = 'town-pop panel-page'; document.body.append(pop); }
@@ -981,12 +990,7 @@
     const label = JSON.stringify([number, total, vv?.name ?? '']);
     if (renderTownPop.told !== label) { renderTownPop.told = label; parent.postMessage({ type: 'erb-town-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('town-button', { number }), title: T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
     // ① the one big setting: a slider from 1 to 5 (a value the rules read; the street's own input is the same cell)
-    const settings = kind('setting').map((p) => {
-      const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
-      // One line: the words, then the choices as big numbers to press (owner, 2026-12-13: "on a single line ... make the numbers bigger").
-      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
-        `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
-    }).join('');
+    const settings = settingsHtml();
     // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
     let versions = '';
     if (vv) {
@@ -1003,7 +1007,7 @@
       }).join('');
       const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('town-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
       versions = pending + rows + (templates ? `<div class="vhead">${esc(T('town-resets-title'))}</div>${templates}` : '') +
-        `<div class="vfoot"><a href="/versions.html?return=${encodeURIComponent(location.pathname + location.search)}" target="_top" data-kind="page">${esc(T('town-all-versions').replace(/\s*→\s*$/, ''))}</a>` +
+        `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/v2/towns.html" target="_top" data-kind="page" id="town-through-time">${esc(H.T('towns-link'))}</a>`}` +
         `<span><button type="button" class="small" id="town-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="town-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
     } else versions = `<span class="off">…</span>`;
     const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('town-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('town-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
@@ -1126,7 +1130,7 @@
     const known = new Set(groups.map((g) => g.id));
     const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
       .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
-    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span></h3>` + sections.map((g) =>
+    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span></h3>` + settingsHtml() + sections.map((g) =>
       `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('');
   }
   if (GRAPH) {
@@ -1185,6 +1189,8 @@
   }
   document.addEventListener('click', (e) => {
     const t = e.target, pop = document.getElementById('town-pop');
+    const bigNum = GRAPH && t.closest('#props-pop .town-num');
+    if (bigNum) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [bigNum.dataset.setting]: Number(bigNum.dataset.value) } }]);
     if (!pop || !TOWN) return null;
     if (t.closest('#town-close')) { closePanel(); return null; }
     if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
@@ -1260,7 +1266,7 @@
           `<button type="button" class="x" data-remove="${esc(p.TableName)}" data-key="${esc(r[tt.key])}" aria-label="${esc(T('remove'))}">×</button></span>`);
       }
     }
-    for (const a of kind('attribute')) put(a, `<input type="text" data-attr="${esc(a.ObjectField)}" value="${esc(row[a.ObjectField] ?? '')}" aria-label="${esc(`${row.Label} ${a.Wording}`)}">`);
+    for (const a of kind('attribute').filter((x) => isDefined(x.Property))) put(a, `<input type="text" data-attr="${esc(a.ObjectField)}" value="${esc(row[a.ObjectField] ?? '')}" aria-label="${esc(`${row.Label} ${a.Wording}`)}">`);
     // Her properties with no column here: a value one sits with the attributes (a box to state it
     // while nothing is stated), an individual one with the other facts. Each stated fact is a chip.
     const mine = otherFacts(id);

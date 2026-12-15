@@ -14,9 +14,20 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | يطابق حقل «label» في السجل نفسه. | _The world's name._ |
 | Label | سمة معرّفة. | _The name the page shows._ |
 | Big School Min Size | سمة معرّفة. | _A setting of the town: a school with at least this many students is a big school._ |
-| Big School is on | صحيح إذا تحقق أنّ نص فارغ. | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
-| Big School Student is on | صحيح إذا تحقق أنّ نص فارغ. | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
-| Empty Building is on | صحيح إذا تحقق أنّ نص فارغ. | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
+| Big School is on | صحيح إذا تحقق أنّ نص فارغ. | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | صحيح إذا تحقق أنّ نص فارغ. | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | صحيح إذا تحقق أنّ نص فارغ. | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Street Friends Play is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Juggler is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Sibling Fights is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Favorite Color is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Address is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Student Cap is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Big School is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street School Bus is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Empty School is on | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Speed | سمة معرّفة. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
+| Street Note is Closed | صحيح إذا تحقق أنّ نص فارغ. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
 | Inverse is on | صحيح إذا تحقق أنّ نص فارغ. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | صحيح إذا تحقق أنّ نص فارغ. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | صحيح إذا تحقق أنّ نص فارغ. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -66,9 +77,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ تدل على عمود محسوب._
 
@@ -154,23 +165,20 @@ _ƒ تدل على عمود محسوب._
 | Mirrored Friend Count | عدد سجلات «friendships» المرتبطة بسجل «individual» التي تحمل علامة «mirror is concluded». | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | يُحسب على النحو الآتي: حقل «stated friend count» زائد حقل «mirrored friend count». | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | مأخوذ من السجل المرتبط عبر حقل «reasoning». | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Big School is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the class Big school is switched on, from the one Reasoning row._ |
-| Big School Student is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the class At a big school is switched on, from the one Reasoning row._ |
-| Empty Building is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the class Empty building is switched on, from the one Reasoning row._ |
-| Is Big School | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school is on» مفعّلة، وعلامة «school» مفعّلة، وحقل «student count» لا يقل عن حقل «big school min size». | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
-| Is Empty Building | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «empty building is on» مفعّلة، وعلامة «school» مفعّلة، وحقل «student count» يساوي 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
+| Is Big School | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «student count» لا يقل عن حقل «big school min size». | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «student count» يساوي 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | عدد سجلات «enrollments» المرتبطة بسجل «individual» التي تحمل علامة «school is big». | _How many big schools this individual attends._ |
-| Attends Big School | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school student is on» مفعّلة وحقل «big school enrollment count» أكبر من 0. | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
+| Attends Big School | صحيح إذا تحقق أنّ حقل «big school enrollment count» أكبر من 0. | _Attends at least one big school._ |
 | Is Person and School | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: واحد على الأقل من الشروط الآتية متحقق: علامة «person» مفعّلة أو علامة «student» مفعّلة؛ وعلامة «school» مفعّلة. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | — | false | 1 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 1 | true | — |
+| Sharon | Sharon | 4 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
 
 _ƒ تدل على عمود محسوب._
 
@@ -209,9 +217,8 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ تدل على عمود محسوب._
 
@@ -289,7 +296,8 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Student Label ƒ | School Label ƒ | School is Big ƒ |
 |---|---|---|---|
-| Stan attends South Park Elementary | Stan | South Park Elementary | — |
+| Stan attends South Park Elementary | Stan | South Park Elementary | true |
+| Kyle attends South Park Elementary | Kyle | South Park Elementary | true |
 
 _ƒ تدل على عمود محسوب._
 
@@ -324,9 +332,8 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ تدل على عمود محسوب._
 
@@ -366,9 +373,9 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ تدل على عمود محسوب._
 
@@ -406,9 +413,9 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Randy is ancestor of Sharon through Stan | 7 | Randy | Stan | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Shelly through Stan | 8 | Randy | Stan | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Kyle through Stan | 9 | Randy | Stan | Kyle | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -485,9 +492,7 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
 | Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
-| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
 
 _ƒ تدل على عمود محسوب._
 
@@ -514,8 +519,8 @@ _ƒ تدل على عمود محسوب._
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
 | is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
 
 _ƒ تدل على عمود محسوب._
@@ -568,22 +573,21 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
-| Name | يطابق حقل «label» في السجل نفسه. | _The drawing, as the page words it._ |
-| Reasoning | سمة معرّفة. | _The world this row belongs to._ |
-| Label | سمة معرّفة. | _How the page words the drawing._ |
-| Description | سمة معرّفة. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | صحيح إذا تحقق أنّ نص فارغ. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
-| Sort Order | سمة معرّفة. | _Position in the list._ |
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | يطابق حقل «pick link ID» في السجل نفسه. | _The connection's key._ |
+| From Pick | سمة معرّفة. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | سمة معرّفة. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | سمة معرّفة. | _The other end of the connection._ |
+| Is Required | صحيح إذا تحقق أنّ نص فارغ. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
 |---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
 
 _ƒ تدل على عمود محسوب._
 
@@ -591,9 +595,54 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Street Feature** | Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's. | — |
+| Name | يطابق حقل «label» في السجل نفسه. | _The drawing, as the page words it._ |
+| Reasoning | سمة معرّفة. | _The world this row belongs to._ |
+| Label | سمة معرّفة. | _How the page words the drawing._ |
+| Description | سمة معرّفة. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | سمة معرّفة. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Switch Field | سمة معرّفة. | _The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false._ |
+| Sort Order | سمة معرّفة. | _Position in the list._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Label | Description | Switch Field | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | StreetFriendsPlayIsOn | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField). | — |
+| Name | يطابق حقل «label» في السجل نفسه. | _The group's name._ |
+| Label | سمة معرّفة. | _The group's heading in the street's settings._ |
+| Description | سمة معرّفة. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | سمة معرّفة. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | يطابق حقل «fact pattern ID» في السجل نفسه. | _The pattern's key._ |
-| Kind | سمة معرّفة. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
+| Kind | سمة معرّفة. | _things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks._ |
 | Property | سمة معرّفة. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | سمة معرّفة. | _For isA: the class._ |
 | Wording | سمة معرّفة. | _The fact in words, between subject and object._ |
@@ -601,7 +650,7 @@ _ƒ تدل على عمود محسوب._
 | Table Name | سمة معرّفة. | _The table of this model that holds it._ |
 | Subject Field | سمة معرّفة. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | سمة معرّفة. | _The field holding the fact's object or value._ |
-| Flag Field | سمة معرّفة. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| Flag Field | سمة معرّفة. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row._ |
 | In Effect Field | سمة معرّفة. | _For a record: the yes/no field that says this is the one in effect._ |
 | Seq Field | سمة معرّفة. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | سمة معرّفة. | _For other facts: the field holding her property._ |
@@ -615,6 +664,7 @@ _ƒ تدل على عمود محسوب._
 | Switch Field | سمة معرّفة. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | سمة معرّفة. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | صحيح إذا تحقق أنّ نص فارغ. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | سمة معرّفة. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | سمة معرّفة. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | صحيح إذا تحقق أنّ نص فارغ. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | سمة معرّفة. | _Order of the patterns._ |
@@ -622,11 +672,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -797,6 +847,7 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**ancestry path**» يشير إلى سجل «**ancestry**» واحد فقط
 - كل سجل «**grade level record**» يشير إلى سجل «**individual**» واحد فقط
 - كل سجل «**role record**» يشير إلى سجل «**individual**» واحد فقط
+- كل سجل «**street feature**» يجوز أن يشير إلى سجل «**street feature group**» واحد
 - كل سجل «**vocabulary link**» يشير إلى سجل «**vocabulary**» واحد فقط
 
 ## 3 القواعد التشغيلية
@@ -808,7 +859,7 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 
 ### القيود البنيوية (من المخطط)
 
-- في كل سجل «reasoning»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «big school min size»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on».
+- في كل سجل «reasoning»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «big school min size»، وحقل «street speed»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «closed»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on».
 - في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order».
 - **يجب أن** يشير كل سجل «individual» إلى سجل «reasoning» واحد فقط.
 - في كل سجل «individual»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «asserted person»، وما إذا كان مصنّفًا على أنه «asserted school»، وما إذا كان مصنّفًا على أنه «asserted student».
@@ -851,8 +902,10 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «property definition» إلى سجل «reasoning» واحد فقط.
 - في كل سجل «property definition»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «defined».
 - في كل سجل «pick group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order».
+- في كل سجل «pick link»، **يجب أن** تُحدّد قيمة حقل «from pick»، وحقل «relation»، وحقل «to pick»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «required».
 - **يجب أن** يشير كل سجل «street feature» إلى سجل «reasoning» واحد فقط.
-- في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on».
+- في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «switch field»، وحقل «sort order».
+- في كل سجل «street feature group»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «sort order».
 - في كل سجل «fact pattern»، **يجب أن** تُحدّد قيمة حقل «kind»، وحقل «table name»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «addition».
 - في كل سجل «page text»، **يجب أن** تُحدّد قيمة حقل «text».
 - في كل سجل «vocabulary»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «namespace»، وحقل «sort order»، وأن يُسجّل ما إذا كان موسومًا بعلامة «omits ontology header»، وما إذا كان موسومًا بعلامة «omits labels»، وما إذا كان موسومًا بعلامة «omits individual declarations».
@@ -954,136 +1007,135 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-84 Mirrored Friend Count** | حقل «mirrored friend count» في سجل «individual» هو عدد سجلات «friendships» المرتبطة بسجل «individual» التي تحمل علامة «mirror is concluded». |
 | **DR-85 Friend Count** | حقل «friend count» في سجل «individual» يُحسب على النحو الآتي: حقل «stated friend count» زائد حقل «mirrored friend count». |
 | **DR-86 Big School Min Size** | حقل «big school min size» في سجل «individual» مأخوذ من السجل المرتبط به عبر حقل «reasoning». |
-| **DR-87 Big School is on** | حقل «big school is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-88 Big School Student is on** | حقل «big school student is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-89 Empty Building is on** | حقل «empty building is on» في سجل «individual» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-90 Is Big School** | يُصنّف سجل «individual» على أنه «big school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school is on» مفعّلة، وعلامة «school» مفعّلة، وحقل «student count» لا يقل عن حقل «big school min size». |
-| **DR-91 Is Empty Building** | يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «empty building is on» مفعّلة، وعلامة «school» مفعّلة، وحقل «student count» يساوي 0. |
-| **DR-92 Big School Enrollment Count** | حقل «big school enrollment count» في سجل «individual» هو عدد سجلات «enrollments» المرتبطة بسجل «individual» التي تحمل علامة «school is big». |
-| **DR-93 Attends Big School** | يُعدّ سجل «individual» محققًا لشرط «attends big school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «big school student is on» مفعّلة وحقل «big school enrollment count» أكبر من 0. |
-| **DR-94 Is Person and School** | يُصنّف سجل «individual» على أنه «person and school» إذا تحقق أنّ جميع الشروط الآتية متحققة: واحد على الأقل من الشروط الآتية متحقق: علامة «person» مفعّلة أو علامة «student» مفعّلة؛ وعلامة «school» مفعّلة. |
-| **DR-95 Name** | حقل «name» في سجل «parenthood» يُحسب على النحو الآتي: حقل «parent label»، ثم « is parent of »، ثم حقل «child label». |
-| **DR-96 Parent Label** | حقل «parent label» في سجل «parenthood» مأخوذ من السجل المرتبط به عبر حقل «parent». |
-| **DR-97 Child Label** | حقل «child label» في سجل «parenthood» مأخوذ من السجل المرتبط به عبر حقل «child». |
-| **DR-98 Inverse is on** | حقل «inverse is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-99 Symmetric is on** | حقل «symmetric is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-100 Disjoint is on** | حقل «disjoint is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-101 Parent of Holds** | يوسم سجل «parenthood» بعلامة «parent of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated as parent of» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «inverse is on» مفعّلة وعلامة «stated as child of» مفعّلة. |
-| **DR-102 Child of Holds** | يوسم سجل «parenthood» بعلامة «child of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated as child of» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «inverse is on» مفعّلة وعلامة «stated as parent of» مفعّلة. |
-| **DR-103 Parent of is Concluded** | يوسم سجل «parenthood» بعلامة «parent of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة وعلامة «stated as parent of» غير مفعّلة. |
-| **DR-104 Child of is Concluded** | يوسم سجل «parenthood» بعلامة «child of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «child of holds» مفعّلة وعلامة «stated as child of» غير مفعّلة. |
-| **DR-105 Parent Child Key** | حقل «parent child key» في سجل «parenthood» يُحسب على النحو الآتي: حقل «parent»، ثم «|»، ثم حقل «child». |
-| **DR-106 Child Parent Key** | حقل «child parent key» في سجل «parenthood» يُحسب على النحو الآتي: حقل «child»، ثم «|»، ثم حقل «parent». |
-| **DR-107 Spouse As Stated Count** | حقل «spouse as stated count» في سجل «parenthood» هو عدد سجلات «marriages» المرتبطة بسجل «parenthood». |
-| **DR-108 Spouse As Mirrored Count** | حقل «spouse as mirrored count» في سجل «parenthood» هو عدد سجلات «marriages» المرتبطة بسجل «parenthood». |
-| **DR-109 Parent is Spouse of Child** | يوسم سجل «parenthood» بعلامة «parent is spouse of child» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «spouse as stated count» أكبر من 0؛ أو جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وحقل «spouse as mirrored count» أكبر من 0. |
-| **DR-110 Is Contradiction** | يُصنّف سجل «parenthood» على أنه «contradiction» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «disjoint is on» مفعّلة، وعلامة «parent of holds» مفعّلة، وعلامة «parent is spouse of child» مفعّلة. |
-| **DR-111 Is Self Link** | يُصنّف سجل «parenthood» على أنه «self link» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة وحقل «parent» يساوي حقل «child». |
-| **DR-112 Reverse Row Count** | حقل «reverse row count» في سجل «parenthood» هو عدد سجلات «parenthoods» المرتبطة بسجل «parenthood» التي تحمل علامة «parent of holds». |
-| **DR-113 Is Reversed** | يُصنّف سجل «parenthood» على أنه «reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة، وحقل «reverse row count» أكبر من 0، وحقل «parent» لا يساوي حقل «child». |
-| **DR-114 Name** | حقل «name» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner a label»، ثم « is spouse of »، ثم حقل «partner b label». |
-| **DR-115 Partner a Label** | حقل «partner a label» في سجل «marriage» مأخوذ من السجل المرتبط به عبر حقل «partner a». |
-| **DR-116 Partner B Label** | حقل «partner b label» في سجل «marriage» مأخوذ من السجل المرتبط به عبر حقل «partner b». |
-| **DR-117 Symmetric is on** | حقل «symmetric is on» في سجل «marriage» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-118 Pair Key** | حقل «pair key» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner a»، ثم «|»، ثم حقل «partner b». |
-| **DR-119 Reverse Key** | حقل «reverse key» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner b»، ثم «|»، ثم حقل «partner a». |
-| **DR-120 Reverse Stated Count** | حقل «reverse stated count» في سجل «marriage» هو عدد سجلات «marriages» المرتبطة بسجل «marriage». |
-| **DR-121 Reverse is Stated** | يوسم سجل «marriage» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
-| **DR-122 Mirror is Concluded** | يوسم سجل «marriage» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وعلامة «reverse is stated» غير مفعّلة. |
-| **DR-123 Is Self Link** | يُصنّف سجل «marriage» على أنه «self link» إذا تحقق أنّ حقل «partner a» يساوي حقل «partner b». |
-| **DR-124 Name** | حقل «name» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend a label»، ثم « is friend of »، ثم حقل «friend b label». |
-| **DR-125 Friend a Label** | حقل «friend a label» في سجل «friendship» مأخوذ من السجل المرتبط به عبر حقل «friend a». |
-| **DR-126 Friend B Label** | حقل «friend b label» في سجل «friendship» مأخوذ من السجل المرتبط به عبر حقل «friend b». |
-| **DR-127 Symmetric is on** | حقل «symmetric is on» في سجل «friendship» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-128 Pair Key** | حقل «pair key» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend a»، ثم «|»، ثم حقل «friend b». |
-| **DR-129 Reverse Key** | حقل «reverse key» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend b»، ثم «|»، ثم حقل «friend a». |
-| **DR-130 Reverse Stated Count** | حقل «reverse stated count» في سجل «friendship» هو عدد سجلات «friendships» المرتبطة بسجل «friendship». |
-| **DR-131 Reverse is Stated** | يوسم سجل «friendship» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
-| **DR-132 Mirror is Concluded** | يوسم سجل «friendship» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وعلامة «reverse is stated» غير مفعّلة. |
-| **DR-133 Is Self Link** | يُصنّف سجل «friendship» على أنه «self link» إذا تحقق أنّ حقل «friend a» يساوي حقل «friend b». |
-| **DR-134 Name** | حقل «name» في سجل «enrollment» يُحسب على النحو الآتي: حقل «student label»، ثم « attends »، ثم حقل «school label». |
-| **DR-135 Student Label** | حقل «student label» في سجل «enrollment» مأخوذ من السجل المرتبط به عبر حقل «student». |
-| **DR-136 School Label** | حقل «school label» في سجل «enrollment» مأخوذ من السجل المرتبط به عبر حقل «school». |
-| **DR-137 School is Big** | حقل «school is big» في سجل «enrollment» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «school» مصنّفًا على أنه «big school». |
-| **DR-138 Name** | حقل «name» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «grandparent label»، ثم « is grandparent of »، ثم حقل «grandchild label»، إذا تحقق أنّ علامة «links» مفعّلة؛<br>2. «(»، ثم حقل «upper link»، ثم « does not lead to »، ثم حقل «lower link»، ثم «)»، في سائر الحالات. |
-| **DR-139 Grandparent** | حقل «grandparent» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
-| **DR-140 Upper Child** | حقل «upper child» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
-| **DR-141 Lower Parent** | حقل «lower parent» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
-| **DR-142 Grandchild** | حقل «grandchild» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
-| **DR-143 Grandparent Label** | حقل «grandparent label» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
-| **DR-144 Grandchild Label** | حقل «grandchild label» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
-| **DR-145 Upper Holds** | حقل «upper holds» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper link» موسومًا بعلامة «parent of holds». |
-| **DR-146 Lower Holds** | حقل «lower holds» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower link» موسومًا بعلامة «parent of holds». |
-| **DR-147 Links** | يُعدّ سجل «grandparenthood» محققًا لشرط «links» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «upper child» يساوي حقل «lower parent» وحقل «grandparent» لا يساوي حقل «grandchild». |
-| **DR-148 Chain is on** | حقل «chain is on» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-149 Holds** | يُعدّ سجل «grandparenthood» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «links» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
-| **DR-150 Holds Unit** | حقل «holds unit» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-151 Pair Key** | حقل «pair key» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «grandparent»، ثم «|isGrandparentOf|»، ثم حقل «grandchild»، إذا تحقق أنّ علامة «links» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. |
-| **DR-152 First Holding Path** | حقل «first holding path» في سجل «grandparenthood» هو أصغر قيم حقل «path number» عبر سجلات «grandparenthoods» المرتبطة بسجل «grandparenthood» التي تحقق شرط «holds unit». |
-| **DR-153 Is Concluded** | يُصنّف سجل «grandparenthood» على أنه «concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «path number» يساوي حقل «first holding path». |
-| **DR-154 Name** | حقل «name» في سجل «ancestry» يُحسب على النحو الآتي: حقل «ancestor label»، ثم « is ancestor of »، ثم حقل «descendant label». |
-| **DR-155 Ancestor Label** | حقل «ancestor label» في سجل «ancestry» مأخوذ من السجل المرتبط به عبر حقل «ancestor». |
-| **DR-156 Descendant Label** | حقل «descendant label» في سجل «ancestry» مأخوذ من السجل المرتبط به عبر حقل «descendant». |
-| **DR-157 Subproperty is on** | حقل «subproperty is on» في سجل «ancestry» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-158 Pair Key** | حقل «pair key» في سجل «ancestry» يُحسب على النحو الآتي: حقل «ancestor»، ثم «|»، ثم حقل «descendant». |
-| **DR-159 Holding Parenthood Count** | حقل «holding parenthood count» في سجل «ancestry» هو عدد سجلات «parenthoods» المرتبطة بسجل «ancestry» التي تحمل علامة «parent of holds». |
-| **DR-160 Follows From Parenthood** | يُعدّ سجل «ancestry» محققًا لشرط «follows from parenthood» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subproperty is on» مفعّلة وحقل «holding parenthood count» أكبر من 0. |
-| **DR-161 Holds Directly** | يُعدّ سجل «ancestry» محققًا لشرط «holds directly» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated» مفعّلة أو علامة «follows from parenthood» مفعّلة. |
-| **DR-162 Count of Paths in Round1** | حقل «count of paths in round1» في سجل «ancestry» هو مجموع قيم حقل «fires in round1 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
-| **DR-163 Holds After Round1** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة أو حقل «count of paths in round1» أكبر من 0. |
-| **DR-164 Count of Paths in Round2** | حقل «count of paths in round2» في سجل «ancestry» هو مجموع قيم حقل «fires in round2 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
-| **DR-165 Holds After Round2** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds after round1» مفعّلة أو حقل «count of paths in round2» أكبر من 0. |
-| **DR-166 Count of Paths in Round3** | حقل «count of paths in round3» في سجل «ancestry» هو مجموع قيم حقل «fires in round3 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
-| **DR-167 Holds After Round3** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round3» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds after round2» مفعّلة أو حقل «count of paths in round3» أكبر من 0. |
-| **DR-168 Holds** | يُعدّ سجل «ancestry» محققًا لشرط «holds» فقط إذا كان سجل «ancestry» نفسه يُعدّ محققًا لشرط «holds after round3». |
-| **DR-169 Is Concluded** | يُصنّف سجل «ancestry» على أنه «concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-170 Is Concluded From Parenthood** | يُصنّف سجل «ancestry» على أنه «concluded from parenthood» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «concluded» مفعّلة وعلامة «follows from parenthood» مفعّلة. |
-| **DR-171 Is Concluded Through Others** | يُصنّف سجل «ancestry» على أنه «concluded through others» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «concluded» مفعّلة وعلامة «follows from parenthood» غير مفعّلة. |
-| **DR-172 Count of Pending Paths** | حقل «count of pending paths» في سجل «ancestry» هو مجموع قيم حقل «pending unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
-| **DR-173 Is Pending** | يُصنّف سجل «ancestry» على أنه «pending» إذا تحقق أنّ حقل «count of pending paths» أكبر من 0. |
-| **DR-174 Name** | حقل «name» في سجل «ancestry path» يُحسب على النحو الآتي: حقل «ancestor label»، ثم « is ancestor of »، ثم حقل «descendant label»، ثم « through »، ثم حقل «middle label». |
-| **DR-175 Ancestor Label** | حقل «ancestor label» في سجل «ancestry path» مأخوذ من السجل المرتبط به عبر حقل «upper». |
-| **DR-176 Middle Label** | حقل «middle label» في سجل «ancestry path» يأخذ قيمة حقل «descendant label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-177 Descendant Label** | حقل «descendant label» في سجل «ancestry path» مأخوذ من السجل المرتبط به عبر حقل «lower». |
-| **DR-178 Transitive is on** | حقل «transitive is on» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-179 Upper Holds Directly** | حقل «upper holds directly» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds directly». |
-| **DR-180 Lower Holds Directly** | حقل «lower holds directly» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds directly». |
-| **DR-181 Upper Holds After Round1** | حقل «upper holds after round1» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds after round1». |
-| **DR-182 Lower Holds After Round1** | حقل «lower holds after round1» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds after round1». |
-| **DR-183 Upper Holds After Round2** | حقل «upper holds after round2» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds after round2». |
-| **DR-184 Lower Holds After Round2** | حقل «lower holds after round2» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds after round2». |
-| **DR-185 Upper Holds** | حقل «upper holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds». |
-| **DR-186 Lower Holds** | حقل «lower holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds». |
-| **DR-187 Whole Holds** | حقل «whole holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «whole» موسومًا بعلامة «holds». |
-| **DR-188 Fires in Round1 Unit** | حقل «fires in round1 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds directly» مفعّلة، وعلامة «lower holds directly» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-189 Fires in Round2 Unit** | حقل «fires in round2 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds after round1» مفعّلة، وعلامة «lower holds after round1» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-190 Fires in Round3 Unit** | حقل «fires in round3 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds after round2» مفعّلة، وعلامة «lower holds after round2» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-191 Pending Unit** | حقل «pending unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «whole holds» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-192 Name** | حقل «name» في سجل «grade level record» يُحسب على النحو الآتي: حقل «individual label»، ثم « has grade level »، ثم حقل «grade level». |
-| **DR-193 Individual Label** | حقل «individual label» في سجل «grade level record» مأخوذ من السجل المرتبط به عبر حقل «individual». |
-| **DR-194 Individual Latest Seq** | حقل «individual latest seq» في سجل «grade level record» يأخذ قيمة حقل «latest grade level seq» من السجل المرتبط به عبر حقل «individual». |
-| **DR-195 Is Current** | يُصنّف سجل «grade level record» على أنه «current» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «on» مفعّلة وحقل «stated seq» يساوي حقل «individual latest seq». |
-| **DR-196 Name** | حقل «name» في سجل «role record» يُحسب على النحو الآتي: حقل «individual label»، ثم « has role »، ثم حقل «role». |
-| **DR-197 Individual Label** | حقل «individual label» في سجل «role record» مأخوذ من السجل المرتبط به عبر حقل «individual». |
-| **DR-198 Individual Latest Seq** | حقل «individual latest seq» في سجل «role record» يأخذ قيمة حقل «latest role seq» من السجل المرتبط به عبر حقل «individual». |
-| **DR-199 Is Current** | يُصنّف سجل «role record» على أنه «current» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «on» مفعّلة وحقل «stated seq» يساوي حقل «individual latest seq». |
-| **DR-200 Name** | حقل «name» في سجل «other fact» يُحسب على النحو الآتي: حقل «subject»، ثم مسافة، ثم حقل «property»، ثم مسافة، ثم حقل «object text». |
-| **DR-201 Symmetric is on** | حقل «symmetric is on» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-202 Property is Symmetric** | حقل «property is symmetric» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «symmetric». |
-| **DR-203 Property is Individual** | حقل «property is individual» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «individual». |
-| **DR-204 Pair Key** | حقل «pair key» في سجل «other fact» يُحسب على النحو الآتي: حقل «property»، ثم «|»، ثم حقل «subject»، ثم «|»، ثم حقل «object text». |
-| **DR-205 Reverse Key** | حقل «reverse key» في سجل «other fact» يُحسب على النحو الآتي: حقل «property»، ثم «|»، ثم حقل «object text»، ثم «|»، ثم حقل «subject». |
-| **DR-206 Reverse Stated Count** | حقل «reverse stated count» في سجل «other fact» هو عدد سجلات «other facts» المرتبطة بسجل «other fact». |
-| **DR-207 Reverse is Stated** | يوسم سجل «other fact» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
-| **DR-208 Mirror is Concluded** | يوسم سجل «other fact» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة، وعلامة «property is symmetric» مفعّلة، وعلامة «property is individual» مفعّلة، وعلامة «reverse is stated» غير مفعّلة. |
-| **DR-209 Name** | حقل «name» في سجل «other property» يطابق حقل «label» في السجل نفسه. |
-| **DR-210 Value is Individual** | يوسم سجل «other property» بعلامة «value is individual» إذا تحقق أنّ حقل «property kind» يساوي «object». |
-| **DR-211 Count of Stated Facts** | حقل «count of stated facts» في سجل «other property» هو عدد سجلات «other facts» المرتبطة بسجل «other property». |
-| **DR-212 Name** | حقل «name» في سجل «property definition» يطابق حقل «label» في السجل نفسه. |
-| **DR-213 Name** | حقل «name» في سجل «pick group» يطابق حقل «label» في السجل نفسه. |
-| **DR-214 Name** | حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه. |
-| **DR-215 Name** | حقل «name» في سجل «fact pattern» يطابق حقل «fact pattern ID» في السجل نفسه. |
-| **DR-216 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
+| **DR-87 Is Big School** | يُصنّف سجل «individual» على أنه «big school» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «student count» لا يقل عن حقل «big school min size». |
+| **DR-88 Is Empty Building** | يُصنّف سجل «individual» على أنه «empty building» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «school» مفعّلة وحقل «student count» يساوي 0. |
+| **DR-89 Big School Enrollment Count** | حقل «big school enrollment count» في سجل «individual» هو عدد سجلات «enrollments» المرتبطة بسجل «individual» التي تحمل علامة «school is big». |
+| **DR-90 Attends Big School** | يُعدّ سجل «individual» محققًا لشرط «attends big school» إذا تحقق أنّ حقل «big school enrollment count» أكبر من 0. |
+| **DR-91 Is Person and School** | يُصنّف سجل «individual» على أنه «person and school» إذا تحقق أنّ جميع الشروط الآتية متحققة: واحد على الأقل من الشروط الآتية متحقق: علامة «person» مفعّلة أو علامة «student» مفعّلة؛ وعلامة «school» مفعّلة. |
+| **DR-92 Name** | حقل «name» في سجل «parenthood» يُحسب على النحو الآتي: حقل «parent label»، ثم « is parent of »، ثم حقل «child label». |
+| **DR-93 Parent Label** | حقل «parent label» في سجل «parenthood» مأخوذ من السجل المرتبط به عبر حقل «parent». |
+| **DR-94 Child Label** | حقل «child label» في سجل «parenthood» مأخوذ من السجل المرتبط به عبر حقل «child». |
+| **DR-95 Inverse is on** | حقل «inverse is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-96 Symmetric is on** | حقل «symmetric is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-97 Disjoint is on** | حقل «disjoint is on» في سجل «parenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-98 Parent of Holds** | يوسم سجل «parenthood» بعلامة «parent of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated as parent of» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «inverse is on» مفعّلة وعلامة «stated as child of» مفعّلة. |
+| **DR-99 Child of Holds** | يوسم سجل «parenthood» بعلامة «child of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated as child of» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «inverse is on» مفعّلة وعلامة «stated as parent of» مفعّلة. |
+| **DR-100 Parent of is Concluded** | يوسم سجل «parenthood» بعلامة «parent of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة وعلامة «stated as parent of» غير مفعّلة. |
+| **DR-101 Child of is Concluded** | يوسم سجل «parenthood» بعلامة «child of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «child of holds» مفعّلة وعلامة «stated as child of» غير مفعّلة. |
+| **DR-102 Parent Child Key** | حقل «parent child key» في سجل «parenthood» يُحسب على النحو الآتي: حقل «parent»، ثم «|»، ثم حقل «child». |
+| **DR-103 Child Parent Key** | حقل «child parent key» في سجل «parenthood» يُحسب على النحو الآتي: حقل «child»، ثم «|»، ثم حقل «parent». |
+| **DR-104 Spouse As Stated Count** | حقل «spouse as stated count» في سجل «parenthood» هو عدد سجلات «marriages» المرتبطة بسجل «parenthood». |
+| **DR-105 Spouse As Mirrored Count** | حقل «spouse as mirrored count» في سجل «parenthood» هو عدد سجلات «marriages» المرتبطة بسجل «parenthood». |
+| **DR-106 Parent is Spouse of Child** | يوسم سجل «parenthood» بعلامة «parent is spouse of child» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: حقل «spouse as stated count» أكبر من 0؛ أو جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وحقل «spouse as mirrored count» أكبر من 0. |
+| **DR-107 Is Contradiction** | يُصنّف سجل «parenthood» على أنه «contradiction» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «disjoint is on» مفعّلة، وعلامة «parent of holds» مفعّلة، وعلامة «parent is spouse of child» مفعّلة. |
+| **DR-108 Is Self Link** | يُصنّف سجل «parenthood» على أنه «self link» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة وحقل «parent» يساوي حقل «child». |
+| **DR-109 Reverse Row Count** | حقل «reverse row count» في سجل «parenthood» هو عدد سجلات «parenthoods» المرتبطة بسجل «parenthood» التي تحمل علامة «parent of holds». |
+| **DR-110 Is Reversed** | يُصنّف سجل «parenthood» على أنه «reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent of holds» مفعّلة، وحقل «reverse row count» أكبر من 0، وحقل «parent» لا يساوي حقل «child». |
+| **DR-111 Name** | حقل «name» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner a label»، ثم « is spouse of »، ثم حقل «partner b label». |
+| **DR-112 Partner a Label** | حقل «partner a label» في سجل «marriage» مأخوذ من السجل المرتبط به عبر حقل «partner a». |
+| **DR-113 Partner B Label** | حقل «partner b label» في سجل «marriage» مأخوذ من السجل المرتبط به عبر حقل «partner b». |
+| **DR-114 Symmetric is on** | حقل «symmetric is on» في سجل «marriage» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-115 Pair Key** | حقل «pair key» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner a»، ثم «|»، ثم حقل «partner b». |
+| **DR-116 Reverse Key** | حقل «reverse key» في سجل «marriage» يُحسب على النحو الآتي: حقل «partner b»، ثم «|»، ثم حقل «partner a». |
+| **DR-117 Reverse Stated Count** | حقل «reverse stated count» في سجل «marriage» هو عدد سجلات «marriages» المرتبطة بسجل «marriage». |
+| **DR-118 Reverse is Stated** | يوسم سجل «marriage» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
+| **DR-119 Mirror is Concluded** | يوسم سجل «marriage» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وعلامة «reverse is stated» غير مفعّلة. |
+| **DR-120 Is Self Link** | يُصنّف سجل «marriage» على أنه «self link» إذا تحقق أنّ حقل «partner a» يساوي حقل «partner b». |
+| **DR-121 Name** | حقل «name» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend a label»، ثم « is friend of »، ثم حقل «friend b label». |
+| **DR-122 Friend a Label** | حقل «friend a label» في سجل «friendship» مأخوذ من السجل المرتبط به عبر حقل «friend a». |
+| **DR-123 Friend B Label** | حقل «friend b label» في سجل «friendship» مأخوذ من السجل المرتبط به عبر حقل «friend b». |
+| **DR-124 Symmetric is on** | حقل «symmetric is on» في سجل «friendship» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-125 Pair Key** | حقل «pair key» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend a»، ثم «|»، ثم حقل «friend b». |
+| **DR-126 Reverse Key** | حقل «reverse key» في سجل «friendship» يُحسب على النحو الآتي: حقل «friend b»، ثم «|»، ثم حقل «friend a». |
+| **DR-127 Reverse Stated Count** | حقل «reverse stated count» في سجل «friendship» هو عدد سجلات «friendships» المرتبطة بسجل «friendship». |
+| **DR-128 Reverse is Stated** | يوسم سجل «friendship» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
+| **DR-129 Mirror is Concluded** | يوسم سجل «friendship» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة وعلامة «reverse is stated» غير مفعّلة. |
+| **DR-130 Is Self Link** | يُصنّف سجل «friendship» على أنه «self link» إذا تحقق أنّ حقل «friend a» يساوي حقل «friend b». |
+| **DR-131 Name** | حقل «name» في سجل «enrollment» يُحسب على النحو الآتي: حقل «student label»، ثم « attends »، ثم حقل «school label». |
+| **DR-132 Student Label** | حقل «student label» في سجل «enrollment» مأخوذ من السجل المرتبط به عبر حقل «student». |
+| **DR-133 School Label** | حقل «school label» في سجل «enrollment» مأخوذ من السجل المرتبط به عبر حقل «school». |
+| **DR-134 School is Big** | حقل «school is big» في سجل «enrollment» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «school» مصنّفًا على أنه «big school». |
+| **DR-135 Name** | حقل «name» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «grandparent label»، ثم « is grandparent of »، ثم حقل «grandchild label»، إذا تحقق أنّ علامة «links» مفعّلة؛<br>2. «(»، ثم حقل «upper link»، ثم « does not lead to »، ثم حقل «lower link»، ثم «)»، في سائر الحالات. |
+| **DR-136 Grandparent** | حقل «grandparent» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
+| **DR-137 Upper Child** | حقل «upper child» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
+| **DR-138 Lower Parent** | حقل «lower parent» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
+| **DR-139 Grandchild** | حقل «grandchild» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
+| **DR-140 Grandparent Label** | حقل «grandparent label» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «upper link». |
+| **DR-141 Grandchild Label** | حقل «grandchild label» في سجل «grandparenthood» مأخوذ من السجل المرتبط به عبر حقل «lower link». |
+| **DR-142 Upper Holds** | حقل «upper holds» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper link» موسومًا بعلامة «parent of holds». |
+| **DR-143 Lower Holds** | حقل «lower holds» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower link» موسومًا بعلامة «parent of holds». |
+| **DR-144 Links** | يُعدّ سجل «grandparenthood» محققًا لشرط «links» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «upper child» يساوي حقل «lower parent» وحقل «grandparent» لا يساوي حقل «grandchild». |
+| **DR-145 Chain is on** | حقل «chain is on» في سجل «grandparenthood» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-146 Holds** | يُعدّ سجل «grandparenthood» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «links» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
+| **DR-147 Holds Unit** | حقل «holds unit» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «holds» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-148 Pair Key** | حقل «pair key» في سجل «grandparenthood» يتحدد وفق ترتيب الأولوية الآتي:<br>1. حقل «grandparent»، ثم «|isGrandparentOf|»، ثم حقل «grandchild»، إذا تحقق أنّ علامة «links» مفعّلة؛<br>2. نص فارغ، في سائر الحالات. |
+| **DR-149 First Holding Path** | حقل «first holding path» في سجل «grandparenthood» هو أصغر قيم حقل «path number» عبر سجلات «grandparenthoods» المرتبطة بسجل «grandparenthood» التي تحقق شرط «holds unit». |
+| **DR-150 Is Concluded** | يُصنّف سجل «grandparenthood» على أنه «concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وحقل «path number» يساوي حقل «first holding path». |
+| **DR-151 Name** | حقل «name» في سجل «ancestry» يُحسب على النحو الآتي: حقل «ancestor label»، ثم « is ancestor of »، ثم حقل «descendant label». |
+| **DR-152 Ancestor Label** | حقل «ancestor label» في سجل «ancestry» مأخوذ من السجل المرتبط به عبر حقل «ancestor». |
+| **DR-153 Descendant Label** | حقل «descendant label» في سجل «ancestry» مأخوذ من السجل المرتبط به عبر حقل «descendant». |
+| **DR-154 Subproperty is on** | حقل «subproperty is on» في سجل «ancestry» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-155 Pair Key** | حقل «pair key» في سجل «ancestry» يُحسب على النحو الآتي: حقل «ancestor»، ثم «|»، ثم حقل «descendant». |
+| **DR-156 Holding Parenthood Count** | حقل «holding parenthood count» في سجل «ancestry» هو عدد سجلات «parenthoods» المرتبطة بسجل «ancestry» التي تحمل علامة «parent of holds». |
+| **DR-157 Follows From Parenthood** | يُعدّ سجل «ancestry» محققًا لشرط «follows from parenthood» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «subproperty is on» مفعّلة وحقل «holding parenthood count» أكبر من 0. |
+| **DR-158 Holds Directly** | يُعدّ سجل «ancestry» محققًا لشرط «holds directly» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «stated» مفعّلة أو علامة «follows from parenthood» مفعّلة. |
+| **DR-159 Count of Paths in Round1** | حقل «count of paths in round1» في سجل «ancestry» هو مجموع قيم حقل «fires in round1 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
+| **DR-160 Holds After Round1** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة أو حقل «count of paths in round1» أكبر من 0. |
+| **DR-161 Count of Paths in Round2** | حقل «count of paths in round2» في سجل «ancestry» هو مجموع قيم حقل «fires in round2 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
+| **DR-162 Holds After Round2** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds after round1» مفعّلة أو حقل «count of paths in round2» أكبر من 0. |
+| **DR-163 Count of Paths in Round3** | حقل «count of paths in round3» في سجل «ancestry» هو مجموع قيم حقل «fires in round3 unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
+| **DR-164 Holds After Round3** | يُعدّ سجل «ancestry» محققًا لشرط «holds after round3» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds after round2» مفعّلة أو حقل «count of paths in round3» أكبر من 0. |
+| **DR-165 Holds** | يُعدّ سجل «ancestry» محققًا لشرط «holds» فقط إذا كان سجل «ancestry» نفسه يُعدّ محققًا لشرط «holds after round3». |
+| **DR-166 Is Concluded** | يُصنّف سجل «ancestry» على أنه «concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-167 Is Concluded From Parenthood** | يُصنّف سجل «ancestry» على أنه «concluded from parenthood» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «concluded» مفعّلة وعلامة «follows from parenthood» مفعّلة. |
+| **DR-168 Is Concluded Through Others** | يُصنّف سجل «ancestry» على أنه «concluded through others» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «concluded» مفعّلة وعلامة «follows from parenthood» غير مفعّلة. |
+| **DR-169 Count of Pending Paths** | حقل «count of pending paths» في سجل «ancestry» هو مجموع قيم حقل «pending unit» عبر سجلات «ancestry paths» المرتبطة بسجل «ancestry». |
+| **DR-170 Is Pending** | يُصنّف سجل «ancestry» على أنه «pending» إذا تحقق أنّ حقل «count of pending paths» أكبر من 0. |
+| **DR-171 Name** | حقل «name» في سجل «ancestry path» يُحسب على النحو الآتي: حقل «ancestor label»، ثم « is ancestor of »، ثم حقل «descendant label»، ثم « through »، ثم حقل «middle label». |
+| **DR-172 Ancestor Label** | حقل «ancestor label» في سجل «ancestry path» مأخوذ من السجل المرتبط به عبر حقل «upper». |
+| **DR-173 Middle Label** | حقل «middle label» في سجل «ancestry path» يأخذ قيمة حقل «descendant label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-174 Descendant Label** | حقل «descendant label» في سجل «ancestry path» مأخوذ من السجل المرتبط به عبر حقل «lower». |
+| **DR-175 Transitive is on** | حقل «transitive is on» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-176 Upper Holds Directly** | حقل «upper holds directly» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds directly». |
+| **DR-177 Lower Holds Directly** | حقل «lower holds directly» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds directly». |
+| **DR-178 Upper Holds After Round1** | حقل «upper holds after round1» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds after round1». |
+| **DR-179 Lower Holds After Round1** | حقل «lower holds after round1» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds after round1». |
+| **DR-180 Upper Holds After Round2** | حقل «upper holds after round2» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds after round2». |
+| **DR-181 Lower Holds After Round2** | حقل «lower holds after round2» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds after round2». |
+| **DR-182 Upper Holds** | حقل «upper holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «holds». |
+| **DR-183 Lower Holds** | حقل «lower holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «holds». |
+| **DR-184 Whole Holds** | حقل «whole holds» في سجل «ancestry path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «whole» موسومًا بعلامة «holds». |
+| **DR-185 Fires in Round1 Unit** | حقل «fires in round1 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds directly» مفعّلة، وعلامة «lower holds directly» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-186 Fires in Round2 Unit** | حقل «fires in round2 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds after round1» مفعّلة، وعلامة «lower holds after round1» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-187 Fires in Round3 Unit** | حقل «fires in round3 unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds after round2» مفعّلة، وعلامة «lower holds after round2» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-188 Pending Unit** | حقل «pending unit» في سجل «ancestry path» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «whole holds» غير مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-189 Name** | حقل «name» في سجل «grade level record» يُحسب على النحو الآتي: حقل «individual label»، ثم « has grade level »، ثم حقل «grade level». |
+| **DR-190 Individual Label** | حقل «individual label» في سجل «grade level record» مأخوذ من السجل المرتبط به عبر حقل «individual». |
+| **DR-191 Individual Latest Seq** | حقل «individual latest seq» في سجل «grade level record» يأخذ قيمة حقل «latest grade level seq» من السجل المرتبط به عبر حقل «individual». |
+| **DR-192 Is Current** | يُصنّف سجل «grade level record» على أنه «current» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «on» مفعّلة وحقل «stated seq» يساوي حقل «individual latest seq». |
+| **DR-193 Name** | حقل «name» في سجل «role record» يُحسب على النحو الآتي: حقل «individual label»، ثم « has role »، ثم حقل «role». |
+| **DR-194 Individual Label** | حقل «individual label» في سجل «role record» مأخوذ من السجل المرتبط به عبر حقل «individual». |
+| **DR-195 Individual Latest Seq** | حقل «individual latest seq» في سجل «role record» يأخذ قيمة حقل «latest role seq» من السجل المرتبط به عبر حقل «individual». |
+| **DR-196 Is Current** | يُصنّف سجل «role record» على أنه «current» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «on» مفعّلة وحقل «stated seq» يساوي حقل «individual latest seq». |
+| **DR-197 Name** | حقل «name» في سجل «other fact» يُحسب على النحو الآتي: حقل «subject»، ثم مسافة، ثم حقل «property»، ثم مسافة، ثم حقل «object text». |
+| **DR-198 Symmetric is on** | حقل «symmetric is on» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-199 Property is Symmetric** | حقل «property is symmetric» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «symmetric». |
+| **DR-200 Property is Individual** | حقل «property is individual» في سجل «other fact» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «property» مصنّفًا على أنه «individual». |
+| **DR-201 Pair Key** | حقل «pair key» في سجل «other fact» يُحسب على النحو الآتي: حقل «property»، ثم «|»، ثم حقل «subject»، ثم «|»، ثم حقل «object text». |
+| **DR-202 Reverse Key** | حقل «reverse key» في سجل «other fact» يُحسب على النحو الآتي: حقل «property»، ثم «|»، ثم حقل «object text»، ثم «|»، ثم حقل «subject». |
+| **DR-203 Reverse Stated Count** | حقل «reverse stated count» في سجل «other fact» هو عدد سجلات «other facts» المرتبطة بسجل «other fact». |
+| **DR-204 Reverse is Stated** | يوسم سجل «other fact» بعلامة «reverse is stated» إذا تحقق أنّ حقل «reverse stated count» أكبر من 0. |
+| **DR-205 Mirror is Concluded** | يوسم سجل «other fact» بعلامة «mirror is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «symmetric is on» مفعّلة، وعلامة «property is symmetric» مفعّلة، وعلامة «property is individual» مفعّلة، وعلامة «reverse is stated» غير مفعّلة. |
+| **DR-206 Name** | حقل «name» في سجل «other property» يطابق حقل «label» في السجل نفسه. |
+| **DR-207 Value is Individual** | يوسم سجل «other property» بعلامة «value is individual» إذا تحقق أنّ حقل «property kind» يساوي «object». |
+| **DR-208 Count of Stated Facts** | حقل «count of stated facts» في سجل «other property» هو عدد سجلات «other facts» المرتبطة بسجل «other property». |
+| **DR-209 Name** | حقل «name» في سجل «property definition» يطابق حقل «label» في السجل نفسه. |
+| **DR-210 Name** | حقل «name» في سجل «pick group» يطابق حقل «label» في السجل نفسه. |
+| **DR-211 Name** | حقل «name» في سجل «pick link» يطابق حقل «pick link ID» في السجل نفسه. |
+| **DR-212 Name** | حقل «name» في سجل «street feature» يطابق حقل «label» في السجل نفسه. |
+| **DR-213 Name** | حقل «name» في سجل «street feature group» يطابق حقل «label» في السجل نفسه. |
+| **DR-214 Name** | حقل «name» في سجل «fact pattern» يطابق حقل «fact pattern ID» في السجل نفسه. |
+| **DR-215 Name** | حقل «name» في سجل «page text» يطابق حقل «page text ID» في السجل نفسه. |
 
 ## 5 التتبّع إلى المخطط
 
@@ -1178,13 +1230,10 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Individuals.MirroredFriendCount** | تجميع | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | صيغة | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | بحث | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.BigSchoolIsOn** | بحث | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
-| **Individuals.BigSchoolStudentIsOn** | بحث | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
-| **Individuals.EmptyBuildingIsOn** | بحث | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
-| **Individuals.IsBigSchool** | صيغة | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | صيغة | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
+| **Individuals.IsBigSchool** | صيغة | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | صيغة | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | تجميع | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | صيغة | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
+| **Individuals.AttendsBigSchool** | صيغة | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | صيغة | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | صيغة | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | بحث | `Lookup(Individuals.Label via Parent)` |
@@ -1305,7 +1354,9 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **OtherProperties.CountOfStatedFacts** | تجميع | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | صيغة | `Label` |
 | **PickGroups.Name** | صيغة | `Label` |
+| **PickLinks.Name** | صيغة | `PickLinkId` |
 | **StreetFeatures.Name** | صيغة | `Label` |
+| **StreetFeatureGroups.Name** | صيغة | `Label` |
 | **FactPatterns.Name** | صيغة | `FactPatternId` |
 | **PageTexts.Name** | صيغة | `PageTextId` |
 

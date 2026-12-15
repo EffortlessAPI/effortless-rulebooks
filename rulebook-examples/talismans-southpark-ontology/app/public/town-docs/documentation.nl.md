@@ -15,9 +15,20 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | Gelijk aan label. | _The world's name._ |
 | Label | Een gedefinieerd attribuut. | _The name the page shows._ |
 | Big School Min Size | Een gedefinieerd attribuut. | _A setting of the town: a school with at least this many students is a big school._ |
-| Big School is on | Waar wanneer een lege tekenreeks. | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
-| Big School Student is on | Waar wanneer een lege tekenreeks. | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
-| Empty Building is on | Waar wanneer een lege tekenreeks. | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
+| Big School is on | Waar wanneer een lege tekenreeks. | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | Waar wanneer een lege tekenreeks. | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | Waar wanneer een lege tekenreeks. | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Street Friends Play is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Juggler is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Sibling Fights is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Favorite Color is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Address is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Student Cap is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Big School is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street School Bus is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Empty School is on | Waar wanneer een lege tekenreeks. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Speed | Een gedefinieerd attribuut. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Waar wanneer een lege tekenreeks. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
 | Inverse is on | Waar wanneer een lege tekenreeks. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Waar wanneer een lege tekenreeks. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Waar wanneer een lege tekenreeks. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -67,9 +78,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ markeert een berekende kolom._
 
@@ -155,23 +166,20 @@ _ƒ markeert een berekende kolom._
 | Mirrored Friend Count | Het aantal friendships van de individual dat mirror is concluded zijn. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Berekend als de stated friend count plus de mirrored friend count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | Overgenomen van de gekoppelde reasoning. | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Big School is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the class Big school is switched on, from the one Reasoning row._ |
-| Big School Student is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the class At a big school is switched on, from the one Reasoning row._ |
-| Empty Building is on | Waar wanneer de gekoppelde reasoning is on. | _Whether the class Empty building is switched on, from the one Reasoning row._ |
-| Is Big School | Waar wanneer al het volgende geldt: de vlag ‘big school is on’ is gezet; de vlag ‘school’ is gezet; en de student count ten minste de big school min size is. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
-| Is Empty Building | Waar wanneer al het volgende geldt: de vlag ‘empty building is on’ is gezet; de vlag ‘school’ is gezet; en de student count 0 is. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
+| Is Big School | Waar wanneer al het volgende geldt: de vlag ‘school’ is gezet en de student count ten minste de big school min size is. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | Waar wanneer al het volgende geldt: de vlag ‘school’ is gezet en de student count 0 is. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | Het aantal enrollments van de individual dat school is big zijn. | _How many big schools this individual attends._ |
-| Attends Big School | Waar wanneer al het volgende geldt: de vlag ‘big school student is on’ is gezet en de big school enrollment count groter is dan 0. | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
+| Attends Big School | Waar wanneer de big school enrollment count groter is dan 0. | _Attends at least one big school._ |
 | Is Person and School | Waar wanneer al het volgende geldt: ten minste één van het volgende geldt: de vlag ‘person’ is gezet of de vlag ‘student’ is gezet en de vlag ‘school’ is gezet. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | — | false | 1 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 1 | true | — |
+| Sharon | Sharon | 4 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
 
 _ƒ markeert een berekende kolom._
 
@@ -210,9 +218,8 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ markeert een berekende kolom._
 
@@ -290,7 +297,8 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Student Label ƒ | School Label ƒ | School is Big ƒ |
 |---|---|---|---|
-| Stan attends South Park Elementary | Stan | South Park Elementary | — |
+| Stan attends South Park Elementary | Stan | South Park Elementary | true |
+| Kyle attends South Park Elementary | Kyle | South Park Elementary | true |
 
 _ƒ markeert een berekende kolom._
 
@@ -325,9 +333,8 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ markeert een berekende kolom._
 
@@ -367,9 +374,9 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ markeert een berekende kolom._
 
@@ -407,9 +414,9 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Randy is ancestor of Sharon through Stan | 7 | Randy | Stan | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Shelly through Stan | 8 | Randy | Stan | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Kyle through Stan | 9 | Randy | Stan | Kyle | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -486,9 +493,7 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
 | Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
-| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
 
 _ƒ markeert een berekende kolom._
 
@@ -515,8 +520,8 @@ _ƒ markeert een berekende kolom._
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
 | is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
 
 _ƒ markeert een berekende kolom._
@@ -569,22 +574,21 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
-| Name | Gelijk aan label. | _The drawing, as the page words it._ |
-| Reasoning | Een gedefinieerd attribuut. | _The world this row belongs to._ |
-| Label | Een gedefinieerd attribuut. | _How the page words the drawing._ |
-| Description | Een gedefinieerd attribuut. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | Waar wanneer een lege tekenreeks. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
-| Sort Order | Een gedefinieerd attribuut. | _Position in the list._ |
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | Gelijk aan pick link ID. | _The connection's key._ |
+| From Pick | Een gedefinieerd attribuut. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | Een gedefinieerd attribuut. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | Een gedefinieerd attribuut. | _The other end of the connection._ |
+| Is Required | Waar wanneer een lege tekenreeks. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
 |---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
 
 _ƒ markeert een berekende kolom._
 
@@ -592,9 +596,54 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Street Feature** | Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's. | — |
+| Name | Gelijk aan label. | _The drawing, as the page words it._ |
+| Reasoning | Een gedefinieerd attribuut. | _The world this row belongs to._ |
+| Label | Een gedefinieerd attribuut. | _How the page words the drawing._ |
+| Description | Een gedefinieerd attribuut. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | Een gedefinieerd attribuut. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Switch Field | Een gedefinieerd attribuut. | _The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false._ |
+| Sort Order | Een gedefinieerd attribuut. | _Position in the list._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Label | Description | Switch Field | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | StreetFriendsPlayIsOn | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField). | — |
+| Name | Gelijk aan label. | _The group's name._ |
+| Label | Een gedefinieerd attribuut. | _The group's heading in the street's settings._ |
+| Description | Een gedefinieerd attribuut. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | Een gedefinieerd attribuut. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | Gelijk aan fact pattern ID. | _The pattern's key._ |
-| Kind | Een gedefinieerd attribuut. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
+| Kind | Een gedefinieerd attribuut. | _things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks._ |
 | Property | Een gedefinieerd attribuut. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | Een gedefinieerd attribuut. | _For isA: the class._ |
 | Wording | Een gedefinieerd attribuut. | _The fact in words, between subject and object._ |
@@ -602,7 +651,7 @@ _ƒ markeert een berekende kolom._
 | Table Name | Een gedefinieerd attribuut. | _The table of this model that holds it._ |
 | Subject Field | Een gedefinieerd attribuut. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | Een gedefinieerd attribuut. | _The field holding the fact's object or value._ |
-| Flag Field | Een gedefinieerd attribuut. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| Flag Field | Een gedefinieerd attribuut. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row._ |
 | In Effect Field | Een gedefinieerd attribuut. | _For a record: the yes/no field that says this is the one in effect._ |
 | Seq Field | Een gedefinieerd attribuut. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | Een gedefinieerd attribuut. | _For other facts: the field holding her property._ |
@@ -616,6 +665,7 @@ _ƒ markeert een berekende kolom._
 | Switch Field | Een gedefinieerd attribuut. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Een gedefinieerd attribuut. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | Waar wanneer een lege tekenreeks. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | Een gedefinieerd attribuut. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | Een gedefinieerd attribuut. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Waar wanneer een lege tekenreeks. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Een gedefinieerd attribuut. | _Order of the patterns._ |
@@ -623,11 +673,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ markeert een berekende kolom._
 
@@ -798,6 +848,7 @@ _ƒ markeert een berekende kolom._
 - een **ancestry path** verwijst naar precies één **ancestry**
 - een **grade level record** verwijst naar precies één **individual**
 - een **role record** verwijst naar precies één **individual**
+- een **street feature** kan naar één **street feature group** verwijzen
 - een **vocabulary link** verwijst naar precies één **vocabulary**
 
 ## 3 Operationele regels
@@ -809,7 +860,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 
 ### Structurele beperkingen (uit het schema)
 
-- Een reasoning **moet** een label en een big school min size hebben, en vastleggen of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; en of het is on.
+- Een reasoning **moet** een label; een big school min size; en een street speed hebben, en vastleggen of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is closed; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; en of het is on.
 - Een portrait **moet** een display name; een page; een image; en een sort order hebben.
 - Een individual **moet** naar precies één reasoning verwijzen.
 - Een individual **moet** een label en een sort order hebben, en vastleggen of het is een asserted person; of het is een asserted school; en of het is een asserted student.
@@ -852,8 +903,10 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een property definition **moet** naar precies één reasoning verwijzen.
 - Een property definition **moet** een label en een sort order hebben, en vastleggen of het is defined.
 - Een pick group **moet** een label; een description; en een sort order hebben.
+- Een pick link **moet** een from pick; een relation; en een to pick hebben, en vastleggen of het is required.
 - Een street feature **moet** naar precies één reasoning verwijzen.
-- Een street feature **moet** een label; een description; en een sort order hebben, en vastleggen of het is on.
+- Een street feature **moet** een label; een description; een switch field; en een sort order hebben.
+- Een street feature group **moet** een label; een description; en een sort order hebben.
 - Een fact pattern **moet** een kind; een table name; en een sort order hebben, en vastleggen of het is een addition.
 - Een page text **moet** een text hebben.
 - Een vocabulary **moet** een label; een namespace; en een sort order hebben, en vastleggen of het is omits ontology header; of het is omits labels; en of het is omits individual declarations.
@@ -956,136 +1009,135 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-84 Mirrored Friend Count** | Een individual: mirrored friend count is het aantal friendships van de individual dat mirror is concluded zijn. |
 | **DR-85 Friend Count** | Een individual: friend count wordt berekend als de stated friend count plus de mirrored friend count. |
 | **DR-86 Big School Min Size** | Een individual: big school min size — overgenomen van de gekoppelde reasoning. |
-| **DR-87 Big School is on** | Een individual: big school is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-88 Big School Student is on** | Een individual: big school student is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-89 Empty Building is on** | Een individual: empty building is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-90 Is Big School** | Een individual geldt als een big school als al het volgende geldt: de vlag ‘big school is on’ is gezet; de vlag ‘school’ is gezet; en de student count ten minste de big school min size is. |
-| **DR-91 Is Empty Building** | Een individual geldt als empty building als al het volgende geldt: de vlag ‘empty building is on’ is gezet; de vlag ‘school’ is gezet; en de student count 0 is. |
-| **DR-92 Big School Enrollment Count** | Een individual: big school enrollment count is het aantal enrollments van de individual dat school is big zijn. |
-| **DR-93 Attends Big School** | Een individual geldt als voldoend aan: big school als al het volgende geldt: de vlag ‘big school student is on’ is gezet en de big school enrollment count groter is dan 0. |
-| **DR-94 Is Person and School** | Een individual geldt als een person and school als al het volgende geldt: ten minste één van het volgende geldt: de vlag ‘person’ is gezet of de vlag ‘student’ is gezet en de vlag ‘school’ is gezet. |
-| **DR-95 Name** | Een parenthood: name wordt berekend als de parent label, gevolgd door ‘ is parent of ’, gevolgd door de child label. |
-| **DR-96 Parent Label** | Een parenthood: parent label — overgenomen van de gekoppelde parent. |
-| **DR-97 Child Label** | Een parenthood: child label — overgenomen van de gekoppelde child. |
-| **DR-98 Inverse is on** | Een parenthood: inverse is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-99 Symmetric is on** | Een parenthood: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-100 Disjoint is on** | Een parenthood: disjoint is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-101 Parent of Holds** | Een parenthood is gemarkeerd als parent of holds als ten minste één van het volgende geldt: de vlag ‘stated as parent of’ is gezet of al het volgende geldt: de vlag ‘inverse is on’ is gezet en de vlag ‘stated as child of’ is gezet. |
-| **DR-102 Child of Holds** | Een parenthood is gemarkeerd als child of holds als ten minste één van het volgende geldt: de vlag ‘stated as child of’ is gezet of al het volgende geldt: de vlag ‘inverse is on’ is gezet en de vlag ‘stated as parent of’ is gezet. |
-| **DR-103 Parent of is Concluded** | Een parenthood is gemarkeerd als parent of is concluded als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de vlag ‘stated as parent of’ niet is gezet. |
-| **DR-104 Child of is Concluded** | Een parenthood is gemarkeerd als child of is concluded als al het volgende geldt: de vlag ‘child of holds’ is gezet en de vlag ‘stated as child of’ niet is gezet. |
-| **DR-105 Parent Child Key** | Een parenthood: parent child key wordt berekend als de parent, gevolgd door ‘|’, gevolgd door de child. |
-| **DR-106 Child Parent Key** | Een parenthood: child parent key wordt berekend als de child, gevolgd door ‘|’, gevolgd door de parent. |
-| **DR-107 Spouse As Stated Count** | Een parenthood: spouse as stated count is het aantal marriages dat is gekoppeld aan de parenthood. |
-| **DR-108 Spouse As Mirrored Count** | Een parenthood: spouse as mirrored count is het aantal marriages dat is gekoppeld aan de parenthood. |
-| **DR-109 Parent is Spouse of Child** | Een parenthood is gemarkeerd als parent is spouse of child als ten minste één van het volgende geldt: de spouse as stated count groter is dan 0 of al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de spouse as mirrored count groter is dan 0. |
-| **DR-110 Is Contradiction** | Een parenthood geldt als een contradiction als al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘parent of holds’ is gezet; en de vlag ‘parent is spouse of child’ is gezet. |
-| **DR-111 Is Self Link** | Een parenthood geldt als een self link als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de parent de child is. |
-| **DR-112 Reverse Row Count** | Een parenthood: reverse row count is het aantal parenthoods van de parenthood dat parent of holds zijn. |
-| **DR-113 Is Reversed** | Een parenthood geldt als reversed als al het volgende geldt: de vlag ‘parent of holds’ is gezet; de reverse row count groter is dan 0; en de parent niet de child is. |
-| **DR-114 Name** | Een marriage: name wordt berekend als de partner a label, gevolgd door ‘ is spouse of ’, gevolgd door de partner b label. |
-| **DR-115 Partner a Label** | Een marriage: partner a label — overgenomen van de gekoppelde partner a. |
-| **DR-116 Partner B Label** | Een marriage: partner b label — overgenomen van de gekoppelde partner b. |
-| **DR-117 Symmetric is on** | Een marriage: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-118 Pair Key** | Een marriage: pair key wordt berekend als de partner a, gevolgd door ‘|’, gevolgd door de partner b. |
-| **DR-119 Reverse Key** | Een marriage: reverse key wordt berekend als de partner b, gevolgd door ‘|’, gevolgd door de partner a. |
-| **DR-120 Reverse Stated Count** | Een marriage: reverse stated count is het aantal marriages dat is gekoppeld aan de marriage. |
-| **DR-121 Reverse is Stated** | Een marriage is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
-| **DR-122 Mirror is Concluded** | Een marriage is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de vlag ‘reverse is stated’ niet is gezet. |
-| **DR-123 Is Self Link** | Een marriage geldt als een self link als de partner a de partner b is. |
-| **DR-124 Name** | Een friendship: name wordt berekend als de friend a label, gevolgd door ‘ is friend of ’, gevolgd door de friend b label. |
-| **DR-125 Friend a Label** | Een friendship: friend a label — overgenomen van de gekoppelde friend a. |
-| **DR-126 Friend B Label** | Een friendship: friend b label — overgenomen van de gekoppelde friend b. |
-| **DR-127 Symmetric is on** | Een friendship: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-128 Pair Key** | Een friendship: pair key wordt berekend als de friend a, gevolgd door ‘|’, gevolgd door de friend b. |
-| **DR-129 Reverse Key** | Een friendship: reverse key wordt berekend als de friend b, gevolgd door ‘|’, gevolgd door de friend a. |
-| **DR-130 Reverse Stated Count** | Een friendship: reverse stated count is het aantal friendships dat is gekoppeld aan de friendship. |
-| **DR-131 Reverse is Stated** | Een friendship is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
-| **DR-132 Mirror is Concluded** | Een friendship is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de vlag ‘reverse is stated’ niet is gezet. |
-| **DR-133 Is Self Link** | Een friendship geldt als een self link als de friend a de friend b is. |
-| **DR-134 Name** | Een enrollment: name wordt berekend als de student label, gevolgd door ‘ attends ’, gevolgd door de school label. |
-| **DR-135 Student Label** | Een enrollment: student label — overgenomen van de gekoppelde student. |
-| **DR-136 School Label** | Een enrollment: school label — overgenomen van de gekoppelde school. |
-| **DR-137 School is Big** | Een enrollment: school is big is waar wanneer de gekoppelde school is een big school. |
-| **DR-138 Name** | Het veld ‘name’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. de grandparent label, gevolgd door ‘ is grandparent of ’, gevolgd door de grandchild label, als de vlag ‘links’ is gezet;<br>2. in alle andere gevallen ‘(’, gevolgd door de upper link, gevolgd door ‘ does not lead to ’, gevolgd door de lower link, gevolgd door ‘)’. |
-| **DR-139 Grandparent** | Een grandparenthood: grandparent — overgenomen van de gekoppelde upper link. |
-| **DR-140 Upper Child** | Een grandparenthood: upper child — overgenomen van de gekoppelde upper link. |
-| **DR-141 Lower Parent** | Een grandparenthood: lower parent — overgenomen van de gekoppelde lower link. |
-| **DR-142 Grandchild** | Een grandparenthood: grandchild — overgenomen van de gekoppelde lower link. |
-| **DR-143 Grandparent Label** | Een grandparenthood: grandparent label — overgenomen van de gekoppelde upper link. |
-| **DR-144 Grandchild Label** | Een grandparenthood: grandchild label — overgenomen van de gekoppelde lower link. |
-| **DR-145 Upper Holds** | Een grandparenthood: upper holds is waar wanneer de gekoppelde upper link is parent of holds. |
-| **DR-146 Lower Holds** | Een grandparenthood: lower holds is waar wanneer de gekoppelde lower link is parent of holds. |
-| **DR-147 Links** | Een grandparenthood geldt als voldoend aan: als al het volgende geldt: de upper child de lower parent is en de grandparent niet de grandchild is. |
-| **DR-148 Chain is on** | Een grandparenthood: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-149 Holds** | Een grandparenthood geldt als voldoend aan: als al het volgende geldt: de vlag ‘links’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
-| **DR-150 Holds Unit** | Het veld ‘holds unit’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-151 Pair Key** | Het veld ‘pair key’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. de grandparent, gevolgd door ‘|isGrandparentOf|’, gevolgd door de grandchild, als de vlag ‘links’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. |
-| **DR-152 First Holding Path** | Een grandparenthood: first holding path is de laagste waarde van path number over de grandparenthoods van de grandparenthood die voldoen aan: unit. |
-| **DR-153 Is Concluded** | Een grandparenthood geldt als concluded als al het volgende geldt: de vlag ‘holds’ is gezet en de path number de first holding path is. |
-| **DR-154 Name** | Een ancestry: name wordt berekend als de ancestor label, gevolgd door ‘ is ancestor of ’, gevolgd door de descendant label. |
-| **DR-155 Ancestor Label** | Een ancestry: ancestor label — overgenomen van de gekoppelde ancestor. |
-| **DR-156 Descendant Label** | Een ancestry: descendant label — overgenomen van de gekoppelde descendant. |
-| **DR-157 Subproperty is on** | Een ancestry: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-158 Pair Key** | Een ancestry: pair key wordt berekend als de ancestor, gevolgd door ‘|’, gevolgd door de descendant. |
-| **DR-159 Holding Parenthood Count** | Een ancestry: holding parenthood count is het aantal parenthoods van de ancestry dat parent of holds zijn. |
-| **DR-160 Follows From Parenthood** | Een ancestry geldt als voldoend aan: from parenthood als al het volgende geldt: de vlag ‘subproperty is on’ is gezet en de holding parenthood count groter is dan 0. |
-| **DR-161 Holds Directly** | Een ancestry geldt als voldoend aan: directly als ten minste één van het volgende geldt: de vlag ‘stated’ is gezet of de vlag ‘follows from parenthood’ is gezet. |
-| **DR-162 Count of Paths in Round1** | Een ancestry: count of paths in round1 is het totaal van fires in round1 unit over de ancestry paths gekoppeld aan de ancestry. |
-| **DR-163 Holds After Round1** | Een ancestry geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of de count of paths in round1 groter is dan 0. |
-| **DR-164 Count of Paths in Round2** | Een ancestry: count of paths in round2 is het totaal van fires in round2 unit over de ancestry paths gekoppeld aan de ancestry. |
-| **DR-165 Holds After Round2** | Een ancestry geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘holds after round1’ is gezet of de count of paths in round2 groter is dan 0. |
-| **DR-166 Count of Paths in Round3** | Een ancestry: count of paths in round3 is het totaal van fires in round3 unit over de ancestry paths gekoppeld aan de ancestry. |
-| **DR-167 Holds After Round3** | Een ancestry geldt als voldoend aan: after round3 als ten minste één van het volgende geldt: de vlag ‘holds after round2’ is gezet of de count of paths in round3 groter is dan 0. |
-| **DR-168 Holds** | Een ancestry geldt als voldoend aan: alleen als de ancestry geldt als voldoend aan: after round3. |
-| **DR-169 Is Concluded** | Een ancestry geldt als concluded als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘stated’ niet is gezet. |
-| **DR-170 Is Concluded From Parenthood** | Een ancestry geldt als een concluded from parenthood als al het volgende geldt: de vlag ‘concluded’ is gezet en de vlag ‘follows from parenthood’ is gezet. |
-| **DR-171 Is Concluded Through Others** | Een ancestry geldt als een concluded through others als al het volgende geldt: de vlag ‘concluded’ is gezet en de vlag ‘follows from parenthood’ niet is gezet. |
-| **DR-172 Count of Pending Paths** | Een ancestry: count of pending paths is het totaal van pending unit over de ancestry paths gekoppeld aan de ancestry. |
-| **DR-173 Is Pending** | Een ancestry geldt als pending als de count of pending paths groter is dan 0. |
-| **DR-174 Name** | Een ancestry path: name wordt berekend als de ancestor label, gevolgd door ‘ is ancestor of ’, gevolgd door de descendant label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-175 Ancestor Label** | Een ancestry path: ancestor label — overgenomen van de gekoppelde upper. |
-| **DR-176 Middle Label** | Een ancestry path: middle label is de descendant label van de gekoppelde upper. |
-| **DR-177 Descendant Label** | Een ancestry path: descendant label — overgenomen van de gekoppelde lower. |
-| **DR-178 Transitive is on** | Een ancestry path: transitive is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-179 Upper Holds Directly** | Een ancestry path: upper holds directly geldt wanneer de gekoppelde upper is holds directly. |
-| **DR-180 Lower Holds Directly** | Een ancestry path: lower holds directly geldt wanneer de gekoppelde lower is holds directly. |
-| **DR-181 Upper Holds After Round1** | Een ancestry path: upper holds after round1 geldt wanneer de gekoppelde upper is holds after round1. |
-| **DR-182 Lower Holds After Round1** | Een ancestry path: lower holds after round1 geldt wanneer de gekoppelde lower is holds after round1. |
-| **DR-183 Upper Holds After Round2** | Een ancestry path: upper holds after round2 geldt wanneer de gekoppelde upper is holds after round2. |
-| **DR-184 Lower Holds After Round2** | Een ancestry path: lower holds after round2 geldt wanneer de gekoppelde lower is holds after round2. |
-| **DR-185 Upper Holds** | Een ancestry path: upper holds geldt wanneer de gekoppelde upper is holds. |
-| **DR-186 Lower Holds** | Een ancestry path: lower holds geldt wanneer de gekoppelde lower is holds. |
-| **DR-187 Whole Holds** | Een ancestry path: whole holds geldt wanneer de gekoppelde whole is holds. |
-| **DR-188 Fires in Round1 Unit** | Het veld ‘fires in round1 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds directly’ is gezet; en de vlag ‘lower holds directly’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-189 Fires in Round2 Unit** | Het veld ‘fires in round2 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds after round1’ is gezet; en de vlag ‘lower holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-190 Fires in Round3 Unit** | Het veld ‘fires in round3 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds after round2’ is gezet; en de vlag ‘lower holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-191 Pending Unit** | Het veld ‘pending unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘whole holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-192 Name** | Een grade level record: name wordt berekend als de individual label, gevolgd door ‘ has grade level ’, gevolgd door de grade level. |
-| **DR-193 Individual Label** | Een grade level record: individual label — overgenomen van de gekoppelde individual. |
-| **DR-194 Individual Latest Seq** | Een grade level record: individual latest seq is de latest grade level seq van de gekoppelde individual. |
-| **DR-195 Is Current** | Een grade level record geldt als current als al het volgende geldt: de vlag ‘on’ is gezet en de stated seq de individual latest seq is. |
-| **DR-196 Name** | Een role record: name wordt berekend als de individual label, gevolgd door ‘ has role ’, gevolgd door de role. |
-| **DR-197 Individual Label** | Een role record: individual label — overgenomen van de gekoppelde individual. |
-| **DR-198 Individual Latest Seq** | Een role record: individual latest seq is de latest role seq van de gekoppelde individual. |
-| **DR-199 Is Current** | Een role record geldt als current als al het volgende geldt: de vlag ‘on’ is gezet en de stated seq de individual latest seq is. |
-| **DR-200 Name** | Een other fact: name wordt berekend als de subject, gevolgd door een spatie, gevolgd door de property, gevolgd door een spatie, gevolgd door de object text. |
-| **DR-201 Symmetric is on** | Een other fact: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-202 Property is Symmetric** | Een other fact: property is symmetric geldt wanneer de gekoppelde property is symmetric. |
-| **DR-203 Property is Individual** | Een other fact: property is individual is waar wanneer de gekoppelde property is een individual. |
-| **DR-204 Pair Key** | Een other fact: pair key wordt berekend als de property, gevolgd door ‘|’, gevolgd door de subject, gevolgd door ‘|’, gevolgd door de object text. |
-| **DR-205 Reverse Key** | Een other fact: reverse key wordt berekend als de property, gevolgd door ‘|’, gevolgd door de object text, gevolgd door ‘|’, gevolgd door de subject. |
-| **DR-206 Reverse Stated Count** | Een other fact: reverse stated count is het aantal other facts dat is gekoppeld aan de other fact. |
-| **DR-207 Reverse is Stated** | Een other fact is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
-| **DR-208 Mirror is Concluded** | Een other fact is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet; de vlag ‘property is symmetric’ is gezet; de vlag ‘property is individual’ is gezet; en de vlag ‘reverse is stated’ niet is gezet. |
-| **DR-209 Name** | Een other property: name is gelijk aan label. |
-| **DR-210 Value is Individual** | Een other property is gemarkeerd als value is individual als de property kind ‘object’ is. |
-| **DR-211 Count of Stated Facts** | Een other property: count of stated facts is het aantal other facts dat is gekoppeld aan de other property. |
-| **DR-212 Name** | Een property definition: name is gelijk aan label. |
-| **DR-213 Name** | Een pick group: name is gelijk aan label. |
-| **DR-214 Name** | Een street feature: name is gelijk aan label. |
-| **DR-215 Name** | Een fact pattern: name is gelijk aan fact pattern ID. |
-| **DR-216 Name** | Een page text: name is gelijk aan page text ID. |
+| **DR-87 Is Big School** | Een individual geldt als een big school als al het volgende geldt: de vlag ‘school’ is gezet en de student count ten minste de big school min size is. |
+| **DR-88 Is Empty Building** | Een individual geldt als empty building als al het volgende geldt: de vlag ‘school’ is gezet en de student count 0 is. |
+| **DR-89 Big School Enrollment Count** | Een individual: big school enrollment count is het aantal enrollments van de individual dat school is big zijn. |
+| **DR-90 Attends Big School** | Een individual geldt als voldoend aan: big school als de big school enrollment count groter is dan 0. |
+| **DR-91 Is Person and School** | Een individual geldt als een person and school als al het volgende geldt: ten minste één van het volgende geldt: de vlag ‘person’ is gezet of de vlag ‘student’ is gezet en de vlag ‘school’ is gezet. |
+| **DR-92 Name** | Een parenthood: name wordt berekend als de parent label, gevolgd door ‘ is parent of ’, gevolgd door de child label. |
+| **DR-93 Parent Label** | Een parenthood: parent label — overgenomen van de gekoppelde parent. |
+| **DR-94 Child Label** | Een parenthood: child label — overgenomen van de gekoppelde child. |
+| **DR-95 Inverse is on** | Een parenthood: inverse is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-96 Symmetric is on** | Een parenthood: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-97 Disjoint is on** | Een parenthood: disjoint is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-98 Parent of Holds** | Een parenthood is gemarkeerd als parent of holds als ten minste één van het volgende geldt: de vlag ‘stated as parent of’ is gezet of al het volgende geldt: de vlag ‘inverse is on’ is gezet en de vlag ‘stated as child of’ is gezet. |
+| **DR-99 Child of Holds** | Een parenthood is gemarkeerd als child of holds als ten minste één van het volgende geldt: de vlag ‘stated as child of’ is gezet of al het volgende geldt: de vlag ‘inverse is on’ is gezet en de vlag ‘stated as parent of’ is gezet. |
+| **DR-100 Parent of is Concluded** | Een parenthood is gemarkeerd als parent of is concluded als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de vlag ‘stated as parent of’ niet is gezet. |
+| **DR-101 Child of is Concluded** | Een parenthood is gemarkeerd als child of is concluded als al het volgende geldt: de vlag ‘child of holds’ is gezet en de vlag ‘stated as child of’ niet is gezet. |
+| **DR-102 Parent Child Key** | Een parenthood: parent child key wordt berekend als de parent, gevolgd door ‘|’, gevolgd door de child. |
+| **DR-103 Child Parent Key** | Een parenthood: child parent key wordt berekend als de child, gevolgd door ‘|’, gevolgd door de parent. |
+| **DR-104 Spouse As Stated Count** | Een parenthood: spouse as stated count is het aantal marriages dat is gekoppeld aan de parenthood. |
+| **DR-105 Spouse As Mirrored Count** | Een parenthood: spouse as mirrored count is het aantal marriages dat is gekoppeld aan de parenthood. |
+| **DR-106 Parent is Spouse of Child** | Een parenthood is gemarkeerd als parent is spouse of child als ten minste één van het volgende geldt: de spouse as stated count groter is dan 0 of al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de spouse as mirrored count groter is dan 0. |
+| **DR-107 Is Contradiction** | Een parenthood geldt als een contradiction als al het volgende geldt: de vlag ‘disjoint is on’ is gezet; de vlag ‘parent of holds’ is gezet; en de vlag ‘parent is spouse of child’ is gezet. |
+| **DR-108 Is Self Link** | Een parenthood geldt als een self link als al het volgende geldt: de vlag ‘parent of holds’ is gezet en de parent de child is. |
+| **DR-109 Reverse Row Count** | Een parenthood: reverse row count is het aantal parenthoods van de parenthood dat parent of holds zijn. |
+| **DR-110 Is Reversed** | Een parenthood geldt als reversed als al het volgende geldt: de vlag ‘parent of holds’ is gezet; de reverse row count groter is dan 0; en de parent niet de child is. |
+| **DR-111 Name** | Een marriage: name wordt berekend als de partner a label, gevolgd door ‘ is spouse of ’, gevolgd door de partner b label. |
+| **DR-112 Partner a Label** | Een marriage: partner a label — overgenomen van de gekoppelde partner a. |
+| **DR-113 Partner B Label** | Een marriage: partner b label — overgenomen van de gekoppelde partner b. |
+| **DR-114 Symmetric is on** | Een marriage: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-115 Pair Key** | Een marriage: pair key wordt berekend als de partner a, gevolgd door ‘|’, gevolgd door de partner b. |
+| **DR-116 Reverse Key** | Een marriage: reverse key wordt berekend als de partner b, gevolgd door ‘|’, gevolgd door de partner a. |
+| **DR-117 Reverse Stated Count** | Een marriage: reverse stated count is het aantal marriages dat is gekoppeld aan de marriage. |
+| **DR-118 Reverse is Stated** | Een marriage is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
+| **DR-119 Mirror is Concluded** | Een marriage is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de vlag ‘reverse is stated’ niet is gezet. |
+| **DR-120 Is Self Link** | Een marriage geldt als een self link als de partner a de partner b is. |
+| **DR-121 Name** | Een friendship: name wordt berekend als de friend a label, gevolgd door ‘ is friend of ’, gevolgd door de friend b label. |
+| **DR-122 Friend a Label** | Een friendship: friend a label — overgenomen van de gekoppelde friend a. |
+| **DR-123 Friend B Label** | Een friendship: friend b label — overgenomen van de gekoppelde friend b. |
+| **DR-124 Symmetric is on** | Een friendship: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-125 Pair Key** | Een friendship: pair key wordt berekend als de friend a, gevolgd door ‘|’, gevolgd door de friend b. |
+| **DR-126 Reverse Key** | Een friendship: reverse key wordt berekend als de friend b, gevolgd door ‘|’, gevolgd door de friend a. |
+| **DR-127 Reverse Stated Count** | Een friendship: reverse stated count is het aantal friendships dat is gekoppeld aan de friendship. |
+| **DR-128 Reverse is Stated** | Een friendship is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
+| **DR-129 Mirror is Concluded** | Een friendship is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet en de vlag ‘reverse is stated’ niet is gezet. |
+| **DR-130 Is Self Link** | Een friendship geldt als een self link als de friend a de friend b is. |
+| **DR-131 Name** | Een enrollment: name wordt berekend als de student label, gevolgd door ‘ attends ’, gevolgd door de school label. |
+| **DR-132 Student Label** | Een enrollment: student label — overgenomen van de gekoppelde student. |
+| **DR-133 School Label** | Een enrollment: school label — overgenomen van de gekoppelde school. |
+| **DR-134 School is Big** | Een enrollment: school is big is waar wanneer de gekoppelde school is een big school. |
+| **DR-135 Name** | Het veld ‘name’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. de grandparent label, gevolgd door ‘ is grandparent of ’, gevolgd door de grandchild label, als de vlag ‘links’ is gezet;<br>2. in alle andere gevallen ‘(’, gevolgd door de upper link, gevolgd door ‘ does not lead to ’, gevolgd door de lower link, gevolgd door ‘)’. |
+| **DR-136 Grandparent** | Een grandparenthood: grandparent — overgenomen van de gekoppelde upper link. |
+| **DR-137 Upper Child** | Een grandparenthood: upper child — overgenomen van de gekoppelde upper link. |
+| **DR-138 Lower Parent** | Een grandparenthood: lower parent — overgenomen van de gekoppelde lower link. |
+| **DR-139 Grandchild** | Een grandparenthood: grandchild — overgenomen van de gekoppelde lower link. |
+| **DR-140 Grandparent Label** | Een grandparenthood: grandparent label — overgenomen van de gekoppelde upper link. |
+| **DR-141 Grandchild Label** | Een grandparenthood: grandchild label — overgenomen van de gekoppelde lower link. |
+| **DR-142 Upper Holds** | Een grandparenthood: upper holds is waar wanneer de gekoppelde upper link is parent of holds. |
+| **DR-143 Lower Holds** | Een grandparenthood: lower holds is waar wanneer de gekoppelde lower link is parent of holds. |
+| **DR-144 Links** | Een grandparenthood geldt als voldoend aan: als al het volgende geldt: de upper child de lower parent is en de grandparent niet de grandchild is. |
+| **DR-145 Chain is on** | Een grandparenthood: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-146 Holds** | Een grandparenthood geldt als voldoend aan: als al het volgende geldt: de vlag ‘links’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-147 Holds Unit** | Het veld ‘holds unit’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-148 Pair Key** | Het veld ‘pair key’ van de grandparenthood wordt bepaald volgens de volgende prioriteit:<br>1. de grandparent, gevolgd door ‘|isGrandparentOf|’, gevolgd door de grandchild, als de vlag ‘links’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. |
+| **DR-149 First Holding Path** | Een grandparenthood: first holding path is de laagste waarde van path number over de grandparenthoods van de grandparenthood die voldoen aan: unit. |
+| **DR-150 Is Concluded** | Een grandparenthood geldt als concluded als al het volgende geldt: de vlag ‘holds’ is gezet en de path number de first holding path is. |
+| **DR-151 Name** | Een ancestry: name wordt berekend als de ancestor label, gevolgd door ‘ is ancestor of ’, gevolgd door de descendant label. |
+| **DR-152 Ancestor Label** | Een ancestry: ancestor label — overgenomen van de gekoppelde ancestor. |
+| **DR-153 Descendant Label** | Een ancestry: descendant label — overgenomen van de gekoppelde descendant. |
+| **DR-154 Subproperty is on** | Een ancestry: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-155 Pair Key** | Een ancestry: pair key wordt berekend als de ancestor, gevolgd door ‘|’, gevolgd door de descendant. |
+| **DR-156 Holding Parenthood Count** | Een ancestry: holding parenthood count is het aantal parenthoods van de ancestry dat parent of holds zijn. |
+| **DR-157 Follows From Parenthood** | Een ancestry geldt als voldoend aan: from parenthood als al het volgende geldt: de vlag ‘subproperty is on’ is gezet en de holding parenthood count groter is dan 0. |
+| **DR-158 Holds Directly** | Een ancestry geldt als voldoend aan: directly als ten minste één van het volgende geldt: de vlag ‘stated’ is gezet of de vlag ‘follows from parenthood’ is gezet. |
+| **DR-159 Count of Paths in Round1** | Een ancestry: count of paths in round1 is het totaal van fires in round1 unit over de ancestry paths gekoppeld aan de ancestry. |
+| **DR-160 Holds After Round1** | Een ancestry geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘holds directly’ is gezet of de count of paths in round1 groter is dan 0. |
+| **DR-161 Count of Paths in Round2** | Een ancestry: count of paths in round2 is het totaal van fires in round2 unit over de ancestry paths gekoppeld aan de ancestry. |
+| **DR-162 Holds After Round2** | Een ancestry geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘holds after round1’ is gezet of de count of paths in round2 groter is dan 0. |
+| **DR-163 Count of Paths in Round3** | Een ancestry: count of paths in round3 is het totaal van fires in round3 unit over de ancestry paths gekoppeld aan de ancestry. |
+| **DR-164 Holds After Round3** | Een ancestry geldt als voldoend aan: after round3 als ten minste één van het volgende geldt: de vlag ‘holds after round2’ is gezet of de count of paths in round3 groter is dan 0. |
+| **DR-165 Holds** | Een ancestry geldt als voldoend aan: alleen als de ancestry geldt als voldoend aan: after round3. |
+| **DR-166 Is Concluded** | Een ancestry geldt als concluded als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘stated’ niet is gezet. |
+| **DR-167 Is Concluded From Parenthood** | Een ancestry geldt als een concluded from parenthood als al het volgende geldt: de vlag ‘concluded’ is gezet en de vlag ‘follows from parenthood’ is gezet. |
+| **DR-168 Is Concluded Through Others** | Een ancestry geldt als een concluded through others als al het volgende geldt: de vlag ‘concluded’ is gezet en de vlag ‘follows from parenthood’ niet is gezet. |
+| **DR-169 Count of Pending Paths** | Een ancestry: count of pending paths is het totaal van pending unit over de ancestry paths gekoppeld aan de ancestry. |
+| **DR-170 Is Pending** | Een ancestry geldt als pending als de count of pending paths groter is dan 0. |
+| **DR-171 Name** | Een ancestry path: name wordt berekend als de ancestor label, gevolgd door ‘ is ancestor of ’, gevolgd door de descendant label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-172 Ancestor Label** | Een ancestry path: ancestor label — overgenomen van de gekoppelde upper. |
+| **DR-173 Middle Label** | Een ancestry path: middle label is de descendant label van de gekoppelde upper. |
+| **DR-174 Descendant Label** | Een ancestry path: descendant label — overgenomen van de gekoppelde lower. |
+| **DR-175 Transitive is on** | Een ancestry path: transitive is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-176 Upper Holds Directly** | Een ancestry path: upper holds directly geldt wanneer de gekoppelde upper is holds directly. |
+| **DR-177 Lower Holds Directly** | Een ancestry path: lower holds directly geldt wanneer de gekoppelde lower is holds directly. |
+| **DR-178 Upper Holds After Round1** | Een ancestry path: upper holds after round1 geldt wanneer de gekoppelde upper is holds after round1. |
+| **DR-179 Lower Holds After Round1** | Een ancestry path: lower holds after round1 geldt wanneer de gekoppelde lower is holds after round1. |
+| **DR-180 Upper Holds After Round2** | Een ancestry path: upper holds after round2 geldt wanneer de gekoppelde upper is holds after round2. |
+| **DR-181 Lower Holds After Round2** | Een ancestry path: lower holds after round2 geldt wanneer de gekoppelde lower is holds after round2. |
+| **DR-182 Upper Holds** | Een ancestry path: upper holds geldt wanneer de gekoppelde upper is holds. |
+| **DR-183 Lower Holds** | Een ancestry path: lower holds geldt wanneer de gekoppelde lower is holds. |
+| **DR-184 Whole Holds** | Een ancestry path: whole holds geldt wanneer de gekoppelde whole is holds. |
+| **DR-185 Fires in Round1 Unit** | Het veld ‘fires in round1 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds directly’ is gezet; en de vlag ‘lower holds directly’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-186 Fires in Round2 Unit** | Het veld ‘fires in round2 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds after round1’ is gezet; en de vlag ‘lower holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-187 Fires in Round3 Unit** | Het veld ‘fires in round3 unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds after round2’ is gezet; en de vlag ‘lower holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-188 Pending Unit** | Het veld ‘pending unit’ van de ancestry path wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘transitive is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘whole holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-189 Name** | Een grade level record: name wordt berekend als de individual label, gevolgd door ‘ has grade level ’, gevolgd door de grade level. |
+| **DR-190 Individual Label** | Een grade level record: individual label — overgenomen van de gekoppelde individual. |
+| **DR-191 Individual Latest Seq** | Een grade level record: individual latest seq is de latest grade level seq van de gekoppelde individual. |
+| **DR-192 Is Current** | Een grade level record geldt als current als al het volgende geldt: de vlag ‘on’ is gezet en de stated seq de individual latest seq is. |
+| **DR-193 Name** | Een role record: name wordt berekend als de individual label, gevolgd door ‘ has role ’, gevolgd door de role. |
+| **DR-194 Individual Label** | Een role record: individual label — overgenomen van de gekoppelde individual. |
+| **DR-195 Individual Latest Seq** | Een role record: individual latest seq is de latest role seq van de gekoppelde individual. |
+| **DR-196 Is Current** | Een role record geldt als current als al het volgende geldt: de vlag ‘on’ is gezet en de stated seq de individual latest seq is. |
+| **DR-197 Name** | Een other fact: name wordt berekend als de subject, gevolgd door een spatie, gevolgd door de property, gevolgd door een spatie, gevolgd door de object text. |
+| **DR-198 Symmetric is on** | Een other fact: symmetric is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-199 Property is Symmetric** | Een other fact: property is symmetric geldt wanneer de gekoppelde property is symmetric. |
+| **DR-200 Property is Individual** | Een other fact: property is individual is waar wanneer de gekoppelde property is een individual. |
+| **DR-201 Pair Key** | Een other fact: pair key wordt berekend als de property, gevolgd door ‘|’, gevolgd door de subject, gevolgd door ‘|’, gevolgd door de object text. |
+| **DR-202 Reverse Key** | Een other fact: reverse key wordt berekend als de property, gevolgd door ‘|’, gevolgd door de object text, gevolgd door ‘|’, gevolgd door de subject. |
+| **DR-203 Reverse Stated Count** | Een other fact: reverse stated count is het aantal other facts dat is gekoppeld aan de other fact. |
+| **DR-204 Reverse is Stated** | Een other fact is gemarkeerd als reverse is stated als de reverse stated count groter is dan 0. |
+| **DR-205 Mirror is Concluded** | Een other fact is gemarkeerd als mirror is concluded als al het volgende geldt: de vlag ‘symmetric is on’ is gezet; de vlag ‘property is symmetric’ is gezet; de vlag ‘property is individual’ is gezet; en de vlag ‘reverse is stated’ niet is gezet. |
+| **DR-206 Name** | Een other property: name is gelijk aan label. |
+| **DR-207 Value is Individual** | Een other property is gemarkeerd als value is individual als de property kind ‘object’ is. |
+| **DR-208 Count of Stated Facts** | Een other property: count of stated facts is het aantal other facts dat is gekoppeld aan de other property. |
+| **DR-209 Name** | Een property definition: name is gelijk aan label. |
+| **DR-210 Name** | Een pick group: name is gelijk aan label. |
+| **DR-211 Name** | Een pick link: name is gelijk aan pick link ID. |
+| **DR-212 Name** | Een street feature: name is gelijk aan label. |
+| **DR-213 Name** | Een street feature group: name is gelijk aan label. |
+| **DR-214 Name** | Een fact pattern: name is gelijk aan fact pattern ID. |
+| **DR-215 Name** | Een page text: name is gelijk aan page text ID. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1180,13 +1232,10 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Individuals.MirroredFriendCount** | rollup | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | formule | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | opzoekwaarde | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.BigSchoolIsOn** | opzoekwaarde | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
-| **Individuals.BigSchoolStudentIsOn** | opzoekwaarde | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
-| **Individuals.EmptyBuildingIsOn** | opzoekwaarde | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
-| **Individuals.IsBigSchool** | formule | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | formule | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
+| **Individuals.IsBigSchool** | formule | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | formule | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | rollup | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | formule | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
+| **Individuals.AttendsBigSchool** | formule | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | formule | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | formule | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | opzoekwaarde | `Lookup(Individuals.Label via Parent)` |
@@ -1307,7 +1356,9 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formule | `Label` |
 | **PickGroups.Name** | formule | `Label` |
+| **PickLinks.Name** | formule | `PickLinkId` |
 | **StreetFeatures.Name** | formule | `Label` |
+| **StreetFeatureGroups.Name** | formule | `Label` |
 | **FactPatterns.Name** | formule | `FactPatternId` |
 | **PageTexts.Name** | formule | `PageTextId` |
 

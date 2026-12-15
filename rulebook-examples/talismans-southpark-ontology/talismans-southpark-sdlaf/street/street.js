@@ -7,7 +7,8 @@
   const $ = (id) => document.getElementById(id);
   const mk = (name, attrs = {}, parent) => { const e = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.append(e); return e; };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const engine = () => localStorage.getItem('erb.backend') || '';
+  // The town is computed by the engine it runs on (the app's own; nothing is kept in the browser), unless this page's address names one (?backend=).
+  const engine = () => new URLSearchParams(location.search).get('backend') || '';
   const say = (text) => { $('message').textContent = text || ''; };
 
   // ---------------------------------------------------------------------------------------------- the day
@@ -38,15 +39,15 @@
   const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  const WORDS_KEY = 'southpark.street.words';
+  // Whether the note is closed is the town's (Reasoning.StreetNoteIsClosed: part of a version, an unsaved change), never the browser's (owner, 2026-12-14).
   function toggleWords(closed) {
     wordsClosed = closed;
-    try { localStorage.setItem(WORDS_KEY, wordsClosed ? 'closed' : 'open'); } catch { /* not kept */ }
     layout(); drawStatic(); syncPeople(); notes();        // the note's slot in the row of houses comes and goes with it
+    patchWorld({ StreetNoteIsClosed: closed });
   }
   let wordsClosed = false;
-  try { wordsClosed = localStorage.getItem(WORDS_KEY) === 'closed'; } catch { /* a private window */ }
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
+  let townPace = null;               // the speed the town last said (Reasoning.StreetSpeed): the day follows it when it changes
   let plan = null, L = null, playing = true, level = 0, speed = 1, u = 0.05, day = 1, last = 0;
   const SPEEDS = [1, 2, 4, 10];    // the day starts at 1x; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -820,9 +821,10 @@
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
   // One request to the town: its edits, then the street and the graph beside it look again at once.
-  async function postEdits(edits) {
+  async function postEdits(edits, landed = () => {}) {
     const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
     const body = await res.json();
+    landed();
     if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
     await refresh();
     if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the town's graph beside this page draws again at once
@@ -1171,8 +1173,17 @@
   let seen = '';
   // The street for a view of the town.
   let signature = '';
-  function apply(view) {
+  function apply(view, mine = false) {
     lastView = view;
+    // The street's own settings are the town's: which features are off, whether the note is closed, how fast the day goes. `mine` is a change made here a moment
+    // ago, drawn before the town has answered.
+    const w = world();
+    if (w && !mine && !writing) {
+      if (!fromAddress) { const next = townOff(); if (next.size !== off.size || [...next].some((id) => !off.has(id))) { off = next; renderSettings(); } }
+      const closed = w.row.StreetNoteIsClosed === true; if (closed !== wordsClosed) { wordsClosed = closed; seen = ''; }
+      const pace = w.row.StreetSpeed;
+      if (pace !== townPace) { townPace = pace; level = Math.max(0, SPEEDS.indexOf(pace)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
+    }
     const sig = JSON.stringify(view.tables);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
     const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
@@ -1184,18 +1195,30 @@
     say('');
   }
   async function refresh() {
+    const asked = epoch;
     const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
     const view = await res.json();
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
-    apply(view);
+    apply(view, asked !== epoch);
   }
   // ---------------------------------------------------------------------------------------------- the street's settings (the gear)
-  // What the street can draw (the town's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off HERE, remembered in this browser (localStorage
-  // southpark.street: { v: 1, off: [ids] }) and nothing else: not a row, not a version, not an unsaved change, not undoable (owner, 2026-12-13). No key means everything
-  // on; a feature the catalog gains later is on; an id the catalog lacks is ignored. `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it
-  // is never written to storage, and the panel is read-only while it is in force, but for "Use my saved setting".
-  const SETTINGS_KEY = 'southpark.street';
-  const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (v && v.v === 1 && Array.isArray(v.off)) return new Set(v.off.map(String)); } catch { /* a private window, or not JSON: a preference is not data */ } return new Set(); };
+  // What the street can draw (the town's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off here, and each switch is a field of the town's
+  // one world row (the feature's SwitchField; owner, 2026-12-14: a town is a complete snapshot, "there don't need to be ANY browser based settings"): a change is an
+  // edit of the town like any other, so it is an unsaved change, part of the version a Save makes, and undone by Undo. A feature is off only when its field says false.
+  // `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it writes nothing, and the panel is read-only while it is in force.
+  const world = () => { const t = lastView?.tables?.Reasoning; return t && t.rows.length === 1 ? { table: t.name, key: t.rows[0][t.key], row: t.rows[0] } : null; };
+  // While a change made here is on its way to the town, an answer asked for before it landed is older than the street: `writing` counts the street's own writes
+  // in flight, and apply() leaves the settings as they are until the last of them has come back (its own refresh then brings the town's answer).
+  // And an answer asked for before a write began or landed, arriving after it, is older too: `epoch` moves at both, and refresh() hands apply() such an answer as
+  // one whose settings are not to be taken.
+  let writing = 0, epoch = 0;
+  const patchWorld = (values) => {
+    const w = world(); if (!w) return Promise.resolve();
+    let flying = true; const land = () => { if (flying) { flying = false; writing -= 1; epoch += 1; } };
+    writing += 1; epoch += 1;
+    return postEdits([{ op: 'patch', table: w.table, key: w.key, values }], land).catch((e) => { console.error(e); say(e.message); }).finally(land);
+  };
+  const townOff = () => { const w = world(); return new Set(w ? catalog().features.filter((f) => w.row[f.SwitchField] === false).map((f) => f.StreetFeatureId) : []); };
   const asked = (() => { for (const w of [window, window.top]) { try { const q = new URLSearchParams(w.location.search).get('features'); if (q !== null) return q; } catch { /* another origin */ } } return null; })();
   let fromAddress = asked !== null;
   const catalog = () => { const t = lastView?.tables; if (!t || !t.StreetFeatures) return { groups: [], features: [] }; return { groups: [...(t.StreetFeatureGroups?.rows || [])].sort((a, b) => a.SortOrder - b.SortOrder), features: [...t.StreetFeatures.rows].sort((a, b) => a.SortOrder - b.SortOrder) }; };
@@ -1207,9 +1230,14 @@
     if (words.every((w) => w.startsWith('-'))) return new Set(words.map((w) => w.slice(1)));
     return new Set(ids.filter((id) => !words.includes(id)));
   };
-  let off = fromAddress ? new Set() : readSaved();
-  const save = () => { if (fromAddress) return; try { const keep = [...off].filter((id) => catalog().features.some((f) => f.StreetFeatureId === id)); if (keep.length) localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: 1, off: keep })); else localStorage.removeItem(SETTINGS_KEY); } catch { /* not kept */ } };
-  const setOff = (next) => { if (fromAddress) return; off = new Set(next); save(); apply(lastView); renderSettings(); };
+  let off = new Set();
+  const setOff = (next) => {
+    if (fromAddress) return;
+    const was = off, w = world(); off = new Set(next);
+    const values = Object.fromEntries(catalog().features.filter((f) => was.has(f.StreetFeatureId) !== off.has(f.StreetFeatureId)).map((f) => [f.SwitchField, !off.has(f.StreetFeatureId)]));
+    seen = ''; apply(lastView, true); renderSettings();
+    if (w && Object.keys(values).length) patchWorld(values);
+  };
   let settingsOpen = false;
   const words = (key, values) => { const t = (lastView?.tables.PageTexts?.rows || []).find((r) => r.PageTextId === key); if (!t) throw new Error(`The town has no page text ${key}`); return values ? t.Text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t.Text; };
   function renderSettings() {
@@ -1233,7 +1261,7 @@
       sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
         return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
           `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
-      `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<button type="button" class="linkish" data-reset title="${esc(words('street-settings-reset'))}">Reset</button><span>${esc(words('street-settings-footer'))}</span>`}</div>`;
+      `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<span>${esc(words('street-settings-footer'))}</span>`}</div>`;
     for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
     for (const b of panel.querySelectorAll('input')) b.disabled = fromAddress;
   }
@@ -1241,11 +1269,10 @@
   $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
   $('street-settings').addEventListener('click', (e) => {
     const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
-    if (t.closest('[data-saved]')) { fromAddress = false; off = readSaved(); const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
+    if (t.closest('[data-saved]')) { fromAddress = false; off = townOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);
     if (t.closest('[data-none]')) return setOff(ids);
-    if (t.closest('[data-reset]')) { try { localStorage.removeItem(SETTINGS_KEY); } catch { /* nothing to forget */ } return setOff([]); }
     const ga = t.closest('[data-group-all]'); if (ga) return setOff([...off].filter((id) => !inGroup(ga.dataset.groupAll).includes(id)));
     const gn = t.closest('[data-group-none]'); if (gn) return setOff([...new Set([...off, ...inGroup(gn.dataset.groupNone)])]);
     const gb = t.closest('[data-group-box]'); if (gb) { const mine = inGroup(gb.dataset.groupBox), allOn = mine.every((id) => !off.has(id)); return setOff(allOn ? [...new Set([...off, ...mine])] : [...off].filter((id) => !mine.includes(id))); }
@@ -1261,7 +1288,7 @@
   };
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
-  // is back to 1x, with nothing shown. Never kept: every visit starts at 1x.
+  // is back to 1x, with nothing shown. The speed is the town's (Reasoning.StreetSpeed): part of a version, never the browser's.
   const setSpeed = () => {
     speed = SPEEDS[level];
     const b = $('wall-clock'), badge = $('clock-speed');
@@ -1272,7 +1299,7 @@
     b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. Press for ${SPEEDS[(level + 1) % SPEEDS.length]}x.`);
   };
   $('words-open').addEventListener('click', () => toggleWords(false));
-  $('wall-clock').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
+  $('wall-clock').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); townPace = speed; patchWorld({ StreetSpeed: speed }); });
   setSpeed();
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);

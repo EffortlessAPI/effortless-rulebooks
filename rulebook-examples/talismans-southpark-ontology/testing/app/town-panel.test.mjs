@@ -16,6 +16,9 @@ const PORT = 43611;
 const town = (app) => app.api('GET', '/api/sdlaf');
 const rowsOf = async (app, t) => (await app.api('GET', `/api/admin/tables/${t}`)).rows;
 
+// The switches of the rules and of the defined classes: the fields of the world row their FactPatterns rows name (a rule's switch row, a defined
+// class's SwitchField). Never every field ending in IsOn: the street's own settings live on the same row (Street<Feature>IsOn, 2026-12-14).
+const ruleSwitches = (view) => view.tables.FactPatterns.rows.flatMap((p) => (p.Kind === 'switch' ? [p.ObjectField] : p.Kind === 'defined' && p.SwitchField ? [p.SwitchField] : []));
 test('every property is a switch, the three defined classes too, and a class that is off is hidden by the pages, never un-computed by the town', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
@@ -46,7 +49,7 @@ test('the empty town: nobody, no relationship, no rule, no defined class; and a 
     assert.equal(empty.tables.Individuals.rows.length, 0, 'nobody');
     assert.ok(empty.tables.PropertyDefinitions.rows.every((r) => r.IsDefined === false), 'no relationship');
     const w = empty.tables.Reasoning.rows[0];
-    assert.ok(Object.keys(w).filter((k) => k.endsWith('IsOn')).every((k) => w[k] === false), 'no rule and no defined class');
+    assert.ok(ruleSwitches(empty).every((k) => w[k] === false), 'no rule and no defined class');
     assert.equal((await app.api('GET', '/api/versions')).unsaved > 0, true, 'unsaved, like any change');
     const saved = await app.api('POST', '/api/admin/save', { name: 'Nothing yet' });
     assert.equal(saved.version, 2);
@@ -57,7 +60,7 @@ test('the empty town: nobody, no relationship, no rule, no defined class; and a 
     assert.equal(back.tables.Individuals.rows.length, full.tables.Individuals.rows.length, 'everybody is back');
     assert.ok(back.tables.PropertyDefinitions.rows.every((r) => r.IsDefined === true), 'every relationship');
     const b = back.tables.Reasoning.rows[0];
-    assert.ok(Object.keys(b).filter((k) => k.endsWith('IsOn')).every((k) => b[k] === true), 'every rule and defined class');
+    assert.ok(ruleSwitches(back).every((k) => b[k] === true), 'every rule and defined class');
     assert.equal(b.BigSchoolMinSize, w.BigSchoolMinSize, 'and the setting');
     // the versions say what they pick, for the pop-up's rows
     const list = (await app.api('GET', '/api/versions')).versions;
@@ -341,4 +344,22 @@ test('is a is in the thumbnail; the card states what somebody is only while is a
     await cards.until(`document.querySelectorAll('#cards .person').length > 3`, 'the cards again');
     assert.equal(await cards.run(`document.querySelectorAll('#cards .person .classes').length`), 0, 'with is a off nobody can be stated to be anything');
   } finally { await graph.close(); await cards.close(); app.stop(); }
+});
+
+// The big school's size is set from the graph's relationships pop-up too (owner, 2026-12-14: "We should be able to set the big school min size from here too").
+test('the graph\'s relationships pop-up carries the big-school size, 1 to 5, and pressing a number changes the town\'s setting', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 30 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 30}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1300, 1000);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('props-open')`, 'the graph and its gear');
+    await page.run(`document.getElementById('props-open').click()`);
+    await page.until(`document.querySelectorAll('#props-pop .town-num').length === 5`, 'the numbers 1 to 5 in the pop-up');
+    const size = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize;
+    const was = await size();
+    const pick = was === 5 ? 4 : 5;
+    await page.run(`document.querySelector('#props-pop .town-num[data-value="${pick}"]').click()`);
+    await page.until(`document.querySelector('#props-pop .town-num.on')?.dataset.value === '${pick}'`, 'the number is picked');
+    assert.equal(await size(), pick, 'the town\'s setting changed');
+  } finally { await page.close(); app.stop(); }
 });

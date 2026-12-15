@@ -8,11 +8,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43281;
-const HUB = committedHub();
+const HUB = townHub();
 function copyOfHub() {
   const dir = tempDir('southpark-town-ontology-');
   const file = path.join(dir, path.basename(HUB));

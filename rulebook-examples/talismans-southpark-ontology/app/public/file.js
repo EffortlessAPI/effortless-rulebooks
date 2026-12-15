@@ -26,9 +26,9 @@
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
   };
-  // The live concept rulebook is computed by the engine the other pages chose.
+  // The live concept rulebook is computed by the engine the town runs on (the app's own), unless this page's address names one.
   async function api(url) {
-    const engineId = localStorage.getItem('erb.backend');
+    const engineId = new URLSearchParams(location.search).get('backend') || '';
     const res = await fetch(url, { headers: engineId ? { 'X-ERB-Backend': engineId } : {} });
     if (!res.ok) throw new Error(((await res.json().catch(() => ({}))).error) || `${url} answered ${res.status}`);
     return res;

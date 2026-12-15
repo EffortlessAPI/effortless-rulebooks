@@ -54,6 +54,9 @@ ALTER TABLE erb_status_snapshots ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_story_dependencies ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_proposal_lines ENABLE ROW LEVEL SECURITY;
 ALTER TABLE erb_discount_tiers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE app_roles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE towns ENABLE ROW LEVEL SECURITY;
 
 -- TODO: Add specific RLS policies based on your security requirements
 -- Example:

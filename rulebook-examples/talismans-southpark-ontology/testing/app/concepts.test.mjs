@@ -27,9 +27,9 @@ import os from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, tempDir, townHub } from '../her-app/lib.mjs';
 
-const HUB = committedHub();   // the rulebook as the repo commits it, never the project's own file
+const HUB = townHub();   // the tests' own town over the committed build (lib.mjs townHub), never the project's own file
 function copyOfHub() {
   const dir = tempDir('southpark-concepts-hub-');
   const file = path.join(dir, 'effortless-rulebook.json');
@@ -313,7 +313,8 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
 
     // The file edited elsewhere, as a rulebook editor leaves it, while there is an unsaved change
     // here. (With nothing unsaved the app takes the file in by itself: testing/app/editors.test.mjs.)
-    await api('POST', '/api/rules/inverse/switch', { on: true });
+    await api('POST', '/api/rules/inverse/switch', { on: false });   // on in the tests' town, so off is a change
+    assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1, 'one unsaved change here');
     onDisk.Person.schema.push({ name: 'nickname', datatype: 'string', type: 'raw', nullable: true, Description: 'What friends call them.' });
     onDisk.Person.data = onDisk.Person.data.map((r) => ({ nickname: r.PersonId === 'Stan' ? 'Stan the Man' : null, ...r }));   // keys in another order
     onDisk.Concert = { Description: 'Concerts.', schema: [

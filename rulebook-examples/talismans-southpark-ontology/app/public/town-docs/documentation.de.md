@@ -15,9 +15,20 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | Entspricht Label. | _The world's name._ |
 | Label | Ein definiertes Attribut. | _The name the page shows._ |
 | Big School Min Size | Ein definiertes Attribut. | _A setting of the town: a school with at least this many students is a big school._ |
-| Big School is on | Wahr, wenn eine leere Zeichenkette. | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
-| Big School Student is on | Wahr, wenn eine leere Zeichenkette. | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
-| Empty Building is on | Wahr, wenn eine leere Zeichenkette. | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
+| Big School is on | Wahr, wenn eine leere Zeichenkette. | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | Wahr, wenn eine leere Zeichenkette. | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | Wahr, wenn eine leere Zeichenkette. | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Street Friends Play is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Juggler is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Sibling Fights is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Favorite Color is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Address is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Student Cap is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Big School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street School Bus is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Empty School is on | Wahr, wenn eine leere Zeichenkette. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Speed | Ein definiertes Attribut. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Wahr, wenn eine leere Zeichenkette. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
 | Inverse is on | Wahr, wenn eine leere Zeichenkette. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Wahr, wenn eine leere Zeichenkette. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Wahr, wenn eine leere Zeichenkette. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -67,9 +78,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -155,23 +166,20 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Mirrored Friend Count | Die Anzahl der Friendships des Individual, die Mirror is Concluded sind. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Berechnet als der Stated Friend Count plus der Mirrored Friend Count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | Aus dem zugehörigen Reasoning übernommen. | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Big School is on | Wahr, wenn der zugehörige Reasoning des Individual ist on. | _Whether the class Big school is switched on, from the one Reasoning row._ |
-| Big School Student is on | Wahr, wenn der zugehörige Reasoning des Individual ist on. | _Whether the class At a big school is switched on, from the one Reasoning row._ |
-| Empty Building is on | Wahr, wenn der zugehörige Reasoning des Individual ist on. | _Whether the class Empty building is switched on, from the one Reasoning row._ |
-| Is Big School | Wahr, wenn alles Folgende gilt: das Kennzeichen „Big School is on“ gesetzt ist; das Kennzeichen „Is School“ gesetzt ist; und der Student Count mindestens die Big School Min Size ist. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
-| Is Empty Building | Wahr, wenn alles Folgende gilt: das Kennzeichen „Empty Building is on“ gesetzt ist; das Kennzeichen „Is School“ gesetzt ist; und der Student Count 0 ist. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
+| Is Big School | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Student Count mindestens die Big School Min Size ist. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | Wahr, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Student Count 0 ist. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | Die Anzahl der Enrollments des Individual, die School is Big sind. | _How many big schools this individual attends._ |
-| Attends Big School | Wahr, wenn alles Folgende gilt: das Kennzeichen „Big School Student is on“ gesetzt ist und der Big School Enrollment Count größer ist als 0. | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
+| Attends Big School | Wahr, wenn der Big School Enrollment Count größer ist als 0. | _Attends at least one big school._ |
 | Is Person and School | Wahr, wenn alles Folgende gilt: mindestens eines des Folgenden gilt: das Kennzeichen „Is Person“ gesetzt ist oder das Kennzeichen „Is Student“ gesetzt ist und das Kennzeichen „Is School“ gesetzt ist. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | — | false | 1 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 1 | true | — |
+| Sharon | Sharon | 4 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -210,9 +218,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -290,7 +297,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Student Label ƒ | School Label ƒ | School is Big ƒ |
 |---|---|---|---|
-| Stan attends South Park Elementary | Stan | South Park Elementary | — |
+| Stan attends South Park Elementary | Stan | South Park Elementary | true |
+| Kyle attends South Park Elementary | Kyle | South Park Elementary | true |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -325,9 +333,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -367,9 +374,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -407,9 +414,9 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Randy is ancestor of Sharon through Stan | 7 | Randy | Stan | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Shelly through Stan | 8 | Randy | Stan | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Kyle through Stan | 9 | Randy | Stan | Kyle | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -486,9 +493,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
 | Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
-| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -515,8 +520,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
 | is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
@@ -569,22 +574,21 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
-| Name | Entspricht Label. | _The drawing, as the page words it._ |
-| Reasoning | Ein definiertes Attribut. | _The world this row belongs to._ |
-| Label | Ein definiertes Attribut. | _How the page words the drawing._ |
-| Description | Ein definiertes Attribut. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | Wahr, wenn eine leere Zeichenkette. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
-| Sort Order | Ein definiertes Attribut. | _Position in the list._ |
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | Entspricht Pick Link ID. | _The connection's key._ |
+| From Pick | Ein definiertes Attribut. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | Ein definiertes Attribut. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | Ein definiertes Attribut. | _The other end of the connection._ |
+| Is Required | Wahr, wenn eine leere Zeichenkette. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
 
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
 |---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -592,9 +596,54 @@ _ƒ kennzeichnet eine berechnete Spalte._
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Street Feature** | Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's. | — |
+| Name | Entspricht Label. | _The drawing, as the page words it._ |
+| Reasoning | Ein definiertes Attribut. | _The world this row belongs to._ |
+| Label | Ein definiertes Attribut. | _How the page words the drawing._ |
+| Description | Ein definiertes Attribut. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | Ein definiertes Attribut. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Switch Field | Ein definiertes Attribut. | _The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false._ |
+| Sort Order | Ein definiertes Attribut. | _Position in the list._ |
+
+<details open>
+<summary>Beispieldaten</summary>
+
+| Name ƒ | Label | Description | Switch Field | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | StreetFriendsPlayIsOn | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 |
+
+_ƒ kennzeichnet eine berechnete Spalte._
+
+</details>
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField). | — |
+| Name | Entspricht Label. | _The group's name._ |
+| Label | Ein definiertes Attribut. | _The group's heading in the street's settings._ |
+| Description | Ein definiertes Attribut. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | Ein definiertes Attribut. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>Beispieldaten</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ kennzeichnet eine berechnete Spalte._
+
+</details>
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | Entspricht Fact Pattern ID. | _The pattern's key._ |
-| Kind | Ein definiertes Attribut. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
+| Kind | Ein definiertes Attribut. | _things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks._ |
 | Property | Ein definiertes Attribut. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | Ein definiertes Attribut. | _For isA: the class._ |
 | Wording | Ein definiertes Attribut. | _The fact in words, between subject and object._ |
@@ -602,7 +651,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Table Name | Ein definiertes Attribut. | _The table of this model that holds it._ |
 | Subject Field | Ein definiertes Attribut. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | Ein definiertes Attribut. | _The field holding the fact's object or value._ |
-| Flag Field | Ein definiertes Attribut. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| Flag Field | Ein definiertes Attribut. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row._ |
 | In Effect Field | Ein definiertes Attribut. | _For a record: the yes/no field that says this is the one in effect._ |
 | Seq Field | Ein definiertes Attribut. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | Ein definiertes Attribut. | _For other facts: the field holding her property._ |
@@ -616,6 +665,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Switch Field | Ein definiertes Attribut. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Ein definiertes Attribut. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | Wahr, wenn eine leere Zeichenkette. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | Ein definiertes Attribut. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | Ein definiertes Attribut. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Wahr, wenn eine leere Zeichenkette. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Ein definiertes Attribut. | _Order of the patterns._ |
@@ -623,11 +673,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ kennzeichnet eine berechnete Spalte._
 
@@ -798,6 +848,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - ein **Ancestry Path** verweist auf genau ein **Ancestry**
 - ein **Grade Level Record** verweist auf genau ein **Individual**
 - ein **Role Record** verweist auf genau ein **Individual**
+- eine **Street Feature** kann auf ein **Street Feature Group** verweisen
 - ein **Vocabulary Link** verweist auf genau ein **Vocabulary**
 
 ## 3 Operative Regeln
@@ -809,7 +860,7 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 
 ### Strukturelle Einschränkungen (aus dem Schema)
 
-- Ein Reasoning **muss** ein Label und eine Big School Min Size haben und erfassen, ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; und ob es ist on.
+- Ein Reasoning **muss** ein Label; eine Big School Min Size; und ein Street Speed haben und erfassen, ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist closed; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; und ob es ist on.
 - Ein Portrait **muss** eine Display Name; eine Page; eine Image; und ein Sort Order haben.
 - Ein Individual **muss** auf genau einen Reasoning verweisen.
 - Ein Individual **muss** ein Label und ein Sort Order haben und erfassen, ob es ist ein Asserted Person; ob es ist ein Asserted School; und ob es ist ein Asserted Student.
@@ -852,8 +903,10 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Eine Property Definition **muss** auf genau einen Reasoning verweisen.
 - Eine Property Definition **muss** ein Label und ein Sort Order haben und erfassen, ob es ist defined.
 - Ein Pick Group **muss** ein Label; eine Description; und ein Sort Order haben.
+- Ein Pick Link **muss** ein From Pick; eine Relation; und ein To Pick haben und erfassen, ob es ist required.
 - Eine Street Feature **muss** auf genau einen Reasoning verweisen.
-- Eine Street Feature **muss** ein Label; eine Description; und ein Sort Order haben und erfassen, ob es ist on.
+- Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben.
+- Ein Street Feature Group **muss** ein Label; eine Description; und ein Sort Order haben.
 - Ein Fact Pattern **muss** ein Kind; eine Table Name; und ein Sort Order haben und erfassen, ob es ist eine Addition.
 - Ein Page Text **muss** ein Text haben.
 - Ein Vocabulary **muss** ein Label; eine Namespace; und ein Sort Order haben und erfassen, ob es ist Omits Ontology Header; ob es ist Omits Labels; und ob es ist Omits Individual Declarations.
@@ -956,136 +1009,135 @@ aber hölzern ist — ein Signal für eine optionale Umformulierung, kein Fehler
 | **DR-84 Mirrored Friend Count** | Ein Individual: Mirrored Friend Count ist die Anzahl der Friendships des Individual, die Mirror is Concluded sind. |
 | **DR-85 Friend Count** | Ein Individual: Friend Count wird berechnet als der Stated Friend Count plus der Mirrored Friend Count. |
 | **DR-86 Big School Min Size** | Ein Individual: Big School Min Size — aus dem zugehörigen Reasoning übernommen. |
-| **DR-87 Big School is on** | Ein Individual: Big School is on ist wahr, wenn der zugehörige Reasoning des Individual ist on. |
-| **DR-88 Big School Student is on** | Ein Individual: Big School Student is on ist wahr, wenn der zugehörige Reasoning des Individual ist on. |
-| **DR-89 Empty Building is on** | Ein Individual: Empty Building is on ist wahr, wenn der zugehörige Reasoning des Individual ist on. |
-| **DR-90 Is Big School** | Ein Individual gilt als ein Big School, wenn alles Folgende gilt: das Kennzeichen „Big School is on“ gesetzt ist; das Kennzeichen „Is School“ gesetzt ist; und der Student Count mindestens die Big School Min Size ist. |
-| **DR-91 Is Empty Building** | Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Empty Building is on“ gesetzt ist; das Kennzeichen „Is School“ gesetzt ist; und der Student Count 0 ist. |
-| **DR-92 Big School Enrollment Count** | Ein Individual: Big School Enrollment Count ist die Anzahl der Enrollments des Individual, die School is Big sind. |
-| **DR-93 Attends Big School** | Ein Individual gilt als Big School erfüllend, wenn alles Folgende gilt: das Kennzeichen „Big School Student is on“ gesetzt ist und der Big School Enrollment Count größer ist als 0. |
-| **DR-94 Is Person and School** | Ein Individual gilt als ein Person and School, wenn alles Folgende gilt: mindestens eines des Folgenden gilt: das Kennzeichen „Is Person“ gesetzt ist oder das Kennzeichen „Is Student“ gesetzt ist und das Kennzeichen „Is School“ gesetzt ist. |
-| **DR-95 Name** | Ein Parenthood: Name wird berechnet als der Parent Label, gefolgt von „ is parent of “, gefolgt von der Child Label. |
-| **DR-96 Parent Label** | Ein Parenthood: Parent Label — aus dem zugehörigen Parent übernommen. |
-| **DR-97 Child Label** | Ein Parenthood: Child Label — aus dem zugehörigen Child übernommen. |
-| **DR-98 Inverse is on** | Ein Parenthood: Inverse is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
-| **DR-99 Symmetric is on** | Ein Parenthood: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
-| **DR-100 Disjoint is on** | Ein Parenthood: Disjoint is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
-| **DR-101 Parent of Holds** | Ein Parenthood ist markiert als Parent of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated As Parent of“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Inverse is on“ gesetzt ist und das Kennzeichen „Is Stated As Child of“ gesetzt ist. |
-| **DR-102 Child of Holds** | Ein Parenthood ist markiert als Child of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated As Child of“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Inverse is on“ gesetzt ist und das Kennzeichen „Is Stated As Parent of“ gesetzt ist. |
-| **DR-103 Parent of is Concluded** | Ein Parenthood ist markiert als Parent of is Concluded, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist und das Kennzeichen „Is Stated As Parent of“ nicht gesetzt ist. |
-| **DR-104 Child of is Concluded** | Ein Parenthood ist markiert als Child of is Concluded, wenn alles Folgende gilt: das Kennzeichen „Child of Holds“ gesetzt ist und das Kennzeichen „Is Stated As Child of“ nicht gesetzt ist. |
-| **DR-105 Parent Child Key** | Ein Parenthood: Parent Child Key wird berechnet als der Parent, gefolgt von „|“, gefolgt von der Child. |
-| **DR-106 Child Parent Key** | Ein Parenthood: Child Parent Key wird berechnet als der Child, gefolgt von „|“, gefolgt von der Parent. |
-| **DR-107 Spouse As Stated Count** | Ein Parenthood: Spouse As Stated Count ist die Anzahl der mit dem Parenthood verbundenen Marriages. |
-| **DR-108 Spouse As Mirrored Count** | Ein Parenthood: Spouse As Mirrored Count ist die Anzahl der mit dem Parenthood verbundenen Marriages. |
-| **DR-109 Parent is Spouse of Child** | Ein Parenthood ist markiert als Parent is Spouse of Child, wenn mindestens eines des Folgenden gilt: der Spouse As Stated Count größer ist als 0 oder alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und der Spouse As Mirrored Count größer ist als 0. |
-| **DR-110 Is Contradiction** | Ein Parenthood gilt als eine Contradiction, wenn alles Folgende gilt: das Kennzeichen „Disjoint is on“ gesetzt ist; das Kennzeichen „Parent of Holds“ gesetzt ist; und das Kennzeichen „Parent is Spouse of Child“ gesetzt ist. |
-| **DR-111 Is Self Link** | Ein Parenthood gilt als ein Self Link, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist und der Parent der Child ist. |
-| **DR-112 Reverse Row Count** | Ein Parenthood: Reverse Row Count ist die Anzahl der Parenthoods des Parenthood, die Parent of Holds sind. |
-| **DR-113 Is Reversed** | Ein Parenthood gilt als reversed, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist; der Reverse Row Count größer ist als 0; und der Parent nicht der Child ist. |
-| **DR-114 Name** | Eine Marriage: Name wird berechnet als der Partner a Label, gefolgt von „ is spouse of “, gefolgt von der Partner B Label. |
-| **DR-115 Partner a Label** | Eine Marriage: Partner a Label — aus dem zugehörigen Partner a übernommen. |
-| **DR-116 Partner B Label** | Eine Marriage: Partner B Label — aus dem zugehörigen Partner B übernommen. |
-| **DR-117 Symmetric is on** | Eine Marriage: Symmetric is on ist wahr, wenn der zugehörige Reasoning der Marriage ist on. |
-| **DR-118 Pair Key** | Eine Marriage: Pair Key wird berechnet als der Partner a, gefolgt von „|“, gefolgt von der Partner B. |
-| **DR-119 Reverse Key** | Eine Marriage: Reverse Key wird berechnet als der Partner B, gefolgt von „|“, gefolgt von der Partner a. |
-| **DR-120 Reverse Stated Count** | Eine Marriage: Reverse Stated Count ist die Anzahl der mit der Marriage verbundenen Marriages. |
-| **DR-121 Reverse is Stated** | Eine Marriage ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
-| **DR-122 Mirror is Concluded** | Eine Marriage ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
-| **DR-123 Is Self Link** | Eine Marriage gilt als ein Self Link, wenn der Partner a der Partner B ist. |
-| **DR-124 Name** | Ein Friendship: Name wird berechnet als der Friend a Label, gefolgt von „ is friend of “, gefolgt von der Friend B Label. |
-| **DR-125 Friend a Label** | Ein Friendship: Friend a Label — aus dem zugehörigen Friend a übernommen. |
-| **DR-126 Friend B Label** | Ein Friendship: Friend B Label — aus dem zugehörigen Friend B übernommen. |
-| **DR-127 Symmetric is on** | Ein Friendship: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Friendship ist on. |
-| **DR-128 Pair Key** | Ein Friendship: Pair Key wird berechnet als der Friend a, gefolgt von „|“, gefolgt von der Friend B. |
-| **DR-129 Reverse Key** | Ein Friendship: Reverse Key wird berechnet als der Friend B, gefolgt von „|“, gefolgt von der Friend a. |
-| **DR-130 Reverse Stated Count** | Ein Friendship: Reverse Stated Count ist die Anzahl der mit dem Friendship verbundenen Friendships. |
-| **DR-131 Reverse is Stated** | Ein Friendship ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
-| **DR-132 Mirror is Concluded** | Ein Friendship ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
-| **DR-133 Is Self Link** | Ein Friendship gilt als ein Self Link, wenn der Friend a der Friend B ist. |
-| **DR-134 Name** | Ein Enrollment: Name wird berechnet als der Student Label, gefolgt von „ attends “, gefolgt von der School Label. |
-| **DR-135 Student Label** | Ein Enrollment: Student Label — aus dem zugehörigen Student übernommen. |
-| **DR-136 School Label** | Ein Enrollment: School Label — aus dem zugehörigen School übernommen. |
-| **DR-137 School is Big** | Ein Enrollment: School is Big ist wahr, wenn der zugehörige School des Enrollment ist ein Big School. |
-| **DR-138 Name** | Das Feld „Name“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. der Grandparent Label, gefolgt von „ is grandparent of “, gefolgt von der Grandchild Label, wenn das Kennzeichen „Links“ gesetzt ist;<br>2. andernfalls „(“, gefolgt von der Upper Link, gefolgt von „ does not lead to “, gefolgt von der Lower Link, gefolgt von „)“. |
-| **DR-139 Grandparent** | Ein Grandparenthood: Grandparent — aus dem zugehörigen Upper Link übernommen. |
-| **DR-140 Upper Child** | Ein Grandparenthood: Upper Child — aus dem zugehörigen Upper Link übernommen. |
-| **DR-141 Lower Parent** | Ein Grandparenthood: Lower Parent — aus dem zugehörigen Lower Link übernommen. |
-| **DR-142 Grandchild** | Ein Grandparenthood: Grandchild — aus dem zugehörigen Lower Link übernommen. |
-| **DR-143 Grandparent Label** | Ein Grandparenthood: Grandparent Label — aus dem zugehörigen Upper Link übernommen. |
-| **DR-144 Grandchild Label** | Ein Grandparenthood: Grandchild Label — aus dem zugehörigen Lower Link übernommen. |
-| **DR-145 Upper Holds** | Ein Grandparenthood: Upper Holds ist wahr, wenn der zugehörige Upper Link des Grandparenthood ist Parent of Holds. |
-| **DR-146 Lower Holds** | Ein Grandparenthood: Lower Holds ist wahr, wenn der zugehörige Lower Link des Grandparenthood ist Parent of Holds. |
-| **DR-147 Links** | Ein Grandparenthood gilt als erfüllend, wenn alles Folgende gilt: der Upper Child der Lower Parent ist und der Grandparent nicht der Grandchild ist. |
-| **DR-148 Chain is on** | Ein Grandparenthood: Chain is on ist wahr, wenn der zugehörige Reasoning des Grandparenthood ist on. |
-| **DR-149 Holds** | Ein Grandparenthood gilt als haltend, wenn alles Folgende gilt: das Kennzeichen „Links“ gesetzt ist; das Kennzeichen „Chain is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; und das Kennzeichen „Lower Holds“ gesetzt ist. |
-| **DR-150 Holds Unit** | Das Feld „Holds Unit“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Holds“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-151 Pair Key** | Das Feld „Pair Key“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. der Grandparent, gefolgt von „|isGrandparentOf|“, gefolgt von der Grandchild, wenn das Kennzeichen „Links“ gesetzt ist;<br>2. andernfalls eine leere Zeichenkette. |
-| **DR-152 First Holding Path** | Ein Grandparenthood: First Holding Path ist der kleinste Wert von Path Number über die Grandparenthoods des Grandparenthood, die Unit halten. |
-| **DR-153 Is Concluded** | Ein Grandparenthood gilt als concluded, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und der Path Number der First Holding Path ist. |
-| **DR-154 Name** | Ein Ancestry: Name wird berechnet als der Ancestor Label, gefolgt von „ is ancestor of “, gefolgt von der Descendant Label. |
-| **DR-155 Ancestor Label** | Ein Ancestry: Ancestor Label — aus dem zugehörigen Ancestor übernommen. |
-| **DR-156 Descendant Label** | Ein Ancestry: Descendant Label — aus dem zugehörigen Descendant übernommen. |
-| **DR-157 Subproperty is on** | Ein Ancestry: Subproperty is on ist wahr, wenn der zugehörige Reasoning des Ancestry ist on. |
-| **DR-158 Pair Key** | Ein Ancestry: Pair Key wird berechnet als der Ancestor, gefolgt von „|“, gefolgt von der Descendant. |
-| **DR-159 Holding Parenthood Count** | Ein Ancestry: Holding Parenthood Count ist die Anzahl der Parenthoods des Ancestry, die Parent of Holds sind. |
-| **DR-160 Follows From Parenthood** | Ein Ancestry gilt als From Parenthood erfüllend, wenn alles Folgende gilt: das Kennzeichen „Subproperty is on“ gesetzt ist und der Holding Parenthood Count größer ist als 0. |
-| **DR-161 Holds Directly** | Ein Ancestry gilt als Directly haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated“ gesetzt ist oder das Kennzeichen „Follows From Parenthood“ gesetzt ist. |
-| **DR-162 Count of Paths in Round1** | Ein Ancestry: Count of Paths in Round1 ist die Gesamtsumme von Fires in Round1 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
-| **DR-163 Holds After Round1** | Ein Ancestry gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds Directly“ gesetzt ist oder der Count of Paths in Round1 größer ist als 0. |
-| **DR-164 Count of Paths in Round2** | Ein Ancestry: Count of Paths in Round2 ist die Gesamtsumme von Fires in Round2 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
-| **DR-165 Holds After Round2** | Ein Ancestry gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds After Round1“ gesetzt ist oder der Count of Paths in Round2 größer ist als 0. |
-| **DR-166 Count of Paths in Round3** | Ein Ancestry: Count of Paths in Round3 ist die Gesamtsumme von Fires in Round3 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
-| **DR-167 Holds After Round3** | Ein Ancestry gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds After Round2“ gesetzt ist oder der Count of Paths in Round3 größer ist als 0. |
-| **DR-168 Holds** | Ein Ancestry gilt als haltend nur dann, wenn der Ancestry gilt als After Round3 haltend. |
-| **DR-169 Is Concluded** | Ein Ancestry gilt als concluded, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
-| **DR-170 Is Concluded From Parenthood** | Ein Ancestry gilt als ein Concluded From Parenthood, wenn alles Folgende gilt: das Kennzeichen „Is Concluded“ gesetzt ist und das Kennzeichen „Follows From Parenthood“ gesetzt ist. |
-| **DR-171 Is Concluded Through Others** | Ein Ancestry gilt als ein Concluded Through Others, wenn alles Folgende gilt: das Kennzeichen „Is Concluded“ gesetzt ist und das Kennzeichen „Follows From Parenthood“ nicht gesetzt ist. |
-| **DR-172 Count of Pending Paths** | Ein Ancestry: Count of Pending Paths ist die Gesamtsumme von Pending Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
-| **DR-173 Is Pending** | Ein Ancestry gilt als pending, wenn der Count of Pending Paths größer ist als 0. |
-| **DR-174 Name** | Ein Ancestry Path: Name wird berechnet als der Ancestor Label, gefolgt von „ is ancestor of “, gefolgt von der Descendant Label, gefolgt von „ through “, gefolgt von der Middle Label. |
-| **DR-175 Ancestor Label** | Ein Ancestry Path: Ancestor Label — aus dem zugehörigen Upper übernommen. |
-| **DR-176 Middle Label** | Ein Ancestry Path: Middle Label ist der Descendant Label des zugehörigen Upper des Ancestry Path. |
-| **DR-177 Descendant Label** | Ein Ancestry Path: Descendant Label — aus dem zugehörigen Lower übernommen. |
-| **DR-178 Transitive is on** | Ein Ancestry Path: Transitive is on ist wahr, wenn der zugehörige Reasoning des Ancestry Path ist on. |
-| **DR-179 Upper Holds Directly** | Ein Ancestry Path: Upper Holds Directly ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds Directly. |
-| **DR-180 Lower Holds Directly** | Ein Ancestry Path: Lower Holds Directly ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds Directly. |
-| **DR-181 Upper Holds After Round1** | Ein Ancestry Path: Upper Holds After Round1 ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds After Round1. |
-| **DR-182 Lower Holds After Round1** | Ein Ancestry Path: Lower Holds After Round1 ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds After Round1. |
-| **DR-183 Upper Holds After Round2** | Ein Ancestry Path: Upper Holds After Round2 ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds After Round2. |
-| **DR-184 Lower Holds After Round2** | Ein Ancestry Path: Lower Holds After Round2 ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds After Round2. |
-| **DR-185 Upper Holds** | Ein Ancestry Path: Upper Holds ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds. |
-| **DR-186 Lower Holds** | Ein Ancestry Path: Lower Holds ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds. |
-| **DR-187 Whole Holds** | Ein Ancestry Path: Whole Holds ist wahr, wenn der zugehörige Whole des Ancestry Path ist Holds. |
-| **DR-188 Fires in Round1 Unit** | Das Feld „Fires in Round1 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds Directly“ gesetzt ist; und das Kennzeichen „Lower Holds Directly“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-189 Fires in Round2 Unit** | Das Feld „Fires in Round2 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds After Round1“ gesetzt ist; und das Kennzeichen „Lower Holds After Round1“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-190 Fires in Round3 Unit** | Das Feld „Fires in Round3 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds After Round2“ gesetzt ist; und das Kennzeichen „Lower Holds After Round2“ gesetzt ist;<br>2. andernfalls 0. |
-| **DR-191 Pending Unit** | Das Feld „Pending Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; das Kennzeichen „Lower Holds“ gesetzt ist; und das Kennzeichen „Whole Holds“ nicht gesetzt ist;<br>2. andernfalls 0. |
-| **DR-192 Name** | Ein Grade Level Record: Name wird berechnet als der Individual Label, gefolgt von „ has grade level “, gefolgt von der Grade Level. |
-| **DR-193 Individual Label** | Ein Grade Level Record: Individual Label — aus dem zugehörigen Individual übernommen. |
-| **DR-194 Individual Latest Seq** | Ein Grade Level Record: Individual Latest Seq ist der Latest Grade Level Seq des zugehörigen Individual des Grade Level Record. |
-| **DR-195 Is Current** | Ein Grade Level Record gilt als ein Current, wenn alles Folgende gilt: das Kennzeichen „Is on“ gesetzt ist und der Stated Seq der Individual Latest Seq ist. |
-| **DR-196 Name** | Ein Role Record: Name wird berechnet als der Individual Label, gefolgt von „ has role “, gefolgt von die Role. |
-| **DR-197 Individual Label** | Ein Role Record: Individual Label — aus dem zugehörigen Individual übernommen. |
-| **DR-198 Individual Latest Seq** | Ein Role Record: Individual Latest Seq ist der Latest Role Seq des zugehörigen Individual des Role Record. |
-| **DR-199 Is Current** | Ein Role Record gilt als ein Current, wenn alles Folgende gilt: das Kennzeichen „Is on“ gesetzt ist und der Stated Seq der Individual Latest Seq ist. |
-| **DR-200 Name** | Ein Other Fact: Name wird berechnet als der Subject, gefolgt von ein Leerzeichen, gefolgt von der Property, gefolgt von ein Leerzeichen, gefolgt von der Object Text. |
-| **DR-201 Symmetric is on** | Ein Other Fact: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Other Fact ist on. |
-| **DR-202 Property is Symmetric** | Ein Other Fact: Property is Symmetric ist wahr, wenn der zugehörige Property des Other Fact ist ein Symmetric. |
-| **DR-203 Property is Individual** | Ein Other Fact: Property is Individual ist wahr, wenn der zugehörige Property des Other Fact ist ein Individual. |
-| **DR-204 Pair Key** | Ein Other Fact: Pair Key wird berechnet als der Property, gefolgt von „|“, gefolgt von der Subject, gefolgt von „|“, gefolgt von der Object Text. |
-| **DR-205 Reverse Key** | Ein Other Fact: Reverse Key wird berechnet als der Property, gefolgt von „|“, gefolgt von der Object Text, gefolgt von „|“, gefolgt von der Subject. |
-| **DR-206 Reverse Stated Count** | Ein Other Fact: Reverse Stated Count ist die Anzahl der mit dem Other Fact verbundenen Other Facts. |
-| **DR-207 Reverse is Stated** | Ein Other Fact ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
-| **DR-208 Mirror is Concluded** | Ein Other Fact ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist; das Kennzeichen „Property is Symmetric“ gesetzt ist; das Kennzeichen „Property is Individual“ gesetzt ist; und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
-| **DR-209 Name** | Ein Other Property: Name entspricht Label. |
-| **DR-210 Value is Individual** | Ein Other Property ist markiert als Value is Individual, wenn der Property Kind „object“ ist. |
-| **DR-211 Count of Stated Facts** | Ein Other Property: Count of Stated Facts ist die Anzahl der mit dem Other Property verbundenen Other Facts. |
-| **DR-212 Name** | Eine Property Definition: Name entspricht Label. |
-| **DR-213 Name** | Ein Pick Group: Name entspricht Label. |
-| **DR-214 Name** | Eine Street Feature: Name entspricht Label. |
-| **DR-215 Name** | Ein Fact Pattern: Name entspricht Fact Pattern ID. |
-| **DR-216 Name** | Ein Page Text: Name entspricht Page Text ID. |
+| **DR-87 Is Big School** | Ein Individual gilt als ein Big School, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Student Count mindestens die Big School Min Size ist. |
+| **DR-88 Is Empty Building** | Ein Individual gilt als empty building, wenn alles Folgende gilt: das Kennzeichen „Is School“ gesetzt ist und der Student Count 0 ist. |
+| **DR-89 Big School Enrollment Count** | Ein Individual: Big School Enrollment Count ist die Anzahl der Enrollments des Individual, die School is Big sind. |
+| **DR-90 Attends Big School** | Ein Individual gilt als Big School erfüllend, wenn der Big School Enrollment Count größer ist als 0. |
+| **DR-91 Is Person and School** | Ein Individual gilt als ein Person and School, wenn alles Folgende gilt: mindestens eines des Folgenden gilt: das Kennzeichen „Is Person“ gesetzt ist oder das Kennzeichen „Is Student“ gesetzt ist und das Kennzeichen „Is School“ gesetzt ist. |
+| **DR-92 Name** | Ein Parenthood: Name wird berechnet als der Parent Label, gefolgt von „ is parent of “, gefolgt von der Child Label. |
+| **DR-93 Parent Label** | Ein Parenthood: Parent Label — aus dem zugehörigen Parent übernommen. |
+| **DR-94 Child Label** | Ein Parenthood: Child Label — aus dem zugehörigen Child übernommen. |
+| **DR-95 Inverse is on** | Ein Parenthood: Inverse is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
+| **DR-96 Symmetric is on** | Ein Parenthood: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
+| **DR-97 Disjoint is on** | Ein Parenthood: Disjoint is on ist wahr, wenn der zugehörige Reasoning des Parenthood ist on. |
+| **DR-98 Parent of Holds** | Ein Parenthood ist markiert als Parent of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated As Parent of“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Inverse is on“ gesetzt ist und das Kennzeichen „Is Stated As Child of“ gesetzt ist. |
+| **DR-99 Child of Holds** | Ein Parenthood ist markiert als Child of Holds, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated As Child of“ gesetzt ist oder alles Folgende gilt: das Kennzeichen „Inverse is on“ gesetzt ist und das Kennzeichen „Is Stated As Parent of“ gesetzt ist. |
+| **DR-100 Parent of is Concluded** | Ein Parenthood ist markiert als Parent of is Concluded, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist und das Kennzeichen „Is Stated As Parent of“ nicht gesetzt ist. |
+| **DR-101 Child of is Concluded** | Ein Parenthood ist markiert als Child of is Concluded, wenn alles Folgende gilt: das Kennzeichen „Child of Holds“ gesetzt ist und das Kennzeichen „Is Stated As Child of“ nicht gesetzt ist. |
+| **DR-102 Parent Child Key** | Ein Parenthood: Parent Child Key wird berechnet als der Parent, gefolgt von „|“, gefolgt von der Child. |
+| **DR-103 Child Parent Key** | Ein Parenthood: Child Parent Key wird berechnet als der Child, gefolgt von „|“, gefolgt von der Parent. |
+| **DR-104 Spouse As Stated Count** | Ein Parenthood: Spouse As Stated Count ist die Anzahl der mit dem Parenthood verbundenen Marriages. |
+| **DR-105 Spouse As Mirrored Count** | Ein Parenthood: Spouse As Mirrored Count ist die Anzahl der mit dem Parenthood verbundenen Marriages. |
+| **DR-106 Parent is Spouse of Child** | Ein Parenthood ist markiert als Parent is Spouse of Child, wenn mindestens eines des Folgenden gilt: der Spouse As Stated Count größer ist als 0 oder alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und der Spouse As Mirrored Count größer ist als 0. |
+| **DR-107 Is Contradiction** | Ein Parenthood gilt als eine Contradiction, wenn alles Folgende gilt: das Kennzeichen „Disjoint is on“ gesetzt ist; das Kennzeichen „Parent of Holds“ gesetzt ist; und das Kennzeichen „Parent is Spouse of Child“ gesetzt ist. |
+| **DR-108 Is Self Link** | Ein Parenthood gilt als ein Self Link, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist und der Parent der Child ist. |
+| **DR-109 Reverse Row Count** | Ein Parenthood: Reverse Row Count ist die Anzahl der Parenthoods des Parenthood, die Parent of Holds sind. |
+| **DR-110 Is Reversed** | Ein Parenthood gilt als reversed, wenn alles Folgende gilt: das Kennzeichen „Parent of Holds“ gesetzt ist; der Reverse Row Count größer ist als 0; und der Parent nicht der Child ist. |
+| **DR-111 Name** | Eine Marriage: Name wird berechnet als der Partner a Label, gefolgt von „ is spouse of “, gefolgt von der Partner B Label. |
+| **DR-112 Partner a Label** | Eine Marriage: Partner a Label — aus dem zugehörigen Partner a übernommen. |
+| **DR-113 Partner B Label** | Eine Marriage: Partner B Label — aus dem zugehörigen Partner B übernommen. |
+| **DR-114 Symmetric is on** | Eine Marriage: Symmetric is on ist wahr, wenn der zugehörige Reasoning der Marriage ist on. |
+| **DR-115 Pair Key** | Eine Marriage: Pair Key wird berechnet als der Partner a, gefolgt von „|“, gefolgt von der Partner B. |
+| **DR-116 Reverse Key** | Eine Marriage: Reverse Key wird berechnet als der Partner B, gefolgt von „|“, gefolgt von der Partner a. |
+| **DR-117 Reverse Stated Count** | Eine Marriage: Reverse Stated Count ist die Anzahl der mit der Marriage verbundenen Marriages. |
+| **DR-118 Reverse is Stated** | Eine Marriage ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
+| **DR-119 Mirror is Concluded** | Eine Marriage ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
+| **DR-120 Is Self Link** | Eine Marriage gilt als ein Self Link, wenn der Partner a der Partner B ist. |
+| **DR-121 Name** | Ein Friendship: Name wird berechnet als der Friend a Label, gefolgt von „ is friend of “, gefolgt von der Friend B Label. |
+| **DR-122 Friend a Label** | Ein Friendship: Friend a Label — aus dem zugehörigen Friend a übernommen. |
+| **DR-123 Friend B Label** | Ein Friendship: Friend B Label — aus dem zugehörigen Friend B übernommen. |
+| **DR-124 Symmetric is on** | Ein Friendship: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Friendship ist on. |
+| **DR-125 Pair Key** | Ein Friendship: Pair Key wird berechnet als der Friend a, gefolgt von „|“, gefolgt von der Friend B. |
+| **DR-126 Reverse Key** | Ein Friendship: Reverse Key wird berechnet als der Friend B, gefolgt von „|“, gefolgt von der Friend a. |
+| **DR-127 Reverse Stated Count** | Ein Friendship: Reverse Stated Count ist die Anzahl der mit dem Friendship verbundenen Friendships. |
+| **DR-128 Reverse is Stated** | Ein Friendship ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
+| **DR-129 Mirror is Concluded** | Ein Friendship ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
+| **DR-130 Is Self Link** | Ein Friendship gilt als ein Self Link, wenn der Friend a der Friend B ist. |
+| **DR-131 Name** | Ein Enrollment: Name wird berechnet als der Student Label, gefolgt von „ attends “, gefolgt von der School Label. |
+| **DR-132 Student Label** | Ein Enrollment: Student Label — aus dem zugehörigen Student übernommen. |
+| **DR-133 School Label** | Ein Enrollment: School Label — aus dem zugehörigen School übernommen. |
+| **DR-134 School is Big** | Ein Enrollment: School is Big ist wahr, wenn der zugehörige School des Enrollment ist ein Big School. |
+| **DR-135 Name** | Das Feld „Name“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. der Grandparent Label, gefolgt von „ is grandparent of “, gefolgt von der Grandchild Label, wenn das Kennzeichen „Links“ gesetzt ist;<br>2. andernfalls „(“, gefolgt von der Upper Link, gefolgt von „ does not lead to “, gefolgt von der Lower Link, gefolgt von „)“. |
+| **DR-136 Grandparent** | Ein Grandparenthood: Grandparent — aus dem zugehörigen Upper Link übernommen. |
+| **DR-137 Upper Child** | Ein Grandparenthood: Upper Child — aus dem zugehörigen Upper Link übernommen. |
+| **DR-138 Lower Parent** | Ein Grandparenthood: Lower Parent — aus dem zugehörigen Lower Link übernommen. |
+| **DR-139 Grandchild** | Ein Grandparenthood: Grandchild — aus dem zugehörigen Lower Link übernommen. |
+| **DR-140 Grandparent Label** | Ein Grandparenthood: Grandparent Label — aus dem zugehörigen Upper Link übernommen. |
+| **DR-141 Grandchild Label** | Ein Grandparenthood: Grandchild Label — aus dem zugehörigen Lower Link übernommen. |
+| **DR-142 Upper Holds** | Ein Grandparenthood: Upper Holds ist wahr, wenn der zugehörige Upper Link des Grandparenthood ist Parent of Holds. |
+| **DR-143 Lower Holds** | Ein Grandparenthood: Lower Holds ist wahr, wenn der zugehörige Lower Link des Grandparenthood ist Parent of Holds. |
+| **DR-144 Links** | Ein Grandparenthood gilt als erfüllend, wenn alles Folgende gilt: der Upper Child der Lower Parent ist und der Grandparent nicht der Grandchild ist. |
+| **DR-145 Chain is on** | Ein Grandparenthood: Chain is on ist wahr, wenn der zugehörige Reasoning des Grandparenthood ist on. |
+| **DR-146 Holds** | Ein Grandparenthood gilt als haltend, wenn alles Folgende gilt: das Kennzeichen „Links“ gesetzt ist; das Kennzeichen „Chain is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; und das Kennzeichen „Lower Holds“ gesetzt ist. |
+| **DR-147 Holds Unit** | Das Feld „Holds Unit“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. 1, wenn das Kennzeichen „Holds“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-148 Pair Key** | Das Feld „Pair Key“ des Grandparenthood wird nach folgender Priorität bestimmt:<br>1. der Grandparent, gefolgt von „|isGrandparentOf|“, gefolgt von der Grandchild, wenn das Kennzeichen „Links“ gesetzt ist;<br>2. andernfalls eine leere Zeichenkette. |
+| **DR-149 First Holding Path** | Ein Grandparenthood: First Holding Path ist der kleinste Wert von Path Number über die Grandparenthoods des Grandparenthood, die Unit halten. |
+| **DR-150 Is Concluded** | Ein Grandparenthood gilt als concluded, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und der Path Number der First Holding Path ist. |
+| **DR-151 Name** | Ein Ancestry: Name wird berechnet als der Ancestor Label, gefolgt von „ is ancestor of “, gefolgt von der Descendant Label. |
+| **DR-152 Ancestor Label** | Ein Ancestry: Ancestor Label — aus dem zugehörigen Ancestor übernommen. |
+| **DR-153 Descendant Label** | Ein Ancestry: Descendant Label — aus dem zugehörigen Descendant übernommen. |
+| **DR-154 Subproperty is on** | Ein Ancestry: Subproperty is on ist wahr, wenn der zugehörige Reasoning des Ancestry ist on. |
+| **DR-155 Pair Key** | Ein Ancestry: Pair Key wird berechnet als der Ancestor, gefolgt von „|“, gefolgt von der Descendant. |
+| **DR-156 Holding Parenthood Count** | Ein Ancestry: Holding Parenthood Count ist die Anzahl der Parenthoods des Ancestry, die Parent of Holds sind. |
+| **DR-157 Follows From Parenthood** | Ein Ancestry gilt als From Parenthood erfüllend, wenn alles Folgende gilt: das Kennzeichen „Subproperty is on“ gesetzt ist und der Holding Parenthood Count größer ist als 0. |
+| **DR-158 Holds Directly** | Ein Ancestry gilt als Directly haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is Stated“ gesetzt ist oder das Kennzeichen „Follows From Parenthood“ gesetzt ist. |
+| **DR-159 Count of Paths in Round1** | Ein Ancestry: Count of Paths in Round1 ist die Gesamtsumme von Fires in Round1 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
+| **DR-160 Holds After Round1** | Ein Ancestry gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds Directly“ gesetzt ist oder der Count of Paths in Round1 größer ist als 0. |
+| **DR-161 Count of Paths in Round2** | Ein Ancestry: Count of Paths in Round2 ist die Gesamtsumme von Fires in Round2 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
+| **DR-162 Holds After Round2** | Ein Ancestry gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds After Round1“ gesetzt ist oder der Count of Paths in Round2 größer ist als 0. |
+| **DR-163 Count of Paths in Round3** | Ein Ancestry: Count of Paths in Round3 ist die Gesamtsumme von Fires in Round3 Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
+| **DR-164 Holds After Round3** | Ein Ancestry gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Holds After Round2“ gesetzt ist oder der Count of Paths in Round3 größer ist als 0. |
+| **DR-165 Holds** | Ein Ancestry gilt als haltend nur dann, wenn der Ancestry gilt als After Round3 haltend. |
+| **DR-166 Is Concluded** | Ein Ancestry gilt als concluded, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is Stated“ nicht gesetzt ist. |
+| **DR-167 Is Concluded From Parenthood** | Ein Ancestry gilt als ein Concluded From Parenthood, wenn alles Folgende gilt: das Kennzeichen „Is Concluded“ gesetzt ist und das Kennzeichen „Follows From Parenthood“ gesetzt ist. |
+| **DR-168 Is Concluded Through Others** | Ein Ancestry gilt als ein Concluded Through Others, wenn alles Folgende gilt: das Kennzeichen „Is Concluded“ gesetzt ist und das Kennzeichen „Follows From Parenthood“ nicht gesetzt ist. |
+| **DR-169 Count of Pending Paths** | Ein Ancestry: Count of Pending Paths ist die Gesamtsumme von Pending Unit über die mit dem Ancestry verbundenen Ancestry Paths. |
+| **DR-170 Is Pending** | Ein Ancestry gilt als pending, wenn der Count of Pending Paths größer ist als 0. |
+| **DR-171 Name** | Ein Ancestry Path: Name wird berechnet als der Ancestor Label, gefolgt von „ is ancestor of “, gefolgt von der Descendant Label, gefolgt von „ through “, gefolgt von der Middle Label. |
+| **DR-172 Ancestor Label** | Ein Ancestry Path: Ancestor Label — aus dem zugehörigen Upper übernommen. |
+| **DR-173 Middle Label** | Ein Ancestry Path: Middle Label ist der Descendant Label des zugehörigen Upper des Ancestry Path. |
+| **DR-174 Descendant Label** | Ein Ancestry Path: Descendant Label — aus dem zugehörigen Lower übernommen. |
+| **DR-175 Transitive is on** | Ein Ancestry Path: Transitive is on ist wahr, wenn der zugehörige Reasoning des Ancestry Path ist on. |
+| **DR-176 Upper Holds Directly** | Ein Ancestry Path: Upper Holds Directly ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds Directly. |
+| **DR-177 Lower Holds Directly** | Ein Ancestry Path: Lower Holds Directly ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds Directly. |
+| **DR-178 Upper Holds After Round1** | Ein Ancestry Path: Upper Holds After Round1 ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds After Round1. |
+| **DR-179 Lower Holds After Round1** | Ein Ancestry Path: Lower Holds After Round1 ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds After Round1. |
+| **DR-180 Upper Holds After Round2** | Ein Ancestry Path: Upper Holds After Round2 ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds After Round2. |
+| **DR-181 Lower Holds After Round2** | Ein Ancestry Path: Lower Holds After Round2 ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds After Round2. |
+| **DR-182 Upper Holds** | Ein Ancestry Path: Upper Holds ist wahr, wenn der zugehörige Upper des Ancestry Path ist Holds. |
+| **DR-183 Lower Holds** | Ein Ancestry Path: Lower Holds ist wahr, wenn der zugehörige Lower des Ancestry Path ist Holds. |
+| **DR-184 Whole Holds** | Ein Ancestry Path: Whole Holds ist wahr, wenn der zugehörige Whole des Ancestry Path ist Holds. |
+| **DR-185 Fires in Round1 Unit** | Das Feld „Fires in Round1 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds Directly“ gesetzt ist; und das Kennzeichen „Lower Holds Directly“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-186 Fires in Round2 Unit** | Das Feld „Fires in Round2 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds After Round1“ gesetzt ist; und das Kennzeichen „Lower Holds After Round1“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-187 Fires in Round3 Unit** | Das Feld „Fires in Round3 Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds After Round2“ gesetzt ist; und das Kennzeichen „Lower Holds After Round2“ gesetzt ist;<br>2. andernfalls 0. |
+| **DR-188 Pending Unit** | Das Feld „Pending Unit“ des Ancestry Path wird nach folgender Priorität bestimmt:<br>1. 1, wenn alles Folgende gilt: das Kennzeichen „Transitive is on“ gesetzt ist; das Kennzeichen „Upper Holds“ gesetzt ist; das Kennzeichen „Lower Holds“ gesetzt ist; und das Kennzeichen „Whole Holds“ nicht gesetzt ist;<br>2. andernfalls 0. |
+| **DR-189 Name** | Ein Grade Level Record: Name wird berechnet als der Individual Label, gefolgt von „ has grade level “, gefolgt von der Grade Level. |
+| **DR-190 Individual Label** | Ein Grade Level Record: Individual Label — aus dem zugehörigen Individual übernommen. |
+| **DR-191 Individual Latest Seq** | Ein Grade Level Record: Individual Latest Seq ist der Latest Grade Level Seq des zugehörigen Individual des Grade Level Record. |
+| **DR-192 Is Current** | Ein Grade Level Record gilt als ein Current, wenn alles Folgende gilt: das Kennzeichen „Is on“ gesetzt ist und der Stated Seq der Individual Latest Seq ist. |
+| **DR-193 Name** | Ein Role Record: Name wird berechnet als der Individual Label, gefolgt von „ has role “, gefolgt von die Role. |
+| **DR-194 Individual Label** | Ein Role Record: Individual Label — aus dem zugehörigen Individual übernommen. |
+| **DR-195 Individual Latest Seq** | Ein Role Record: Individual Latest Seq ist der Latest Role Seq des zugehörigen Individual des Role Record. |
+| **DR-196 Is Current** | Ein Role Record gilt als ein Current, wenn alles Folgende gilt: das Kennzeichen „Is on“ gesetzt ist und der Stated Seq der Individual Latest Seq ist. |
+| **DR-197 Name** | Ein Other Fact: Name wird berechnet als der Subject, gefolgt von ein Leerzeichen, gefolgt von der Property, gefolgt von ein Leerzeichen, gefolgt von der Object Text. |
+| **DR-198 Symmetric is on** | Ein Other Fact: Symmetric is on ist wahr, wenn der zugehörige Reasoning des Other Fact ist on. |
+| **DR-199 Property is Symmetric** | Ein Other Fact: Property is Symmetric ist wahr, wenn der zugehörige Property des Other Fact ist ein Symmetric. |
+| **DR-200 Property is Individual** | Ein Other Fact: Property is Individual ist wahr, wenn der zugehörige Property des Other Fact ist ein Individual. |
+| **DR-201 Pair Key** | Ein Other Fact: Pair Key wird berechnet als der Property, gefolgt von „|“, gefolgt von der Subject, gefolgt von „|“, gefolgt von der Object Text. |
+| **DR-202 Reverse Key** | Ein Other Fact: Reverse Key wird berechnet als der Property, gefolgt von „|“, gefolgt von der Object Text, gefolgt von „|“, gefolgt von der Subject. |
+| **DR-203 Reverse Stated Count** | Ein Other Fact: Reverse Stated Count ist die Anzahl der mit dem Other Fact verbundenen Other Facts. |
+| **DR-204 Reverse is Stated** | Ein Other Fact ist markiert als Reverse is Stated, wenn der Reverse Stated Count größer ist als 0. |
+| **DR-205 Mirror is Concluded** | Ein Other Fact ist markiert als Mirror is Concluded, wenn alles Folgende gilt: das Kennzeichen „Symmetric is on“ gesetzt ist; das Kennzeichen „Property is Symmetric“ gesetzt ist; das Kennzeichen „Property is Individual“ gesetzt ist; und das Kennzeichen „Reverse is Stated“ nicht gesetzt ist. |
+| **DR-206 Name** | Ein Other Property: Name entspricht Label. |
+| **DR-207 Value is Individual** | Ein Other Property ist markiert als Value is Individual, wenn der Property Kind „object“ ist. |
+| **DR-208 Count of Stated Facts** | Ein Other Property: Count of Stated Facts ist die Anzahl der mit dem Other Property verbundenen Other Facts. |
+| **DR-209 Name** | Eine Property Definition: Name entspricht Label. |
+| **DR-210 Name** | Ein Pick Group: Name entspricht Label. |
+| **DR-211 Name** | Ein Pick Link: Name entspricht Pick Link ID. |
+| **DR-212 Name** | Eine Street Feature: Name entspricht Label. |
+| **DR-213 Name** | Ein Street Feature Group: Name entspricht Label. |
+| **DR-214 Name** | Ein Fact Pattern: Name entspricht Fact Pattern ID. |
+| **DR-215 Name** | Ein Page Text: Name entspricht Page Text ID. |
 
 ## 5 Rückverfolgbarkeit zum Schema
 
@@ -1180,13 +1232,10 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **Individuals.MirroredFriendCount** | Rollup | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | Formel | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | Nachschlagewert | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.BigSchoolIsOn** | Nachschlagewert | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
-| **Individuals.BigSchoolStudentIsOn** | Nachschlagewert | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
-| **Individuals.EmptyBuildingIsOn** | Nachschlagewert | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
-| **Individuals.IsBigSchool** | Formel | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | Formel | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
+| **Individuals.IsBigSchool** | Formel | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | Formel | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | Rollup | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | Formel | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
+| **Individuals.AttendsBigSchool** | Formel | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | Formel | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | Formel | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | Nachschlagewert | `Lookup(Individuals.Label via Parent)` |
@@ -1307,7 +1356,9 @@ dieselbe Logik, die das Regelbuch speichert, geschrieben für Fachleser._
 | **OtherProperties.CountOfStatedFacts** | Rollup | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | Formel | `Label` |
 | **PickGroups.Name** | Formel | `Label` |
+| **PickLinks.Name** | Formel | `PickLinkId` |
 | **StreetFeatures.Name** | Formel | `Label` |
+| **StreetFeatureGroups.Name** | Formel | `Label` |
 | **FactPatterns.Name** | Formel | `FactPatternId` |
 | **PageTexts.Name** | Formel | `PageTextId` |
 

@@ -38,6 +38,17 @@
         "BigSchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#bigSchoolIsOn",
         "BigSchoolStudentIsOn": "https://example.org/talismans-south-park-ontology-explainer#bigSchoolStudentIsOn",
         "EmptyBuildingIsOn": "https://example.org/talismans-south-park-ontology-explainer#emptyBuildingIsOn",
+        "StreetFriendsPlayIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetFriendsPlayIsOn",
+        "StreetJugglerIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetJugglerIsOn",
+        "StreetSiblingFightsIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetSiblingFightsIsOn",
+        "StreetFavoriteColorIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetFavoriteColorIsOn",
+        "StreetAddressIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetAddressIsOn",
+        "StreetStudentCapIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetStudentCapIsOn",
+        "StreetBigSchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetBigSchoolIsOn",
+        "StreetSchoolBusIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetSchoolBusIsOn",
+        "StreetEmptySchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetEmptySchoolIsOn",
+        "StreetSpeed": "https://example.org/talismans-south-park-ontology-explainer#streetSpeed",
+        "StreetNoteIsClosed": "https://example.org/talismans-south-park-ontology-explainer#streetNoteIsClosed",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "CountOfStatedFacts": "https://example.org/talismans-south-park-ontology-explainer#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/talismans-south-park-ontology-explainer#countOfConclusions",
@@ -509,6 +520,9 @@
         "Hash": "https://example.org/talismans-south-park-ontology-explainer#hash",
         "SavedAt": "https://example.org/talismans-south-park-ontology-explainer#savedAt",
         "BaseNumber": "https://example.org/talismans-south-park-ontology-explainer#baseNumber",
+        "Engine": "https://example.org/talismans-south-park-ontology-explainer#engine",
+        "Town": "https://example.org/talismans-south-park-ontology-explainer#town",
+        "IsTemplate": "https://example.org/talismans-south-park-ontology-explainer#isTemplate",
         "SetAsideAt": "https://example.org/talismans-south-park-ontology-explainer#setAsideAt",
         "RowsJson": "https://example.org/talismans-south-park-ontology-explainer#rowsJson",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
@@ -806,13 +820,58 @@
         "Percent": "https://example.org/talismans-south-park-ontology-explainer#percent",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder"
       }
+    },
+    "AppUsers": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#AppUsers",
+      "keyField": "AppUserId",
+      "fields": {
+        "AppUserId": "https://example.org/talismans-south-park-ontology-explainer#appUserId",
+        "EmailAddress": "https://example.org/talismans-south-park-ontology-explainer#emailAddress",
+        "DisplayName": "https://example.org/talismans-south-park-ontology-explainer#displayName",
+        "AppRole": "https://example.org/talismans-south-park-ontology-explainer#appRole",
+        "IsActive": "https://example.org/talismans-south-park-ontology-explainer#isActive",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "AppRoles": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#AppRoles",
+      "keyField": "AppRoleId",
+      "fields": {
+        "AppRoleId": "https://example.org/talismans-south-park-ontology-explainer#appRoleId",
+        "Title": "https://example.org/talismans-south-park-ontology-explainer#title",
+        "Description": "https://example.org/talismans-south-park-ontology-explainer#description",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "ERBCustomizations": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ERBCustomizations",
+      "keyField": "ERBCustomizationId",
+      "fields": {
+        "ERBCustomizationId": "https://example.org/talismans-south-park-ontology-explainer#eRBCustomizationId",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
+        "CustomizationType": "https://example.org/talismans-south-park-ontology-explainer#customizationType",
+        "SQLCode": "https://example.org/talismans-south-park-ontology-explainer#sQLCode",
+        "SQLTarget": "https://example.org/talismans-south-park-ontology-explainer#sQLTarget"
+      }
+    },
+    "Towns": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#Towns",
+      "keyField": "TownId",
+      "fields": {
+        "TownId": "https://example.org/talismans-south-park-ontology-explainer#townId",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
+        "Label": "https://example.org/talismans-south-park-ontology-explainer#label",
+        "AppUser": "https://example.org/talismans-south-park-ontology-explainer#appUser",
+        "CreatedAt": "https://example.org/talismans-south-park-ontology-explainer#createdAt",
+        "StartedFrom": "https://example.org/talismans-south-park-ontology-explainer#startedFrom"
+      }
     }
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 160,
+    "derivedFields": 163,
     "fromAbsence": 95,
-    "neverFromAbsence": 65,
+    "neverFromAbsence": 68,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

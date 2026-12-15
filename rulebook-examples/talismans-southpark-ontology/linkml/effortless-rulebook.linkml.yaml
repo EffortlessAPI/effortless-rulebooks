@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Towns
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -217,6 +217,22 @@ classes:
         range: ERBDiscountTiers
         multivalued: true
         inlined_as_list: true
+      AppUsers:
+        range: AppUsers
+        multivalued: true
+        inlined_as_list: true
+      AppRoles:
+        range: AppRoles
+        multivalued: true
+        inlined_as_list: true
+      ERBCustomizations:
+        range: ERBCustomizations
+        multivalued: true
+        inlined_as_list: true
+      Towns:
+        range: Towns
+        multivalued: true
+        inlined_as_list: true
   __meta__:
     description: Project-level metadata. Transpiler-ignored name/value rows.
     attributes:
@@ -290,6 +306,50 @@ classes:
         required: true
       EmptyBuildingIsOn:
         description: The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
+        required: true
+      StreetFriendsPlayIsOn:
+        description: 'Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetJugglerIsOn:
+        description: 'Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSiblingFightsIsOn:
+        description: 'Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetFavoriteColorIsOn:
+        description: 'Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetAddressIsOn:
+        description: 'Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetStudentCapIsOn:
+        description: 'Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetBigSchoolIsOn:
+        description: 'Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSchoolBusIsOn:
+        description: 'Whether the street draws "The big school''s bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetEmptySchoolIsOn:
+        description: 'Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSpeed:
+        description: 'How fast the street''s day goes by: 1, 2, 4 or 10 times its own pace (a press of the street''s clock). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version.'
+        range: integer
+        required: true
+      StreetNoteIsClosed:
+        description: Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
         range: boolean
         required: true
       Name:
@@ -2030,6 +2090,15 @@ classes:
       BaseNumber:
         description: The version the rows were changed from when this one was saved.
         range: integer
+      Engine:
+        description: 'The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine.'
+        range: Engines
+      Town:
+        description: 'The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site''s own one town.'
+        range: Towns
+      IsTemplate:
+        description: Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one.
+        range: boolean
       SetAsideAt:
         description: 'Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.'
         range: datetime
@@ -2674,3 +2743,100 @@ classes:
       SortOrder:
         description: Display order.
         range: integer
+  AppUsers:
+    description: 'The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.'
+    attributes:
+      AppUserId:
+        description: Stable id of the person. The seed uses the lower-cased email address.
+        range: string
+        identifier: true
+      EmailAddress:
+        description: The address the person signs in with. Matched case-blind against the email they prove.
+        range: string
+        required: true
+      DisplayName:
+        description: How the app shows this person.
+        range: string
+      AppRole:
+        description: 'What the person may do: a row of AppRoles (admin, member, ...).'
+        range: AppRoles
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      IsActive:
+        description: False keeps the row but lets the person in no more, open sessions included.
+        range: boolean
+        required: true
+      Name:
+        description: Display label for this person.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{DisplayName}}
+  AppRoles:
+    description: What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+    attributes:
+      AppRoleId:
+        description: 'The role''s key, as policies name it: admin, member, ...'
+        range: string
+        identifier: true
+      Title:
+        description: How the app shows the role.
+        range: string
+      Description:
+        description: What someone holding it does.
+        range: string
+      Name:
+        description: Display label for this role.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Title}}
+  ERBCustomizations:
+    description: SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL.
+    attributes:
+      ERBCustomizationId:
+        description: Stable id of the customization.
+        range: string
+        identifier: true
+      Name:
+        description: The file it becomes (02b-customize-functions.sql, 04b-customize-policies.sql, ...) or the object an override replaces.
+        range: string
+        required: true
+      CustomizationType:
+        description: FunctionOverride or SchemaOverride for an override; anything for a named file.
+        range: string
+      SQLCode:
+        description: The SQL.
+        range: string
+      SQLTarget:
+        description: Empty or Postgres.
+        range: string
+  Towns:
+    description: 'A person''s towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site''s own database, like RulebookVersions; the rulebook file holds none.'
+    attributes:
+      TownId:
+        description: 'Key of the town: made when the town is.'
+        range: string
+        identifier: true
+      Name:
+        description: Order 1. The town as it is named.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      Label:
+        description: The town's name, as its owner sees it at home.
+        range: string
+        required: true
+      AppUser:
+        description: The person whose town it is (an AppUsers row). Only that person sees it and opens its versions.
+        range: AppUsers
+        required: true
+      CreatedAt:
+        description: When the town was made.
+        range: datetime
+        required: true
+      StartedFrom:
+        description: 'What the town was started from: the name of the template its first version was copied from.'
+        range: string

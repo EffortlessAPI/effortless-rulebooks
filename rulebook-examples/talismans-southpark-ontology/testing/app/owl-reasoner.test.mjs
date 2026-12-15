@@ -26,7 +26,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, startApp, seeded } from '../her-app/lib.mjs';
+import { PROJECT, herOpening, startApp, seeded } from '../her-app/lib.mjs';
 
 const PORT = 43293;
 const WALKS = Number(process.env.WALKS || 3), STEPS = Number(process.env.STEPS || 30), SEED = Number(process.env.SEED || 20261201);
@@ -152,12 +152,15 @@ async function walk(app, engine, seed, tally, steps) {
 
 const why = hermitHere();
 const skip = why ? `HermiT cannot be asked here: ${why}` : false;
+// Every test here is told of her page as it opens: her ten facts, and every rule off until the test switches it on. The tests' own town opens with
+// every rule on and twelve facts more, so each test presses her Reset button first (lib.mjs herOpening). Until 2026-12-13 version 1 was that state.
 
 // The cases a random walk may never reach, each made on purpose.
 test('a contradiction here is an inconsistency for HermiT, and only then', { skip }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const { api } = app;
+    await herOpening(api);
     const check = () => api('POST', '/api/owl/check');
     await api('POST', '/api/rules/disjoint/switch', { on: true });
     let r = await check();
@@ -182,6 +185,7 @@ test('a symmetric and transitive property: HermiT links each thing to itself, th
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const { api } = app;
+    await herOpening(api);
     await api('PATCH', '/api/admin/tables/Properties/rows/isFriendOf', { IsTransitive: true });
     await api('POST', '/api/rules/symmetric/switch', { on: true });
     await api('POST', '/api/rules/transitive/switch', { on: true });
@@ -197,6 +201,7 @@ test('what OWL 2 DL forbids, HermiT refuses in its own words, and the page still
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
     const { api } = app;
+    await herOpening(api);
     // isParentOf is disjoint with isSpouseOf; make isSpouseOf transitive and both rules on: a disjoint pair on a non-simple property.
     await api('PATCH', '/api/admin/tables/Properties/rows/isSpouseOf', { IsTransitive: true });
     await api('POST', '/api/rules/transitive/switch', { on: true });
@@ -220,6 +225,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     const app = await startApp({ engine, port: PORT });
     try {
       const { api } = app;
+      await herOpening(api);
       let r = await api('POST', '/api/owl/ask');
       assert.deepEqual([r.ran, r.asked, r.skipped], [true, 0, 8], 'her seed starts with every rule off: no question is asked without its rules');
       for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint']) await api('POST', `/api/rules/${rule}/switch`, { on: true });
@@ -245,7 +251,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     const tally = { towns: 0, sameFacts: 0, facts: 0, moreToConclude: 0, selfLinks: 0, sameFactsOnceSelfLinksStated: 0, contradictions: 0, refusedByHermit: 0 };
     for (let w = 0; w < walks; w++) {
       const app = await startApp({ engine, port: PORT });
-      try { await walk(app, engine, SEED + w * 1000 + (engine === 'typescript' ? 0 : 17), tally, steps); } finally { app.stop(); }
+      try { await herOpening(app.api); await walk(app, engine, SEED + w * 1000 + (engine === 'typescript' ? 0 : 17), tally, steps); } finally { app.stop(); }
     }
     console.log(`${engine}: ${JSON.stringify(tally)}`);
     assert.ok(tally.sameFacts > 0, 'no state was compared exactly');

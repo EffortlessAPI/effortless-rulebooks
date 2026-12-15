@@ -5,6 +5,46 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
+# === Rules for AppRoles ===
+talismans-south-park-ontology-explainer-shapes:AppRoles_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:AppRoles ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AppRoles_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:AppRoles .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:title ?title . }
+                BIND(?title AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for AppUsers ===
+talismans-south-park-ontology-explainer-shapes:AppUsers_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:AppUsers ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AppUsers_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:AppUsers .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:displayName ?display_name . }
+                BIND(?display_name AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for DisjointChecks ===
 talismans-south-park-ontology-explainer-shapes:DisjointChecks_RuleEnabled a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
@@ -3252,6 +3292,26 @@ talismans-south-park-ontology-explainer-shapes:Things_NodeKind a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for Towns ===
+talismans-south-park-ontology-explainer-shapes:Towns_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Towns ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Towns_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Towns .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Vocabularies ===
 talismans-south-park-ontology-explainer-shapes:Vocabularies_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Vocabularies ;
@@ -3394,6 +3454,10 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinks_Name a sh:NodeSha
     ] .
 
 # === Cardinality: single-valued forward FK properties ===
+talismans-south-park-ontology-explainer-shapes:AppUsersCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:AppUsers ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:appRole ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:CompetencyQuestionsCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:CompetencyQuestions ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:object ; sh:maxCount 1 ] ;
@@ -3492,6 +3556,11 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxiomsCardinality a sh:No
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:second ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:RulebookVersionsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:RulebookVersions ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:engine ; sh:maxCount 1 ] ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:town ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:ScenarioDeparturesCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .
@@ -3526,10 +3595,14 @@ talismans-south-park-ontology-explainer-shapes:ThingsCardinality a sh:NodeShape 
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:portrait ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:TownsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Towns ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:appUser ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:VocabularyLinks ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 160 SHACL rules
+# Generated 163 SHACL rules

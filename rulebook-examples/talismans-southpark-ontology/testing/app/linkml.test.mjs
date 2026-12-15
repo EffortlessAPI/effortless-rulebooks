@@ -20,13 +20,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, committed, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const SLUG = 'talismans-southpark-ontology', MODEL = 'talismans-southpark-sdlaf';
 function copyOfHub(name) {
   const file = path.join(tempDir(name), 'effortless-rulebook.json');
-  fs.copyFileSync(committedHub(), file);
+  fs.copyFileSync(townHub(), file);
   return file;
 }
 async function job(base, kind, body) {
@@ -66,7 +66,7 @@ test('the ontology form as LinkML: its tables are classes, its formulas are carr
     assert.match(schema, /^  Statements:$/m);
     assert.match(schema, /^  Things:$/m);
     assert.match(schema, /^        range: Things$/m, 'a link is a range: the other table\'s class');
-    const rulebook = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
+    const rulebook = JSON.parse(fs.readFileSync(townHub(), 'utf8'));
     const holds = rulebook.Statements.schema.find((f) => f.name === 'Holds');
     assert.ok(schema.includes(`erb:formula: ${holds.formula}`) || schema.includes(`erb:formula: '${holds.formula.replaceAll("'", "''")}'`), 'Statements.Holds carries its formula as the rulebook writes it');
     assert.ok(!schema.includes('equals_expression'), 'and nothing is translated into LinkML\'s own expressions');

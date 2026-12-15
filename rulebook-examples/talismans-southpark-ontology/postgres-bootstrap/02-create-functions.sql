@@ -1058,6 +1058,105 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT empty_building_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_street_friends_play_is_on
+-- Helper function: Get StreetFriendsPlayIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_friends_play_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_friends_play_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_juggler_is_on
+-- Helper function: Get StreetJugglerIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_juggler_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_juggler_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_sibling_fights_is_on
+-- Helper function: Get StreetSiblingFightsIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_sibling_fights_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_sibling_fights_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_favorite_color_is_on
+-- Helper function: Get StreetFavoriteColorIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_favorite_color_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_favorite_color_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_address_is_on
+-- Helper function: Get StreetAddressIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_address_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_address_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_student_cap_is_on
+-- Helper function: Get StreetStudentCapIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_student_cap_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_student_cap_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_big_school_is_on
+-- Helper function: Get StreetBigSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_big_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_big_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_school_bus_is_on
+-- Helper function: Get StreetSchoolBusIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_school_bus_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_school_bus_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_empty_school_is_on
+-- Helper function: Get StreetEmptySchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_empty_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_empty_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_speed
+-- Helper function: Get StreetSpeed from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_speed(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT street_speed FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_note_is_closed
+-- Helper function: Get StreetNoteIsClosed from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_note_is_closed(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_note_is_closed FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_literal
 -- Field: Statements.IsLiteral
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -2353,6 +2452,78 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- get_engines_label
+-- Helper function: Get Label from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_label(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_substrate
+-- Helper function: Get Substrate from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_substrate(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT substrate FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_is_default
+-- Helper function: Get IsDefault from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_is_default(p_engine_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_default FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_description
+-- Helper function: Get Description from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_description(p_engine_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_engines_sort_order
+-- Helper function: Get SortOrder from Engines by EngineId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_engines_sort_order(p_engine_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM engines WHERE engine_id = p_engine_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_towns_label
+-- Helper function: Get Label from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_label(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_towns_created_at
+-- Helper function: Get CreatedAt from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_created_at(p_town_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (SELECT created_at FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_towns_started_from
+-- Helper function: Get StartedFrom from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_started_from(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT started_from FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_rulebook_versions_name
 -- Field: RulebookVersions.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2922,6 +3093,81 @@ RETURNS TEXT AS $$
   SELECT (SELECT accepted_by FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_app_roles_title
+-- Helper function: Get Title from AppRoles by AppRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_roles_title(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM app_roles WHERE app_role_id = p_app_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_roles_description
+-- Helper function: Get Description from AppRoles by AppRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_roles_description(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM app_roles WHERE app_role_id = p_app_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_app_users_name
+-- Field: AppUsers.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_app_users_name(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(display_name, '') FROM app_users WHERE app_user_id = p_app_user_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_app_roles_name
+-- Field: AppRoles.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_app_roles_name(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(title, '') FROM app_roles WHERE app_role_id = p_app_role_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_email_address
+-- Helper function: Get EmailAddress from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_email_address(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT email_address FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_display_name
+-- Helper function: Get DisplayName from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_display_name(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT display_name FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_is_active
+-- Helper function: Get IsActive from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_is_active(p_app_user_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_active FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_towns_name
+-- Field: Towns.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_towns_name(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM towns WHERE town_id = p_town_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- ============================================================================
 -- MANY-SIDE RELATIONSHIP FUNCTIONS
 -- These functions aggregate child records for many-side relationships
@@ -3219,3 +3465,6 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_status_snapshots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_story_dependencies;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_lines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON towns;

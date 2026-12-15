@@ -21,9 +21,9 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Label | Sort Order | Sub Class of |
 |---|---|---|
-| Marvin | 1 | — |
 | Randy | 2 | — |
 | Stan | 3 | — |
+| Sharon | 4 | — |
 
 </details>
 
@@ -41,9 +41,8 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Is Asserted | has Favorite Color | has Address | is Juggler |
 |---|---|---|---|
-| false | — | 101 Main St | — |
-| false | — | 102 Main St | — |
-| true | royalblue | 102 Main St | — |
+| true | — | — | — |
+| false | — | — | true |
 
 </details>
 
@@ -59,7 +58,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
-| true |
 
 </details>
 
@@ -77,6 +75,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted | has Grade Level | has Role |
 |---|---|---|
 | false | 4 | Student |
+| false | — | — |
 
 </details>
 
@@ -115,15 +114,6 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **has Age** | has age: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 定義済みの属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Value | 定義済みの属性。 | _The value._ |
-
-<details open>
-<summary>サンプルデータ</summary>
-
-| Value |
-|---|
-| 10 |
-
-</details>
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|

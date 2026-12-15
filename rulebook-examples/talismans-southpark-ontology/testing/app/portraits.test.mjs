@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
+import { startApp, committed, committedHub, tempDir, townHub } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const MODEL = 'talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json';
@@ -31,8 +31,8 @@ test('neither rulebook carries a crop of its own for a picture', () => {
 
 test('her graph and the town\'s draw every picture with the one crop', async () => {
   const dir = tempDir('southpark-portraits-');
-  const hub = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), hub);
+  const hub = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   try {
     for (const [address, where] of [['/index.html?backend=typescript', '#graph'], ['/sdlaf.html?backend=typescript', '#graph']]) {
@@ -60,8 +60,8 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
 // whose it is). Both are edits of the town's rows, so they reach her ontology (Things.Portrait, Portraits) like any other edit.
 test('a portrait is changed from the person\'s card: another portrait, or the address of an image', async () => {
   const dir = tempDir('southpark-portrait-card-');
-  const hub = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), hub);
+  const hub = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const base = `http://127.0.0.1:${PORT + 100}`;
   const image = (who) => app.api('GET', '/api/sdlaf').then((v) => v.tables.Individuals.rows.find((r) => r.IndividualId === who).PortraitImage);
@@ -106,8 +106,8 @@ test('a page newer than the app that serves it says the app has to be started ag
   const rulebook = JSON.parse(fs.readFileSync(committed(MODEL), 'utf8'));
   rulebook.PageTexts.data = rulebook.PageTexts.data.filter((r) => r.PageTextId !== 'portrait-title');
   fs.writeFileSync(town, JSON.stringify(rulebook));
-  const hub = path.join(dir, path.basename(committedHub()));
-  fs.copyFileSync(committedHub(), hub);
+  const hub = path.join(dir, path.basename(townHub()));
+  fs.copyFileSync(townHub(), hub);
   const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub, SDLAF_RULEBOOK_PATH: town, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
   const page = await openPage(`http://127.0.0.1:${PORT + 101}/sdlaf.html?backend=typescript`);
   try {

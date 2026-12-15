@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # ./start.sh            the explainer app (foreground; Ctrl-C stops it)
+# ./start.sh --front    the same app as the front (SAAS-PLAN.md): a house opened at home runs in a copy of the site of its own, a container
+#                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container
 # ./start.sh --sdlaf-editor     the same editor on the SDLAF model's rulebook (talismans-southpark-sdlaf/), in a third
@@ -83,6 +85,15 @@ done
 [[ -f "$PROJECT_ROOT/explainer/rulebook-explainer-dag/explainer-dag.js" ]] \
   || fail "The explainer is missing: run 'effortless build' in $PROJECT_ROOT"
 
+# --front: the two commands that start and stop a copy of the site (app/lib/copies.mjs), as containers on this machine.
+if [[ "${1:-}" == "--front" ]]; then
+  command -v docker >/dev/null 2>&1 || fail "--front starts each opened house as a container, and docker was not found on PATH"
+  docker image inspect "${TOWN_COPY_IMAGE:-southpark-town-copy:dev}" >/dev/null 2>&1 \
+    || fail "--front needs the copy's image: run 'docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
+  export TOWN_COPY_START="$PROJECT_ROOT/town-copy/start-copy.sh" TOWN_COPY_STOP="$PROJECT_ROOT/town-copy/stop-copy.sh"
+elif [[ -n "${1:-}" ]]; then
+  fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --sdlaf-editor]"
+fi
 free_port "$PORT"
 [[ -d "$PROJECT_ROOT/app/node_modules" ]] || (cd "$PROJECT_ROOT/app" && npm install --no-audit --no-fund)
 

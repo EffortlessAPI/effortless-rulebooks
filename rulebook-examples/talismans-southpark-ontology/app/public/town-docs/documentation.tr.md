@@ -15,9 +15,20 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | “label” alanı ile aynı değeri taşır. | _The world's name._ |
 | Label | Tanımlı bir öznitelik. | _The name the page shows._ |
 | Big School Min Size | Tanımlı bir öznitelik. | _A setting of the town: a school with at least this many students is a big school._ |
-| Big School is on | Doğru olma koşulu: boş metin. | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
-| Big School Student is on | Doğru olma koşulu: boş metin. | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
-| Empty Building is on | Doğru olma koşulu: boş metin. | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
+| Big School is on | Doğru olma koşulu: boş metin. | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | Doğru olma koşulu: boş metin. | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | Doğru olma koşulu: boş metin. | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Street Friends Play is on | Doğru olma koşulu: boş metin. | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Juggler is on | Doğru olma koşulu: boş metin. | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Sibling Fights is on | Doğru olma koşulu: boş metin. | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Favorite Color is on | Doğru olma koşulu: boş metin. | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Address is on | Doğru olma koşulu: boş metin. | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Student Cap is on | Doğru olma koşulu: boş metin. | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Big School is on | Doğru olma koşulu: boş metin. | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street School Bus is on | Doğru olma koşulu: boş metin. | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Empty School is on | Doğru olma koşulu: boş metin. | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Speed | Tanımlı bir öznitelik. | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
+| Street Note is Closed | Doğru olma koşulu: boş metin. | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
 | Inverse is on | Doğru olma koşulu: boş metin. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Doğru olma koşulu: boş metin. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Doğru olma koşulu: boş metin. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -67,9 +78,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -155,23 +166,20 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Mirrored Friend Count | “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Hesaplanan değer: “stated friend count” alanı artı “mirrored friend count” alanı. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | “reasoning” alanı üzerinden bağlı kayıttan alınır. | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Big School is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the class Big school is switched on, from the one Reasoning row._ |
-| Big School Student is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the class At a big school is switched on, from the one Reasoning row._ |
-| Empty Building is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _Whether the class Empty building is switched on, from the one Reasoning row._ |
-| Is Big School | Doğru olma koşulu: “big school is on” bayrağı etkin, “school” bayrağı etkin ve “student count” alanı en az “big school min size” alanı değerinde. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
-| Is Empty Building | Doğru olma koşulu: “empty building is on” bayrağı etkin, “school” bayrağı etkin ve “student count” alanı 0 değerine eşit. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
+| Is Big School | Doğru olma koşulu: “school” bayrağı etkin ve “student count” alanı en az “big school min size” alanı değerinde. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | Doğru olma koşulu: “school” bayrağı etkin ve “student count” alanı 0 değerine eşit. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı. | _How many big schools this individual attends._ |
-| Attends Big School | Doğru olma koşulu: “big school student is on” bayrağı etkin ve “big school enrollment count” alanı 0 değerinden büyük. | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
+| Attends Big School | Doğru olma koşulu: “big school enrollment count” alanı 0 değerinden büyük. | _Attends at least one big school._ |
 | Is Person and School | Doğru olma koşulu: (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | — | false | 1 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 1 | true | — |
+| Sharon | Sharon | 4 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -210,9 +218,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -290,7 +297,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Student Label ƒ | School Label ƒ | School is Big ƒ |
 |---|---|---|---|
-| Stan attends South Park Elementary | Stan | South Park Elementary | — |
+| Stan attends South Park Elementary | Stan | South Park Elementary | true |
+| Kyle attends South Park Elementary | Kyle | South Park Elementary | true |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -325,9 +333,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -367,9 +374,9 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -407,9 +414,9 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Randy is ancestor of Sharon through Stan | 7 | Randy | Stan | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Shelly through Stan | 8 | Randy | Stan | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Kyle through Stan | 9 | Randy | Stan | Kyle | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -486,9 +493,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
 | Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
-| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -515,8 +520,8 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
 | is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
@@ -569,22 +574,21 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
-| Name | “label” alanı ile aynı değeri taşır. | _The drawing, as the page words it._ |
-| Reasoning | Tanımlı bir öznitelik. | _The world this row belongs to._ |
-| Label | Tanımlı bir öznitelik. | _How the page words the drawing._ |
-| Description | Tanımlı bir öznitelik. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | Doğru olma koşulu: boş metin. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
-| Sort Order | Tanımlı bir öznitelik. | _Position in the list._ |
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | “pick link ID” alanı ile aynı değeri taşır. | _The connection's key._ |
+| From Pick | Tanımlı bir öznitelik. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | Tanımlı bir öznitelik. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | Tanımlı bir öznitelik. | _The other end of the connection._ |
+| Is Required | Doğru olma koşulu: boş metin. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
 |---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -592,9 +596,54 @@ _ƒ, hesaplanan bir sütunu gösterir._
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Street Feature** | Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's. | — |
+| Name | “label” alanı ile aynı değeri taşır. | _The drawing, as the page words it._ |
+| Reasoning | Tanımlı bir öznitelik. | _The world this row belongs to._ |
+| Label | Tanımlı bir öznitelik. | _How the page words the drawing._ |
+| Description | Tanımlı bir öznitelik. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | Tanımlı bir öznitelik. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Switch Field | Tanımlı bir öznitelik. | _The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false._ |
+| Sort Order | Tanımlı bir öznitelik. | _Position in the list._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Label | Description | Switch Field | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | StreetFriendsPlayIsOn | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField). | — |
+| Name | “label” alanı ile aynı değeri taşır. | _The group's name._ |
+| Label | Tanımlı bir öznitelik. | _The group's heading in the street's settings._ |
+| Description | Tanımlı bir öznitelik. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | Tanımlı bir öznitelik. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | “fact pattern ID” alanı ile aynı değeri taşır. | _The pattern's key._ |
-| Kind | Tanımlı bir öznitelik. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
+| Kind | Tanımlı bir öznitelik. | _things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks._ |
 | Property | Tanımlı bir öznitelik. | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | Tanımlı bir öznitelik. | _For isA: the class._ |
 | Wording | Tanımlı bir öznitelik. | _The fact in words, between subject and object._ |
@@ -602,7 +651,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Table Name | Tanımlı bir öznitelik. | _The table of this model that holds it._ |
 | Subject Field | Tanımlı bir öznitelik. | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | Tanımlı bir öznitelik. | _The field holding the fact's object or value._ |
-| Flag Field | Tanımlı bir öznitelik. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| Flag Field | Tanımlı bir öznitelik. | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row._ |
 | In Effect Field | Tanımlı bir öznitelik. | _For a record: the yes/no field that says this is the one in effect._ |
 | Seq Field | Tanımlı bir öznitelik. | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | Tanımlı bir öznitelik. | _For other facts: the field holding her property._ |
@@ -616,6 +665,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Switch Field | Tanımlı bir öznitelik. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | Tanımlı bir öznitelik. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | Doğru olma koşulu: boş metin. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | Tanımlı bir öznitelik. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | Tanımlı bir öznitelik. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | Doğru olma koşulu: boş metin. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Tanımlı bir öznitelik. | _Order of the patterns._ |
@@ -623,11 +673,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -798,6 +848,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **ancestry path** kaydı tam olarak bir **ancestry** kaydına referans verir
 - Her **grade level record** kaydı tam olarak bir **individual** kaydına referans verir
 - Her **role record** kaydı tam olarak bir **individual** kaydına referans verir
+- Her **street feature** kaydı bir **street feature group** kaydına referans verebilir
 - Her **vocabulary link** kaydı tam olarak bir **vocabulary** kaydına referans verir
 
 ## 3 İşletimsel Kurallar
@@ -809,7 +860,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 
 ### Yapısal Kısıtlar (şemadan)
 
-- “reasoning” kaydı, “label” alanı ve “big school min size” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “reasoning” kaydı, “label” alanı, “big school min size” alanı ve “street speed” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “closed” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “individual” kaydı, tam olarak bir “reasoning” kaydına referans vermek **zorundadır**.
 - “individual” kaydı, “label” alanı ve “sort order” alanı dolu olmak, ayrıca “asserted person” olup olmadığı bilgisini, “asserted school” olup olmadığı bilgisini ve “asserted student” olup olmadığı bilgisini kaydetmek **zorundadır**.
@@ -852,8 +903,10 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “property definition” kaydı, tam olarak bir “reasoning” kaydına referans vermek **zorundadır**.
 - “property definition” kaydı, “label” alanı ve “sort order” alanı dolu olmak, ayrıca “defined” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “pick group” kaydı, “label” alanı, “description” alanı ve “sort order” alanı dolu olmak **zorundadır**.
+- “pick link” kaydı, “from pick” alanı, “relation” alanı ve “to pick” alanı dolu olmak, ayrıca “required” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “street feature” kaydı, tam olarak bir “reasoning” kaydına referans vermek **zorundadır**.
-- “street feature” kaydı, “label” alanı, “description” alanı ve “sort order” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “street feature” kaydı, “label” alanı, “description” alanı, “switch field” alanı ve “sort order” alanı dolu olmak **zorundadır**.
+- “street feature group” kaydı, “label” alanı, “description” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “fact pattern” kaydı, “kind” alanı, “table name” alanı ve “sort order” alanı dolu olmak, ayrıca “addition” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “page text” kaydı, “text” alanı dolu olmak **zorundadır**.
 - “vocabulary” kaydı, “label” alanı, “namespace” alanı ve “sort order” alanı dolu olmak, ayrıca “omits ontology header” olarak işaretli olup olmadığı bilgisini, “omits labels” olarak işaretli olup olmadığı bilgisini ve “omits individual declarations” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**.
@@ -956,136 +1009,135 @@ bir işarettir, kusur değildir._
 | **DR-84 Mirrored Friend Count** | “individual” kaydının “mirrored friend count” alanı, “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı olarak belirlenir. |
 | **DR-85 Friend Count** | “individual” kaydının “friend count” alanı, “stated friend count” alanı artı “mirrored friend count” alanı olarak hesaplanır. |
 | **DR-86 Big School Min Size** | “individual” kaydının “big school min size” alanı, “reasoning” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-87 Big School is on** | “individual” kaydının “big school is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-88 Big School Student is on** | “individual” kaydının “big school student is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-89 Empty Building is on** | “individual” kaydının “empty building is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-90 Is Big School** | “individual” kaydı, “big school is on” bayrağı etkin, “school” bayrağı etkin ve “student count” alanı en az “big school min size” alanı değerinde ise “big school” sayılır. |
-| **DR-91 Is Empty Building** | “individual” kaydı, “empty building is on” bayrağı etkin, “school” bayrağı etkin ve “student count” alanı 0 değerine eşit ise “empty building” sayılır. |
-| **DR-92 Big School Enrollment Count** | “individual” kaydının “big school enrollment count” alanı, “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı olarak belirlenir. |
-| **DR-93 Attends Big School** | “individual” kaydı, “big school student is on” bayrağı etkin ve “big school enrollment count” alanı 0 değerinden büyük ise “attends big school” koşulunu sağlamış sayılır. |
-| **DR-94 Is Person and School** | “individual” kaydı, (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin ise “person and school” sayılır. |
-| **DR-95 Name** | “parenthood” kaydının “name” alanı, “parent label” alanı, ardından “ is parent of ”, ardından “child label” alanı olarak hesaplanır. |
-| **DR-96 Parent Label** | “parenthood” kaydının “parent label” alanı, “parent” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-97 Child Label** | “parenthood” kaydının “child label” alanı, “child” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-98 Inverse is on** | “parenthood” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-99 Symmetric is on** | “parenthood” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-100 Disjoint is on** | “parenthood” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-101 Parent of Holds** | “parenthood” kaydı, “stated as parent of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as child of” bayrağı etkin) ise “parent of holds” olarak işaretlenir. |
-| **DR-102 Child of Holds** | “parenthood” kaydı, “stated as child of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as parent of” bayrağı etkin) ise “child of holds” olarak işaretlenir. |
-| **DR-103 Parent of is Concluded** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “stated as parent of” bayrağı etkin değil ise “parent of is concluded” olarak işaretlenir. |
-| **DR-104 Child of is Concluded** | “parenthood” kaydı, “child of holds” bayrağı etkin ve “stated as child of” bayrağı etkin değil ise “child of is concluded” olarak işaretlenir. |
-| **DR-105 Parent Child Key** | “parenthood” kaydının “parent child key” alanı, “parent” alanı, ardından “|”, ardından “child” alanı olarak hesaplanır. |
-| **DR-106 Child Parent Key** | “parenthood” kaydının “child parent key” alanı, “child” alanı, ardından “|”, ardından “parent” alanı olarak hesaplanır. |
-| **DR-107 Spouse As Stated Count** | “parenthood” kaydının “spouse as stated count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-108 Spouse As Mirrored Count** | “parenthood” kaydının “spouse as mirrored count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-109 Parent is Spouse of Child** | “parenthood” kaydı, “spouse as stated count” alanı 0 değerinden büyük veya (“symmetric is on” bayrağı etkin ve “spouse as mirrored count” alanı 0 değerinden büyük) ise “parent is spouse of child” olarak işaretlenir. |
-| **DR-110 Is Contradiction** | “parenthood” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “parent is spouse of child” bayrağı etkin ise “contradiction” sayılır. |
-| **DR-111 Is Self Link** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “parent” alanı “child” alanı değerine eşit ise “self link” sayılır. |
-| **DR-112 Reverse Row Count** | “parenthood” kaydının “reverse row count” alanı, “parenthood” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-113 Is Reversed** | “parenthood” kaydı, “parent of holds” bayrağı etkin, “reverse row count” alanı 0 değerinden büyük ve “parent” alanı “child” alanı değerine eşit değil ise “reversed” sayılır. |
-| **DR-114 Name** | “marriage” kaydının “name” alanı, “partner a label” alanı, ardından “ is spouse of ”, ardından “partner b label” alanı olarak hesaplanır. |
-| **DR-115 Partner a Label** | “marriage” kaydının “partner a label” alanı, “partner a” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-116 Partner B Label** | “marriage” kaydının “partner b label” alanı, “partner b” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-117 Symmetric is on** | “marriage” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-118 Pair Key** | “marriage” kaydının “pair key” alanı, “partner a” alanı, ardından “|”, ardından “partner b” alanı olarak hesaplanır. |
-| **DR-119 Reverse Key** | “marriage” kaydının “reverse key” alanı, “partner b” alanı, ardından “|”, ardından “partner a” alanı olarak hesaplanır. |
-| **DR-120 Reverse Stated Count** | “marriage” kaydının “reverse stated count” alanı, “marriage” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-121 Reverse is Stated** | “marriage” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
-| **DR-122 Mirror is Concluded** | “marriage” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
-| **DR-123 Is Self Link** | “marriage” kaydı, “partner a” alanı “partner b” alanı değerine eşit ise “self link” sayılır. |
-| **DR-124 Name** | “friendship” kaydının “name” alanı, “friend a label” alanı, ardından “ is friend of ”, ardından “friend b label” alanı olarak hesaplanır. |
-| **DR-125 Friend a Label** | “friendship” kaydının “friend a label” alanı, “friend a” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-126 Friend B Label** | “friendship” kaydının “friend b label” alanı, “friend b” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-127 Symmetric is on** | “friendship” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-128 Pair Key** | “friendship” kaydının “pair key” alanı, “friend a” alanı, ardından “|”, ardından “friend b” alanı olarak hesaplanır. |
-| **DR-129 Reverse Key** | “friendship” kaydının “reverse key” alanı, “friend b” alanı, ardından “|”, ardından “friend a” alanı olarak hesaplanır. |
-| **DR-130 Reverse Stated Count** | “friendship” kaydının “reverse stated count” alanı, “friendship” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-131 Reverse is Stated** | “friendship” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
-| **DR-132 Mirror is Concluded** | “friendship” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
-| **DR-133 Is Self Link** | “friendship” kaydı, “friend a” alanı “friend b” alanı değerine eşit ise “self link” sayılır. |
-| **DR-134 Name** | “enrollment” kaydının “name” alanı, “student label” alanı, ardından “ attends ”, ardından “school label” alanı olarak hesaplanır. |
-| **DR-135 Student Label** | “enrollment” kaydının “student label” alanı, “student” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-136 School Label** | “enrollment” kaydının “school label” alanı, “school” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-137 School is Big** | “enrollment” kaydının “school is big” alanı, “school” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
-| **DR-138 Name** | “grandparenthood” kaydının “name” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent label” alanı, ardından “ is grandparent of ”, ardından “grandchild label” alanı;<br>2. diğer tüm durumlarda “(”, ardından “upper link” alanı, ardından “ does not lead to ”, ardından “lower link” alanı, ardından “)”. |
-| **DR-139 Grandparent** | “grandparenthood” kaydının “grandparent” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-140 Upper Child** | “grandparenthood” kaydının “upper child” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-141 Lower Parent** | “grandparenthood” kaydının “lower parent” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-142 Grandchild** | “grandparenthood” kaydının “grandchild” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-143 Grandparent Label** | “grandparenthood” kaydının “grandparent label” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-144 Grandchild Label** | “grandparenthood” kaydının “grandchild label” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-145 Upper Holds** | “grandparenthood” kaydının “upper holds” alanı, “upper link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
-| **DR-146 Lower Holds** | “grandparenthood” kaydının “lower holds” alanı, “lower link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
-| **DR-147 Links** | “grandparenthood” kaydı, “upper child” alanı “lower parent” alanı değerine eşit ve “grandparent” alanı “grandchild” alanı değerine eşit değil ise “links” koşulunu sağlamış sayılır. |
-| **DR-148 Chain is on** | “grandparenthood” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-149 Holds** | “grandparenthood” kaydı, “links” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-150 Holds Unit** | “grandparenthood” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-151 Pair Key** | “grandparenthood” kaydının “pair key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent” alanı, ardından “|isGrandparentOf|”, ardından “grandchild” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-152 First Holding Path** | “grandparenthood” kaydının “first holding path” alanı, “grandparenthood” kaydıyla ilişkili, “holds unit” koşulunu sağlayan “grandparenthoods” kayıtları üzerinden hesaplanan en küçük “path number” değeri olarak belirlenir. |
-| **DR-153 Is Concluded** | “grandparenthood” kaydı, “holds” bayrağı etkin ve “path number” alanı “first holding path” alanı değerine eşit ise “concluded” sayılır. |
-| **DR-154 Name** | “ancestry” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı olarak hesaplanır. |
-| **DR-155 Ancestor Label** | “ancestry” kaydının “ancestor label” alanı, “ancestor” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-156 Descendant Label** | “ancestry” kaydının “descendant label” alanı, “descendant” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-157 Subproperty is on** | “ancestry” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-158 Pair Key** | “ancestry” kaydının “pair key” alanı, “ancestor” alanı, ardından “|”, ardından “descendant” alanı olarak hesaplanır. |
-| **DR-159 Holding Parenthood Count** | “ancestry” kaydının “holding parenthood count” alanı, “ancestry” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-160 Follows From Parenthood** | “ancestry” kaydı, “subproperty is on” bayrağı etkin ve “holding parenthood count” alanı 0 değerinden büyük ise “follows from parenthood” koşulunu sağlamış sayılır. |
-| **DR-161 Holds Directly** | “ancestry” kaydı, “stated” bayrağı etkin veya “follows from parenthood” bayrağı etkin ise “holds directly” koşulunu sağlamış sayılır. |
-| **DR-162 Count of Paths in Round1** | “ancestry” kaydının “count of paths in round1” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round1 unit” değeri olarak belirlenir. |
-| **DR-163 Holds After Round1** | “ancestry” kaydı, “holds directly” bayrağı etkin veya “count of paths in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
-| **DR-164 Count of Paths in Round2** | “ancestry” kaydının “count of paths in round2” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round2 unit” değeri olarak belirlenir. |
-| **DR-165 Holds After Round2** | “ancestry” kaydı, “holds after round1” bayrağı etkin veya “count of paths in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
-| **DR-166 Count of Paths in Round3** | “ancestry” kaydının “count of paths in round3” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round3 unit” değeri olarak belirlenir. |
-| **DR-167 Holds After Round3** | “ancestry” kaydı, “holds after round2” bayrağı etkin veya “count of paths in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır. |
-| **DR-168 Holds** | “ancestry” kaydı, yalnızca “ancestry” kaydı “holds after round3” koşulunu sağlamış sayılır ise “holds” koşulunu sağlamış sayılır. |
-| **DR-169 Is Concluded** | “ancestry” kaydı, “holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “concluded” sayılır. |
-| **DR-170 Is Concluded From Parenthood** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin ise “concluded from parenthood” sayılır. |
-| **DR-171 Is Concluded Through Others** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin değil ise “concluded through others” sayılır. |
-| **DR-172 Count of Pending Paths** | “ancestry” kaydının “count of pending paths” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
-| **DR-173 Is Pending** | “ancestry” kaydı, “count of pending paths” alanı 0 değerinden büyük ise “pending” sayılır. |
-| **DR-174 Name** | “ancestry path” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-175 Ancestor Label** | “ancestry path” kaydının “ancestor label” alanı, “upper” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-176 Middle Label** | “ancestry path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “descendant label” alanından alınır. |
-| **DR-177 Descendant Label** | “ancestry path” kaydının “descendant label” alanı, “lower” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-178 Transitive is on** | “ancestry path” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-179 Upper Holds Directly** | “ancestry path” kaydının “upper holds directly” alanı, “upper” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
-| **DR-180 Lower Holds Directly** | “ancestry path” kaydının “lower holds directly” alanı, “lower” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
-| **DR-181 Upper Holds After Round1** | “ancestry path” kaydının “upper holds after round1” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-182 Lower Holds After Round1** | “ancestry path” kaydının “lower holds after round1” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-183 Upper Holds After Round2** | “ancestry path” kaydının “upper holds after round2” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-184 Lower Holds After Round2** | “ancestry path” kaydının “lower holds after round2” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-185 Upper Holds** | “ancestry path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-186 Lower Holds** | “ancestry path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-187 Whole Holds** | “ancestry path” kaydının “whole holds” alanı, “whole” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-188 Fires in Round1 Unit** | “ancestry path” kaydının “fires in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds directly” bayrağı etkin ve “lower holds directly” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-189 Fires in Round2 Unit** | “ancestry path” kaydının “fires in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round1” bayrağı etkin ve “lower holds after round1” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-190 Fires in Round3 Unit** | “ancestry path” kaydının “fires in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round2” bayrağı etkin ve “lower holds after round2” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-191 Pending Unit** | “ancestry path” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “whole holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-192 Name** | “grade level record” kaydının “name” alanı, “individual label” alanı, ardından “ has grade level ”, ardından “grade level” alanı olarak hesaplanır. |
-| **DR-193 Individual Label** | “grade level record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-194 Individual Latest Seq** | “grade level record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest grade level seq” alanından alınır. |
-| **DR-195 Is Current** | “grade level record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
-| **DR-196 Name** | “role record” kaydının “name” alanı, “individual label” alanı, ardından “ has role ”, ardından “role” alanı olarak hesaplanır. |
-| **DR-197 Individual Label** | “role record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-198 Individual Latest Seq** | “role record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest role seq” alanından alınır. |
-| **DR-199 Is Current** | “role record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
-| **DR-200 Name** | “other fact” kaydının “name” alanı, “subject” alanı, ardından bir boşluk, ardından “property” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
-| **DR-201 Symmetric is on** | “other fact” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-202 Property is Symmetric** | “other fact” kaydının “property is symmetric” alanı, “property” alanı üzerinden bağlı kayıt “symmetric” ise doğrudur. |
-| **DR-203 Property is Individual** | “other fact” kaydının “property is individual” alanı, “property” alanı üzerinden bağlı kayıt “individual” ise doğrudur. |
-| **DR-204 Pair Key** | “other fact” kaydının “pair key” alanı, “property” alanı, ardından “|”, ardından “subject” alanı, ardından “|”, ardından “object text” alanı olarak hesaplanır. |
-| **DR-205 Reverse Key** | “other fact” kaydının “reverse key” alanı, “property” alanı, ardından “|”, ardından “object text” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır. |
-| **DR-206 Reverse Stated Count** | “other fact” kaydının “reverse stated count” alanı, “other fact” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
-| **DR-207 Reverse is Stated** | “other fact” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
-| **DR-208 Mirror is Concluded** | “other fact” kaydı, “symmetric is on” bayrağı etkin, “property is symmetric” bayrağı etkin, “property is individual” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
-| **DR-209 Name** | “other property” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-210 Value is Individual** | “other property” kaydı, “property kind” alanı “object” değerine eşit ise “value is individual” olarak işaretlenir. |
-| **DR-211 Count of Stated Facts** | “other property” kaydının “count of stated facts” alanı, “other property” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
-| **DR-212 Name** | “property definition” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-213 Name** | “pick group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-214 Name** | “street feature” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-215 Name** | “fact pattern” kaydının “name” alanı, “fact pattern ID” alanı ile aynı değeri taşır. |
-| **DR-216 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
+| **DR-87 Is Big School** | “individual” kaydı, “school” bayrağı etkin ve “student count” alanı en az “big school min size” alanı değerinde ise “big school” sayılır. |
+| **DR-88 Is Empty Building** | “individual” kaydı, “school” bayrağı etkin ve “student count” alanı 0 değerine eşit ise “empty building” sayılır. |
+| **DR-89 Big School Enrollment Count** | “individual” kaydının “big school enrollment count” alanı, “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı olarak belirlenir. |
+| **DR-90 Attends Big School** | “individual” kaydı, “big school enrollment count” alanı 0 değerinden büyük ise “attends big school” koşulunu sağlamış sayılır. |
+| **DR-91 Is Person and School** | “individual” kaydı, (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin ise “person and school” sayılır. |
+| **DR-92 Name** | “parenthood” kaydının “name” alanı, “parent label” alanı, ardından “ is parent of ”, ardından “child label” alanı olarak hesaplanır. |
+| **DR-93 Parent Label** | “parenthood” kaydının “parent label” alanı, “parent” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-94 Child Label** | “parenthood” kaydının “child label” alanı, “child” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-95 Inverse is on** | “parenthood” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-96 Symmetric is on** | “parenthood” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-97 Disjoint is on** | “parenthood” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-98 Parent of Holds** | “parenthood” kaydı, “stated as parent of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as child of” bayrağı etkin) ise “parent of holds” olarak işaretlenir. |
+| **DR-99 Child of Holds** | “parenthood” kaydı, “stated as child of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as parent of” bayrağı etkin) ise “child of holds” olarak işaretlenir. |
+| **DR-100 Parent of is Concluded** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “stated as parent of” bayrağı etkin değil ise “parent of is concluded” olarak işaretlenir. |
+| **DR-101 Child of is Concluded** | “parenthood” kaydı, “child of holds” bayrağı etkin ve “stated as child of” bayrağı etkin değil ise “child of is concluded” olarak işaretlenir. |
+| **DR-102 Parent Child Key** | “parenthood” kaydının “parent child key” alanı, “parent” alanı, ardından “|”, ardından “child” alanı olarak hesaplanır. |
+| **DR-103 Child Parent Key** | “parenthood” kaydının “child parent key” alanı, “child” alanı, ardından “|”, ardından “parent” alanı olarak hesaplanır. |
+| **DR-104 Spouse As Stated Count** | “parenthood” kaydının “spouse as stated count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-105 Spouse As Mirrored Count** | “parenthood” kaydının “spouse as mirrored count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-106 Parent is Spouse of Child** | “parenthood” kaydı, “spouse as stated count” alanı 0 değerinden büyük veya (“symmetric is on” bayrağı etkin ve “spouse as mirrored count” alanı 0 değerinden büyük) ise “parent is spouse of child” olarak işaretlenir. |
+| **DR-107 Is Contradiction** | “parenthood” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “parent is spouse of child” bayrağı etkin ise “contradiction” sayılır. |
+| **DR-108 Is Self Link** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “parent” alanı “child” alanı değerine eşit ise “self link” sayılır. |
+| **DR-109 Reverse Row Count** | “parenthood” kaydının “reverse row count” alanı, “parenthood” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-110 Is Reversed** | “parenthood” kaydı, “parent of holds” bayrağı etkin, “reverse row count” alanı 0 değerinden büyük ve “parent” alanı “child” alanı değerine eşit değil ise “reversed” sayılır. |
+| **DR-111 Name** | “marriage” kaydının “name” alanı, “partner a label” alanı, ardından “ is spouse of ”, ardından “partner b label” alanı olarak hesaplanır. |
+| **DR-112 Partner a Label** | “marriage” kaydının “partner a label” alanı, “partner a” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-113 Partner B Label** | “marriage” kaydının “partner b label” alanı, “partner b” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-114 Symmetric is on** | “marriage” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-115 Pair Key** | “marriage” kaydının “pair key” alanı, “partner a” alanı, ardından “|”, ardından “partner b” alanı olarak hesaplanır. |
+| **DR-116 Reverse Key** | “marriage” kaydının “reverse key” alanı, “partner b” alanı, ardından “|”, ardından “partner a” alanı olarak hesaplanır. |
+| **DR-117 Reverse Stated Count** | “marriage” kaydının “reverse stated count” alanı, “marriage” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-118 Reverse is Stated** | “marriage” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-119 Mirror is Concluded** | “marriage” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-120 Is Self Link** | “marriage” kaydı, “partner a” alanı “partner b” alanı değerine eşit ise “self link” sayılır. |
+| **DR-121 Name** | “friendship” kaydının “name” alanı, “friend a label” alanı, ardından “ is friend of ”, ardından “friend b label” alanı olarak hesaplanır. |
+| **DR-122 Friend a Label** | “friendship” kaydının “friend a label” alanı, “friend a” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-123 Friend B Label** | “friendship” kaydının “friend b label” alanı, “friend b” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-124 Symmetric is on** | “friendship” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-125 Pair Key** | “friendship” kaydının “pair key” alanı, “friend a” alanı, ardından “|”, ardından “friend b” alanı olarak hesaplanır. |
+| **DR-126 Reverse Key** | “friendship” kaydının “reverse key” alanı, “friend b” alanı, ardından “|”, ardından “friend a” alanı olarak hesaplanır. |
+| **DR-127 Reverse Stated Count** | “friendship” kaydının “reverse stated count” alanı, “friendship” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
+| **DR-128 Reverse is Stated** | “friendship” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-129 Mirror is Concluded** | “friendship” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-130 Is Self Link** | “friendship” kaydı, “friend a” alanı “friend b” alanı değerine eşit ise “self link” sayılır. |
+| **DR-131 Name** | “enrollment” kaydının “name” alanı, “student label” alanı, ardından “ attends ”, ardından “school label” alanı olarak hesaplanır. |
+| **DR-132 Student Label** | “enrollment” kaydının “student label” alanı, “student” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-133 School Label** | “enrollment” kaydının “school label” alanı, “school” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-134 School is Big** | “enrollment” kaydının “school is big” alanı, “school” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
+| **DR-135 Name** | “grandparenthood” kaydının “name” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent label” alanı, ardından “ is grandparent of ”, ardından “grandchild label” alanı;<br>2. diğer tüm durumlarda “(”, ardından “upper link” alanı, ardından “ does not lead to ”, ardından “lower link” alanı, ardından “)”. |
+| **DR-136 Grandparent** | “grandparenthood” kaydının “grandparent” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-137 Upper Child** | “grandparenthood” kaydının “upper child” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-138 Lower Parent** | “grandparenthood” kaydının “lower parent” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-139 Grandchild** | “grandparenthood” kaydının “grandchild” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-140 Grandparent Label** | “grandparenthood” kaydının “grandparent label” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-141 Grandchild Label** | “grandparenthood” kaydının “grandchild label” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-142 Upper Holds** | “grandparenthood” kaydının “upper holds” alanı, “upper link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
+| **DR-143 Lower Holds** | “grandparenthood” kaydının “lower holds” alanı, “lower link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
+| **DR-144 Links** | “grandparenthood” kaydı, “upper child” alanı “lower parent” alanı değerine eşit ve “grandparent” alanı “grandchild” alanı değerine eşit değil ise “links” koşulunu sağlamış sayılır. |
+| **DR-145 Chain is on** | “grandparenthood” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-146 Holds** | “grandparenthood” kaydı, “links” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-147 Holds Unit** | “grandparenthood” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-148 Pair Key** | “grandparenthood” kaydının “pair key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent” alanı, ardından “|isGrandparentOf|”, ardından “grandchild” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-149 First Holding Path** | “grandparenthood” kaydının “first holding path” alanı, “grandparenthood” kaydıyla ilişkili, “holds unit” koşulunu sağlayan “grandparenthoods” kayıtları üzerinden hesaplanan en küçük “path number” değeri olarak belirlenir. |
+| **DR-150 Is Concluded** | “grandparenthood” kaydı, “holds” bayrağı etkin ve “path number” alanı “first holding path” alanı değerine eşit ise “concluded” sayılır. |
+| **DR-151 Name** | “ancestry” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı olarak hesaplanır. |
+| **DR-152 Ancestor Label** | “ancestry” kaydının “ancestor label” alanı, “ancestor” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-153 Descendant Label** | “ancestry” kaydının “descendant label” alanı, “descendant” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-154 Subproperty is on** | “ancestry” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-155 Pair Key** | “ancestry” kaydının “pair key” alanı, “ancestor” alanı, ardından “|”, ardından “descendant” alanı olarak hesaplanır. |
+| **DR-156 Holding Parenthood Count** | “ancestry” kaydının “holding parenthood count” alanı, “ancestry” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-157 Follows From Parenthood** | “ancestry” kaydı, “subproperty is on” bayrağı etkin ve “holding parenthood count” alanı 0 değerinden büyük ise “follows from parenthood” koşulunu sağlamış sayılır. |
+| **DR-158 Holds Directly** | “ancestry” kaydı, “stated” bayrağı etkin veya “follows from parenthood” bayrağı etkin ise “holds directly” koşulunu sağlamış sayılır. |
+| **DR-159 Count of Paths in Round1** | “ancestry” kaydının “count of paths in round1” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round1 unit” değeri olarak belirlenir. |
+| **DR-160 Holds After Round1** | “ancestry” kaydı, “holds directly” bayrağı etkin veya “count of paths in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
+| **DR-161 Count of Paths in Round2** | “ancestry” kaydının “count of paths in round2” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round2 unit” değeri olarak belirlenir. |
+| **DR-162 Holds After Round2** | “ancestry” kaydı, “holds after round1” bayrağı etkin veya “count of paths in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
+| **DR-163 Count of Paths in Round3** | “ancestry” kaydının “count of paths in round3” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round3 unit” değeri olarak belirlenir. |
+| **DR-164 Holds After Round3** | “ancestry” kaydı, “holds after round2” bayrağı etkin veya “count of paths in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır. |
+| **DR-165 Holds** | “ancestry” kaydı, yalnızca “ancestry” kaydı “holds after round3” koşulunu sağlamış sayılır ise “holds” koşulunu sağlamış sayılır. |
+| **DR-166 Is Concluded** | “ancestry” kaydı, “holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “concluded” sayılır. |
+| **DR-167 Is Concluded From Parenthood** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin ise “concluded from parenthood” sayılır. |
+| **DR-168 Is Concluded Through Others** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin değil ise “concluded through others” sayılır. |
+| **DR-169 Count of Pending Paths** | “ancestry” kaydının “count of pending paths” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
+| **DR-170 Is Pending** | “ancestry” kaydı, “count of pending paths” alanı 0 değerinden büyük ise “pending” sayılır. |
+| **DR-171 Name** | “ancestry path” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-172 Ancestor Label** | “ancestry path” kaydının “ancestor label” alanı, “upper” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-173 Middle Label** | “ancestry path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “descendant label” alanından alınır. |
+| **DR-174 Descendant Label** | “ancestry path” kaydının “descendant label” alanı, “lower” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-175 Transitive is on** | “ancestry path” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-176 Upper Holds Directly** | “ancestry path” kaydının “upper holds directly” alanı, “upper” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
+| **DR-177 Lower Holds Directly** | “ancestry path” kaydının “lower holds directly” alanı, “lower” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
+| **DR-178 Upper Holds After Round1** | “ancestry path” kaydının “upper holds after round1” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-179 Lower Holds After Round1** | “ancestry path” kaydının “lower holds after round1” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-180 Upper Holds After Round2** | “ancestry path” kaydının “upper holds after round2” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-181 Lower Holds After Round2** | “ancestry path” kaydının “lower holds after round2” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-182 Upper Holds** | “ancestry path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-183 Lower Holds** | “ancestry path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-184 Whole Holds** | “ancestry path” kaydının “whole holds” alanı, “whole” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-185 Fires in Round1 Unit** | “ancestry path” kaydının “fires in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds directly” bayrağı etkin ve “lower holds directly” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-186 Fires in Round2 Unit** | “ancestry path” kaydının “fires in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round1” bayrağı etkin ve “lower holds after round1” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-187 Fires in Round3 Unit** | “ancestry path” kaydının “fires in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round2” bayrağı etkin ve “lower holds after round2” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-188 Pending Unit** | “ancestry path” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “whole holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-189 Name** | “grade level record” kaydının “name” alanı, “individual label” alanı, ardından “ has grade level ”, ardından “grade level” alanı olarak hesaplanır. |
+| **DR-190 Individual Label** | “grade level record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-191 Individual Latest Seq** | “grade level record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest grade level seq” alanından alınır. |
+| **DR-192 Is Current** | “grade level record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
+| **DR-193 Name** | “role record” kaydının “name” alanı, “individual label” alanı, ardından “ has role ”, ardından “role” alanı olarak hesaplanır. |
+| **DR-194 Individual Label** | “role record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-195 Individual Latest Seq** | “role record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest role seq” alanından alınır. |
+| **DR-196 Is Current** | “role record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
+| **DR-197 Name** | “other fact” kaydının “name” alanı, “subject” alanı, ardından bir boşluk, ardından “property” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
+| **DR-198 Symmetric is on** | “other fact” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-199 Property is Symmetric** | “other fact” kaydının “property is symmetric” alanı, “property” alanı üzerinden bağlı kayıt “symmetric” ise doğrudur. |
+| **DR-200 Property is Individual** | “other fact” kaydının “property is individual” alanı, “property” alanı üzerinden bağlı kayıt “individual” ise doğrudur. |
+| **DR-201 Pair Key** | “other fact” kaydının “pair key” alanı, “property” alanı, ardından “|”, ardından “subject” alanı, ardından “|”, ardından “object text” alanı olarak hesaplanır. |
+| **DR-202 Reverse Key** | “other fact” kaydının “reverse key” alanı, “property” alanı, ardından “|”, ardından “object text” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır. |
+| **DR-203 Reverse Stated Count** | “other fact” kaydının “reverse stated count” alanı, “other fact” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
+| **DR-204 Reverse is Stated** | “other fact” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-205 Mirror is Concluded** | “other fact” kaydı, “symmetric is on” bayrağı etkin, “property is symmetric” bayrağı etkin, “property is individual” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-206 Name** | “other property” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-207 Value is Individual** | “other property” kaydı, “property kind” alanı “object” değerine eşit ise “value is individual” olarak işaretlenir. |
+| **DR-208 Count of Stated Facts** | “other property” kaydının “count of stated facts” alanı, “other property” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
+| **DR-209 Name** | “property definition” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-210 Name** | “pick group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-211 Name** | “pick link” kaydının “name” alanı, “pick link ID” alanı ile aynı değeri taşır. |
+| **DR-212 Name** | “street feature” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-213 Name** | “street feature group” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-214 Name** | “fact pattern” kaydının “name” alanı, “fact pattern ID” alanı ile aynı değeri taşır. |
+| **DR-215 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -1180,13 +1232,10 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Individuals.MirroredFriendCount** | özet | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | formül | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | arama | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.BigSchoolIsOn** | arama | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
-| **Individuals.BigSchoolStudentIsOn** | arama | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
-| **Individuals.EmptyBuildingIsOn** | arama | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
-| **Individuals.IsBigSchool** | formül | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | formül | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
+| **Individuals.IsBigSchool** | formül | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | formül | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | özet | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | formül | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
+| **Individuals.AttendsBigSchool** | formül | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | formül | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | formül | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | arama | `Lookup(Individuals.Label via Parent)` |
@@ -1307,7 +1356,9 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **OtherProperties.CountOfStatedFacts** | özet | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | formül | `Label` |
 | **PickGroups.Name** | formül | `Label` |
+| **PickLinks.Name** | formül | `PickLinkId` |
 | **StreetFeatures.Name** | formül | `Label` |
+| **StreetFeatureGroups.Name** | formül | `Label` |
 | **FactPatterns.Name** | formül | `FactPatternId` |
 | **PageTexts.Name** | formül | `PageTextId` |
 

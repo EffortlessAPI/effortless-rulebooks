@@ -11,7 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, everyRuleOff, startApp } from '../her-app/lib.mjs';
 
 const ENGINES = ['typescript', 'postgres', 'owl'];
 const PORT = 43291;
@@ -123,6 +123,9 @@ for (const engine of ENGINES) {
   test(`${engine}: the subclass rule concludes membership of the broader class`, async () => {
     const app = await startApp({ engine, port: PORT });
     try {
+      // The tests' town has every rule on (Subclass too, and Domain and range concludes that Kyle, a friend, is a Person): off first, so that
+      // what is concluded below is the Subclass rule's own work.
+      await everyRuleOff(app.api);
       const { rows } = await app.api('GET', '/api/admin/tables/Things');
       assert.equal(rows.find((r) => r.ThingId === 'Student')?.SubClassOf, 'Person', 'the seed\'s Student is a kind of Person');
       const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;

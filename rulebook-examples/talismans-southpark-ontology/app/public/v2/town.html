@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Your town</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/towns.css">
+</head>
+<!-- A house that was opened (SAAS-PLAN.md): the town it holds runs in a copy of the site started for it, shown here in a frame. This page keeps the
+     copy alive while it is looked at, has what is saved in it kept as the next house, and goes home when the copy's logo is pressed. -->
+<body class="admin towns town-open">
+<p id="opening" class="town-opening"></p>
+<iframe id="town" class="town-frame" title="Your town" hidden
+  sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-popups allow-modals"></iframe>
+<p id="kept" class="town-kept" role="status" hidden></p>
+<script src="/v2/town.js"></script>
+</body>
+</html>
