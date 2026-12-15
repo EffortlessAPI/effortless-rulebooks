@@ -23,14 +23,29 @@ import { spawn } from 'node:child_process';
 // A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (TOWN_COPY_START_LIMIT_MS).
 const START_LIMIT_MS = Number(process.env.TOWN_COPY_START_LIMIT_MS || 120000);
 const CALL_LIMIT_MS = 60000;           // one call to a copy
+// A start command may say how far the copy has come, before its last line, as `PHASE <name>` (town-copy/cpln/start-copy.mjs does, from what Control Plane
+// says): `running` (the container is running: the workload is made and its image pulled), `answering` (the container answers inside). After `answering`
+// a fresh workload's web address still waits for its certificate, about this long (measured on Dev, 2026-12-15: answering at 34 s, the address at 83 s),
+// while everything inside the designer gets ready unseen. The steps in between are paced over that wait (owner, 2026-12-15: "Do it by control plane, but
+// showing our friendly names - and time out the last few steps in the address assignment"); the last one is done only when the copy says it is ready.
+const ADDRESS_WAIT_MS = Number(process.env.TOWN_COPY_ADDRESS_WAIT_MS || 40000);      // (twice on Dev: 49 s and 38 s from answering to the address)
 
-function run(command, env, limitMs) {
+// onLine(line): each line the command prints, as it prints it (a start command says how far it has come: PHASE lines, below).
+function run(command, env, limitMs, onLine = null) {
   return new Promise((resolve, reject) => {
     // A command that is a script of this app's own language is run by this app's own node: a release does not always keep a file's executable bit.
     const child = /\.m?js$/.test(command) ? spawn(process.execPath, [command], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] })
       : spawn(command, [], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '', err = '';
-    child.stdout.on('data', (d) => { out += d; });
+    let pending = '';
+    child.stdout.on('data', (d) => {
+      out += d;
+      if (!onLine) return;
+      pending += d;
+      const lines = pending.split('\n');
+      pending = lines.pop();
+      for (const line of lines) onLine(line.trim());
+    });
     child.stderr.on('data', (d) => { err += d; });
     const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error(`${command} did not finish in ${limitMs / 1000} s`)); }, limitMs);
     child.on('error', (e) => { clearTimeout(timer); reject(new Error(`${command} could not be run: ${e.message}`)); });
@@ -51,7 +66,8 @@ const portIsFree = (port) => new Promise((resolve) => {
 
 // start, stop: the two commands. ports: [first, last] this machine may give a copy. idleMs: how long a copy nobody looks at is kept.
 // onClose(copy): called before a copy is stopped for being idle (the front keeps what was saved in it).
-export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {} }) {
+// steps: the ids of the steps a copy of this build reports as it gets ready (server.js BOOT_STEPS), shown as waiting from the start; ground comes first.
+export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
   if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: TOWN_COPY_START and TOWN_COPY_STOP');
   const copies = new Map();          // id -> { id, person, state, steps, error, url, port, token, ticket, front, opened, seen, pulled, of, parked, ready, queue }
   const reserved = new Set();        // ports given to a copy that is starting (two starts at once never pick the same one)
@@ -92,14 +108,40 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   }
   // One thing at a time to a copy: a town is never laid while another is laid or pulled.
   const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
-  // A step the copy reports: { id, state: 'working' | 'done' | 'failed', note }. The first, moving in, is the front's own: the start command at work.
+  // A step the copy reports: { id, state: 'working' | 'done' | 'failed', note }. The first, breaking ground, is the front's own: the start command at work
+  // (the workload made, its image pulled, its container started); the copy reports the rest, ending with moving everyone in.
   const setStep = (copy, id, state, note = '') => {
     const at = copy.steps.find((x) => x.id === id);
     if (at) Object.assign(at, { state, note }); else copy.steps.push({ id, state, note });
   };
+  // The steps between the foundations and the last, paced over the address's wait; the last stays working until the copy itself says it is ready.
+  // withFoundations: Control Plane said running and answering together (it often does), so the foundations are paced with the rest instead of flashing by.
+  function pace(copy, withFoundations) {
+    const ids = copy.steps.map((x) => x.id), from = ids.indexOf('foundations') + (withFoundations ? 0 : 1), paced = ids.slice(from, -1), last = ids[ids.length - 1];
+    if (!paced.length) return;
+    setStep(copy, paced[0], 'working');
+    paced.forEach((id, i) => copy.timers.push(setTimeout(() => {
+      if (copy.reported) return;
+      setStep(copy, id, 'done');
+      setStep(copy, paced[i + 1] ?? last, 'working');
+    }, ((i + 1) * ADDRESS_WAIT_MS) / (paced.length + 1))));
+  }
+  function phase(copy, line) {
+    const m = /^PHASE (\w+)$/.exec(line);
+    if (!m || copy.reported) return;
+    if (m[1] === 'running') { copy.runningAt = Date.now(); setStep(copy, 'ground', 'done'); setStep(copy, 'foundations', 'working'); }
+    if (m[1] === 'answering') {
+      const shown = copy.runningAt && Date.now() - copy.runningAt > 3000;   // the foundations were on screen a while
+      setStep(copy, 'ground', 'done');
+      if (shown) setStep(copy, 'foundations', 'done');
+      pace(copy, !shown);
+    }
+  }
   async function boot(copy) {
-    setStep(copy, 'moving-in', 'working');
-    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'town', TOWN_TOKEN: copy.token, TOWN_TICKET: copy.ticket, TOWN_FRONT_ORIGIN: copy.front }, START_LIMIT_MS);
+    setStep(copy, 'ground', 'working');
+    copy.timers = [];
+    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'town', TOWN_TOKEN: copy.token, TOWN_TICKET: copy.ticket, TOWN_FRONT_ORIGIN: copy.front }, START_LIMIT_MS, (line) => phase(copy, line));
+    copy.url = out.trim().split('\n').filter((l) => !l.startsWith('PHASE ')).pop()?.trim().replace(/\/$/, '') ?? '';
     copy.url = out.trim().split('\n').pop().trim().replace(/\/$/, '');
     if (!/^https?:\/\//.test(copy.url)) throw new Error(`${start} did not say where the copy answers (its last line was ${JSON.stringify(copy.url)})`);
     const began = Date.now();
@@ -108,7 +150,10 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     for (;;) {
       const report = await call(copy, 'GET', '/api/town/boot', null, 5000).catch(() => null);
       if (report) {
-        setStep(copy, 'moving-in', 'done');
+        // what the copy says is how it went: the paced steps take its states and notes from now on
+        copy.reported = true;
+        for (const t of copy.timers) clearTimeout(t);
+        setStep(copy, 'ground', 'done');
         for (const step of report.steps) setStep(copy, step.id, step.state, step.note ?? '');
         if (report.done) return;
       }
@@ -137,7 +182,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
       const had = ofPerson(person);
       if (had && had.state !== 'failed') { had.seen = Date.now(); return had; }
       if (had) copies.delete(had.id);
-      const copy = { id: crypto.randomBytes(6).toString('hex'), person, state: 'starting', steps: [{ id: 'moving-in', state: 'working', note: '' }], error: null, port: null,
+      const copy = { id: crypto.randomBytes(6).toString('hex'), person, state: 'starting', steps: [{ id: 'ground', state: 'working', note: '' }, ...theirs.map((id) => ({ id, state: 'waiting', note: '' }))], error: null, port: null,
         token: crypto.randomBytes(24).toString('hex'), ticket: crypto.randomBytes(24).toString('hex'), front, opened: Date.now(), seen: Date.now(), pulled: 1, of: null, parked: new Map(), queue: Promise.resolve() };
       copies.set(copy.id, copy);
       copy.ready = (async () => {
@@ -145,8 +190,10 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
           copy.port = await freePort();
           await boot(copy);
           copy.state = 'ready';
+          copy.seen = Date.now();          // its idle time starts when it is ready: nobody could look at it before (a start can outlast TOWN_COPY_IDLE_MS)
           return copy;
         } catch (e) {
+          for (const t of copy.timers ?? []) clearTimeout(t);
           copy.state = 'failed'; copy.error = e.message;
           const working = copy.steps.find((x) => x.state === 'working');
           if (working) Object.assign(working, { state: 'failed', note: e.message });

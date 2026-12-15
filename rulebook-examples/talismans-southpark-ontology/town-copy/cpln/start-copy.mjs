@@ -23,14 +23,21 @@ try {
         ports: [{ number: 8080, protocol: 'http' }], readinessProbe: { httpGet: { path: '/api/health', port: 8080 }, periodSeconds: 5 } }],
     },
   });
-  // The address is the workload's own, once Control Plane has given it one and the copy answers there.
-  const began = Date.now();
+  // The address is the workload's own, once Control Plane has given it one and the copy answers there. On the way, what Control Plane says of the workload's
+  // deployment is said as PHASE lines (app/lib/copies.mjs): `running` when its container runs, `answering` when the deployment is ready (it answers inside).
+  const began = Date.now(), said = new Set();
+  const sayPhase = (p) => { if (!said.has(p)) { said.add(p); console.log(`PHASE ${p}`); } };
   for (;;) {
+    const deployments = await call(s, 'GET', `/org/${s.org}/gvc/${s.gvc}/workload/${name}/deployment`).catch(() => null);
+    for (const d of deployments?.items ?? []) {
+      if ((d.status?.versions ?? []).some((v) => Object.values(v.containers ?? {}).some((c) => c.ready))) sayPhase('running');
+      if (d.status?.ready) { sayPhase('running'); sayPhase('answering'); }
+    }
     const w = await call(s, 'GET', `/org/${s.org}/gvc/${s.gvc}/workload/${name}`);
     const endpoint = w?.status?.endpoint;
     if (endpoint && await fetch(`${endpoint}/api/health`).then((r) => r.ok, () => false)) { console.log(endpoint.replace(/\/$/, '')); break; }
     if (Date.now() - began > LIMIT_MS) throw new Error(`The copy ${name} did not answer within ${LIMIT_MS / 1000} s${endpoint ? ` at ${endpoint}` : ' (Control Plane gave it no address)'}`);
-    await new Promise((r) => setTimeout(r, 3000));
+    await new Promise((r) => setTimeout(r, 2000));
   }
 } catch (e) {
   console.error(e.message);

@@ -30,6 +30,6 @@
   });
   const touch = async () => { if (document.hidden) return; try { const { open: still } = await post(`/api/copies/${open.copy}/touch`); if (!still) location.href = '/v2/towns.html'; } catch (err) { console.error(err); } };
   await touch();
-  setInterval(touch, 60000);
+  setInterval(touch, 60000); // effortless: not-a-schedule (the open page's heartbeat in the browser, not work on a clock)
   document.addEventListener('visibilitychange', touch);
 })().catch((e) => { console.error(e); document.getElementById('opening').textContent = e.message; });

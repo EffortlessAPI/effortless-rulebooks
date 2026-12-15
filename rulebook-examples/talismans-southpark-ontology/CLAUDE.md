@@ -377,7 +377,7 @@ runtime - so that we can reclaim that whole top computed by section".
   number and how long ago it was saved, who was in town at its windows, what it says, and what changed since the version it was saved from; the last card
   adds a new town from a template (the `Scenarios` rows of `ButtonGroup reset`, until templates are marked versions). The page decides nothing: every figure
   is `GET /api/versions` (`versionsView`: `saysOfSchools` per version, kept by the hash of what the version says; `since`; `engine`; `engines`; `town`).
-  Its words are `towns-*` in `PageTexts`. The logo (the name is **Effortless Towns**; "One model, ten forms" is its subtitle) is the way home from the town.
+  Its words are `towns-*` in `PageTexts`. The logo (the name is **Effortless Town Designer**; "One model, ten forms" is its subtitle) is the way home from the town. **The product is a town designer** (owner, 2026-12-15: "It should be a town designer. That should be the framing throughout the project."): a person designs towns, each design a street of saved houses, opened in their own town designer (the engine). Every word a person reads says so; code keeps its names (copies, `Towns`).
 - **A mix** is the rules of one version with the facts of another, laid at once (`takeParts`, `POST /api/versions/mix {rules, facts, engine}`): unsaved, so
   it is the next house once named and saved, and it says what it is a mix of until then. Refused over unsaved changes, as a switch is. Which tables are a
   version's facts and rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (the competency questions are with the rules).
@@ -404,13 +404,16 @@ runtime - so that we can reclaim that whole top computed by section".
   `testing/app/copy-as-process/` (the app as a process). Never put `docker` in `app/`. **A copy is a PERSON's town engine** (2026-12-15): `warm` starts
   it when they are home (`GET /api/home`), every browser they sign in from finds it (`ofPerson`), and every house they open is laid into it
   (`POST /api/houses/open {facts, rules?, engine?}`: `leave` keeps what was saved in the town there and parks what was not, under that house, until it is
-  opened again; `lay` hands the copy the new one). It reports its start, step by step (`GET /api/town/boot`: `bootChecks` in the copy, and before the app
-  starts `town-copy/boot-status.mjs` with the entrypoint's `TOWN_BOOT_LOG`), and home draws the steps (`#engine-status`, words `boot-*`). `/v2/town.html`
+  opened again; `lay` hands the copy the new one). Getting it ready is five friendly steps (owner, 2026-12-15): breaking ground, laying the foundations, teaching the town its rules,
+  putting in the tools, moving everyone in last. The first two follow Control Plane's phases (`PHASE running|answering` lines of `town-copy/cpln/start-copy.mjs`);
+  the ones after are paced over the fresh address's wait (`ADDRESS_WAIT_MS` in `copies.mjs`, measured about 50 s), and what the copy itself reports
+  (`GET /api/town/boot`: `bootChecks`, and before the app starts `town-copy/boot-status.mjs` with the entrypoint's `TOWN_BOOT_LOG`) replaces them with
+  their real states and times; moving everyone in is done only when the copy is ready. Home draws them (`#engine-status`, words `boot-*`). `/v2/town.html`
   frames it, says it is looked at every minute, and has saves kept (`/api/copies/:id/pull`, `keepSaved`); going home leaves it running. Every page of
   the front asks `GET /api/copies/mine`, which is how an engine knows it is looked at; one not looked at for `TOWN_COPY_IDLE_MS` (thirty minutes) is
   closed, its saves kept first. `POST /api/copies/mine/start|stop|restart` are home's buttons. With neither command set, a house opens in the site's own
   rows, as before.
-- **An admin's towns run in the site itself, on every stage, and on Dev everybody's** (owner, 2026-12-15: on Dev an engine ran a published image, not this checkout; `TOWN_ENGINES` says it outright: `copies` for the engine tests and `./start.sh --front`, `site` for everybody on a stage too; the default is `site` on the sign-in's dev mode; `SITE` in `server.js`): such a person passes the front's gate to every page
+- **An admin's towns run in the site itself, on every stage, Dev included; a member's in an engine of their own, Dev included** (owner, 2026-12-15: "ej and admin on dev run it locally - but make stan a user that opens up the external engine like it does on production"; `SITE` in `server.js`). The sign-in reads its session only under `/api`, so for a page the front reads it from the seed's own cookie with the seed's `readSession` (without it `/v2/` sent a signed-in admin home: "The town is not opening"): an admin passessuch a person passes the front's gate to every page
   and route, a house is laid into the front's own rows in memory (`layHere` with `files: false`, over `layTownInto`; the files stay the build's), and the
   front's header knows it (`/api/frame` `copy.site`: its logo pulls the saves and goes home). `siteOrCopy` gives SITE and a copy the same five operations,
   so a house is opened, kept and parked the same way wherever it runs. **The templates are the admins' towns, each at its newest version**

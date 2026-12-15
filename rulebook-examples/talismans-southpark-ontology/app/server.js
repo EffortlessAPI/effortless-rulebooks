@@ -292,19 +292,13 @@ app.use(express.json({ limit: '5mb' }));
 // Anyone with an email may have a town (owner, 2026-12-14), and the seed sends a code only to somebody it knows: so an address that asks for a code is
 // made a person first, a member. What the front answers is listed (FRONT_API): the rest of the site's routes change a town, and the front has none.
 const MEMBER = 'member';                 // the AppRoles row a person who joins is given
-// Whose towns run in the site itself, with no engine of their own: an admin's, on every stage; and on Dev (the sign-in's "pick who you are": the Loops
-// preview, ./start.sh) everybody's (owner, 2026-12-15: "I'm running in dev - why is it relying on that image?": an engine is a workload of a published
-// image, so on Dev it ran yesterday's pages). TOWN_ENGINES says it outright: `copies` gives members engines on Dev too (the tests of engines, and
-// ./start.sh --front, which is for trying Docker copies), `site` runs everybody in the site on a published stage as well.
-let allInSite = false;
-const siteAsks = (req) => !!FRONT && !!req.signIn?.claims && (allInSite || (req.signIn.claims.roles || []).includes(signIn.config.adminRole));
+// Whose towns run in the site itself, with no engine of their own: an admin's, on every stage (owner, 2026-12-15: on Dev too "ej and admin ... run it
+// locally - but make stan a user that opens up the external engine like it does on production").
+const siteAsks = (req) => !!FRONT && (req.signIn?.claims?.roles || []).includes(signIn.config.adminRole);
 let signIn = null, people = null;
 if (FRONT) {
   const { magicLinks } = await import(new URL('../server/magic-links/server/index.js', import.meta.url));
   signIn = magicLinks({ pool: new pg.Pool({ connectionString: DATABASE_URL, max: 4, connectionTimeoutMillis: 8000 }) });
-  const engines = process.env.TOWN_ENGINES || (signIn.mode === 'dev' ? 'site' : 'copies');
-  if (!['site', 'copies'].includes(engines)) throw new Error(`TOWN_ENGINES is ${JSON.stringify(engines)}: it is "site" (every town runs in the site itself) or "copies" (a member's runs in an engine of their own)`);
-  allInSite = engines === 'site';
   people = createPeople({ databaseUrl: DATABASE_URL, run: signIn.asSystem, adminRole: signIn.config.adminRole });
   const anAddress = (x) => typeof x === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim());
   app.post('/api/auth/request-code', async (req, res, next) => {
@@ -314,6 +308,17 @@ if (FRONT) {
     try { const r = await people.join({ email: req.body?.email, name: req.body?.name, role: MEMBER }); res.json({ joined: r.created, mode: signIn.mode }); } catch (e) { res.status(400).json({ error: e.message }); }
   });
   app.use(signIn.middleware);
+  // The sign-in reads its session only under /api. A page is the admin's too (their town runs in the site itself: /v2/ and every page of it), so for a
+  // page the session is read here, from the seed's own cookie, by the seed's own readSession. (Owner, 2026-12-15: "The town is not opening": /v2/ sent a
+  // signed-in admin home.)
+  app.use(async (req, res, next) => {
+    if (req.signIn || req.path.startsWith('/api/')) return next();
+    try {
+      const token = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === signIn.config.cookieName)?.[1];
+      req.signIn = { mode: signIn.mode, claims: token ? await signIn.readSession(decodeURIComponent(token)) : null };
+      next();
+    } catch (e) { next(e); }
+  });
   const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/open$/, /^\/api\/copies\//];
   const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
   app.use((req, res, next) => {
@@ -415,7 +420,9 @@ app.get('/api/town/now', route(async (req) => {
 // the whole town once (which is also its warm-up), the documentation and the street are the files this copy serves, the editors and Excel are the
 // command they run. What the container did before this app started (its Postgres, the two databases) the entrypoint writes to TOWN_BOOT_LOG, one
 // JSON line a step. A check that fails is said on its step and does not stop the town. The words are `boot-*` in PageTexts.
-const BOOT_STEPS = ['postgres', 'typescript', 'owl', 'editors', 'excel', 'documentation', 'street'];
+// Four steps, in words a person reads (owner, 2026-12-15: "about 5 steps ... With moving everyone in as the last step"; the first, breaking ground, is the
+// front's: the workload made and its container started). Each step does the real things behind it, one after another, and its note says how they went.
+const BOOT_STEPS = ['foundations', 'rules', 'tools', 'moving-in'];
 const BOOT = { steps: new Map(BOOT_STEPS.map((id) => [id, { id, state: 'waiting', note: '' }])), done: false };
 const bootLog = () => {
   const file = process.env.TOWN_BOOT_LOG;
@@ -423,45 +430,50 @@ const bootLog = () => {
   return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
 };
 const hasCommand = (name) => String(cliEnv().PATH || '').split(path.delimiter).some((f) => f && fs.existsSync(path.join(f, name)));
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
 async function bootChecks() {
-  const step = async (id, check) => {
-    const at = BOOT.steps.get(id), began = Date.now();
+  // A step's parts: each [words, check]; the note is each part's words and its time, or why it failed. One failed part fails the step, never the town.
+  const step = async (id, parts) => {
+    const at = BOOT.steps.get(id);
     at.state = 'working';
-    try { const note = await check(); Object.assign(at, { state: 'done', note: note ?? `${Date.now() - began} ms` }); }
-    catch (e) { Object.assign(at, { state: 'failed', note: e.message }); console.error(`getting ready, ${id}: ${e.message}`); }
+    const said = [];
+    let failed = false;
+    for (const [words, check] of parts) {
+      const began = Date.now();
+      try { await check(); said.push(`${words} ${seconds(Date.now() - began)}`); }
+      catch (e) { failed = true; said.push(`${words}: ${e.message}`); console.error(`getting ready, ${id}, ${words}: ${e.message}`); }
+      at.note = said.join(' · ');
+    }
+    at.state = failed ? 'failed' : 'done';
   };
+  const label = (id) => explainer.text(`engine-short-${id}`);
   const computes = (id) => async () => {
     await explainer.page(engines.get(id));                              // the ontology, on this engine
-    await modelEngines.get(id).answers();                               // and the town's model (the note is the time both took)
+    await modelEngines.get(id).answers();                               // and the town's model
   };
-  await step('postgres', computes('postgres'));
-  await step('typescript', computes('typescript'));
-  await step('owl', computes('owl'));
-  await step('editors', async () => {
-    if (!fs.existsSync(START_SCRIPT)) throw new Error(`${START_SCRIPT} is not in this copy: the editors start from it`);
-    if (!hasCommand('effortless')) throw new Error('the effortless command is not in this copy: the editors build with it');
-    return explainer.text('boot-editors-ready');
-  });
-  await step('excel', async () => {
-    if (!hasCommand('effortless')) throw new Error('the effortless command is not in this copy: Excel goes out and in through it');
-    const version = await new Promise((resolve, reject) => {
-      const child = spawn('effortless', ['-version'], { env: cliEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
-      let out = '';
-      child.stdout.on('data', (d) => { out += d; });
+  await step('foundations', [[label('postgres'), computes('postgres')]]);
+  await step('rules', [[label('typescript'), computes('typescript')], [label('owl'), computes('owl')]]);
+  await step('tools', [
+    [explainer.text('boot-part-editors'), async () => {
+      if (!fs.existsSync(START_SCRIPT)) throw new Error(`${START_SCRIPT} is not in this copy: the editors start from it`);
+      if (!hasCommand('effortless')) throw new Error('the effortless command is not in this copy: the editors build with it');
+    }],
+    [explainer.text('boot-part-excel'), () => new Promise((resolve, reject) => {
+      if (!hasCommand('effortless')) return reject(new Error('the effortless command is not in this copy: Excel goes out and in through it'));
+      const child = spawn('effortless', ['-version'], { env: cliEnv(), stdio: ['ignore', 'ignore', 'ignore'] });
       const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error('effortless -version did not answer within 30 s')); }, 30000);
       child.on('error', (e) => { clearTimeout(timer); reject(e); });
-      child.on('close', (code) => { clearTimeout(timer); code === 0 ? resolve(out.trim().split('\n').pop()) : reject(new Error(`effortless -version ended with ${code}`)); });
-    });
-    return version;
-  });
-  await step('documentation', async () => {
-    const missing = ['public/rulespeak/documentation.html', 'public/town-docs/documentation.html'].filter((f) => !fs.existsSync(path.join(HERE, f)));
-    if (missing.length) throw new Error(`${missing.join(' and ')} ${missing.length === 1 ? 'is' : 'are'} not in this copy`);
-  });
-  await step('street', async () => {
+      child.on('close', (code) => { clearTimeout(timer); code === 0 ? resolve() : reject(new Error(`effortless -version ended with ${code}`)); });
+    })],
+    [explainer.text('boot-part-docs'), async () => {
+      const missing = ['public/rulespeak/documentation.html', 'public/town-docs/documentation.html'].filter((f) => !fs.existsSync(path.join(HERE, f)));
+      if (missing.length) throw new Error(`${missing.join(' and ')} ${missing.length === 1 ? 'is' : 'are'} not in this copy`);
+    }],
+  ]);
+  await step('moving-in', [[explainer.text('boot-part-street'), async () => {
     if (!fs.existsSync(path.join(SDLAF_DIR, 'street', 'street.js'))) throw new Error('the street\'s pages are not in this copy');
     await townView({ get: () => undefined, query: {} });
-  });
+  }]]);
   BOOT.done = true;
 }
 app.get('/api/town/boot', route(async (req) => {
@@ -1698,14 +1710,14 @@ async function leave(copy) {
 // The person's town engine (lib/copies.mjs): ONE copy of the site for each person, started as soon as they are home and signed in, found again from
 // any browser they sign in from, and closed after TOWN_COPY_IDLE_MS (thirty minutes) with no page of the site in view as them. Every house they open
 // is laid into it, in place of the town that was there.
-const copies = FRONT ? createCopies({ ...LAUNCH, idleMs: Number(process.env.TOWN_COPY_IDLE_MS || 30 * 60 * 1000), onClose: async (copy) => { if (copy.of) await keepSaved(copy, await copies.pull(copy.id)); } }) : null;
+const copies = FRONT ? createCopies({ ...LAUNCH, steps: BOOT_STEPS, idleMs: Number(process.env.TOWN_COPY_IDLE_MS || 30 * 60 * 1000), onClose: async (copy) => { if (copy.of) await keepSaved(copy, await copies.pull(copy.id)); } }) : null;
 const frontOf = (req) => `${req.get('X-Forwarded-Proto') || req.protocol}://${req.get('host')}`;
 // An admin's towns run in the site itself, on every stage (owner, 2026-12-15: "it is REALLY slow to have it startup a whole other engine ... the admin user
 // would actually be the one logged into the rulebook directly ... I need dev changes immediately for debugging"). SITE is that engine: always ready, one
 // for every admin, and a house laid into it is laid into this site's own rows, in memory (layHere), its files staying the build's. It has the same five
 // operations as a copy (siteOrCopy), so a house is opened, kept, parked and laid back the same way wherever it runs.
 const SITE = { id: 'site', state: 'ready', steps: [], error: null, of: null, parked: new Map(), pulled: 1, queue: Promise.resolve() };
-const inSite = (who) => who.admin || allInSite;
+const inSite = (who) => who.admin;
 const engineFor = (who, req, { start = true } = {}) => (inSite(who) ? SITE : start ? copies.warm(who.id, frontOf(req)) : copies.ofPerson(who.id));
 const siteOrCopy = (copy) => (copy === SITE ? {
   ready: Promise.resolve(SITE),

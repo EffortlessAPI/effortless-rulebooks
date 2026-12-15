@@ -19,7 +19,7 @@ say()  { printf '[town-copy +%ss] %s\n' "$((SECONDS - STARTED))" "$*"; }
 export TOWN_BOOT_LOG=/var/lib/southpark/boot.jsonl
 step() { node -e 'console.log(JSON.stringify({ id: process.argv[1], state: process.argv[2], note: process.argv[3] || "" }))' "$1" "$2" "${3:-}" >>"$TOWN_BOOT_LOG" 2>/dev/null || true; }
 BOOT_STATUS_PID=""
-fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; step postgres failed "$*"; exit 1; }
+fail() { printf '[town-copy] ERROR: %s\n' "$*" >&2; step foundations failed "$*"; exit 1; }
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SDLAF="$PROJECT/talismans-southpark-sdlaf"
@@ -54,7 +54,7 @@ fi
 
 # ---------------------------------------------------------------------------------------------- 0. say how it is going
 : >"$TOWN_BOOT_LOG"
-step postgres working "$(printf 'starting Postgres and loading the town\x27s two databases')"
+step foundations working "$(printf 'starting Postgres and loading the town\x27s two databases')"
 PORT=8080 HOST=0.0.0.0 node "$PROJECT/town-copy/boot-status.mjs" &
 BOOT_STATUS_PID=$!
 
@@ -116,7 +116,7 @@ load_database() {
     || { tail -n 20 "$log" >&2; fail "could not read the views of $name after loading it."; }
   [[ "$views" =~ ^[0-9]+$ && "$views" -gt 0 ]] || fail "$name was loaded but has no vw_* views (expected the views of $folder/postgres-bootstrap/03-create-views.sql)."
   say "loaded $name ($views views)"
-  step postgres working "loaded $name ($views views)"
+  step foundations working "loaded $name ($views views)"
 }
 load_database "$ONTOLOGY_DB" "$PROJECT"
 load_database "$SDLAF_DB" "$SDLAF"

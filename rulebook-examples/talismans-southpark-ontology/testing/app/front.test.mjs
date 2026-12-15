@@ -14,8 +14,7 @@ import { startApp, PROJECT } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43875;
-// (TOWN_ENGINES=copies: on this machine's "pick who you are" a member's town otherwise runs in the site itself, as on Dev)
-const launcher = (more = {}) => ({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs'), TOWN_ENGINES: 'copies', ...more });
+const launcher = (more = {}) => ({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), TOWN_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs'), ...more });
 // One browser's side of a site: its cookie is kept, and what it is answered comes back with its status.
 function visitor(origin) {
   let cookie = null;
@@ -50,7 +49,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     const stranger = visitor(`http://localhost:${PORT}`);
     const health = await stranger.ok('GET', '/api/health');
     assert.deepEqual([health.front, health.door.mode], [true, 'dev'], 'the health check is open and says this site is the front');
-    assert.equal(health.door.words.brand, 'Effortless Towns');
+    assert.equal(health.door.words.brand, 'Effortless Town Designer');
     assert.equal((await stranger.ask('GET', '/api/home')).status, 401, 'home needs somebody');
     assert.equal((await stranger.ask('GET', '/api/versions')).status, 401);
     for (const page of ['/', '/v2/', '/v1/index.html', '/versions.html', '/admin.html']) assert.deepEqual([(await stranger.ask('GET', page)).status, (await stranger.ask('GET', page)).location], [302, '/v2/towns.html'], `${page} is home`);
@@ -105,13 +104,15 @@ test('a person has one town engine, started when they are home: every house they
     wendy = await signedIn(PORT + 1, 'wendy@example.org');
     const home = await wendy.ok('GET', '/api/home');
     assert.ok(['starting', 'ready'].includes(home.engine.state), 'her engine starts as soon as she is home');
-    assert.equal(home.engine.steps[0]?.id, 'moving-in', 'and the first thing it says is that it is moving her in');
+    assert.deepEqual(home.engine.steps.map((x) => x.id), ['ground', 'foundations', 'rules', 'tools', 'moving-in'], 'it lists its five steps from the start, moving everyone in last (owner, 2026-12-15)');
+    assert.equal(home.engine.steps[0].state, 'working', 'breaking ground first');
     const engine = await engineOf(wendy);
     id = engine.id;
     assert.equal(engine.state, 'ready', engine.error);
-    assert.deepEqual(engine.steps.map((x) => x.id), ['moving-in', 'postgres', 'typescript', 'owl', 'editors', 'excel', 'documentation', 'street'], 'what it put in place, in order');
+    assert.deepEqual(engine.steps.map((x) => x.id), ['ground', 'foundations', 'rules', 'tools', 'moving-in'], 'the five steps, in order');
     assert.ok(engine.steps.every((x) => ['done', 'failed'].includes(x.state)), 'each step came to an end');
-    for (const step of ['moving-in', 'typescript', 'owl', 'editors', 'documentation', 'street']) assert.equal(engine.steps.find((x) => x.id === step).state, 'done', `${step}: ${engine.steps.find((x) => x.id === step).note}`);
+    for (const step of ['ground', 'rules', 'tools', 'moving-in']) assert.equal(engine.steps.find((x) => x.id === step).state, 'done', `${step}: ${engine.steps.find((x) => x.id === step).note}`);
+    assert.match(engine.steps.find((x) => x.id === 'rules').note, /^TypeScript \d+\.\d s · OWL & SHACL \d+\.\d s$/, 'its note says what it did and how long each took');
     assert.equal(engine.of, null, 'no town is in it yet');
     // her first house: put in her engine
     const first = housesOf(home, 'My first town')[0];
@@ -178,10 +179,12 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
     const admin = await signedIn(PORT + 2, 'admin@southpark.test', { join: false });
     const home = await admin.ok('GET', '/api/home');
     assert.deepEqual([home.who.admin, home.engine.site, home.engine.state], [true, true, 'ready'], 'his towns run in the site itself');
-    assert.match((await admin.ask('POST', '/api/copies/mine/restart')).body.error, /run in this site itself/, 'there is nothing of his to restart');
+    assert.match((await admin.ask('POST', '/api/copies/mine/restart')).body.error, /open in this site itself/, 'there is nothing of his to restart');
     const first = home.towns[0].houses[0];
     const made = await admin.ok('POST', '/api/houses/open', { facts: first.key });
     assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true }, 'the house is laid into the site\'s own rows');
+    // (owner, 2026-12-15: "The town is not opening": the page /v2/ sent a signed-in admin home, because the sign-in reads its session only under /api)
+    for (const page of ['/v2/', '/v2/?stop=southpark', '/v1/sdlaf.html?frame=graph']) assert.equal((await admin.ask('GET', page)).status, 200, `${page} is his`);
     assert.ok((await people(admin)).includes('Stan'));
     assert.deepEqual((await admin.ok('GET', '/api/frame?form=ontology')).copy.site, true, 'the header knows its town runs in the site');
     // he changes and saves it in the site itself: kept as house 2 of his town
@@ -239,18 +242,33 @@ test('an admin\'s towns run in the site itself; each at its newest is a template
   } finally { for (const id of open) await wendy?.ok('POST', `/api/copies/${id}/close`).catch(() => {}); app.stop(); }
 });
 
-test('on Dev every town runs in the site itself: a member starts no engine, and a code change is there at once (owner, 2026-12-15)', async () => {
-  // ("I'm running in dev - why is it relying on that image?": an engine runs a published image, so on Dev a member's town ran yesterday's pages.)
-  const app = await startApp({ engine: 'typescript', port: PORT + 8, env: launcher({ TOWN_ENGINES: '' }) });
+test('getting a designer ready: Control Plane\'s phases are the first steps, the ones after are paced over the address\'s wait, moving everyone in is last and done only when the designer is ready (owner, 2026-12-15)', async () => {
+  // ("Do it by control plane, but showing our friendly names - and time out the last few steps in the address assignment.")
+  const app = await startApp({ engine: 'typescript', port: PORT + 8, env: launcher({ TOWN_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy-phased.mjs'), TOWN_COPY_ADDRESS_WAIT_MS: '3000', PHASE_PAUSE_MS: '1500', ADDRESS_PAUSE_MS: '4000' }) });
+  let wendy = null, id = null;
   try {
-    const wendy = await signedIn(PORT + 8, 'wendy@example.org');
-    const home = await wendy.ok('GET', '/api/home');
-    assert.deepEqual([home.who.admin, home.engine.site, home.engine.state], [false, true, 'ready'], 'no engine of her own: the site itself');
-    const opened = await wendy.ok('POST', '/api/houses/open', { facts: home.towns[0].houses[0].key });
-    assert.deepEqual(opened, { copy: 'site', url: '/v2/', site: true });
-    assert.ok((await people(wendy)).includes('Stan'), 'the site\'s own routes are hers here');
-    assert.match((await wendy.ask('POST', '/api/copies/mine/stop')).body.error, /run in this site itself/);
-  } finally { app.stop(); }
+    wendy = await signedIn(PORT + 8, 'wendy@example.org');
+    id = (await wendy.ok('GET', '/api/home')).engine.id;
+    const seen = [];
+    for (let i = 0; i < 800; i++) {
+      const { engine } = await wendy.ok('GET', '/api/copies/mine');
+      const line = engine.steps.map((x) => `${x.id}:${x.state}`).join(' ');
+      if (seen[seen.length - 1] !== line) seen.push(line);
+      if (engine.state !== 'starting') break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    const at = (want) => seen.findIndex((l) => want.every((w) => l.includes(w)));
+    const order = [
+      at(['ground:working', 'foundations:waiting']),
+      at(['ground:done', 'foundations:working']),
+      at(['foundations:done', 'rules:working', 'moving-in:waiting']),
+      at(['rules:done', 'tools:working']),
+      at(['tools:done', 'moving-in:working']),
+      at(['moving-in:done']),
+    ];
+    assert.ok(order.every((n) => n >= 0), `every step is seen in turn:\n${seen.join('\n')}`);
+    assert.deepEqual([...order].sort((a, b) => a - b), order, `in that order:\n${seen.join('\n')}`);
+  } finally { if (id) await wendy.ok('POST', `/api/copies/${id}/close`).catch(() => {}); app.stop(); }
 });
 
 test('a copy nobody looks at is closed, and what was saved in it is kept first', async () => {
@@ -299,11 +317,16 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.equal(await page.run(`document.getElementById('join').hidden`), false, 'somebody new can join here');
     await page.run(gate(`[...r.querySelectorAll('button')].find((b) => /Stan/.test(b.textContent)).click()`));
     await page.until(`document.querySelectorAll('.town .house-card').length === 1`, 'Stan\'s starter town, one house');
-    await page.until(`document.querySelectorAll('#engine-status li[data-step="moving-in"]').length === 1`, 'his engine, moving him in');
+    await page.until(`document.querySelectorAll('#engine-status li[data-step]').length === 5`, 'his designer\'s five steps');
     // (owner, 2026-12-15: fixed at the bottom of the window, the panel covered the add-town card and the sign-in's own pill: it is in the page)
     const covers = `(() => { const a = document.getElementById('engine-status').getBoundingClientRect(); return [...document.querySelectorAll('#add-town, .town .house-card, ml-gate')].some((el) => {
       const b = el.getBoundingClientRect(); return b.width && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }); })()`;
     assert.equal(await page.run(`getComputedStyle(document.getElementById('engine-status')).position`), 'static', 'the engine panel is in the page');
+    // (owner, 2026-12-15: "The footer is also still covering up the bottom of the landing page": the sign-in's own pill is fixed at the bottom left)
+    await page.run(`window.scrollTo(0, document.documentElement.scrollHeight)`);
+    await new Promise((r) => setTimeout(r, 300));
+    const pill = `(() => { const r = document.getElementById('gate').shadowRoot; const el = [...r.querySelectorAll('*')].find((x) => getComputedStyle(x).position === 'fixed' && x.getBoundingClientRect().height > 0); return el ? el.getBoundingClientRect().top : innerHeight; })()`;
+    assert.ok(await page.run(`document.getElementById('add-town').getBoundingClientRect().bottom <= ${pill}`), 'scrolled to the end, the last card is above the sign-in\'s pill');
     assert.equal(await page.run(covers), false, 'and covers nothing');
     assert.equal(await page.run(`document.querySelector('.town .house-card .when').textContent`), 'v1 · saved just now');
     assert.equal(await page.run(`document.getElementById('join').hidden`), true);
@@ -327,14 +350,14 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.click(60, 26);                                   // the logo of the town inside the frame
     await page.until(`location.pathname === '/v2/towns.html' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');
-    await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'In your engine now'`, 'the house in it says so');
-    assert.equal(await page.run(`document.querySelector('#engine-status .es-head span').textContent`), 'Your town engine is ready', 'the bottom of the page says the engine is ready');
+    await page.until(`document.querySelector('.town .house-card .engine-mark')?.textContent === 'Open in your designer now'`, 'the house in it says so');
+    assert.equal(await page.run(`document.querySelector('#engine-status .es-head span').textContent`), 'Your town designer is ready', 'the page says the designer is ready');
     // a town is deleted from its bin, after the page asks
     await page.run(`(() => { window.confirm = () => true; [...document.querySelectorAll('.town')].find((t) => t.querySelector('.town-name').firstChild.textContent === 'Second town').querySelector('[data-delete-town]').click(); })()`);
     await page.until(`document.querySelectorAll('.town').length === 1`, 'one town left');
     assert.equal(await page.run(`document.querySelector('.town-name').firstChild.textContent`), 'My first town');
     await page.run(`document.getElementById('engine-steps').click()`);
-    assert.equal(await page.run(`document.querySelectorAll('#engine-status li[data-step]').length`), 8, 'and what it put in place, once asked');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-status li[data-step]')].map((li) => li.querySelector('span:not(.mark)').firstChild.textContent)`), ['Breaking ground', 'Laying the foundations', 'Teaching the town its rules', 'Putting in the tools', 'Moving everyone in'], 'and what it did, once asked, in five friendly steps');
     await page.run(`fetch('/api/copies/${shown.copy}/close', { method: 'POST' })`);
   } finally { await page.close(); app.stop(); }
 });

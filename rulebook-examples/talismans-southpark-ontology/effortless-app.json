@@ -15,7 +15,7 @@
     "TOWN_COPY_STOP": "../town-copy/cpln/stop-copy.mjs",
     "TOWN_COPY_CPLN_ORG": "effortlessapi",
     "TOWN_COPY_CPLN_GVC": "talismans-southpark-ontology",
-    "TOWN_COPY_IMAGE": "//image/southpark-town-copy:2026-12-15c",
+    "TOWN_COPY_IMAGE": "//image/southpark-town-copy:2026-12-15d",
     "TOWN_COPY_START_LIMIT_MS": "420000"
   }
 }

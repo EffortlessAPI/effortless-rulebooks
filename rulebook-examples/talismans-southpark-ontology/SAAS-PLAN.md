@@ -1,6 +1,6 @@
-# South Park as a service: a town per person
+# Effortless Town Designer: South Park as a service, a town per person
 
-The owner's design (2026-12-14), and what is built of it. It replaces `SLICE-PLAN.md` (the line of ten stops, built
+The owner's design (2026-12-14), and what is built of it. **It is a town designer** (owner, 2026-12-15): people design towns; each person's engine is their town designer. It replaces `SLICE-PLAN.md` (the line of ten stops, built
 and retired the same day; the file is in git history).
 
 ## What it is
@@ -28,8 +28,8 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    **An admin's towns run in the site itself, on every stage** (owner, 2026-12-15: "it is REALLY slow to have it
    startup a whole other engine ... I need dev changes immediately for debugging"): no engine, a house is laid into
    the front's own rows in memory, and a change to the code is there as soon as the site restarts.
-   **On Dev everybody's towns run in the site itself** (owner, 2026-12-15): an engine runs a published image, so on Dev it
-   ran yesterday's pages. `TOWN_ENGINES=copies` gives members engines there (the engine tests, `./start.sh --front`).
+   On Dev too: an admin runs in the site, a member opens an engine as on Production (owner, 2026-12-15). An engine runs
+   the published copy image, so a change to the pages reaches a member's engine only with the next image.
 5. **Save writes the next version to the person's own list**, in the front. Inside a town, Save adds a house at the top.
 6. **An engine is thrown away.** It is not a publish. It is switched off after thirty minutes with no page of the
    site in view as that person, and that is a Discard: what was saved is kept first, unsaved changes are gone. While it
@@ -87,7 +87,7 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 
 - **The emailed code has its tenant** (2026-12-14): `talismans-southpark` on magiclink.effortlessapi.com, a tenant of
   the project's own (its id is `tenantId` in `server/magic-links/magic-links.config.json`, a public value; the owner's
-  email owns it). The email is named "Effortless Towns" and wears the header's colours. A site started with `STAGE`
+  email owns it). The email is named "Effortless Towns" (to be renamed Effortless Town Designer: a change to the sign-in tenant, which needs the owner's emailed code) and wears the header's colours. A site started with `STAGE`
   set to a published stage's name signs people in with it. Still to do there: the Sign in button's link (`login_url`,
   once the site has its address), and Cloudflare's check for open sign-up, which the seed does not have.
 - **The first real admin** is a row of `AppUsers` with the role `admin`. The rulebook's two sample people
@@ -129,7 +129,7 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    address opens `/v2/towns.html`: every saved version is a house ("v2 · saved just now"), newest first, with who was
    in town at its windows and what changed since the version before; the last card adds a new town from a template.
    A house is opened (the town is that version again, in the line of stops), or the rules of one are mixed with the
-   facts of another into a town that is not saved yet (`POST /api/versions/mix`). The logo ("Effortless Towns") is
+   facts of another into a town that is not saved yet (`POST /api/versions/mix`). The logo ("Effortless Town Designer") is
    the way home. `testing/app/towns-page.test.mjs`.
 3. **Each version has its engine.** *Done 2026-12-14.* A saved version records the engine it was computed by
    (`RulebookVersions.Engine`) and opens on it, unless another is picked on its house. The engine is the running

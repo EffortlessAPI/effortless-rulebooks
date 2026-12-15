@@ -10,6 +10,10 @@ and then opened up: the same page runs on three interchangeable execution engine
 model behind it can be edited from the page, an admin, a generated rulebook editor, Excel,
 or the file itself.
 
+**It is also a town designer.** Signed in on the published site (Effortless Town Designer), anybody designs towns of
+their own: each design is a street of saved houses, and a house opens in their own town designer, the same app as
+below with its stops, engines and editors (see [SAAS-PLAN.md](SAAS-PLAN.md)).
+
 ## Watch: one town, four ways
 
 [![Watch: Talisman's South Park Ontology, one town four ways](assets/one-town-four-ways-player.png)](https://www.youtube.com/watch?v=mZ0x1KnJWsY)

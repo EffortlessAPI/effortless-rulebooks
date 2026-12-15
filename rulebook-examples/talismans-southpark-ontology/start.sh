@@ -91,7 +91,6 @@ if [[ "${1:-}" == "--front" ]]; then
   docker image inspect "${TOWN_COPY_IMAGE:-southpark-town-copy:dev}" >/dev/null 2>&1 \
     || fail "--front needs the copy's image: run 'docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .' in $PROJECT_ROOT"
   export TOWN_COPY_START="$PROJECT_ROOT/town-copy/start-copy.sh" TOWN_COPY_STOP="$PROJECT_ROOT/town-copy/stop-copy.sh"
-  export TOWN_ENGINES=copies       # a member's town runs in a container of its own here, which is what --front is for (on Dev it runs in the site otherwise)
 elif [[ -n "${1:-}" ]]; then
   fail "Unknown argument $1. Usage: ./start.sh [--front | --editor | --concept-editor | --sdlaf-editor]"
 fi

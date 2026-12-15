@@ -71,10 +71,9 @@
     const open = ENGINE.state !== 'ready' || showSteps;
     const buttons = ENGINE.state === 'starting' ? '' : `${ENGINE.state === 'ready' ? `<button type="button" class="small" id="engine-steps">${esc(T(showSteps ? 'boot-hide' : 'boot-show'))}</button>` : ''}
       <button type="button" class="small" data-engine="restart" title="${esc(T('boot-restart-hint'))}">${esc(T('boot-restart'))}</button>${ENGINE.state === 'ready' ? `<button type="button" class="small" data-engine="stop" title="${esc(T('boot-stop-hint'))}">${esc(T('boot-stop'))}</button>` : ''}`;
-    const line = (x, cls = '') => `<li class="${x.state} ${cls}" data-step="${esc(x.id)}"><span class="mark" aria-hidden="true">${MARK[x.state] ?? '○'}</span><span>${esc(T(`boot-step-${x.id}`))}${x.note ? `<span class="note">${esc(x.note)}</span>` : ''}</span></li>`;
-    const first = ENGINE.steps.filter((x) => x.id === 'moving-in'), rest = ENGINE.steps.filter((x) => x.id !== 'moving-in');
-    const groupState = rest.some((x) => x.state === 'failed') ? 'failed' : rest.length && rest.every((x) => x.state === 'done') ? 'done' : rest.some((x) => x.state !== 'waiting') ? 'working' : 'waiting';
-    const list = `<ul>${first.map((x) => line(x)).join('')}${rest.length ? `<li class="${groupState} group"><span class="mark" aria-hidden="true">${MARK[groupState]}</span><span>${esc(T('boot-group-ontologies'))}</span></li>${rest.map((x) => line(x, 'sub')).join('')}` : ''}</ul>`;
+    // The steps, in the order the designer goes through them, each with what happens behind it as its hover (boot-hint-*) and how it went as its note.
+    const line = (x) => `<li class="${x.state}" data-step="${esc(x.id)}" title="${esc(T(`boot-hint-${x.id}`))}"><span class="mark" aria-hidden="true">${MARK[x.state] ?? '○'}</span><span>${esc(T(`boot-step-${x.id}`))}${x.note ? `<span class="note">${esc(x.note)}</span>` : ''}</span></li>`;
+    const list = `<ul>${ENGINE.steps.map(line).join('')}</ul>`;
     el.innerHTML = `<div class="es-head"><span>${esc(head)}</span><span class="es-buttons">${buttons}</span></div>${open ? list : ''}`;
     // a house waiting for the engine shows the same steps in its veil
     const veil = document.querySelector('.opening-veil .veil-steps');
