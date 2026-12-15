@@ -364,6 +364,12 @@ talismans-south-park-ontology-explainer:appUserId a owl:DatatypeProperty ;
     rdfs:label "AppUserId" ;
     rdfs:comment "Stable id of the person. The seed uses the lower-cased email address." .
 
+talismans-south-park-ontology-explainer:applies a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "Applies" ;
+    rdfs:comment "Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)." .
+
 talismans-south-park-ontology-explainer:baseNumber a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
     rdfs:range xsd:integer ;
@@ -2317,6 +2323,12 @@ talismans-south-park-ontology-explainer:targetProperty a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "TargetProperty" ;
     rdfs:comment "Order 1. The concluded fact's property key, as the card's axiom names it." .
+
+talismans-south-park-ontology-explainer:targetPropertyIsOutOfOntology a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "TargetPropertyIsOutOfOntology" ;
+    rdfs:comment "Order 2. Whether the concluded fact's property is taken out of the town's ontology." .
 
 talismans-south-park-ontology-explainer:targetPropertyLabel a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -11789,7 +11801,7 @@ talismans-south-park-ontology-explainer:line-label a owl:NamedIndividual , talis
 talismans-south-park-ontology-explainer:brand a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "brand" ;
     talismans-south-park-ontology-explainer:pageTextId "brand" ;
-    talismans-south-park-ontology-explainer:text "Effortless Towns" .
+    talismans-south-park-ontology-explainer:text "Effortless Town Designer" .
 
 talismans-south-park-ontology-explainer:brand-v2 a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "brand-v2" ;
@@ -12399,12 +12411,12 @@ talismans-south-park-ontology-explainer:towns-saved a owl:NamedIndividual , tali
 talismans-south-park-ontology-explainer:towns-add a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "towns-add" ;
     talismans-south-park-ontology-explainer:pageTextId "towns-add" ;
-    talismans-south-park-ontology-explainer:text "Add a new town from a template" .
+    talismans-south-park-ontology-explainer:text "Design a new town from a template" .
 
 talismans-south-park-ontology-explainer:brand-home-towns a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "brand-home-towns" ;
     talismans-south-park-ontology-explainer:pageTextId "brand-home-towns" ;
-    talismans-south-park-ontology-explainer:text "Back to your town's saved versions, to open another or to mix two" .
+    talismans-south-park-ontology-explainer:text "Back to your town designs, to open another or to mix two" .
 
 talismans-south-park-ontology-explainer:towns-engine a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "towns-engine" ;
@@ -12429,12 +12441,12 @@ talismans-south-park-ontology-explainer:settings-engine-hint a owl:NamedIndividu
 talismans-south-park-ontology-explainer:town-open-title a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "town-open-title" ;
     talismans-south-park-ontology-explainer:pageTextId "town-open-title" ;
-    talismans-south-park-ontology-explainer:text "Your town" .
+    talismans-south-park-ontology-explainer:text "Your town design" .
 
 talismans-south-park-ontology-explainer:town-open-opening a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "town-open-opening" ;
     talismans-south-park-ontology-explainer:pageTextId "town-open-opening" ;
-    talismans-south-park-ontology-explainer:text "Opening your town…" .
+    talismans-south-park-ontology-explainer:text "Opening your design…" .
 
 talismans-south-park-ontology-explainer:town-open-kept a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "town-open-kept" ;
@@ -12459,12 +12471,12 @@ talismans-south-park-ontology-explainer:towns-opening-template a owl:NamedIndivi
 talismans-south-park-ontology-explainer:towns-copies-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "towns-copies-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "towns-copies-hint" ;
-    talismans-south-park-ontology-explainer:text "A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it." .
+    talismans-south-park-ontology-explainer:text "Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it." .
 
 talismans-south-park-ontology-explainer:home-your-towns a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-your-towns" ;
     talismans-south-park-ontology-explainer:pageTextId "home-your-towns" ;
-    talismans-south-park-ontology-explainer:text "Your towns" .
+    talismans-south-park-ontology-explainer:text "Your town designs" .
 
 talismans-south-park-ontology-explainer:home-signed-in a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-signed-in" ;
@@ -12484,7 +12496,7 @@ talismans-south-park-ontology-explainer:home-join-title a owl:NamedIndividual , 
 talismans-south-park-ontology-explainer:home-join-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-join-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "home-join-hint" ;
-    talismans-south-park-ontology-explainer:text "Type your email to get a town of your own." .
+    talismans-south-park-ontology-explainer:text "Type your email to start designing a town of your own." .
 
 talismans-south-park-ontology-explainer:home-join-go a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-join-go" ;
@@ -12499,12 +12511,12 @@ talismans-south-park-ontology-explainer:home-join-done a owl:NamedIndividual , t
 talismans-south-park-ontology-explainer:home-new-town a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-new-town" ;
     talismans-south-park-ontology-explainer:pageTextId "home-new-town" ;
-    talismans-south-park-ontology-explainer:text "Add a new town from a template" .
+    talismans-south-park-ontology-explainer:text "Design a new town from a template" .
 
 talismans-south-park-ontology-explainer:home-templates-title a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-templates-title" ;
     talismans-south-park-ontology-explainer:pageTextId "home-templates-title" ;
-    talismans-south-park-ontology-explainer:text "Start a new town from" .
+    talismans-south-park-ontology-explainer:text "Start a new design from" .
 
 talismans-south-park-ontology-explainer:home-template-file a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-template-file" ;
@@ -12515,21 +12527,6 @@ talismans-south-park-ontology-explainer:home-template-by a owl:NamedIndividual ,
     erb:key "home-template-by" ;
     talismans-south-park-ontology-explainer:pageTextId "home-template-by" ;
     talismans-south-park-ontology-explainer:text "by {name}" .
-
-talismans-south-park-ontology-explainer:home-template-mark a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "home-template-mark" ;
-    talismans-south-park-ontology-explainer:pageTextId "home-template-mark" ;
-    talismans-south-park-ontology-explainer:text "Offer as a template" .
-
-talismans-south-park-ontology-explainer:home-template-unmark a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "home-template-unmark" ;
-    talismans-south-park-ontology-explainer:pageTextId "home-template-unmark" ;
-    talismans-south-park-ontology-explainer:text "Stop offering as a template" .
-
-talismans-south-park-ontology-explainer:home-template-mark-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "home-template-mark-hint" ;
-    talismans-south-park-ontology-explainer:pageTextId "home-template-mark-hint" ;
-    talismans-south-park-ontology-explainer:text "Everybody can start a new town from this version." .
 
 talismans-south-park-ontology-explainer:home-town-new-name a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-town-new-name" ;
@@ -12549,22 +12546,272 @@ talismans-south-park-ontology-explainer:home-starter-version a owl:NamedIndividu
 talismans-south-park-ontology-explainer:home-town-made a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-town-made" ;
     talismans-south-park-ontology-explainer:pageTextId "home-town-made" ;
-    talismans-south-park-ontology-explainer:text "{label} is yours: open its first house." .
+    talismans-south-park-ontology-explainer:text "{label} is yours: open its first house and start designing." .
 
 talismans-south-park-ontology-explainer:home-town-rename a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-town-rename" ;
     talismans-south-park-ontology-explainer:pageTextId "home-town-rename" ;
     talismans-south-park-ontology-explainer:text "Rename" .
 
-talismans-south-park-ontology-explainer:home-is-template a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "home-is-template" ;
-    talismans-south-park-ontology-explainer:pageTextId "home-is-template" ;
-    talismans-south-park-ontology-explainer:text "Template" .
-
 talismans-south-park-ontology-explainer:home-intro a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-intro" ;
     talismans-south-park-ontology-explainer:pageTextId "home-intro" ;
-    talismans-south-park-ontology-explainer:text "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens." .
+    talismans-south-park-ontology-explainer:text "Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens." .
+
+talismans-south-park-ontology-explainer:home-open-failed a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-open-failed" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-open-failed" ;
+    talismans-south-park-ontology-explainer:text "This house could not be opened: {reason}" .
+
+talismans-south-park-ontology-explainer:boot-title a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-title" ;
+    talismans-south-park-ontology-explainer:text "Getting your town designer ready" .
+
+talismans-south-park-ontology-explainer:boot-ready a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-ready" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-ready" ;
+    talismans-south-park-ontology-explainer:text "Your town designer is ready" .
+
+talismans-south-park-ontology-explainer:boot-failed a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-failed" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-failed" ;
+    talismans-south-park-ontology-explainer:text "Your town designer could not start: {reason}" .
+
+talismans-south-park-ontology-explainer:boot-step-moving-in a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-step-moving-in" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-step-moving-in" ;
+    talismans-south-park-ontology-explainer:text "Moving everyone in" .
+
+talismans-south-park-ontology-explainer:boot-show a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-show" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-show" ;
+    talismans-south-park-ontology-explainer:text "Show what it did" .
+
+talismans-south-park-ontology-explainer:boot-hide a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hide" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hide" ;
+    talismans-south-park-ontology-explainer:text "Hide" .
+
+talismans-south-park-ontology-explainer:boot-off a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-off" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-off" ;
+    talismans-south-park-ontology-explainer:text "Your town designer is off" .
+
+talismans-south-park-ontology-explainer:boot-start a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-start" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-start" ;
+    talismans-south-park-ontology-explainer:text "Start" .
+
+talismans-south-park-ontology-explainer:boot-restart a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-restart" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-restart" ;
+    talismans-south-park-ontology-explainer:text "Restart" .
+
+talismans-south-park-ontology-explainer:boot-restart-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-restart-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-restart-hint" ;
+    talismans-south-park-ontology-explainer:text "Keeps what was saved in it, switches it off and starts a fresh one" .
+
+talismans-south-park-ontology-explainer:boot-stop a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-stop" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-stop" ;
+    talismans-south-park-ontology-explainer:text "Stop" .
+
+talismans-south-park-ontology-explainer:boot-stop-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-stop-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-stop-hint" ;
+    talismans-south-park-ontology-explainer:text "Keeps what was saved in it and switches it off; what was not saved goes with it" .
+
+talismans-south-park-ontology-explainer:boot-site a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-site" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-site" ;
+    talismans-south-park-ontology-explainer:text "Your designs open in this site itself" .
+
+talismans-south-park-ontology-explainer:boot-site-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-site-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-site-hint" ;
+    talismans-south-park-ontology-explainer:text "As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody." .
+
+talismans-south-park-ontology-explainer:boot-site-no-restart a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-site-no-restart" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-site-no-restart" ;
+    talismans-south-park-ontology-explainer:text "Your designs open in this site itself: there is no designer of yours to start or stop." .
+
+talismans-south-park-ontology-explainer:boot-step-ground a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-step-ground" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-step-ground" ;
+    talismans-south-park-ontology-explainer:text "Breaking ground" .
+
+talismans-south-park-ontology-explainer:boot-hint-ground a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hint-ground" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hint-ground" ;
+    talismans-south-park-ontology-explainer:text "A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts." .
+
+talismans-south-park-ontology-explainer:boot-step-foundations a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-step-foundations" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-step-foundations" ;
+    talismans-south-park-ontology-explainer:text "Laying the foundations" .
+
+talismans-south-park-ontology-explainer:boot-hint-foundations a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hint-foundations" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hint-foundations" ;
+    talismans-south-park-ontology-explainer:text "Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once." .
+
+talismans-south-park-ontology-explainer:boot-step-rules a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-step-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-step-rules" ;
+    talismans-south-park-ontology-explainer:text "Teaching the town its rules" .
+
+talismans-south-park-ontology-explainer:boot-hint-rules a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hint-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hint-rules" ;
+    talismans-south-park-ontology-explainer:text "The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm." .
+
+talismans-south-park-ontology-explainer:boot-step-tools a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-step-tools" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-step-tools" ;
+    talismans-south-park-ontology-explainer:text "Putting in the tools" .
+
+talismans-south-park-ontology-explainer:boot-hint-tools a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hint-tools" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hint-tools" ;
+    talismans-south-park-ontology-explainer:text "The rulebook editors, Excel in and out, and the documentation are checked to be in place." .
+
+talismans-south-park-ontology-explainer:boot-hint-moving-in a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-hint-moving-in" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-hint-moving-in" ;
+    talismans-south-park-ontology-explainer:text "The street is worked out: who lives where, who goes to which school and how." .
+
+talismans-south-park-ontology-explainer:boot-part-editors a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-part-editors" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-part-editors" ;
+    talismans-south-park-ontology-explainer:text "the editors" .
+
+talismans-south-park-ontology-explainer:boot-part-excel a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-part-excel" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-part-excel" ;
+    talismans-south-park-ontology-explainer:text "Excel" .
+
+talismans-south-park-ontology-explainer:boot-part-docs a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-part-docs" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-part-docs" ;
+    talismans-south-park-ontology-explainer:text "the documentation" .
+
+talismans-south-park-ontology-explainer:boot-part-street a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-part-street" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-part-street" ;
+    talismans-south-park-ontology-explainer:text "the street" .
+
+talismans-south-park-ontology-explainer:home-in-engine a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-in-engine" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-in-engine" ;
+    talismans-south-park-ontology-explainer:text "Open in your designer now" .
+
+talismans-south-park-ontology-explainer:home-in-engine-unsaved a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-in-engine-unsaved" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-in-engine-unsaved" ;
+    talismans-south-park-ontology-explainer:text "Has changes you have not saved" .
+
+talismans-south-park-ontology-explainer:stop-graph-engine a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-graph-engine" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-graph-engine" ;
+    talismans-south-park-ontology-explainer:text "{engine} · {ms} ms" .
+
+talismans-south-park-ontology-explainer:home-drag-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drag-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drag-hint" ;
+    talismans-south-park-ontology-explainer:text "Click the house to open it. Drag it onto another house to bring its facts into that house's rules." .
+
+talismans-south-park-ontology-explainer:home-drop-here a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-here" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-here" ;
+    talismans-south-park-ontology-explainer:text "Drop to bring v{from}'s facts here" .
+
+talismans-south-park-ontology-explainer:home-drop-self a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-self" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-self" ;
+    talismans-south-park-ontology-explainer:text "A house dropped on itself brings nothing: drop it on another house." .
+
+talismans-south-park-ontology-explainer:home-drop-title a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-title" ;
+    talismans-south-park-ontology-explainer:text "The facts of v{from} in the rules of v{into}" .
+
+talismans-south-park-ontology-explainer:home-drop-intro a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-intro" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-intro" ;
+    talismans-south-park-ontology-explainer:text "The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it." .
+
+talismans-south-park-ontology-explainer:home-drop-people a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-people" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-people" ;
+    talismans-south-park-ontology-explainer:text "People and places from v{from}" .
+
+talismans-south-park-ontology-explainer:home-drop-kinds a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-kinds" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-kinds" ;
+    talismans-south-park-ontology-explainer:text "Facts from v{from}" .
+
+talismans-south-park-ontology-explainer:home-drop-kind a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-kind" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-kind" ;
+    talismans-south-park-ontology-explainer:text "{label} ({count})" .
+
+talismans-south-park-ontology-explainer:home-drop-settings a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-settings" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-settings" ;
+    talismans-south-park-ontology-explainer:text "Settings" .
+
+talismans-south-park-ontology-explainer:home-drop-settings-take a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-settings-take" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-settings-take" ;
+    talismans-south-park-ontology-explainer:text "Use v{from}'s settings instead of v{into}'s" .
+
+talismans-south-park-ontology-explainer:home-drop-settings-hint a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-settings-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-settings-hint" ;
+    talismans-south-park-ontology-explainer:text "Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on." .
+
+talismans-south-park-ontology-explainer:home-drop-settings-line a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-settings-line" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-settings-line" ;
+    talismans-south-park-ontology-explainer:text "v{number}: {rules} · relationships: {properties} · big school from {big} students" .
+
+talismans-south-park-ontology-explainer:home-drop-all a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-all" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-all" ;
+    talismans-south-park-ontology-explainer:text "All" .
+
+talismans-south-park-ontology-explainer:home-drop-none a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-none" ;
+    talismans-south-park-ontology-explainer:text "None" .
+
+talismans-south-park-ontology-explainer:home-drop-go a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-go" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-go" ;
+    talismans-south-park-ontology-explainer:text "Open the mix" .
+
+talismans-south-park-ontology-explainer:home-drop-cancel a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-drop-cancel" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-drop-cancel" ;
+    talismans-south-park-ontology-explainer:text "Cancel" .
+
+talismans-south-park-ontology-explainer:home-town-delete a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-delete" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-delete" ;
+    talismans-south-park-ontology-explainer:text "Delete this design" .
+
+talismans-south-park-ontology-explainer:home-town-delete-confirm a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-delete-confirm" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-delete-confirm" ;
+    talismans-south-park-ontology-explainer:text "Delete {label} and its {count} saved houses? This cannot be undone." .
+
+talismans-south-park-ontology-explainer:home-town-deleted a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-deleted" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-deleted" ;
+    talismans-south-park-ontology-explainer:text "{label} is deleted." .
 
 # === Individuals: PortraitAliases ===
 

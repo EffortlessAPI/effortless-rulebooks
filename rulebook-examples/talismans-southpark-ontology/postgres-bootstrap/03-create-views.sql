@@ -352,6 +352,8 @@ SELECT
   calc_firings_second_holds(t.firing_id) AS second_holds,                       -- Order 16. Whether the second premise holds.
   calc_firings_target_holds(t.firing_id) AS target_holds,                       -- Order 16. Whether the concluded fact holds.
   calc_firings_target_property(t.firing_id) AS target_property,                 -- Order 1. The concluded fact's property key, as the card's axiom names it.
+  calc_firings_target_property_is_out_of_ontology(t.firing_id) AS target_property_is_out_of_ontology,-- Order 2. Whether the concluded fact's property is taken out of the town's ontology.
+  calc_firings_applies(t.firing_id) AS applies,                                 -- Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off).
   calc_firings_first_snap_position(t.firing_id) AS first_snap_position,         -- Order 18. Where the reasoner meets the premise.
   calc_firings_second_snap_position(t.firing_id) AS second_snap_position,       -- Order 18. Where the reasoner meets the second premise.
   calc_firings_fired_in_round1_unit(t.firing_id) AS fired_in_round1_unit,       -- Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round.
@@ -514,7 +516,7 @@ SELECT
   t.pick_kind,                                                                  -- relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...).
   t.pick,                                                                       -- The key of the pick, by its kind.
   t.is_on,                                                                      -- Whether the template has the pick on. A pick with no row here follows the template's PicksDefault.
-  calc_scenario_picks_name(t.scenario_pick_id) AS name                          -- The row's key.
+  calc_scenario_picks_name(t.scenario_pick_id) AS name                          -- Order 1. The row's key.
 FROM scenario_picks t;
 
 -- ----------------------------------------------------------------------------
@@ -527,7 +529,7 @@ SELECT
   t.scenario_departure_id,                                                      -- The scenario and the individual, as scenario:individual.
   t.scenario,                                                                   -- The scenario.
   t.thing,                                                                      -- The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone).
-  calc_scenario_departures_name(t.scenario_departure_id) AS name                -- The row's key.
+  calc_scenario_departures_name(t.scenario_departure_id) AS name                -- Order 1. The row's key.
 FROM scenario_departures t;
 
 -- ----------------------------------------------------------------------------
@@ -1013,7 +1015,7 @@ SELECT
   t.display_name,                                                               -- How the app shows this person.
   t.app_role,                                                                   -- What the person may do: a row of AppRoles (admin, member, ...).
   t.is_active,                                                                  -- False keeps the row but lets the person in no more, open sessions included.
-  calc_app_users_name(t.app_user_id) AS name                                    -- Display label for this person.
+  calc_app_users_name(t.app_user_id) AS name                                    -- Order 1. Display label for this person.
 FROM app_users t;
 
 -- ----------------------------------------------------------------------------
@@ -1026,7 +1028,7 @@ SELECT
   t.app_role_id,                                                                -- The role's key, as policies name it: admin, member, ...
   t.title,                                                                      -- How the app shows the role.
   t.description,                                                                -- What someone holding it does.
-  calc_app_roles_name(t.app_role_id) AS name                                    -- Display label for this role.
+  calc_app_roles_name(t.app_role_id) AS name                                    -- Order 1. Display label for this role.
 FROM app_roles t;
 
 -- ----------------------------------------------------------------------------

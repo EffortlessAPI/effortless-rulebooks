@@ -72,15 +72,19 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Big Schools | O número de individuals do reasoning que são big school. | _How many big schools the town has._ |
 | Is Consistent | Verdadeiro quando tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of axiom violations é 0. | _No contradiction of her disjoint rule, and nothing the ontology's axioms forbid._ |
 | Count of Pending Ancestries | O número de ancestries do reasoning que são pending. | _Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)._ |
+| Count of Defined Grandparent | O total de grandparent defined unit entre os property definitions relacionados a o reasoning. | _1 when isGrandparentOf is in the town's ontology._ |
+| Grandparent is Defined | Verdadeiro quando o count of defined grandparent é maior que 0. | _isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent._ |
+| Count of Defined Ancestor | O total de ancestor defined unit entre os property definitions relacionados a o reasoning. | _1 when isAncestorOf is in the town's ontology._ |
+| Ancestor is Defined | Verdadeiro quando o count of defined ancestor é maior que 0. | _isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either)._ |
 | Is Complete | Verdadeiro quando o count of pending ancestries é 0. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | Calculado como o count of stated facts, seguido de “ stated facts, ”, seguido de o count of conclusions, seguido de “ conclusions, ”, seguido de o count of contradictions, seguido de “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Count of Defined Grandparent ƒ | Grandparent is Defined ƒ | Count of Defined Ancestor ƒ | Ancestor is Defined ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 0 | false | 0 | false | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ marca uma coluna calculada._
 
@@ -322,7 +326,8 @@ _ƒ marca uma coluna calculada._
 | Lower Holds | Verdadeiro quando o lower link vinculado é parent of holds. | _The lower isParentOf fact holds._ |
 | Links | Verdadeiro quando tudo o que segue é verdadeiro: o upper child é o lower parent e o grandparent não é o grandchild. | _The two parenthoods meet in one person, and lead from one person to another._ |
 | Chain is on | Verdadeiro quando o reasoning vinculado é on. | _The Property chain rule's switch._ |
-| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “links” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. | _This path makes a grandparent: the rule is on, both parenthoods hold and they meet._ |
+| Grandparent is Defined | Verdadeiro quando o reasoning vinculado é defined. | _Whether isGrandparentOf is in the town's ontology._ |
+| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “links” está ativado; o indicador “chain is on” está ativado; o indicador “grandparent is defined” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. | _This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet._ |
 | Holds Unit | Determinado por prioridade: 1 se o indicador “holds” está ativado; em todos os outros casos, 0. | _1 when the path holds._ |
 | Pair Key | Determinado por prioridade: o grandparent, seguido de “|isGrandparentOf|”, seguido de o grandchild se o indicador “links” está ativado; em todos os outros casos, uma cadeia vazia. | _Her isGrandparentOf fact this path would conclude._ |
 | First Holding Path | O menor valor de path number entre os grandparenthoods do grandparenthood que satisfazem: unit. | _The lowest-numbered path that holds between the same two people._ |
@@ -331,10 +336,10 @@ _ƒ marca uma coluna calculada._
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
-| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
+| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Grandparent is Defined ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | false | — | 0 | — | 0 | — |
 
 _ƒ marca uma coluna calculada._
 
@@ -352,9 +357,10 @@ _ƒ marca uma coluna calculada._
 | Ancestor Label | Obtido do ancestor vinculado. | _The ancestor's name._ |
 | Descendant Label | Obtido do descendant vinculado. | _The descendant's name._ |
 | Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _The Subproperty rule's switch._ |
+| Ancestor is Defined | Verdadeiro quando o reasoning vinculado é defined. | _Whether isAncestorOf is in the town's ontology._ |
 | Pair Key | Calculado como o ancestor, seguido de “|”, seguido de o descendant. | _The pair as a parenthood names it: ancestor\|descendant._ |
 | Holding Parenthood Count | O número de parenthoods do ancestry que são parent of holds. | _Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on._ |
-| Follows From Parenthood | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “subproperty is on” está ativado e o holding parenthood count é maior que 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent._ |
+| Follows From Parenthood | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “subproperty is on” está ativado; o indicador “ancestor is defined” está ativado; e o holding parenthood count é maior que 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent._ |
 | Holds Directly | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “stated” está ativado ou o indicador “follows from parenthood” está ativado. | _TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE._ |
 | Count of Paths in Round1 | O total de fires in round1 unit entre os ancestry paths relacionados a o ancestry. | _Paths that conclude this ancestry in the first round._ |
 | Holds After Round1 | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou o count of paths in round1 é maior que 0. | _TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE._ |
@@ -372,11 +378,11 @@ _ƒ marca uma coluna calculada._
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Ancestor is Defined ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ marca uma coluna calculada._
 
@@ -535,17 +541,19 @@ _ƒ marca uma coluna calculada._
 | Reasoning | Um atributo definido. | _The world this row belongs to._ |
 | Label | Um atributo definido. | _How the page words the property._ |
 | Is Defined | Verdadeiro quando uma cadeia vazia. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Grandparent Defined Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “defined” está ativado e o property definition ID é “isGrandparentOf”; em todos os outros casos, 0. | _1 when this row is isGrandparentOf and it is in the town's ontology._ |
+| Ancestor Defined Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “defined” está ativado e o property definition ID é “isAncestorOf”; em todos os outros casos, 0. | _1 when this row is isAncestorOf and it is in the town's ontology._ |
 | Pick Group | Um atributo definido. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Um atributo definido. | _Position among her properties._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
-|---|---|---|---|---|
-| is parent of | is parent of | true | family | 1 |
-| is child of | is child of | true | family | 2 |
-| is spouse of | is spouse of | true | family | 3 |
+| Name ƒ | Label | Is Defined | Grandparent Defined Unit ƒ | Ancestor Defined Unit ƒ | Pick Group | Sort Order |
+|---|---|---|---|---|---|---|
+| is parent of | is parent of | true | 0 | 0 | family | 1 |
+| is child of | is child of | true | 0 | 0 | family | 2 |
+| is spouse of | is spouse of | true | 0 | 0 | family | 3 |
 
 _ƒ marca uma coluna calculada._
 
@@ -959,185 +967,193 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-34 Count of Big Schools** | Um reasoning: count of big schools é o número de individuals do reasoning que são big school. |
 | **DR-35 Is Consistent** | Um reasoning é considerado consistent se tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of axiom violations é 0. |
 | **DR-36 Count of Pending Ancestries** | Um reasoning: count of pending ancestries é o número de ancestries do reasoning que são pending. |
-| **DR-37 Is Complete** | Um reasoning é considerado um complete se o count of pending ancestries é 0. |
-| **DR-38 Summary** | Um reasoning: summary é calculado como o count of stated facts, seguido de “ stated facts, ”, seguido de o count of conclusions, seguido de “ conclusions, ”, seguido de o count of contradictions, seguido de “ contradictions”. |
-| **DR-39 Name** | Um portrait: name é igual a display name. |
-| **DR-40 Name** | Um individual: name é igual a label. |
-| **DR-41 Portrait Image** | Um individual: portrait image — obtido do portrait vinculado. |
-| **DR-42 Portrait Name** | Um individual: portrait name é o display name do portrait vinculado. |
-| **DR-43 Portrait Page** | Um individual: portrait page — obtido do portrait vinculado. |
-| **DR-44 Symmetric is on** | Um individual: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-45 Domain Range is on** | Um individual: domain range is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-46 Subclass is on** | Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-47 Has Age** | Um individual é considerado como tendo um age se o age tem valor. |
-| **DR-48 Stated Fact Count** | Um individual: stated fact count é calculado como o número das seguintes condições que se verificam: o indicador “asserted person” está ativado; o indicador “asserted student” está ativado; o indicador “asserted school” está ativado; e o indicador “age” está ativado. |
-| **DR-49 Count of Grade Level Records** | Um individual: count of grade level records é o número de grade level records relacionados a o individual. |
-| **DR-50 Latest Grade Level Seq** | Um individual: latest grade level seq é o maior valor de stated seq entre os grade level records relacionados a o individual. |
-| **DR-51 Latest Grade Level Record** | O campo “latest grade level record” do individual é determinado pela seguinte prioridade:<br>1. o individual ID, seguido de “|hasGradeLevel|”, seguido de o latest grade level seq, se o count of grade level records é maior que 0;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-52 Has Grade Level** | Um individual: has grade level é verdadeiro quando o latest grade level record vinculado é on. |
-| **DR-53 Current Grade Level Record** | O campo “current grade level record” do individual é determinado pela seguinte prioridade:<br>1. o latest grade level record, se o indicador “grade level” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-54 Grade Level** | Um individual: grade level — obtido do current grade level record vinculado. |
-| **DR-55 Count of Role Records** | Um individual: count of role records é o número de role records relacionados a o individual. |
-| **DR-56 Latest Role Seq** | Um individual: latest role seq é o maior valor de stated seq entre os role records relacionados a o individual. |
-| **DR-57 Latest Role Record** | O campo “latest role record” do individual é determinado pela seguinte prioridade:<br>1. o individual ID, seguido de “|hasRole|”, seguido de o latest role seq, se o count of role records é maior que 0;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-58 Has Role** | Um individual: has role é verdadeiro quando o latest role record vinculado é on. |
-| **DR-59 Current Role Record** | O campo “current role record” do individual é determinado pela seguinte prioridade:<br>1. o latest role record, se o indicador “role” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-60 Role** | Um individual: role — obtido do current role record vinculado. |
-| **DR-61 School Count** | Um individual: school count é o número de enrollments relacionados a o individual. |
-| **DR-62 Student Count** | Um individual: student count é o número de enrollments relacionados a o individual. |
-| **DR-63 Has Student Evidence** | Um individual é considerado como tendo um student evidence se pelo menos uma das seguintes é verdadeira: o school count é maior que 0; o indicador “grade level” está ativado; ou o indicador “role” está ativado. |
-| **DR-64 Is Student by Domain** | Um individual é considerado um student by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o indicador “student evidence” está ativado. |
-| **DR-65 Is Student** | Um individual é considerado um student se pelo menos uma das seguintes é verdadeira: o indicador “asserted student” está ativado ou o indicador “student by domain” está ativado. |
-| **DR-66 Is Student Concluded** | Um individual é considerado student concluded se tudo o que segue é verdadeiro: o indicador “student by domain” está ativado e o indicador “asserted student” não está ativado. |
-| **DR-67 Is Person by Subclass** | Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado. |
-| **DR-68 Is Person** | Um individual é considerado um person se pelo menos uma das seguintes é verdadeira: o indicador “asserted person” está ativado ou o indicador “person by subclass” está ativado. |
-| **DR-69 Is Person Concluded** | Um individual é considerado person concluded se tudo o que segue é verdadeiro: o indicador “person by subclass” está ativado e o indicador “asserted person” não está ativado. |
-| **DR-70 Is School by Range** | Um individual é considerado um school by range se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o student count é maior que 0. |
-| **DR-71 Is School** | Um individual é considerado um school se pelo menos uma das seguintes é verdadeira: o indicador “asserted school” está ativado ou o indicador “school by range” está ativado. |
-| **DR-72 Is School Concluded** | Um individual é considerado school concluded se tudo o que segue é verdadeiro: o indicador “school by range” está ativado e o indicador “asserted school” não está ativado. |
-| **DR-73 Classes** | O campo “classes” do individual é determinado pela seguinte prioridade:<br>1. “Person, Student, School” se o indicador “school” está ativado, em todos os outros casos “Person, Student” se o indicador “student” está ativado, em todos os outros casos “Person, School” se o indicador “school” está ativado, em todos os outros casos “Person”, se o indicador “person” está ativado;<br>2. “Student, School” se o indicador “school” está ativado, em todos os outros casos “Student”, se o indicador “student” está ativado;<br>3. “School”, se o indicador “school” está ativado;<br>4. em todos os outros casos, uma cadeia vazia. |
-| **DR-74 Child Count** | Um individual: child count é o número de parenthoods do individual que são parent of holds. |
-| **DR-75 Parent Count** | Um individual: parent count é o número de parenthoods do individual que são child of holds. |
-| **DR-76 Grandchild Count** | Um individual: grandchild count é o número de grandparenthoods do individual que são concluded. |
-| **DR-77 Grandparent Count** | Um individual: grandparent count é o número de grandparenthoods do individual que são concluded. |
-| **DR-78 Descendant Count** | Um individual: descendant count é o número de ancestries do individual que satisfazem: . |
-| **DR-79 Ancestor Count** | Um individual: ancestor count é o número de ancestries do individual que satisfazem: . |
-| **DR-80 Stated Spouse Count** | Um individual: stated spouse count é o número de marriages relacionados a o individual. |
-| **DR-81 Mirrored Spouse Count** | Um individual: mirrored spouse count é o número de marriages do individual que são mirror is concluded. |
-| **DR-82 Spouse Count** | Um individual: spouse count é calculado como o stated spouse count mais o mirrored spouse count. |
-| **DR-83 Stated Friend Count** | Um individual: stated friend count é o número de friendships relacionados a o individual. |
-| **DR-84 Mirrored Friend Count** | Um individual: mirrored friend count é o número de friendships do individual que são mirror is concluded. |
-| **DR-85 Friend Count** | Um individual: friend count é calculado como o stated friend count mais o mirrored friend count. |
-| **DR-86 Big School Min Size** | Um individual: big school min size — obtido do reasoning vinculado. |
-| **DR-87 Is Big School** | Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “school” está ativado e o student count é pelo menos o big school min size. |
-| **DR-88 Is Empty Building** | Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “school” está ativado e o student count é 0. |
-| **DR-89 Big School Enrollment Count** | Um individual: big school enrollment count é o número de enrollments do individual que são school is big. |
-| **DR-90 Attends Big School** | Um individual é considerado como satisfazendo: big school se o big school enrollment count é maior que 0. |
-| **DR-91 Is Person and School** | Um individual é considerado um person and school se tudo o que segue é verdadeiro: pelo menos uma das seguintes é verdadeira: o indicador “person” está ativado ou o indicador “student” está ativado e o indicador “school” está ativado. |
-| **DR-92 Name** | Um parenthood: name é calculado como o parent label, seguido de “ is parent of ”, seguido de o child label. |
-| **DR-93 Parent Label** | Um parenthood: parent label — obtido do parent vinculado. |
-| **DR-94 Child Label** | Um parenthood: child label — obtido do child vinculado. |
-| **DR-95 Inverse is on** | Um parenthood: inverse is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-96 Symmetric is on** | Um parenthood: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-97 Disjoint is on** | Um parenthood: disjoint is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-98 Parent of Holds** | Um parenthood está marcado como parent of holds se pelo menos uma das seguintes é verdadeira: o indicador “stated as parent of” está ativado ou tudo o que segue é verdadeiro: o indicador “inverse is on” está ativado e o indicador “stated as child of” está ativado. |
-| **DR-99 Child of Holds** | Um parenthood está marcado como child of holds se pelo menos uma das seguintes é verdadeira: o indicador “stated as child of” está ativado ou tudo o que segue é verdadeiro: o indicador “inverse is on” está ativado e o indicador “stated as parent of” está ativado. |
-| **DR-100 Parent of is Concluded** | Um parenthood está marcado como parent of is concluded se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o indicador “stated as parent of” não está ativado. |
-| **DR-101 Child of is Concluded** | Um parenthood está marcado como child of is concluded se tudo o que segue é verdadeiro: o indicador “child of holds” está ativado e o indicador “stated as child of” não está ativado. |
-| **DR-102 Parent Child Key** | Um parenthood: parent child key é calculado como o parent, seguido de “|”, seguido de o child. |
-| **DR-103 Child Parent Key** | Um parenthood: child parent key é calculado como o child, seguido de “|”, seguido de o parent. |
-| **DR-104 Spouse As Stated Count** | Um parenthood: spouse as stated count é o número de marriages relacionados a o parenthood. |
-| **DR-105 Spouse As Mirrored Count** | Um parenthood: spouse as mirrored count é o número de marriages relacionados a o parenthood. |
-| **DR-106 Parent is Spouse of Child** | Um parenthood está marcado como parent is spouse of child se pelo menos uma das seguintes é verdadeira: o spouse as stated count é maior que 0 ou tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o spouse as mirrored count é maior que 0. |
-| **DR-107 Is Contradiction** | Um parenthood é considerado um contradiction se tudo o que segue é verdadeiro: o indicador “disjoint is on” está ativado; o indicador “parent of holds” está ativado; e o indicador “parent is spouse of child” está ativado. |
-| **DR-108 Is Self Link** | Um parenthood é considerado um self link se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o parent é o child. |
-| **DR-109 Reverse Row Count** | Um parenthood: reverse row count é o número de parenthoods do parenthood que são parent of holds. |
-| **DR-110 Is Reversed** | Um parenthood é considerado reversed se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado; o reverse row count é maior que 0; e o parent não é o child. |
-| **DR-111 Name** | Um marriage: name é calculado como o partner a label, seguido de “ is spouse of ”, seguido de o partner b label. |
-| **DR-112 Partner a Label** | Um marriage: partner a label — obtido do partner a vinculado. |
-| **DR-113 Partner B Label** | Um marriage: partner b label — obtido do partner b vinculado. |
-| **DR-114 Symmetric is on** | Um marriage: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-115 Pair Key** | Um marriage: pair key é calculado como a partner a, seguido de “|”, seguido de o partner b. |
-| **DR-116 Reverse Key** | Um marriage: reverse key é calculado como o partner b, seguido de “|”, seguido de a partner a. |
-| **DR-117 Reverse Stated Count** | Um marriage: reverse stated count é o número de marriages relacionados a o marriage. |
-| **DR-118 Reverse is Stated** | Um marriage está marcado como reverse is stated se o reverse stated count é maior que 0. |
-| **DR-119 Mirror is Concluded** | Um marriage está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o indicador “reverse is stated” não está ativado. |
-| **DR-120 Is Self Link** | Um marriage é considerado um self link se a partner a é o partner b. |
-| **DR-121 Name** | Um friendship: name é calculado como o friend a label, seguido de “ is friend of ”, seguido de o friend b label. |
-| **DR-122 Friend a Label** | Um friendship: friend a label — obtido do friend a vinculado. |
-| **DR-123 Friend B Label** | Um friendship: friend b label — obtido do friend b vinculado. |
-| **DR-124 Symmetric is on** | Um friendship: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-125 Pair Key** | Um friendship: pair key é calculado como a friend a, seguido de “|”, seguido de o friend b. |
-| **DR-126 Reverse Key** | Um friendship: reverse key é calculado como o friend b, seguido de “|”, seguido de a friend a. |
-| **DR-127 Reverse Stated Count** | Um friendship: reverse stated count é o número de friendships relacionados a o friendship. |
-| **DR-128 Reverse is Stated** | Um friendship está marcado como reverse is stated se o reverse stated count é maior que 0. |
-| **DR-129 Mirror is Concluded** | Um friendship está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o indicador “reverse is stated” não está ativado. |
-| **DR-130 Is Self Link** | Um friendship é considerado um self link se a friend a é o friend b. |
-| **DR-131 Name** | Um enrollment: name é calculado como o student label, seguido de “ attends ”, seguido de o school label. |
-| **DR-132 Student Label** | Um enrollment: student label — obtido do student vinculado. |
-| **DR-133 School Label** | Um enrollment: school label — obtido do school vinculado. |
-| **DR-134 School is Big** | Um enrollment: school is big é verdadeiro quando o school vinculado é um big school. |
-| **DR-135 Name** | O campo “name” do grandparenthood é determinado pela seguinte prioridade:<br>1. o grandparent label, seguido de “ is grandparent of ”, seguido de o grandchild label, se o indicador “links” está ativado;<br>2. em todos os outros casos, “(”, seguido de o upper link, seguido de “ does not lead to ”, seguido de o lower link, seguido de “)”. |
-| **DR-136 Grandparent** | Um grandparenthood: grandparent — obtido do upper link vinculado. |
-| **DR-137 Upper Child** | Um grandparenthood: upper child — obtido do upper link vinculado. |
-| **DR-138 Lower Parent** | Um grandparenthood: lower parent — obtido do lower link vinculado. |
-| **DR-139 Grandchild** | Um grandparenthood: grandchild — obtido do lower link vinculado. |
-| **DR-140 Grandparent Label** | Um grandparenthood: grandparent label — obtido do upper link vinculado. |
-| **DR-141 Grandchild Label** | Um grandparenthood: grandchild label — obtido do lower link vinculado. |
-| **DR-142 Upper Holds** | Um grandparenthood: upper holds é verdadeiro quando o upper link vinculado é parent of holds. |
-| **DR-143 Lower Holds** | Um grandparenthood: lower holds é verdadeiro quando o lower link vinculado é parent of holds. |
-| **DR-144 Links** | Um grandparenthood é considerado como satisfazendo: se tudo o que segue é verdadeiro: o upper child é o lower parent e o grandparent não é o grandchild. |
-| **DR-145 Chain is on** | Um grandparenthood: chain is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-146 Holds** | Um grandparenthood é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “links” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
-| **DR-147 Holds Unit** | O campo “holds unit” do grandparenthood é determinado pela seguinte prioridade:<br>1. 1, se o indicador “holds” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-148 Pair Key** | O campo “pair key” do grandparenthood é determinado pela seguinte prioridade:<br>1. o grandparent, seguido de “|isGrandparentOf|”, seguido de o grandchild, se o indicador “links” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-149 First Holding Path** | Um grandparenthood: first holding path é o menor valor de path number entre os grandparenthoods do grandparenthood que satisfazem: unit. |
-| **DR-150 Is Concluded** | Um grandparenthood é considerado concluded se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o path number é o first holding path. |
-| **DR-151 Name** | Um ancestry: name é calculado como o ancestor label, seguido de “ is ancestor of ”, seguido de o descendant label. |
-| **DR-152 Ancestor Label** | Um ancestry: ancestor label — obtido do ancestor vinculado. |
-| **DR-153 Descendant Label** | Um ancestry: descendant label — obtido do descendant vinculado. |
-| **DR-154 Subproperty is on** | Um ancestry: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-155 Pair Key** | Um ancestry: pair key é calculado como o ancestor, seguido de “|”, seguido de o descendant. |
-| **DR-156 Holding Parenthood Count** | Um ancestry: holding parenthood count é o número de parenthoods do ancestry que são parent of holds. |
-| **DR-157 Follows From Parenthood** | Um ancestry é considerado como satisfazendo: from parenthood se tudo o que segue é verdadeiro: o indicador “subproperty is on” está ativado e o holding parenthood count é maior que 0. |
-| **DR-158 Holds Directly** | Um ancestry é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “stated” está ativado ou o indicador “follows from parenthood” está ativado. |
-| **DR-159 Count of Paths in Round1** | Um ancestry: count of paths in round1 é o total de fires in round1 unit entre os ancestry paths relacionados a o ancestry. |
-| **DR-160 Holds After Round1** | Um ancestry é considerado como satisfazendo: after round1 se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou o count of paths in round1 é maior que 0. |
-| **DR-161 Count of Paths in Round2** | Um ancestry: count of paths in round2 é o total de fires in round2 unit entre os ancestry paths relacionados a o ancestry. |
-| **DR-162 Holds After Round2** | Um ancestry é considerado como satisfazendo: after round2 se pelo menos uma das seguintes é verdadeira: o indicador “holds after round1” está ativado ou o count of paths in round2 é maior que 0. |
-| **DR-163 Count of Paths in Round3** | Um ancestry: count of paths in round3 é o total de fires in round3 unit entre os ancestry paths relacionados a o ancestry. |
-| **DR-164 Holds After Round3** | Um ancestry é considerado como satisfazendo: after round3 se pelo menos uma das seguintes é verdadeira: o indicador “holds after round2” está ativado ou o count of paths in round3 é maior que 0. |
-| **DR-165 Holds** | Um ancestry é considerado como satisfazendo: somente se o ancestry é considerado como satisfazendo: after round3. |
-| **DR-166 Is Concluded** | Um ancestry é considerado concluded se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-167 Is Concluded From Parenthood** | Um ancestry é considerado um concluded from parenthood se tudo o que segue é verdadeiro: o indicador “concluded” está ativado e o indicador “follows from parenthood” está ativado. |
-| **DR-168 Is Concluded Through Others** | Um ancestry é considerado um concluded through others se tudo o que segue é verdadeiro: o indicador “concluded” está ativado e o indicador “follows from parenthood” não está ativado. |
-| **DR-169 Count of Pending Paths** | Um ancestry: count of pending paths é o total de pending unit entre os ancestry paths relacionados a o ancestry. |
-| **DR-170 Is Pending** | Um ancestry é considerado pending se o count of pending paths é maior que 0. |
-| **DR-171 Name** | Um ancestry path: name é calculado como o ancestor label, seguido de “ is ancestor of ”, seguido de o descendant label, seguido de “ through ”, seguido de o middle label. |
-| **DR-172 Ancestor Label** | Um ancestry path: ancestor label — obtido do upper vinculado. |
-| **DR-173 Middle Label** | Um ancestry path: middle label é o descendant label do upper vinculado. |
-| **DR-174 Descendant Label** | Um ancestry path: descendant label — obtido do lower vinculado. |
-| **DR-175 Transitive is on** | Um ancestry path: transitive is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-176 Upper Holds Directly** | Um ancestry path: upper holds directly é verdadeiro quando o upper vinculado é holds directly. |
-| **DR-177 Lower Holds Directly** | Um ancestry path: lower holds directly é verdadeiro quando o lower vinculado é holds directly. |
-| **DR-178 Upper Holds After Round1** | Um ancestry path: upper holds after round1 é verdadeiro quando o upper vinculado é holds after round1. |
-| **DR-179 Lower Holds After Round1** | Um ancestry path: lower holds after round1 é verdadeiro quando o lower vinculado é holds after round1. |
-| **DR-180 Upper Holds After Round2** | Um ancestry path: upper holds after round2 é verdadeiro quando o upper vinculado é holds after round2. |
-| **DR-181 Lower Holds After Round2** | Um ancestry path: lower holds after round2 é verdadeiro quando o lower vinculado é holds after round2. |
-| **DR-182 Upper Holds** | Um ancestry path: upper holds é verdadeiro quando o upper vinculado é holds. |
-| **DR-183 Lower Holds** | Um ancestry path: lower holds é verdadeiro quando o lower vinculado é holds. |
-| **DR-184 Whole Holds** | Um ancestry path: whole holds é verdadeiro quando o whole vinculado é holds. |
-| **DR-185 Fires in Round1 Unit** | O campo “fires in round1 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds directly” está ativado; e o indicador “lower holds directly” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-186 Fires in Round2 Unit** | O campo “fires in round2 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds after round1” está ativado; e o indicador “lower holds after round1” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-187 Fires in Round3 Unit** | O campo “fires in round3 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds after round2” está ativado; e o indicador “lower holds after round2” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-188 Pending Unit** | O campo “pending unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds” está ativado; o indicador “lower holds” está ativado; e o indicador “whole holds” não está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-189 Name** | Um grade level record: name é calculado como o individual label, seguido de “ has grade level ”, seguido de o grade level. |
-| **DR-190 Individual Label** | Um grade level record: individual label — obtido do individual vinculado. |
-| **DR-191 Individual Latest Seq** | Um grade level record: individual latest seq é o latest grade level seq do individual vinculado. |
-| **DR-192 Is Current** | Um grade level record é considerado current se tudo o que segue é verdadeiro: o indicador “on” está ativado e o stated seq é o individual latest seq. |
-| **DR-193 Name** | Um role record: name é calculado como o individual label, seguido de “ has role ”, seguido de o role. |
-| **DR-194 Individual Label** | Um role record: individual label — obtido do individual vinculado. |
-| **DR-195 Individual Latest Seq** | Um role record: individual latest seq é o latest role seq do individual vinculado. |
-| **DR-196 Is Current** | Um role record é considerado current se tudo o que segue é verdadeiro: o indicador “on” está ativado e o stated seq é o individual latest seq. |
-| **DR-197 Name** | Um other fact: name é calculado como o subject, seguido de um espaço, seguido de o property, seguido de um espaço, seguido de o object text. |
-| **DR-198 Symmetric is on** | Um other fact: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-199 Property is Symmetric** | Um other fact: property is symmetric é verdadeiro quando o property vinculado é symmetric. |
-| **DR-200 Property is Individual** | Um other fact: property is individual é verdadeiro quando o property vinculado é um individual. |
-| **DR-201 Pair Key** | Um other fact: pair key é calculado como o property, seguido de “|”, seguido de o subject, seguido de “|”, seguido de o object text. |
-| **DR-202 Reverse Key** | Um other fact: reverse key é calculado como o property, seguido de “|”, seguido de o object text, seguido de “|”, seguido de o subject. |
-| **DR-203 Reverse Stated Count** | Um other fact: reverse stated count é o número de other facts relacionados a o other fact. |
-| **DR-204 Reverse is Stated** | Um other fact está marcado como reverse is stated se o reverse stated count é maior que 0. |
-| **DR-205 Mirror is Concluded** | Um other fact está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado; o indicador “property is symmetric” está ativado; o indicador “property is individual” está ativado; e o indicador “reverse is stated” não está ativado. |
-| **DR-206 Name** | Um other property: name é igual a label. |
-| **DR-207 Value is Individual** | Um other property está marcado como value is individual se o property kind é “object”. |
-| **DR-208 Count of Stated Facts** | Um other property: count of stated facts é o número de other facts relacionados a o other property. |
-| **DR-209 Name** | Um property definition: name é igual a label. |
-| **DR-210 Name** | Um pick group: name é igual a label. |
-| **DR-211 Name** | Um pick link: name é igual a pick link ID. |
-| **DR-212 Name** | Um street feature: name é igual a label. |
-| **DR-213 Name** | Um street feature group: name é igual a label. |
-| **DR-214 Name** | Um fact pattern: name é igual a fact pattern ID. |
-| **DR-215 Name** | Um page text: name é igual a page text ID. |
+| **DR-37 Count of Defined Grandparent** | Um reasoning: count of defined grandparent é o total de grandparent defined unit entre os property definitions relacionados a o reasoning. |
+| **DR-38 Grandparent is Defined** | Um reasoning está marcado como grandparent is defined se o count of defined grandparent é maior que 0. |
+| **DR-39 Count of Defined Ancestor** | Um reasoning: count of defined ancestor é o total de ancestor defined unit entre os property definitions relacionados a o reasoning. |
+| **DR-40 Ancestor is Defined** | Um reasoning está marcado como ancestor is defined se o count of defined ancestor é maior que 0. |
+| **DR-41 Is Complete** | Um reasoning é considerado um complete se o count of pending ancestries é 0. |
+| **DR-42 Summary** | Um reasoning: summary é calculado como o count of stated facts, seguido de “ stated facts, ”, seguido de o count of conclusions, seguido de “ conclusions, ”, seguido de o count of contradictions, seguido de “ contradictions”. |
+| **DR-43 Name** | Um portrait: name é igual a display name. |
+| **DR-44 Name** | Um individual: name é igual a label. |
+| **DR-45 Portrait Image** | Um individual: portrait image — obtido do portrait vinculado. |
+| **DR-46 Portrait Name** | Um individual: portrait name é o display name do portrait vinculado. |
+| **DR-47 Portrait Page** | Um individual: portrait page — obtido do portrait vinculado. |
+| **DR-48 Symmetric is on** | Um individual: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-49 Domain Range is on** | Um individual: domain range is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-50 Subclass is on** | Um individual: subclass is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-51 Has Age** | Um individual é considerado como tendo um age se o age tem valor. |
+| **DR-52 Stated Fact Count** | Um individual: stated fact count é calculado como o número das seguintes condições que se verificam: o indicador “asserted person” está ativado; o indicador “asserted student” está ativado; o indicador “asserted school” está ativado; e o indicador “age” está ativado. |
+| **DR-53 Count of Grade Level Records** | Um individual: count of grade level records é o número de grade level records relacionados a o individual. |
+| **DR-54 Latest Grade Level Seq** | Um individual: latest grade level seq é o maior valor de stated seq entre os grade level records relacionados a o individual. |
+| **DR-55 Latest Grade Level Record** | O campo “latest grade level record” do individual é determinado pela seguinte prioridade:<br>1. o individual ID, seguido de “|hasGradeLevel|”, seguido de o latest grade level seq, se o count of grade level records é maior que 0;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-56 Has Grade Level** | Um individual: has grade level é verdadeiro quando o latest grade level record vinculado é on. |
+| **DR-57 Current Grade Level Record** | O campo “current grade level record” do individual é determinado pela seguinte prioridade:<br>1. o latest grade level record, se o indicador “grade level” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-58 Grade Level** | Um individual: grade level — obtido do current grade level record vinculado. |
+| **DR-59 Count of Role Records** | Um individual: count of role records é o número de role records relacionados a o individual. |
+| **DR-60 Latest Role Seq** | Um individual: latest role seq é o maior valor de stated seq entre os role records relacionados a o individual. |
+| **DR-61 Latest Role Record** | O campo “latest role record” do individual é determinado pela seguinte prioridade:<br>1. o individual ID, seguido de “|hasRole|”, seguido de o latest role seq, se o count of role records é maior que 0;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-62 Has Role** | Um individual: has role é verdadeiro quando o latest role record vinculado é on. |
+| **DR-63 Current Role Record** | O campo “current role record” do individual é determinado pela seguinte prioridade:<br>1. o latest role record, se o indicador “role” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-64 Role** | Um individual: role — obtido do current role record vinculado. |
+| **DR-65 School Count** | Um individual: school count é o número de enrollments relacionados a o individual. |
+| **DR-66 Student Count** | Um individual: student count é o número de enrollments relacionados a o individual. |
+| **DR-67 Has Student Evidence** | Um individual é considerado como tendo um student evidence se pelo menos uma das seguintes é verdadeira: o school count é maior que 0; o indicador “grade level” está ativado; ou o indicador “role” está ativado. |
+| **DR-68 Is Student by Domain** | Um individual é considerado um student by domain se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o indicador “student evidence” está ativado. |
+| **DR-69 Is Student** | Um individual é considerado um student se pelo menos uma das seguintes é verdadeira: o indicador “asserted student” está ativado ou o indicador “student by domain” está ativado. |
+| **DR-70 Is Student Concluded** | Um individual é considerado student concluded se tudo o que segue é verdadeiro: o indicador “student by domain” está ativado e o indicador “asserted student” não está ativado. |
+| **DR-71 Is Person by Subclass** | Um individual é considerado um person by subclass se tudo o que segue é verdadeiro: o indicador “subclass is on” está ativado e o indicador “student” está ativado. |
+| **DR-72 Is Person** | Um individual é considerado um person se pelo menos uma das seguintes é verdadeira: o indicador “asserted person” está ativado ou o indicador “person by subclass” está ativado. |
+| **DR-73 Is Person Concluded** | Um individual é considerado person concluded se tudo o que segue é verdadeiro: o indicador “person by subclass” está ativado e o indicador “asserted person” não está ativado. |
+| **DR-74 Is School by Range** | Um individual é considerado um school by range se tudo o que segue é verdadeiro: o indicador “domain range is on” está ativado e o student count é maior que 0. |
+| **DR-75 Is School** | Um individual é considerado um school se pelo menos uma das seguintes é verdadeira: o indicador “asserted school” está ativado ou o indicador “school by range” está ativado. |
+| **DR-76 Is School Concluded** | Um individual é considerado school concluded se tudo o que segue é verdadeiro: o indicador “school by range” está ativado e o indicador “asserted school” não está ativado. |
+| **DR-77 Classes** | O campo “classes” do individual é determinado pela seguinte prioridade:<br>1. “Person, Student, School” se o indicador “school” está ativado, em todos os outros casos “Person, Student” se o indicador “student” está ativado, em todos os outros casos “Person, School” se o indicador “school” está ativado, em todos os outros casos “Person”, se o indicador “person” está ativado;<br>2. “Student, School” se o indicador “school” está ativado, em todos os outros casos “Student”, se o indicador “student” está ativado;<br>3. “School”, se o indicador “school” está ativado;<br>4. em todos os outros casos, uma cadeia vazia. |
+| **DR-78 Child Count** | Um individual: child count é o número de parenthoods do individual que são parent of holds. |
+| **DR-79 Parent Count** | Um individual: parent count é o número de parenthoods do individual que são child of holds. |
+| **DR-80 Grandchild Count** | Um individual: grandchild count é o número de grandparenthoods do individual que são concluded. |
+| **DR-81 Grandparent Count** | Um individual: grandparent count é o número de grandparenthoods do individual que são concluded. |
+| **DR-82 Descendant Count** | Um individual: descendant count é o número de ancestries do individual que satisfazem: . |
+| **DR-83 Ancestor Count** | Um individual: ancestor count é o número de ancestries do individual que satisfazem: . |
+| **DR-84 Stated Spouse Count** | Um individual: stated spouse count é o número de marriages relacionados a o individual. |
+| **DR-85 Mirrored Spouse Count** | Um individual: mirrored spouse count é o número de marriages do individual que são mirror is concluded. |
+| **DR-86 Spouse Count** | Um individual: spouse count é calculado como o stated spouse count mais o mirrored spouse count. |
+| **DR-87 Stated Friend Count** | Um individual: stated friend count é o número de friendships relacionados a o individual. |
+| **DR-88 Mirrored Friend Count** | Um individual: mirrored friend count é o número de friendships do individual que são mirror is concluded. |
+| **DR-89 Friend Count** | Um individual: friend count é calculado como o stated friend count mais o mirrored friend count. |
+| **DR-90 Big School Min Size** | Um individual: big school min size — obtido do reasoning vinculado. |
+| **DR-91 Is Big School** | Um individual é considerado um big school se tudo o que segue é verdadeiro: o indicador “school” está ativado e o student count é pelo menos o big school min size. |
+| **DR-92 Is Empty Building** | Um individual é considerado empty building se tudo o que segue é verdadeiro: o indicador “school” está ativado e o student count é 0. |
+| **DR-93 Big School Enrollment Count** | Um individual: big school enrollment count é o número de enrollments do individual que são school is big. |
+| **DR-94 Attends Big School** | Um individual é considerado como satisfazendo: big school se o big school enrollment count é maior que 0. |
+| **DR-95 Is Person and School** | Um individual é considerado um person and school se tudo o que segue é verdadeiro: pelo menos uma das seguintes é verdadeira: o indicador “person” está ativado ou o indicador “student” está ativado e o indicador “school” está ativado. |
+| **DR-96 Name** | Um parenthood: name é calculado como o parent label, seguido de “ is parent of ”, seguido de o child label. |
+| **DR-97 Parent Label** | Um parenthood: parent label — obtido do parent vinculado. |
+| **DR-98 Child Label** | Um parenthood: child label — obtido do child vinculado. |
+| **DR-99 Inverse is on** | Um parenthood: inverse is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-100 Symmetric is on** | Um parenthood: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-101 Disjoint is on** | Um parenthood: disjoint is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-102 Parent of Holds** | Um parenthood está marcado como parent of holds se pelo menos uma das seguintes é verdadeira: o indicador “stated as parent of” está ativado ou tudo o que segue é verdadeiro: o indicador “inverse is on” está ativado e o indicador “stated as child of” está ativado. |
+| **DR-103 Child of Holds** | Um parenthood está marcado como child of holds se pelo menos uma das seguintes é verdadeira: o indicador “stated as child of” está ativado ou tudo o que segue é verdadeiro: o indicador “inverse is on” está ativado e o indicador “stated as parent of” está ativado. |
+| **DR-104 Parent of is Concluded** | Um parenthood está marcado como parent of is concluded se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o indicador “stated as parent of” não está ativado. |
+| **DR-105 Child of is Concluded** | Um parenthood está marcado como child of is concluded se tudo o que segue é verdadeiro: o indicador “child of holds” está ativado e o indicador “stated as child of” não está ativado. |
+| **DR-106 Parent Child Key** | Um parenthood: parent child key é calculado como o parent, seguido de “|”, seguido de o child. |
+| **DR-107 Child Parent Key** | Um parenthood: child parent key é calculado como o child, seguido de “|”, seguido de o parent. |
+| **DR-108 Spouse As Stated Count** | Um parenthood: spouse as stated count é o número de marriages relacionados a o parenthood. |
+| **DR-109 Spouse As Mirrored Count** | Um parenthood: spouse as mirrored count é o número de marriages relacionados a o parenthood. |
+| **DR-110 Parent is Spouse of Child** | Um parenthood está marcado como parent is spouse of child se pelo menos uma das seguintes é verdadeira: o spouse as stated count é maior que 0 ou tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o spouse as mirrored count é maior que 0. |
+| **DR-111 Is Contradiction** | Um parenthood é considerado um contradiction se tudo o que segue é verdadeiro: o indicador “disjoint is on” está ativado; o indicador “parent of holds” está ativado; e o indicador “parent is spouse of child” está ativado. |
+| **DR-112 Is Self Link** | Um parenthood é considerado um self link se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado e o parent é o child. |
+| **DR-113 Reverse Row Count** | Um parenthood: reverse row count é o número de parenthoods do parenthood que são parent of holds. |
+| **DR-114 Is Reversed** | Um parenthood é considerado reversed se tudo o que segue é verdadeiro: o indicador “parent of holds” está ativado; o reverse row count é maior que 0; e o parent não é o child. |
+| **DR-115 Name** | Um marriage: name é calculado como o partner a label, seguido de “ is spouse of ”, seguido de o partner b label. |
+| **DR-116 Partner a Label** | Um marriage: partner a label — obtido do partner a vinculado. |
+| **DR-117 Partner B Label** | Um marriage: partner b label — obtido do partner b vinculado. |
+| **DR-118 Symmetric is on** | Um marriage: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-119 Pair Key** | Um marriage: pair key é calculado como a partner a, seguido de “|”, seguido de o partner b. |
+| **DR-120 Reverse Key** | Um marriage: reverse key é calculado como o partner b, seguido de “|”, seguido de a partner a. |
+| **DR-121 Reverse Stated Count** | Um marriage: reverse stated count é o número de marriages relacionados a o marriage. |
+| **DR-122 Reverse is Stated** | Um marriage está marcado como reverse is stated se o reverse stated count é maior que 0. |
+| **DR-123 Mirror is Concluded** | Um marriage está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o indicador “reverse is stated” não está ativado. |
+| **DR-124 Is Self Link** | Um marriage é considerado um self link se a partner a é o partner b. |
+| **DR-125 Name** | Um friendship: name é calculado como o friend a label, seguido de “ is friend of ”, seguido de o friend b label. |
+| **DR-126 Friend a Label** | Um friendship: friend a label — obtido do friend a vinculado. |
+| **DR-127 Friend B Label** | Um friendship: friend b label — obtido do friend b vinculado. |
+| **DR-128 Symmetric is on** | Um friendship: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-129 Pair Key** | Um friendship: pair key é calculado como a friend a, seguido de “|”, seguido de o friend b. |
+| **DR-130 Reverse Key** | Um friendship: reverse key é calculado como o friend b, seguido de “|”, seguido de a friend a. |
+| **DR-131 Reverse Stated Count** | Um friendship: reverse stated count é o número de friendships relacionados a o friendship. |
+| **DR-132 Reverse is Stated** | Um friendship está marcado como reverse is stated se o reverse stated count é maior que 0. |
+| **DR-133 Mirror is Concluded** | Um friendship está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado e o indicador “reverse is stated” não está ativado. |
+| **DR-134 Is Self Link** | Um friendship é considerado um self link se a friend a é o friend b. |
+| **DR-135 Name** | Um enrollment: name é calculado como o student label, seguido de “ attends ”, seguido de o school label. |
+| **DR-136 Student Label** | Um enrollment: student label — obtido do student vinculado. |
+| **DR-137 School Label** | Um enrollment: school label — obtido do school vinculado. |
+| **DR-138 School is Big** | Um enrollment: school is big é verdadeiro quando o school vinculado é um big school. |
+| **DR-139 Name** | O campo “name” do grandparenthood é determinado pela seguinte prioridade:<br>1. o grandparent label, seguido de “ is grandparent of ”, seguido de o grandchild label, se o indicador “links” está ativado;<br>2. em todos os outros casos, “(”, seguido de o upper link, seguido de “ does not lead to ”, seguido de o lower link, seguido de “)”. |
+| **DR-140 Grandparent** | Um grandparenthood: grandparent — obtido do upper link vinculado. |
+| **DR-141 Upper Child** | Um grandparenthood: upper child — obtido do upper link vinculado. |
+| **DR-142 Lower Parent** | Um grandparenthood: lower parent — obtido do lower link vinculado. |
+| **DR-143 Grandchild** | Um grandparenthood: grandchild — obtido do lower link vinculado. |
+| **DR-144 Grandparent Label** | Um grandparenthood: grandparent label — obtido do upper link vinculado. |
+| **DR-145 Grandchild Label** | Um grandparenthood: grandchild label — obtido do lower link vinculado. |
+| **DR-146 Upper Holds** | Um grandparenthood: upper holds é verdadeiro quando o upper link vinculado é parent of holds. |
+| **DR-147 Lower Holds** | Um grandparenthood: lower holds é verdadeiro quando o lower link vinculado é parent of holds. |
+| **DR-148 Links** | Um grandparenthood é considerado como satisfazendo: se tudo o que segue é verdadeiro: o upper child é o lower parent e o grandparent não é o grandchild. |
+| **DR-149 Chain is on** | Um grandparenthood: chain is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-150 Grandparent is Defined** | Um grandparenthood: grandparent is defined é verdadeiro quando o reasoning vinculado é defined. |
+| **DR-151 Holds** | Um grandparenthood é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “links” está ativado; o indicador “chain is on” está ativado; o indicador “grandparent is defined” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
+| **DR-152 Holds Unit** | O campo “holds unit” do grandparenthood é determinado pela seguinte prioridade:<br>1. 1, se o indicador “holds” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-153 Pair Key** | O campo “pair key” do grandparenthood é determinado pela seguinte prioridade:<br>1. o grandparent, seguido de “|isGrandparentOf|”, seguido de o grandchild, se o indicador “links” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-154 First Holding Path** | Um grandparenthood: first holding path é o menor valor de path number entre os grandparenthoods do grandparenthood que satisfazem: unit. |
+| **DR-155 Is Concluded** | Um grandparenthood é considerado concluded se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o path number é o first holding path. |
+| **DR-156 Name** | Um ancestry: name é calculado como o ancestor label, seguido de “ is ancestor of ”, seguido de o descendant label. |
+| **DR-157 Ancestor Label** | Um ancestry: ancestor label — obtido do ancestor vinculado. |
+| **DR-158 Descendant Label** | Um ancestry: descendant label — obtido do descendant vinculado. |
+| **DR-159 Subproperty is on** | Um ancestry: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-160 Ancestor is Defined** | Um ancestry: ancestor is defined é verdadeiro quando o reasoning vinculado é defined. |
+| **DR-161 Pair Key** | Um ancestry: pair key é calculado como o ancestor, seguido de “|”, seguido de o descendant. |
+| **DR-162 Holding Parenthood Count** | Um ancestry: holding parenthood count é o número de parenthoods do ancestry que são parent of holds. |
+| **DR-163 Follows From Parenthood** | Um ancestry é considerado como satisfazendo: from parenthood se tudo o que segue é verdadeiro: o indicador “subproperty is on” está ativado; o indicador “ancestor is defined” está ativado; e o holding parenthood count é maior que 0. |
+| **DR-164 Holds Directly** | Um ancestry é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “stated” está ativado ou o indicador “follows from parenthood” está ativado. |
+| **DR-165 Count of Paths in Round1** | Um ancestry: count of paths in round1 é o total de fires in round1 unit entre os ancestry paths relacionados a o ancestry. |
+| **DR-166 Holds After Round1** | Um ancestry é considerado como satisfazendo: after round1 se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou o count of paths in round1 é maior que 0. |
+| **DR-167 Count of Paths in Round2** | Um ancestry: count of paths in round2 é o total de fires in round2 unit entre os ancestry paths relacionados a o ancestry. |
+| **DR-168 Holds After Round2** | Um ancestry é considerado como satisfazendo: after round2 se pelo menos uma das seguintes é verdadeira: o indicador “holds after round1” está ativado ou o count of paths in round2 é maior que 0. |
+| **DR-169 Count of Paths in Round3** | Um ancestry: count of paths in round3 é o total de fires in round3 unit entre os ancestry paths relacionados a o ancestry. |
+| **DR-170 Holds After Round3** | Um ancestry é considerado como satisfazendo: after round3 se pelo menos uma das seguintes é verdadeira: o indicador “holds after round2” está ativado ou o count of paths in round3 é maior que 0. |
+| **DR-171 Holds** | Um ancestry é considerado como satisfazendo: somente se o ancestry é considerado como satisfazendo: after round3. |
+| **DR-172 Is Concluded** | Um ancestry é considerado concluded se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-173 Is Concluded From Parenthood** | Um ancestry é considerado um concluded from parenthood se tudo o que segue é verdadeiro: o indicador “concluded” está ativado e o indicador “follows from parenthood” está ativado. |
+| **DR-174 Is Concluded Through Others** | Um ancestry é considerado um concluded through others se tudo o que segue é verdadeiro: o indicador “concluded” está ativado e o indicador “follows from parenthood” não está ativado. |
+| **DR-175 Count of Pending Paths** | Um ancestry: count of pending paths é o total de pending unit entre os ancestry paths relacionados a o ancestry. |
+| **DR-176 Is Pending** | Um ancestry é considerado pending se o count of pending paths é maior que 0. |
+| **DR-177 Name** | Um ancestry path: name é calculado como o ancestor label, seguido de “ is ancestor of ”, seguido de o descendant label, seguido de “ through ”, seguido de o middle label. |
+| **DR-178 Ancestor Label** | Um ancestry path: ancestor label — obtido do upper vinculado. |
+| **DR-179 Middle Label** | Um ancestry path: middle label é o descendant label do upper vinculado. |
+| **DR-180 Descendant Label** | Um ancestry path: descendant label — obtido do lower vinculado. |
+| **DR-181 Transitive is on** | Um ancestry path: transitive is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-182 Upper Holds Directly** | Um ancestry path: upper holds directly é verdadeiro quando o upper vinculado é holds directly. |
+| **DR-183 Lower Holds Directly** | Um ancestry path: lower holds directly é verdadeiro quando o lower vinculado é holds directly. |
+| **DR-184 Upper Holds After Round1** | Um ancestry path: upper holds after round1 é verdadeiro quando o upper vinculado é holds after round1. |
+| **DR-185 Lower Holds After Round1** | Um ancestry path: lower holds after round1 é verdadeiro quando o lower vinculado é holds after round1. |
+| **DR-186 Upper Holds After Round2** | Um ancestry path: upper holds after round2 é verdadeiro quando o upper vinculado é holds after round2. |
+| **DR-187 Lower Holds After Round2** | Um ancestry path: lower holds after round2 é verdadeiro quando o lower vinculado é holds after round2. |
+| **DR-188 Upper Holds** | Um ancestry path: upper holds é verdadeiro quando o upper vinculado é holds. |
+| **DR-189 Lower Holds** | Um ancestry path: lower holds é verdadeiro quando o lower vinculado é holds. |
+| **DR-190 Whole Holds** | Um ancestry path: whole holds é verdadeiro quando o whole vinculado é holds. |
+| **DR-191 Fires in Round1 Unit** | O campo “fires in round1 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds directly” está ativado; e o indicador “lower holds directly” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-192 Fires in Round2 Unit** | O campo “fires in round2 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds after round1” está ativado; e o indicador “lower holds after round1” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-193 Fires in Round3 Unit** | O campo “fires in round3 unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds after round2” está ativado; e o indicador “lower holds after round2” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-194 Pending Unit** | O campo “pending unit” do ancestry path é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado; o indicador “upper holds” está ativado; o indicador “lower holds” está ativado; e o indicador “whole holds” não está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-195 Name** | Um grade level record: name é calculado como o individual label, seguido de “ has grade level ”, seguido de o grade level. |
+| **DR-196 Individual Label** | Um grade level record: individual label — obtido do individual vinculado. |
+| **DR-197 Individual Latest Seq** | Um grade level record: individual latest seq é o latest grade level seq do individual vinculado. |
+| **DR-198 Is Current** | Um grade level record é considerado current se tudo o que segue é verdadeiro: o indicador “on” está ativado e o stated seq é o individual latest seq. |
+| **DR-199 Name** | Um role record: name é calculado como o individual label, seguido de “ has role ”, seguido de o role. |
+| **DR-200 Individual Label** | Um role record: individual label — obtido do individual vinculado. |
+| **DR-201 Individual Latest Seq** | Um role record: individual latest seq é o latest role seq do individual vinculado. |
+| **DR-202 Is Current** | Um role record é considerado current se tudo o que segue é verdadeiro: o indicador “on” está ativado e o stated seq é o individual latest seq. |
+| **DR-203 Name** | Um other fact: name é calculado como o subject, seguido de um espaço, seguido de o property, seguido de um espaço, seguido de o object text. |
+| **DR-204 Symmetric is on** | Um other fact: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-205 Property is Symmetric** | Um other fact: property is symmetric é verdadeiro quando o property vinculado é symmetric. |
+| **DR-206 Property is Individual** | Um other fact: property is individual é verdadeiro quando o property vinculado é um individual. |
+| **DR-207 Pair Key** | Um other fact: pair key é calculado como o property, seguido de “|”, seguido de o subject, seguido de “|”, seguido de o object text. |
+| **DR-208 Reverse Key** | Um other fact: reverse key é calculado como o property, seguido de “|”, seguido de o object text, seguido de “|”, seguido de o subject. |
+| **DR-209 Reverse Stated Count** | Um other fact: reverse stated count é o número de other facts relacionados a o other fact. |
+| **DR-210 Reverse is Stated** | Um other fact está marcado como reverse is stated se o reverse stated count é maior que 0. |
+| **DR-211 Mirror is Concluded** | Um other fact está marcado como mirror is concluded se tudo o que segue é verdadeiro: o indicador “symmetric is on” está ativado; o indicador “property is symmetric” está ativado; o indicador “property is individual” está ativado; e o indicador “reverse is stated” não está ativado. |
+| **DR-212 Name** | Um other property: name é igual a label. |
+| **DR-213 Value is Individual** | Um other property está marcado como value is individual se o property kind é “object”. |
+| **DR-214 Count of Stated Facts** | Um other property: count of stated facts é o número de other facts relacionados a o other property. |
+| **DR-215 Name** | Um property definition: name é igual a label. |
+| **DR-216 Grandparent Defined Unit** | O campo “grandparent defined unit” do property definition é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “defined” está ativado e o property definition ID é “isGrandparentOf”;<br>2. em todos os outros casos, 0. |
+| **DR-217 Ancestor Defined Unit** | O campo “ancestor defined unit” do property definition é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “defined” está ativado e o property definition ID é “isAncestorOf”;<br>2. em todos os outros casos, 0. |
+| **DR-218 Name** | Um pick group: name é igual a label. |
+| **DR-219 Name** | Um pick link: name é igual a pick link ID. |
+| **DR-220 Name** | Um street feature: name é igual a label. |
+| **DR-221 Name** | Um street feature group: name é igual a label. |
+| **DR-222 Name** | Um fact pattern: name é igual a fact pattern ID. |
+| **DR-223 Name** | Um page text: name é igual a page text ID. |
 
 ## 5 Rastreabilidade ao esquema
 
@@ -1182,6 +1198,10 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Reasoning.CountOfBigSchools** | agregado | `Count(Individuals via Reasoning)` |
 | **Reasoning.IsConsistent** | fórmula | `And(CountOfContradictions = 0, CountOfAxiomViolations = 0)` |
 | **Reasoning.CountOfPendingAncestries** | agregado | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfDefinedGrandparent** | agregado | `Sum(PropertyDefinitions.GrandparentDefinedUnit via Reasoning)` |
+| **Reasoning.GrandparentIsDefined** | fórmula | `CountOfDefinedGrandparent > 0` |
+| **Reasoning.CountOfDefinedAncestor** | agregado | `Sum(PropertyDefinitions.AncestorDefinedUnit via Reasoning)` |
+| **Reasoning.AncestorIsDefined** | fórmula | `CountOfDefinedAncestor > 0` |
 | **Reasoning.IsComplete** | fórmula | `CountOfPendingAncestries = 0` |
 | **Reasoning.Summary** | fórmula | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | fórmula | `DisplayName` |
@@ -1291,7 +1311,8 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Grandparenthoods.LowerHolds** | consulta | `Lookup(Parenthoods.ParentOfHolds via LowerLink)` |
 | **Grandparenthoods.Links** | fórmula | `And(UpperChild = LowerParent, Grandparent <> Grandchild)` |
 | **Grandparenthoods.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **Grandparenthoods.Holds** | fórmula | `If(And(Links, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **Grandparenthoods.GrandparentIsDefined** | consulta | `Lookup(Reasoning.GrandparentIsDefined via Reasoning)` |
+| **Grandparenthoods.Holds** | fórmula | `If(And(Links, ChainIsOn, GrandparentIsDefined, UpperHolds, LowerHolds), True())` |
 | **Grandparenthoods.HoldsUnit** | fórmula | `If(Holds, 1, 0)` |
 | **Grandparenthoods.PairKey** | fórmula | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
 | **Grandparenthoods.FirstHoldingPath** | agregado | `Min(Grandparenthoods.PathNumber via PairKey)` |
@@ -1300,9 +1321,10 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Ancestries.AncestorLabel** | consulta | `Lookup(Individuals.Label via Ancestor)` |
 | **Ancestries.DescendantLabel** | consulta | `Lookup(Individuals.Label via Descendant)` |
 | **Ancestries.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **Ancestries.AncestorIsDefined** | consulta | `Lookup(Reasoning.AncestorIsDefined via Reasoning)` |
 | **Ancestries.PairKey** | fórmula | `Concat(Ancestor, "\|", Descendant)` |
 | **Ancestries.HoldingParenthoodCount** | agregado | `Count(Parenthoods via ParentChildKey)` |
-| **Ancestries.FollowsFromParenthood** | fórmula | `And(SubpropertyIsOn, HoldingParenthoodCount > 0)` |
+| **Ancestries.FollowsFromParenthood** | fórmula | `And(SubpropertyIsOn, AncestorIsDefined, HoldingParenthoodCount > 0)` |
 | **Ancestries.HoldsDirectly** | fórmula | `If(Or(IsStated, FollowsFromParenthood), True())` |
 | **Ancestries.CountOfPathsInRound1** | agregado | `Sum(AncestryPaths.FiresInRound1Unit via Whole)` |
 | **Ancestries.HoldsAfterRound1** | fórmula | `If(Or(HoldsDirectly, CountOfPathsInRound1 > 0), True())` |
@@ -1355,6 +1377,8 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **OtherProperties.ValueIsIndividual** | fórmula | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | agregado | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | fórmula | `Label` |
+| **PropertyDefinitions.GrandparentDefinedUnit** | fórmula | `If(And(IsDefined, PropertyDefinitionId = "isGrandparentOf"), 1, 0)` |
+| **PropertyDefinitions.AncestorDefinedUnit** | fórmula | `If(And(IsDefined, PropertyDefinitionId = "isAncestorOf"), 1, 0)` |
 | **PickGroups.Name** | fórmula | `Label` |
 | **PickLinks.Name** | fórmula | `PickLinkId` |
 | **StreetFeatures.Name** | fórmula | `Label` |

@@ -165,7 +165,12 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     // attends (and has grade level, has role) need Domain and range: it is what makes the one who attends a Student and the place a School
     // attends is held on by the classes that count the ones who attend (Big school, Empty building): they are switched off first, or it is locked
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-define="attends"]').disabled`), true, 'attends is locked while Big school and Empty building read it');
-    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] label').title`), /Needed by|held|switch those off first/i);
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] label').title`), /^Needed by .*Big school.*Empty building.*switch those off first/, 'its hover says first what holds it');
+    // (owner, 2026-12-15: "why can't I uncheck the attends predicate?") clicked, it says so under itself, and what holds it lights up
+    await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] .rule-name').click()`);
+    await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] .held-note')`, 'a note under the locked pick');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] .held-note').textContent`), /Needed by .*Big school.*Empty building/);
+    assert.equal(await page.run(`[...document.querySelectorAll('#town-pop .holds-it')].map((el) => el.dataset.pick).sort().join(' ')`), 'defined:isA:BigSchool defined:isA:BigSchoolStudent defined:isA:EmptyBuilding', 'what holds it lights up: Big school, Empty building, and At a big school, which needs Big school');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }] });
     await page.until(`!document.querySelector('#town-pop input[data-define="attends"]').disabled`, 'attends is free once the classes that read it are off');
     await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs')`, 'attends says it needs Domain and range');
@@ -216,7 +221,7 @@ test('a template lists only what differs from its default: a relationship an AI 
 // The Town panel is the header's version (owner, 2026-12-13: the Town button and the versions page "do effectively the same thing ... combine them and have the big list popup ...
 // from the top right in the header"): the version at the header's top right opens the one panel (the setting, the picks, the avatars and every version), over the page under it;
 // the street has no button of its own; Escape or a click elsewhere closes it.
-test('the header\'s version opens the Town panel from the top right (the street has no button of its own); it goes with Escape and a click elsewhere, and the graph bar has the + and the ?', async () => {
+test('the header\'s version opens the Town panel from the top right (the street has no button of its own); it goes with Escape and a click elsewhere, and the graph bar has the +, the gear and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
   const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
   try {
@@ -226,7 +231,7 @@ test('the header\'s version opens the Town panel from the top right (the street 
     const box = (sel) => page.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })()`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'props-open', 'help'], 'the graph bar has a plus (the portraits to add), the gear beside it (owner, 2026-12-15) and the ?');
     await page.run(`document.getElementById('version').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, hdr] = [await box('#stop-panel'), await box('#app-header')];
@@ -282,7 +287,11 @@ test('links, rules and classes are bands of a group, a rule names the links it a
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="InverseIsOn"]').disabled`), true, 'Inverse is held by is child of: the link that is its other end');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:inverse"] label').title`), /Needed by is child of: switch those off first/);
     assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').disabled`), true, 'and Domain and range by attends and the classes');
-    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="ChainIsOn"]').disabled`), false, 'an optional rule is free');
+    // (owner, 2026-12-15: grandparent "does not appear to be correctly linked to the property chain rule": the Property chain is what concludes it, so a
+    // ticked grandparent holds it on, and an optional rule nothing needs is free)
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="ChainIsOn"]').disabled`), true, 'Property chain is held by is grandparent of');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:chain"] label').title`), /Needed by is grandparent of/);
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DisjointIsOn"]').disabled`), false, 'an optional rule is free');
     // ticking a class switches on what it needs: Big school brings attends and Domain and range; At a big school brings Big school
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }, { op: 'patch', table: 'PropertyDefinitions', key: 'attends', values: { IsDefined: false } }] });
     await page.until(`!document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').checked`, 'the classes are off');
@@ -311,10 +320,14 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     // what the town works out is in it too, and all of About a person
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop-pick]')].map((i) => i.dataset.propPick).sort()`), ['defined:isA:BigSchool', 'defined:isA:BigSchoolStudent', 'defined:isA:EmptyBuilding']);
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop).filter((id) => ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'].includes(id))`), ['hasAge', 'hasFavoriteColor', 'hasAddress', 'isJuggler'], 'all of About a person');
-    // the gear is down in the bottom right corner of the frame
-    const corner = await page.run(`(() => { const r = document.getElementById('props-open').getBoundingClientRect(); return [r.right, r.bottom, innerWidth, innerHeight]; })()`);
-    assert.ok(corner[0] > corner[2] - 60 && corner[1] > corner[3] - 80, `the gear is in the bottom right corner (${corner})`);
-    assert.ok(!props.includes('isGrandparentOf') && props.includes('isA'), 'is a can be stated, so it is in the list; what rules only conclude (is grandparent of) is not');
+    // the gear is in the graph's bar, in the top right corner, right beside the plus that adds people (owner, 2026-12-15), and its pop-up opens under it
+    const place = await page.run(`(() => { const box = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
+      return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);
+    assert.ok(place.inBar, 'the gear is one of the bar\'s controls');
+    assert.ok(place.gear.r > place.w - 90 && place.gear.t < 90, `the gear is in the top right corner (${JSON.stringify(place.gear)})`);
+    assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && place.gear.l >= place.plus.r && place.gear.l - place.plus.r < 14, `right beside the plus, on its line (${JSON.stringify([place.plus, place.gear])})`);
+    assert.ok(place.pop.t >= place.gear.b && place.pop.b <= place.h && place.pop.r <= place.w, `its pop-up opens under it, inside the frame (${JSON.stringify(place.pop)})`);
+    assert.ok(props.includes('isGrandparentOf') && props.includes('isA'), 'what a rule only concludes (is grandparent of) is in the list too: it can be switched off (owner, 2026-12-15)');
     const world = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
     await page.run(`document.querySelector('#props-pop input[data-prop="isParentOf"]').click()`);
     await page.until(`document.querySelector('#props-pop input[data-prop="isParentOf"]').checked`, 'parent of on');

@@ -31,6 +31,8 @@
     if (e.origin === location.origin && e.data?.type === 'erb-timing') {
       const left = e.source === $('stop-editor').contentWindow;
       if (left) timed = true;
+      // the graph's own engine and its time, beside its title (owner, 2026-12-15: "show the engine and its compute time to the right of the title")
+      if (e.source === $('stop-town').contentWindow && e.data.label) $('graph-engine').textContent = T('stop-graph-engine', { engine: e.data.label, ms: e.data.ms });
       if (left || !timed) H.timing(e.data.ms);
       return null;
     }

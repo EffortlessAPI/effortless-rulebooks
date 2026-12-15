@@ -609,15 +609,14 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      // The graph's bar: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), and the how-to. The Town panel is over the street's side (owner, 2026-12-13).
+      // The graph's bar, in the top right corner: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), the gear (the
+      // relationships and rules that can be used, as a thumbnail) and the how-to. The gear is beside the plus, like every other control of the experience
+      // (owner, 2026-12-15: "Move the settings button up to the top right corner next to the add people"); until then it was alone in the bottom right
+      // corner of the frame and opened upward. Its pop-up opens under the bar, as the plus's does.
       bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+        `<span class="join-wrap"><button type="button" id="props-open" class="pop-open quiet gear" aria-expanded="false" aria-controls="props-pop">⚙</button><div id="props-pop" class="join-pop props-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
-      // The gear is down in the bottom right corner of the whole frame, and opens upward (owner, 2026-12-13).
-      const corner = document.createElement('div');
-      corner.id = 'props-corner'; corner.className = 'props-corner';
-      corner.innerHTML = `<div id="props-pop" class="join-pop props-pop" hidden></div><button type="button" id="props-open" class="props-gear" aria-expanded="false" aria-controls="props-pop">⚙</button>`;
-      document.body.append(corner);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
@@ -869,7 +868,7 @@
     seen.add(pickId);
     const direct = [];
     if (pickId.startsWith('rel:')) { const d = definitions().find((x) => x.id === pickId.slice(4)); if (d) for (const r of needsOf(d)) direct.push(r.FactPatternId); }
-    for (const r of pickLinkRows()) if (r.from === pickId && r.required) { const t = asPick(r.to); if (t) direct.push(t); }
+    for (const r of pickLinkRows()) if (asPick(r.from) === pickId && r.required) { const t = asPick(r.to); if (t) direct.push(t); }
     const out = new Set();
     for (const t of direct) { out.add(t); for (const u of requiredOf(t, seen)) out.add(u); }
     return [...out];
@@ -893,7 +892,7 @@
         if (f?.SomeValuesFrom) add(kind('defined').find((x) => x.ObjectClass === f.SomeValuesFrom)?.FactPatternId);
       }
     }
-    for (const r of pickLinkRows()) { if (r.from === pickId) add(asPick(r.to)); if (asPick(r.to) === pickId) add(asPick(r.from)); }
+    for (const r of pickLinkRows()) { if (asPick(r.from) === pickId) add(asPick(r.to)); if (asPick(r.to) === pickId) add(asPick(r.from)); }
     return [...out];
   }
   // The line of a rule, built from the rows it acts on: "is parent of ⇄ is child of", "is friend of ↔", "is grandparent of = is parent of ∘ is parent of".
@@ -923,13 +922,32 @@
     return parts.join(' with ');
   }
   const heldNote = (pickId) => { const by = heldBy(pickId); return by.length ? T('pick-locked', { links: by.map(pickLabel).join(', ') }) : ''; };
+  const heldAttr = (pickId) => { const by = heldBy(pickId); return by.length ? ` data-held-by="${esc(by.join(' '))}"` : ''; };
+  // A locked pick, clicked (owner, 2026-12-15: "why can't I uncheck the attends predicate?"; the lock stays, explained better): it says under itself which
+  // ticked picks hold it, and those light up for a moment, so it is clear what to switch off first.
+  document.addEventListener('click', (e) => {
+    const li = e.target.closest('li.held[data-held-by]');
+    if (!li) return;
+    const by = li.dataset.heldBy.split(' ').filter(Boolean);
+    for (const id of by) {
+      const el = document.querySelector(`[data-pick="${CSS.escape(id)}"]`);
+      if (!el) continue;
+      el.classList.remove('holds-it'); void el.offsetWidth; el.classList.add('holds-it');
+      setTimeout(() => el.classList.remove('holds-it'), 2600);
+    }
+    document.querySelector(`[data-pick="${CSS.escape(by[0])}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    let note = li.querySelector('.held-note');
+    if (!note) { note = document.createElement('span'); note.className = 'held-note'; note.setAttribute('role', 'status'); li.append(note); }
+    note.textContent = heldNote(li.dataset.pick);
+    clearTimeout(note.timer); note.timer = setTimeout(() => note.remove(), 4500);
+  });
   function relationshipChip(d) {
     const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [], rules = governingOf(d);
     const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
     const badges = rules.map((r) => `<i class="rule-badge${world()[r.ObjectField] ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
     const held = heldNote(pick);
-    const hover = `${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('relationship', d.id)}`;
-    return `<li class="link-pill${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
+    const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
+    return `<li class="link-pill${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
   }
   // A rule's tab: its switch, its glyph, its name, and the line that names the links it acts on (the effects it has now beside it).
   function ruleTab(p, ghostOf = null) {
@@ -937,31 +955,47 @@
     if (ghostOf) return `<li class="rule-tab ghost" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-goto="${esc(pick)}" title="${esc(T('pick-ghost', { rule: p.Wording, links: ghostOf.join(', '), group: groupLabel(p.PickGroup) }))}"><span class="glyph">${esc(p.RuleGlyph || '•')}</span><b>${esc(p.Wording)}</b><span class="sentence">${esc(ghostOf.join(', '))}</span></li>`;
     const f = worldTable().fields.find((x) => x.name === p.ObjectField);
     const touches = governedBy(p).map((d) => d.label);
-    const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('rule', p.Property)}`;
-    return `<li class="rule-tab${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${world()[p.ObjectField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+    const hover = `${held ? `${held} · ` : ''}${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+    return `<li class="rule-tab${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${world()[p.ObjectField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
       `<span class="glyph">${esc(p.RuleGlyph || '•')}</span><span class="rule-main"><b class="rule-name">${esc(p.Wording)}</b><span class="sentence">${esc(sentence)}</span></span><span class="effects">${ruleEffectsOf ? ruleEffectsOf(p) : ''}</span></label></li>`;
   }
   // A class the town works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
   function definedChip(p, w) {
     const pick = p.FactPatternId, f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null, held = heldNote(pick);
-    return `<li class="class-eq${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(defineClass(p) + (held ? ` · ${held}` : '') + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+    return `<li class="class-eq${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc((held ? `${held} · ` : '') + defineClass(p) + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
       `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${f?.OntologyNote && !f.TypeOf ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
       `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></label></li>`;
   }
   const groupLabel = (id) => { const g = kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => ({ id: String(r[table(p.TableName).key]), label: r[p.ObjectField] }))).find((x) => x.id === id); return g ? g.label : T('town-group-other'); };
   // Ticking or unticking a pick: ticking switches on everything it needs (a friend link brings Symmetric, Big school brings attends and Domain and range), in one change.
-  function togglePick(pickId, on) {
-    const edits = [], flags = {}, also = [];
+  // The edits that switch picks on or off (on: with everything they need), as one change; `also` names what came with them.
+  function pickEdits(picks, on) {
+    const edits = [], flags = {}, also = [], done = new Set();
     const apply = (id, value, mainly) => {
+      if (done.has(id)) return;
+      done.add(id);
       if (id.startsWith('rel:')) { const d = definitions().find((x) => x.id === id.slice(4)); if (d && d.on !== value) { edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: value } }); if (!mainly) also.push(d.label); } return; }
       const p = patternOf(id); if (!p) return;
       const field = fieldOfPattern(p);
       if (!!world()[field] !== value) { flags[field] = value; if (!mainly) also.push(pickLabel(id)); }
     };
-    apply(pickId, on, true);
-    if (on) for (const r of requiredOf(pickId)) apply(r, true, false);
+    for (const id of picks) apply(id, on, true);
+    if (on) for (const id of picks) for (const r of requiredOf(id)) apply(r, true, false);
+    // Switched off, a rule they needed follows them off when nothing still ticked needs it (owner, 2026-12-15: "the rules follow along from their
+    // properties, automatically"). Only rules: a relationship or a class stays as the reader left it.
+    if (!on) {
+      const leaving = new Set(picks), still = allPicks().filter((x) => !leaving.has(x) && isPickOn(x));
+      for (const id of picks) for (const r of requiredOf(id)) {
+        if (patternOf(r)?.Kind !== 'switch' || leaving.has(r)) continue;
+        if (!still.some((x) => x !== r && requiredOf(x).includes(r))) apply(r, false, false);
+      }
+    }
     if (Object.keys(flags).length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: flags });
-    return edit(edits).then(() => { if (also.length) say(T('town-also-on', { rules: also.join(', '), what: pickLabel(pickId) })); });
+    return { edits, also };
+  }
+  function togglePick(pickId, on) {
+    const { edits, also } = pickEdits([pickId], on);
+    return edit(edits).then(() => { if (also.length) say(T(on ? 'town-also-on' : 'town-also-off', { rules: also.join(', '), what: pickLabel(pickId) })); });
   }
   const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
   async function loadVersions() {
@@ -1120,7 +1154,8 @@
   // The gear on the graph's bar: a THUMBNAIL of the town's configuration (owner, 2026-12-13): only the relationships and values that can be used, small, grouped, with the rules
   // they need switched on with them (is parent of needs nothing; is child of brings Inverse; a friend link brings Symmetric). The whole configuration is the Town panel's.
   // (a property with no table of its own counts whether or not it is switched on: the quick list must offer it to be switched on)
-  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || kind('properties').some((p) => table(p.TableName).rows.some((r) => String(r[table(p.TableName).key]) === d.id));
+  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || kind('conclusion').some((p) => p.Property === d.id) || kind('properties').some((p) => table(p.TableName).rows.some((r) => String(r[table(p.TableName).key]) === d.id));
+  const gearPicks = () => [...definitions().filter(usableRel).map((d) => relPick(d.id)), ...kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => p.FactPatternId)];
   function renderProps() {
     const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
     if (!list || !open) return;
@@ -1130,35 +1165,85 @@
     const known = new Set(groups.map((g) => g.id));
     const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
       .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
-    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span></h3>` + settingsHtml() + sections.map((g) =>
+    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span>` +
+      `<span class="pick-bulk"><button type="button" class="linkish" data-props-all title="${esc(T('props-all-title'))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-props-none title="${esc(T('props-none-title'))}">${esc(T('town-group-none'))}</button></span></h3>` + settingsHtml() + sections.map((g) =>
       `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('');
   }
   if (GRAPH) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
       if (!list || !open) return;
-      if (e.target.closest('#props-open')) { list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (e.target.closest('#props-open')) {
+        list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
+        if (!list.hidden) placeGear(list, open);
+        return;
+      }
+      if (gearDragged) { gearDragged = false; return; }
       if (!list.hidden && !e.target.closest('#props-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
     });
     document.addEventListener('keydown', (e) => { const list = document.getElementById('props-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('props-open')?.setAttribute('aria-expanded', 'false'); } });
   }
+  // The gear's box is dragged by its title anywhere in the frame, and opens where it was left (owner, 2026-12-15: "remember it in local storage on that device",
+  // "based on my screen size"). Where a box sits is the person's layout of the screen, never the town's: kept in this browser, one place per window size.
+  const gearKey = () => `southpark.gear.${innerWidth}x${innerHeight}`;
+  let gearDragged = false;
+  function placeGear(list, open) {
+    let at = null;
+    try { at = JSON.parse(localStorage.getItem(gearKey()) || 'null'); } catch { at = null; }
+    if (at && Number.isFinite(at.left) && Number.isFinite(at.top)) {
+      list.style.right = 'auto';
+      list.style.left = `${Math.max(0, Math.min(innerWidth - 60, at.left))}px`;
+      list.style.top = `${Math.max(0, Math.min(innerHeight - 40, at.top))}px`;
+    } else { list.style.left = ''; list.style.right = ''; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; }
+  }
+  if (GRAPH) document.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest?.('#props-pop h3');
+    if (!handle || e.target.closest('button, input, label') || e.button !== 0) return;
+    const list = document.getElementById('props-pop'), r = list.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    let moved = false;
+    e.preventDefault();
+    const move = (m) => {
+      if (!moved && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 3) return;
+      moved = true;
+      list.style.right = 'auto';
+      list.style.left = `${Math.max(0, Math.min(innerWidth - 60, m.clientX - dx))}px`;
+      list.style.top = `${Math.max(0, Math.min(innerHeight - 40, m.clientY - dy))}px`;
+    };
+    const up = () => {
+      removeEventListener('pointermove', move); removeEventListener('pointerup', up);
+      if (!moved) return;
+      gearDragged = true; setTimeout(() => { gearDragged = false; }, 0);
+      const b = list.getBoundingClientRect();
+      localStorage.setItem(gearKey(), JSON.stringify({ left: Math.round(b.left), top: Math.round(b.top) }));
+    };
+    addEventListener('pointermove', move); addEventListener('pointerup', up);
+  });
   // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
+  // Its foot (owner, 2026-12-15): Everyone leaves town, asked twice: the first click asks "are you sure" in place, and only Yes takes everybody out (Undo brings them back).
+  let leaveArmed = false;
   function renderPlus() {
     const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
     if (!list || !open) return;
-    const waiting = joinable(), key = portraitTable().key;
-    open.hidden = !waiting.length;
-    if (!waiting.length) list.hidden = true;
+    const waiting = joinable(), key = portraitTable().key, here = things().rows.length;
+    open.hidden = !waiting.length && !here;
+    if (open.hidden) list.hidden = true;
+    if (list.hidden || !here) leaveArmed = false;
     open.setAttribute('aria-expanded', String(!list.hidden));
     open.title = open.ariaLabel = `${T('join-title')} (${waiting.length})`;
-    list.innerHTML = `<h3>${esc(T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
-      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
+    const foot = !here ? '' : leaveArmed
+      ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="join-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="join-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
+      : `<div class="join-foot"><a href="#" class="all-leave" id="join-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`;
+    list.innerHTML = `<h3>${esc(T(waiting.length ? 'join-title' : 'join-none'))}</h3>` + (waiting.length ? `<div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
+      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>' : '') + foot;
   }
   if (GRAPH) {
     document.addEventListener('click', (e) => {
       const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
       if (!list || !open) return;
-      if (e.target.closest('#join-open')) { pendingJoin = null; list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (e.target.closest('#join-leave-all')) { e.preventDefault(); leaveArmed = true; renderPlus(); return; }
+      if (e.target.closest('#join-leave-no')) { leaveArmed = false; renderPlus(); return; }
+      if (e.target.closest('#join-leave-yes')) { leaveArmed = false; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); everyoneLeaves(); return; }
+      if (e.target.closest('#join-open')) { pendingJoin = null; leaveArmed = false; renderPlus(); list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
       const item = e.target.closest('[data-plus-join]');
       if (item) { const pj = pendingJoin; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin, pj?.from ?? null, pj?.at ?? null); return; }
       if (!list.hidden && !e.target.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
@@ -1190,6 +1275,9 @@
   document.addEventListener('click', (e) => {
     const t = e.target, pop = document.getElementById('town-pop');
     const bigNum = GRAPH && t.closest('#props-pop .town-num');
+    // All and None on the gear: everything it lists (All with what each needs), in one change.
+    const bulkProps = GRAPH && t.closest('#props-pop [data-props-all], #props-pop [data-props-none]');
+    if (bulkProps) { const { edits } = pickEdits(gearPicks(), bulkProps.hasAttribute('data-props-all')); return edits.length ? edit(edits) : null; }
     if (bigNum) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [bigNum.dataset.setting]: Number(bigNum.dataset.value) } }]);
     if (!pop || !TOWN) return null;
     if (t.closest('#town-close')) { closePanel(); return null; }

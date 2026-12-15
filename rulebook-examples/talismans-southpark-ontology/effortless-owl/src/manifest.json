@@ -283,6 +283,8 @@
         "SecondHolds": "https://example.org/talismans-south-park-ontology-explainer#secondHolds",
         "TargetHolds": "https://example.org/talismans-south-park-ontology-explainer#targetHolds",
         "TargetProperty": "https://example.org/talismans-south-park-ontology-explainer#targetProperty",
+        "TargetPropertyIsOutOfOntology": "https://example.org/talismans-south-park-ontology-explainer#targetPropertyIsOutOfOntology",
+        "Applies": "https://example.org/talismans-south-park-ontology-explainer#applies",
         "FirstSnapPosition": "https://example.org/talismans-south-park-ontology-explainer#firstSnapPosition",
         "SecondSnapPosition": "https://example.org/talismans-south-park-ontology-explainer#secondSnapPosition",
         "FiredInRound1Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound1Unit",
@@ -869,9 +871,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 163,
+    "derivedFields": 165,
     "fromAbsence": 95,
-    "neverFromAbsence": 68,
+    "neverFromAbsence": 70,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

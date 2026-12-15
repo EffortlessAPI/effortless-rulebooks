@@ -91,6 +91,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfBigSchools", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBigSchool}}, TRUE())", "Description": "How many big schools the town has."},
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfAxiomViolations}} = 0)"},
       {"name": "CountOfPendingAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"},
+      {"name": "CountOfDefinedGrandparent", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "1 when isGrandparentOf is in the town's ontology.", "formula": "=SUMIFS(PropertyDefinitions!{{GrandparentDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
+      {"name": "GrandparentIsDefined", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent.", "formula": "={{CountOfDefinedGrandparent}} > 0"},
+      {"name": "CountOfDefinedAncestor", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "1 when isAncestorOf is in the town's ontology.", "formula": "=SUMIFS(PropertyDefinitions!{{AncestorDefinedUnit}}, PropertyDefinitions!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
+      {"name": "AncestorIsDefined", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).", "formula": "={{CountOfDefinedAncestor}} > 0"},
       {"name": "IsComplete", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.", "formula": "={{CountOfPendingAncestries}} = 0"},
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
@@ -313,7 +317,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "LowerHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The lower isParentOf fact holds.", "formula": "=INDEX(Parenthoods!{{ParentOfHolds}}, MATCH({{LowerLink}}, Parenthoods!{{ParenthoodId}}, 0))"},
       {"name": "Links", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The two parenthoods meet in one person, and lead from one person to another.", "formula": "=AND({{UpperChild}} = {{LowerParent}}, {{Grandparent}} <> {{Grandchild}})"},
       {"name": "ChainIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Property chain rule's switch.", "formula": "=INDEX(Reasoning!{{ChainIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
-      {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This path makes a grandparent: the rule is on, both parenthoods hold and they meet.", "formula": "=IF(AND({{Links}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())"},
+      {"name": "GrandparentIsDefined", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isGrandparentOf is in the town's ontology.", "formula": "=INDEX(Reasoning!{{GrandparentIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.", "formula": "=IF(AND({{Links}}, {{ChainIsOn}}, {{GrandparentIsDefined}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())"},
       {"name": "HoldsUnit", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "1 when the path holds.", "formula": "=IF({{Holds}}, 1, 0)"},
       {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "Her isGrandparentOf fact this path would conclude.", "formula": "=IF({{Links}}, CONCAT({{Grandparent}}, \"|isGrandparentOf|\", {{Grandchild}}), \"\")"},
       {"name": "FirstHoldingPath", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "The lowest-numbered path that holds between the same two people.", "formula": "=MINIFS(Grandparenthoods!{{PathNumber}}, Grandparenthoods!{{PairKey}}, {{PairKey}}, Grandparenthoods!{{HoldsUnit}}, 1)"},
@@ -337,9 +342,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "AncestorLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The ancestor's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{Ancestor}}, Individuals!{{IndividualId}}, 0))"},
       {"name": "DescendantLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The descendant's name.", "formula": "=INDEX(Individuals!{{Label}}, MATCH({{Descendant}}, Individuals!{{IndividualId}}, 0))"},
       {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Subproperty rule's switch.", "formula": "=INDEX(Reasoning!{{SubpropertyIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "AncestorIsDefined", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether isAncestorOf is in the town's ontology.", "formula": "=INDEX(Reasoning!{{AncestorIsDefined}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
       {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pair as a parenthood names it: ancestor|descendant.", "formula": "=CONCAT({{Ancestor}}, \"|\", {{Descendant}})"},
       {"name": "HoldingParenthoodCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on.", "formula": "=COUNTIFS(Parenthoods!{{ParentChildKey}}, {{PairKey}}, Parenthoods!{{ParentOfHolds}}, TRUE())"},
-      {"name": "FollowsFromParenthood", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.", "formula": "=AND({{SubpropertyIsOn}}, {{HoldingParenthoodCount}} > 0)"},
+      {"name": "FollowsFromParenthood", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent.", "formula": "=AND({{SubpropertyIsOn}}, {{AncestorIsDefined}}, {{HoldingParenthoodCount}} > 0)"},
       {"name": "HoldsDirectly", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.", "formula": "=IF(OR({{IsStated}}, {{FollowsFromParenthood}}), TRUE())"},
       {"name": "CountOfPathsInRound1", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the first round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound1Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
       {"name": "HoldsAfterRound1", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsDirectly}}, {{CountOfPathsInRound1}} > 0), TRUE())"},
@@ -629,6 +635,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Reasoning", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The world this row belongs to.", "RelatedTo": "Reasoning"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "How the page words the property."},
       {"name": "IsDefined", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it."},
+      {"name": "GrandparentDefinedUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when this row is isGrandparentOf and it is in the town's ontology.", "formula": "=IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = \"isGrandparentOf\"), 1, 0)"},
+      {"name": "AncestorDefinedUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when this row is isAncestorOf and it is in the town's ontology.", "formula": "=IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = \"isAncestorOf\"), 1, 0)"},
       {"name": "PickGroup", "datatype": "string", "type": "raw", "nullable": true, "Description": "The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position among her properties."}
     ],
@@ -684,7 +692,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PickLinkId": "defined:isA:BigSchool|counts|attends", "FromPick": "defined:isA:BigSchool", "Relation": "counts", "ToPick": "attends", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchool|needs|rule:domain", "FromPick": "defined:isA:BigSchool", "Relation": "needs", "ToPick": "rule:domain", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "reads", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
-      {"PickLinkId": "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "needs", "ToPick": "defined:isA:BigSchool", "IsRequired": true}
+      {"PickLinkId": "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "needs", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
+      {"PickLinkId": "isGrandparentOf|needs|rule:chain", "Name": null, "FromPick": "isGrandparentOf", "Relation": "needs", "ToPick": "rule:chain", "IsRequired": true},
+      {"PickLinkId": "isGrandparentOf|reads|isParentOf", "Name": null, "FromPick": "isGrandparentOf", "Relation": "reads", "ToPick": "isParentOf", "IsRequired": true}
     ]
   },
   "StreetFeatures": {
@@ -930,6 +940,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "leave-all", "Text": "Everyone leaves town"},
       {"PageTextId": "leave-all-title", "Text": "Take everybody out of the town. Undo brings them back."},
       {"PageTextId": "leave-all-done", "Text": "Everyone has left town"},
+      {"PageTextId": "leave-all-confirm", "Text": "Take all {count} out of town? Undo brings them back."},
+      {"PageTextId": "leave-all-yes", "Text": "Yes, everyone leaves"},
+      {"PageTextId": "leave-all-cancel", "Text": "Cancel"},
       {"PageTextId": "join-open", "Text": "Move to town"},
       {"PageTextId": "join-link-title", "Text": "Who joins the town, linked from {name}?"},
       {"PageTextId": "join-none", "Text": "Everybody who could join is in town already"},
@@ -1125,6 +1138,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "town-group-count", "Text": "{on} of {count}"},
       {"PageTextId": "town-group-all-title", "Text": "Switch on everything in {group}: its relationships, its rules and its classes, and what they need."},
       {"PageTextId": "town-group-none-title", "Text": "Switch off everything in {group}."},
+      {"PageTextId": "props-all-title", "Text": "Switch on every relationship and class listed here, with the rules each needs."},
+      {"PageTextId": "props-none-title", "Text": "Switch off every relationship and class listed here. The rules stay as they are."},
       {"PageTextId": "town-needs", "Text": "needs {rules}"},
       {"PageTextId": "town-needs-title", "Text": "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on."},
       {"PageTextId": "town-also-on", "Text": "Also switched on: {rules} (it is what {what} needs)."},
@@ -2301,6 +2316,86 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Ancestries",
             "field": "IsPending",
             "label": "is pending"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfDefinedGrandparent": {
+        "table": "Reasoning",
+        "field": "CountOfDefinedGrandparent",
+        "kind": "rollup",
+        "rule": "A reasoning's count of defined grandparent is the total grandparent defined unit across the property definitions related to the reasoning.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PropertyDefinitions",
+            "field": "GrandparentDefinedUnit",
+            "label": "grandparent defined unit"
+          },
+          {
+            "table": "PropertyDefinitions",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.GrandparentIsDefined": {
+        "table": "Reasoning",
+        "field": "GrandparentIsDefined",
+        "kind": "formula",
+        "rule": "A reasoning is flagged grandparent is defined if the count of defined grandparent is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "CountOfDefinedGrandparent",
+            "label": "count of defined grandparent"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.CountOfDefinedAncestor": {
+        "table": "Reasoning",
+        "field": "CountOfDefinedAncestor",
+        "kind": "rollup",
+        "rule": "A reasoning's count of defined ancestor is the total ancestor defined unit across the property definitions related to the reasoning.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PropertyDefinitions",
+            "field": "AncestorDefinedUnit",
+            "label": "ancestor defined unit"
+          },
+          {
+            "table": "PropertyDefinitions",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "Reasoning.AncestorIsDefined": {
+        "table": "Reasoning",
+        "field": "AncestorIsDefined",
+        "kind": "formula",
+        "rule": "A reasoning is flagged ancestor is defined if the count of defined ancestor is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "CountOfDefinedAncestor",
+            "label": "count of defined ancestor"
           }
         ],
         "structure": null
@@ -5405,11 +5500,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Grandparenthoods.GrandparentIsDefined": {
+        "table": "Grandparenthoods",
+        "field": "GrandparentIsDefined",
+        "kind": "lookup",
+        "rule": "A grandparenthood's grandparent is defined when the linked reasoning is defined.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "GrandparentIsDefined",
+            "label": "grandparent is defined"
+          },
+          {
+            "table": "Grandparenthoods",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Grandparenthoods.Holds": {
         "table": "Grandparenthoods",
         "field": "Holds",
         "kind": "formula",
-        "rule": "A grandparenthood is considered to hold if all of the following hold: the links flag is set; the chain is on flag is set; the upper holds flag is set; and the lower holds flag is set.",
+        "rule": "A grandparenthood is considered to hold if all of the following hold: the links flag is set; the chain is on flag is set; the grandparent is defined flag is set; the upper holds flag is set; and the lower holds flag is set.",
         "mechanical": false,
         "refs": [
           {
@@ -5421,6 +5541,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Grandparenthoods",
             "field": "ChainIsOn",
             "label": "chain is on"
+          },
+          {
+            "table": "Grandparenthoods",
+            "field": "GrandparentIsDefined",
+            "label": "grandparent is defined"
           },
           {
             "table": "Grandparenthoods",
@@ -5448,6 +5573,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                 {
                   "kind": "leaf",
                   "text": "the chain is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the grandparent is defined flag is set"
                 },
                 {
                   "kind": "leaf",
@@ -5700,6 +5829,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Ancestries.AncestorIsDefined": {
+        "table": "Ancestries",
+        "field": "AncestorIsDefined",
+        "kind": "lookup",
+        "rule": "An ancestry's ancestor is defined when the linked reasoning is defined.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "AncestorIsDefined",
+            "label": "ancestor is defined"
+          },
+          {
+            "table": "Ancestries",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
       "Ancestries.PairKey": {
         "table": "Ancestries",
         "field": "PairKey",
@@ -5749,13 +5903,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Ancestries",
         "field": "FollowsFromParenthood",
         "kind": "formula",
-        "rule": "An ancestry is considered to follow a from parenthood if all of the following hold: the subproperty is on flag is set and the holding parenthood count is greater than 0.",
+        "rule": "An ancestry is considered to follow a from parenthood if all of the following hold: the subproperty is on flag is set; the ancestor is defined flag is set; and the holding parenthood count is greater than 0.",
         "mechanical": false,
         "refs": [
           {
             "table": "Ancestries",
             "field": "SubpropertyIsOn",
             "label": "subproperty is on"
+          },
+          {
+            "table": "Ancestries",
+            "field": "AncestorIsDefined",
+            "label": "ancestor is defined"
           },
           {
             "table": "Ancestries",
@@ -5774,6 +5933,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                 {
                   "kind": "leaf",
                   "text": "the subproperty is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the ancestor is defined flag is set"
                 },
                 {
                   "kind": "leaf",
@@ -7301,6 +7464,98 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "PropertyDefinitions.GrandparentDefinedUnit": {
+        "table": "PropertyDefinitions",
+        "field": "GrandparentDefinedUnit",
+        "kind": "formula",
+        "rule": "The property definition's grandparent defined unit is determined by the following priority:\n1. 1, if all of the following hold: the defined flag is set and the property definition ID is “isGrandparentOf”;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PropertyDefinitions",
+            "field": "IsDefined",
+            "label": "is defined"
+          },
+          {
+            "table": "PropertyDefinitions",
+            "field": "PropertyDefinitionId",
+            "label": "property definition ID"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The property definition's grandparent defined unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the defined flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the property definition ID is “isGrandparentOf”"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
+      "PropertyDefinitions.AncestorDefinedUnit": {
+        "table": "PropertyDefinitions",
+        "field": "AncestorDefinedUnit",
+        "kind": "formula",
+        "rule": "The property definition's ancestor defined unit is determined by the following priority:\n1. 1, if all of the following hold: the defined flag is set and the property definition ID is “isAncestorOf”;\n2. in all other cases, 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "PropertyDefinitions",
+            "field": "IsDefined",
+            "label": "is defined"
+          },
+          {
+            "table": "PropertyDefinitions",
+            "field": "PropertyDefinitionId",
+            "label": "property definition ID"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "The property definition's ancestor defined unit is determined by the following priority:",
+          "cases": [
+            {
+              "value": "1",
+              "when": {
+                "kind": "all",
+                "children": [
+                  {
+                    "kind": "leaf",
+                    "text": "the defined flag is set"
+                  },
+                  {
+                    "kind": "leaf",
+                    "text": "the property definition ID is “isAncestorOf”"
+                  }
+                ]
+              }
+            },
+            {
+              "value": "0",
+              "when": null
+            }
+          ],
+          "children": null
+        }
+      },
       "PickGroups.Name": {
         "table": "PickGroups",
         "field": "Name",
@@ -7529,4 +7784,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "36c7aad10236ea06" };
+}, stamp: "d2105e32ce68e7d9" };

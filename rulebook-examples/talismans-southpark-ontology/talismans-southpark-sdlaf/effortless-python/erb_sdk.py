@@ -95,6 +95,22 @@ def calc_reasoning_count_of_axiom_violations(count_of_self_parenthoods, count_of
     """
     return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_self_parenthoods, count_of_reversed_parenthoods), count_of_self_marriages), count_of_self_friendships), count_of_person_schools))
 
+def calc_reasoning_grandparent_is_defined(count_of_defined_grandparent):
+    """
+    isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent.
+    
+    Formula: ={{CountOfDefinedGrandparent}} > 0
+    """
+    return _erb.erb_cmp(count_of_defined_grandparent, '>', 0)
+
+def calc_reasoning_ancestor_is_defined(count_of_defined_ancestor):
+    """
+    isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).
+    
+    Formula: ={{CountOfDefinedAncestor}} > 0
+    """
+    return _erb.erb_cmp(count_of_defined_ancestor, '>', 0)
+
 def calc_reasoning_is_complete(count_of_pending_ancestries):
     """
     True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
@@ -151,6 +167,16 @@ def compute_reasoning_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['count_of_axiom_violations'] = None
         result.setdefault('_erb_errors', {})['count_of_axiom_violations'] = str(_field_exc)
+    try:
+        result['grandparent_is_defined'] = calc_reasoning_grandparent_is_defined(result.get('count_of_defined_grandparent'))
+    except Exception as _field_exc:
+        result['grandparent_is_defined'] = None
+        result.setdefault('_erb_errors', {})['grandparent_is_defined'] = str(_field_exc)
+    try:
+        result['ancestor_is_defined'] = calc_reasoning_ancestor_is_defined(result.get('count_of_defined_ancestor'))
+    except Exception as _field_exc:
+        result['ancestor_is_defined'] = None
+        result.setdefault('_erb_errors', {})['ancestor_is_defined'] = str(_field_exc)
     try:
         result['is_complete'] = calc_reasoning_is_complete(result.get('count_of_pending_ancestries'))
     except Exception as _field_exc:
@@ -1020,13 +1046,13 @@ def calc_grandparenthoods_name(links, grandparent_label, grandchild_label, upper
     """
     return ((_erb.erb_text(grandparent_label) + ' is grandparent of ' + _erb.erb_text(grandchild_label)) if _erb.erb_bool3(links) else ('(' + _erb.erb_text(upper_link) + ' does not lead to ' + _erb.erb_text(lower_link) + ')'))
 
-def calc_grandparenthoods_holds(links, chain_is_on, upper_holds, lower_holds):
+def calc_grandparenthoods_holds(links, chain_is_on, grandparent_is_defined, upper_holds, lower_holds):
     """
-    This path makes a grandparent: the rule is on, both parenthoods hold and they meet.
+    This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.
     
-    Formula: =IF(AND({{Links}}, {{ChainIsOn}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())
+    Formula: =IF(AND({{Links}}, {{ChainIsOn}}, {{GrandparentIsDefined}}, {{UpperHolds}}, {{LowerHolds}}), TRUE())
     """
-    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(links), _erb.erb_bool3(chain_is_on), _erb.erb_bool3(upper_holds), _erb.erb_bool3(lower_holds))) else None)
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(links), _erb.erb_bool3(chain_is_on), _erb.erb_bool3(grandparent_is_defined), _erb.erb_bool3(upper_holds), _erb.erb_bool3(lower_holds))) else None)
 
 def calc_grandparenthoods_pair_key(links, grandparent, grandchild):
     """
@@ -1077,7 +1103,7 @@ def compute_grandparenthoods_fields(record: dict) -> dict:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
     try:
-        result['holds'] = calc_grandparenthoods_holds(result.get('links'), result.get('chain_is_on'), result.get('upper_holds'), result.get('lower_holds'))
+        result['holds'] = calc_grandparenthoods_holds(result.get('links'), result.get('chain_is_on'), result.get('grandparent_is_defined'), result.get('upper_holds'), result.get('lower_holds'))
     except Exception as _field_exc:
         result['holds'] = None
         result.setdefault('_erb_errors', {})['holds'] = str(_field_exc)
@@ -1129,13 +1155,13 @@ def calc_ancestries_pair_key(ancestor, descendant):
     """
     return (_erb.erb_text(ancestor) + '|' + _erb.erb_text(descendant))
 
-def calc_ancestries_follows_from_parenthood(subproperty_is_on, holding_parenthood_count):
+def calc_ancestries_follows_from_parenthood(subproperty_is_on, ancestor_is_defined, holding_parenthood_count):
     """
-    The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.
+    The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent.
     
-    Formula: =AND({{SubpropertyIsOn}}, {{HoldingParenthoodCount}} > 0)
+    Formula: =AND({{SubpropertyIsOn}}, {{AncestorIsDefined}}, {{HoldingParenthoodCount}} > 0)
     """
-    return _erb.erb_and(_erb.erb_bool3(subproperty_is_on), _erb.erb_bool3(_erb.erb_cmp(holding_parenthood_count, '>', 0)))
+    return _erb.erb_and(_erb.erb_bool3(subproperty_is_on), _erb.erb_bool3(ancestor_is_defined), _erb.erb_bool3(_erb.erb_cmp(holding_parenthood_count, '>', 0)))
 
 def calc_ancestries_is_pending(count_of_pending_paths):
     """
@@ -1244,7 +1270,7 @@ def compute_ancestries_fields(record: dict) -> dict:
         result['pair_key'] = None
         result.setdefault('_erb_errors', {})['pair_key'] = str(_field_exc)
     try:
-        result['follows_from_parenthood'] = calc_ancestries_follows_from_parenthood(result.get('subproperty_is_on'), result.get('holding_parenthood_count'))
+        result['follows_from_parenthood'] = calc_ancestries_follows_from_parenthood(result.get('subproperty_is_on'), result.get('ancestor_is_defined'), result.get('holding_parenthood_count'))
     except Exception as _field_exc:
         result['follows_from_parenthood'] = None
         result.setdefault('_erb_errors', {})['follows_from_parenthood'] = str(_field_exc)
@@ -1667,6 +1693,22 @@ def calc_property_definitions_name(label):
     """
     return label
 
+def calc_property_definitions_grandparent_defined_unit(is_defined, property_definition_id):
+    """
+    1 when this row is isGrandparentOf and it is in the town's ontology.
+    
+    Formula: =IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = "isGrandparentOf"), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and((is_defined is True), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property_definition_id), 'isGrandparentOf')))) else 0))
+
+def calc_property_definitions_ancestor_defined_unit(is_defined, property_definition_id):
+    """
+    1 when this row is isAncestorOf and it is in the town's ontology.
+    
+    Formula: =IF(AND({{IsDefined}}, {{PropertyDefinitionId}} = "isAncestorOf"), 1, 0)
+    """
+    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and((is_defined is True), _erb.erb_bool3(_erb.erb_eq(_erb.erb_nullif(property_definition_id), 'isAncestorOf')))) else 0))
+
 
 def compute_property_definitions_fields(record: dict) -> dict:
     """
@@ -1682,6 +1724,16 @@ def compute_property_definitions_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+    try:
+        result['grandparent_defined_unit'] = calc_property_definitions_grandparent_defined_unit(result.get('is_defined'), result.get('property_definition_id'))
+    except Exception as _field_exc:
+        result['grandparent_defined_unit'] = None
+        result.setdefault('_erb_errors', {})['grandparent_defined_unit'] = str(_field_exc)
+    try:
+        result['ancestor_defined_unit'] = calc_property_definitions_ancestor_defined_unit(result.get('is_defined'), result.get('property_definition_id'))
+    except Exception as _field_exc:
+        result['ancestor_defined_unit'] = None
+        result.setdefault('_erb_errors', {})['ancestor_defined_unit'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
     for key in ['name']:
@@ -2078,7 +2130,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 98
+CALCULATED_FIELD_COUNT = 102
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2091,9 +2143,9 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Reasoning', 'file': 'reasoning', 'rulebook_rows': 1, 'key': 'reasoning_id',
      'compute': compute_reasoning_fields,
-     'fields': ['reasoning_id', 'name', 'label', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
-     'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_mirrored_other_facts': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'is_complete': 'boolean', 'summary': 'string'},
-     'calculated': {'count_of_axiom_violations', 'count_of_conclusions', 'count_of_stated_facts', 'is_complete', 'is_consistent', 'name', 'summary'},
+     'fields': ['reasoning_id', 'name', 'label', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'street_friends_play_is_on', 'street_juggler_is_on', 'street_sibling_fights_is_on', 'street_favorite_color_is_on', 'street_address_is_on', 'street_student_cap_is_on', 'street_big_school_is_on', 'street_school_bus_is_on', 'street_empty_school_is_on', 'street_speed', 'street_note_is_closed', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'count_of_defined_grandparent', 'grandparent_is_defined', 'count_of_defined_ancestor', 'ancestor_is_defined', 'is_complete', 'summary'],
+     'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_mirrored_other_facts': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'count_of_defined_grandparent': 'integer', 'grandparent_is_defined': 'boolean', 'count_of_defined_ancestor': 'integer', 'ancestor_is_defined': 'boolean', 'is_complete': 'boolean', 'summary': 'string'},
+     'calculated': {'ancestor_is_defined', 'count_of_axiom_violations', 'count_of_conclusions', 'count_of_stated_facts', 'grandparent_is_defined', 'is_complete', 'is_consistent', 'name', 'summary'},
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_people', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_person', 'literal', True)]},
@@ -2126,7 +2178,9 @@ ERB_TABLES = [
         {'field': 'count_of_reversed_parenthoods', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_reversed', 'literal', True)]},
         {'field': 'count_of_self_parenthoods', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_self_link', 'literal', True)]},
         {'field': 'count_of_big_schools', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_big_school', 'literal', True)]},
-        {'field': 'count_of_pending_ancestries', 'op': 'COUNTIFS', 'table': 'ancestries', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_pending', 'literal', True)]},]},
+        {'field': 'count_of_pending_ancestries', 'op': 'COUNTIFS', 'table': 'ancestries', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_pending', 'literal', True)]},
+        {'field': 'count_of_defined_grandparent', 'op': 'SUM', 'table': 'property_definitions', 'target': 'grandparent_defined_unit', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')], 'suffix': None},
+        {'field': 'count_of_defined_ancestor', 'op': 'SUM', 'table': 'property_definitions', 'target': 'ancestor_defined_unit', 'criteria': [('reasoning', 'raw_field', 'reasoning_id')], 'suffix': None},]},
     {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 14, 'key': 'portrait_id',
      'compute': compute_portraits_fields,
      'fields': ['portrait_id', 'name', 'display_name', 'page', 'image', 'sort_order'],
@@ -2218,8 +2272,8 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Grandparenthoods', 'file': 'grandparenthoods', 'rulebook_rows': 2, 'key': 'grandparenthood_id',
      'compute': compute_grandparenthoods_fields,
-     'fields': ['grandparenthood_id', 'name', 'reasoning', 'upper_link', 'lower_link', 'path_number', 'grandparent', 'upper_child', 'lower_parent', 'grandchild', 'grandparent_label', 'grandchild_label', 'upper_holds', 'lower_holds', 'links', 'chain_is_on', 'holds', 'holds_unit', 'pair_key', 'first_holding_path', 'is_concluded'],
-     'datatypes': {'name': 'string', 'grandparent': 'string', 'upper_child': 'string', 'lower_parent': 'string', 'grandchild': 'string', 'grandparent_label': 'string', 'grandchild_label': 'string', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'links': 'boolean', 'chain_is_on': 'boolean', 'holds': 'boolean', 'holds_unit': 'integer', 'pair_key': 'string', 'first_holding_path': 'integer', 'is_concluded': 'boolean'},
+     'fields': ['grandparenthood_id', 'name', 'reasoning', 'upper_link', 'lower_link', 'path_number', 'grandparent', 'upper_child', 'lower_parent', 'grandchild', 'grandparent_label', 'grandchild_label', 'upper_holds', 'lower_holds', 'links', 'chain_is_on', 'grandparent_is_defined', 'holds', 'holds_unit', 'pair_key', 'first_holding_path', 'is_concluded'],
+     'datatypes': {'name': 'string', 'grandparent': 'string', 'upper_child': 'string', 'lower_parent': 'string', 'grandchild': 'string', 'grandparent_label': 'string', 'grandchild_label': 'string', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'links': 'boolean', 'chain_is_on': 'boolean', 'grandparent_is_defined': 'boolean', 'holds': 'boolean', 'holds_unit': 'integer', 'pair_key': 'string', 'first_holding_path': 'integer', 'is_concluded': 'boolean'},
      'calculated': {'holds', 'holds_unit', 'is_concluded', 'links', 'name', 'pair_key'},
      'lookups': [
         {'field': 'grandparent', 'target': 'parenthoods', 'return': 'parent', 'key': 'upper_link', 'match': 'parenthood_id'},
@@ -2230,18 +2284,20 @@ ERB_TABLES = [
         {'field': 'grandchild_label', 'target': 'parenthoods', 'return': 'child_label', 'key': 'lower_link', 'match': 'parenthood_id'},
         {'field': 'upper_holds', 'target': 'parenthoods', 'return': 'parent_of_holds', 'key': 'upper_link', 'match': 'parenthood_id'},
         {'field': 'lower_holds', 'target': 'parenthoods', 'return': 'parent_of_holds', 'key': 'lower_link', 'match': 'parenthood_id'},
-        {'field': 'chain_is_on', 'target': 'reasoning', 'return': 'chain_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
+        {'field': 'chain_is_on', 'target': 'reasoning', 'return': 'chain_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
+        {'field': 'grandparent_is_defined', 'target': 'reasoning', 'return': 'grandparent_is_defined', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
         {'field': 'first_holding_path', 'op': 'MIN', 'table': 'grandparenthoods', 'target': 'path_number', 'criteria': [('pair_key', 'field', 'pair_key'), ('holds_unit', 'literal', 1)], 'suffix': None, 'empty': 0},]},
     {'name': 'Ancestries', 'file': 'ancestries', 'rulebook_rows': 30, 'key': 'ancestry_id',
      'compute': compute_ancestries_fields,
-     'fields': ['ancestry_id', 'name', 'reasoning', 'ancestor', 'descendant', 'pair_number', 'is_stated', 'ancestor_label', 'descendant_label', 'subproperty_is_on', 'pair_key', 'holding_parenthood_count', 'follows_from_parenthood', 'holds_directly', 'count_of_paths_in_round1', 'holds_after_round1', 'count_of_paths_in_round2', 'holds_after_round2', 'count_of_paths_in_round3', 'holds_after_round3', 'holds', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'count_of_pending_paths', 'is_pending'],
-     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'descendant_label': 'string', 'subproperty_is_on': 'boolean', 'pair_key': 'string', 'holding_parenthood_count': 'integer', 'follows_from_parenthood': 'boolean', 'holds_directly': 'boolean', 'count_of_paths_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_paths_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_paths_in_round3': 'integer', 'holds_after_round3': 'boolean', 'holds': 'boolean', 'is_concluded': 'boolean', 'is_concluded_from_parenthood': 'boolean', 'is_concluded_through_others': 'boolean', 'count_of_pending_paths': 'integer', 'is_pending': 'boolean'},
+     'fields': ['ancestry_id', 'name', 'reasoning', 'ancestor', 'descendant', 'pair_number', 'is_stated', 'ancestor_label', 'descendant_label', 'subproperty_is_on', 'ancestor_is_defined', 'pair_key', 'holding_parenthood_count', 'follows_from_parenthood', 'holds_directly', 'count_of_paths_in_round1', 'holds_after_round1', 'count_of_paths_in_round2', 'holds_after_round2', 'count_of_paths_in_round3', 'holds_after_round3', 'holds', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'count_of_pending_paths', 'is_pending'],
+     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'descendant_label': 'string', 'subproperty_is_on': 'boolean', 'ancestor_is_defined': 'boolean', 'pair_key': 'string', 'holding_parenthood_count': 'integer', 'follows_from_parenthood': 'boolean', 'holds_directly': 'boolean', 'count_of_paths_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_paths_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_paths_in_round3': 'integer', 'holds_after_round3': 'boolean', 'holds': 'boolean', 'is_concluded': 'boolean', 'is_concluded_from_parenthood': 'boolean', 'is_concluded_through_others': 'boolean', 'count_of_pending_paths': 'integer', 'is_pending': 'boolean'},
      'calculated': {'follows_from_parenthood', 'holds', 'holds_after_round1', 'holds_after_round2', 'holds_after_round3', 'holds_directly', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'is_pending', 'name', 'pair_key'},
      'lookups': [
         {'field': 'ancestor_label', 'target': 'individuals', 'return': 'label', 'key': 'ancestor', 'match': 'individual_id'},
         {'field': 'descendant_label', 'target': 'individuals', 'return': 'label', 'key': 'descendant', 'match': 'individual_id'},
-        {'field': 'subproperty_is_on', 'target': 'reasoning', 'return': 'subproperty_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
+        {'field': 'subproperty_is_on', 'target': 'reasoning', 'return': 'subproperty_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
+        {'field': 'ancestor_is_defined', 'target': 'reasoning', 'return': 'ancestor_is_defined', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
         {'field': 'holding_parenthood_count', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('parent_child_key', 'field', 'pair_key'), ('parent_of_holds', 'literal', True)]},
         {'field': 'count_of_paths_in_round1', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round1_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
@@ -2307,9 +2363,9 @@ ERB_TABLES = [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
     {'name': 'PropertyDefinitions', 'file': 'property_definitions', 'rulebook_rows': 15, 'key': 'property_definition_id',
      'compute': compute_property_definitions_fields,
-     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'pick_group', 'sort_order'],
-     'datatypes': {'name': 'string'},
-     'calculated': {'name'},
+     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'grandparent_defined_unit', 'ancestor_defined_unit', 'pick_group', 'sort_order'],
+     'datatypes': {'name': 'string', 'grandparent_defined_unit': 'integer', 'ancestor_defined_unit': 'integer'},
+     'calculated': {'ancestor_defined_unit', 'grandparent_defined_unit', 'name'},
      'lookups': [],
      'aggregations': []},
     {'name': 'PickGroups', 'file': 'pick_groups', 'rulebook_rows': 4, 'key': 'pick_group_id',
@@ -2319,7 +2375,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 8, 'key': 'pick_link_id',
+    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 10, 'key': 'pick_link_id',
      'compute': compute_pick_links_fields,
      'fields': ['pick_link_id', 'name', 'from_pick', 'relation', 'to_pick', 'is_required'],
      'datatypes': {'name': 'string'},
@@ -2347,7 +2403,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 337, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 342, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},

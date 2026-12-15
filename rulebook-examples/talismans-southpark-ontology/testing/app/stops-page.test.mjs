@@ -60,6 +60,15 @@ test('the app opens on the line of stops, and her page keeps an address of its o
   } finally { app.stop(); }
 });
 
+test('beside the graph\'s title: the engine it is computed by and how long it took (owner, 2026-12-15)', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  try {
+    await page.size(1400, 900);
+    await page.until(`/^TypeScript · \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and its time, beside the title');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the header scrolls off the top with the page, and the street fills the whole left side (owner, 2026-12-12)', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=southpark`);

@@ -356,14 +356,16 @@ _ƒ marca uma coluna calculada._
 | Second Holds | Verdadeiro quando o second vinculado é holds. | _Order 16. Whether the second premise holds._ |
 | Target Holds | Verdadeiro quando o target vinculado é holds. | _Order 16. Whether the concluded fact holds._ |
 | Target Property | Obtido do target vinculado. | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
+| Target Property is Out of Ontology | Verdadeiro quando o target vinculado é out of ontology. | _Order 2. Whether the concluded fact's property is taken out of the town's ontology._ |
+| Applies | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado e o indicador “target property is out of ontology” não está ativado. | _Order 3. The rule is on and what it concludes is a property of the ontology: a property taken out of it concludes nothing, as it states nothing (2026-12-15, so grandparent and ancestor, which nobody states, can be switched off)._ |
 | First Snap Position | Obtido do first vinculado. | _Order 18. Where the reasoner meets the premise._ |
 | Second Snap Position | Obtido do second vinculado. | _Order 18. Where the reasoner meets the second premise._ |
-| Fired in Round1 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first is in effect” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second is in effect” está ativado; em todos os outros casos, 0. | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
-| Fired in Round2 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds after round1” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round1” está ativado; em todos os outros casos, 0. | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
-| Fired in Round3 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds after round2” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round2” está ativado; em todos os outros casos, 0. | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
+| Fired in Round1 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first is in effect” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second is in effect” está ativado; em todos os outros casos, 0. | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
+| Fired in Round2 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds after round1” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round1” está ativado; em todos os outros casos, 0. | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
+| Fired in Round3 Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds after round2” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round2” está ativado; em todos os outros casos, 0. | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
 | Round One Single Fired Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o fired in round1 unit é 1 e o second está vazio; em todos os outros casos, 0. | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | Calculado como o first sort order vezes 10 mais o kind sort order. | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds” está ativado; pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds” está ativado; e o indicador “target holds” não está ativado; em todos os outros casos, 0. | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Pending Unit | Determinado por prioridade: 1 se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds” está ativado; pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds” está ativado; e o indicador “target holds” não está ativado; em todos os outros casos, 0. | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
 | Fired Unit | Igual a fired in round3 unit. | _Order 14. 1 when this application fires in one of the three rounds._ |
 | Round | Determinado por prioridade: 1 se o fired in round1 unit é 1; 2 se o fired in round2 unit é 1; 3 se o fired in round3 unit é 1; em todos os outros casos, 0. | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
 | Order Key | Calculado como o round vezes 1000000000000000 mais o first snap position vezes 100000000 mais o kind sort order vezes 10000000 mais 0 se o second está vazio, em todos os outros casos o second snap position. | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
@@ -374,11 +376,11 @@ _ƒ marca uma coluna calculada._
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | inverse rule | 1 | Sharon | is child of | Randy | — | Sharon | Randy | 0.0 | Randy is parent of Sharon | — | false | isParentOf | — | — | 100007 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000071.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Randy\|isParentOf\|Sharon>Sharon\|isChildOf\|Randy |
-| true | inverse rule | 1 | Stan | is child of | Randy | true | Stan | Randy | 1000000210000000.0 | Randy is parent of Stan | — | true | isParentOf | — | — | 2 | — | true | — | true | — | true | — | true | isChildOf | 2.0 | — | 1 | 1 | 1 | 1 | 21.0 | 0 | 1 | 1 | 1000000210000000.0 | true | Worked out by the inverse rule from “Randy is parent of Stan”. | inverse:Randy\|isParentOf\|Stan>Stan\|isChildOf\|Randy |
-| true | inverse rule | 1 | Shelly | is child of | Randy | true | Shelly | Randy | 1000000310000000.0 | Randy is parent of Shelly | — | true | isParentOf | — | — | 3 | — | true | — | true | — | true | — | true | isChildOf | 3.0 | — | 1 | 1 | 1 | 1 | 31.0 | 0 | 1 | 1 | 1000000310000000.0 | true | Worked out by the inverse rule from “Randy is parent of Shelly”. | inverse:Randy\|isParentOf\|Shelly>Shelly\|isChildOf\|Randy |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | Target Property is Out of Ontology ƒ | Applies ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | inverse rule | 1 | Sharon | is child of | Randy | — | Sharon | Randy | 0.0 | Randy is parent of Sharon | — | false | isParentOf | — | — | 100007 | — | — | — | — | — | — | — | — | isChildOf | false | true | 0.0 | — | 0 | 0 | 0 | 0 | 1000071.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Randy\|isParentOf\|Sharon>Sharon\|isChildOf\|Randy |
+| true | inverse rule | 1 | Stan | is child of | Randy | true | Stan | Randy | 1000000210000000.0 | Randy is parent of Stan | — | true | isParentOf | — | — | 2 | — | true | — | true | — | true | — | true | isChildOf | false | true | 2.0 | — | 1 | 1 | 1 | 1 | 21.0 | 0 | 1 | 1 | 1000000210000000.0 | true | Worked out by the inverse rule from “Randy is parent of Stan”. | inverse:Randy\|isParentOf\|Stan>Stan\|isChildOf\|Randy |
+| true | inverse rule | 1 | Shelly | is child of | Randy | true | Shelly | Randy | 1000000310000000.0 | Randy is parent of Shelly | — | true | isParentOf | — | — | 3 | — | true | — | true | — | true | — | true | isChildOf | false | true | 3.0 | — | 1 | 1 | 1 | 1 | 31.0 | 0 | 1 | 1 | 1000000310000000.0 | true | Worked out by the inverse rule from “Randy is parent of Shelly”. | inverse:Randy\|isParentOf\|Shelly>Shelly\|isChildOf\|Randy |
 
 _ƒ marca uma coluna calculada._
 
@@ -572,7 +574,7 @@ _ƒ marca uma coluna calculada._
 | Pick Kind | Um atributo definido. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
 | Pick | Um atributo definido. | _The key of the pick, by its kind._ |
 | Is on | Verdadeiro quando uma cadeia vazia. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
-| Name | Igual a scenario pick ID. | _The row's key._ |
+| Name | Igual a scenario pick ID. | _Order 1. The row's key._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
@@ -592,7 +594,7 @@ _ƒ marca uma coluna calculada._
 | **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
 | Scenario | Um atributo definido. | _The scenario._ |
 | Thing | Um atributo definido. | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
-| Name | Igual a scenario departure ID. | _The row's key._ |
+| Name | Igual a scenario departure ID. | _Order 1. The row's key._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
@@ -1108,7 +1110,7 @@ _ƒ marca uma coluna calculada._
 | Display Name | Um atributo definido. | _How the app shows this person._ |
 | App Role | Um atributo definido. | _What the person may do: a row of AppRoles (admin, member, ...)._ |
 | Is Active | Verdadeiro quando uma cadeia vazia. | _False keeps the row but lets the person in no more, open sessions included._ |
-| Name | Igual a display name. | _Display label for this person._ |
+| Name | Igual a display name. | _Order 1. Display label for this person._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
@@ -1128,7 +1130,7 @@ _ƒ marca uma coluna calculada._
 | **App Role** | What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own. | — |
 | Title | Um atributo definido. | _How the app shows the role._ |
 | Description | Um atributo definido. | _What someone holding it does._ |
-| Name | Igual a title. | _Display label for this role._ |
+| Name | Igual a title. | _Order 1. Display label for this role._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
@@ -1413,53 +1415,55 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-114 Second Holds** | Um firing: second holds é verdadeiro quando o second vinculado é holds. |
 | **DR-115 Target Holds** | Um firing: target holds é verdadeiro quando o target vinculado é holds. |
 | **DR-116 Target Property** | Um firing: target property — obtido do target vinculado. |
-| **DR-117 First Snap Position** | Um firing: first snap position — obtido do first vinculado. |
-| **DR-118 Second Snap Position** | Um firing: second snap position — obtido do second vinculado. |
-| **DR-119 Fired in Round1 Unit** | O campo “fired in round1 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first is in effect” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second is in effect” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-120 Fired in Round2 Unit** | O campo “fired in round2 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds after round1” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round1” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-121 Fired in Round3 Unit** | O campo “fired in round3 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds after round2” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round2” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-122 Round One Single Fired Unit** | O campo “round one single fired unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o fired in round1 unit é 1 e o second está vazio;<br>2. em todos os outros casos, 0. |
-| **DR-123 Round One Order Key** | Um firing: round one order key é calculado como o first sort order vezes 10 mais o kind sort order. |
-| **DR-124 Pending Unit** | O campo “pending unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds” está ativado; pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds” está ativado; e o indicador “target holds” não está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-125 Fired Unit** | Um firing: fired unit é igual a fired in round3 unit. |
-| **DR-126 Round** | O campo “round” do firing é determinado pela seguinte prioridade:<br>1. 1, se o fired in round1 unit é 1;<br>2. 2, se o fired in round2 unit é 1;<br>3. 3, se o fired in round3 unit é 1;<br>4. em todos os outros casos, 0. |
-| **DR-127 Order Key** | Um firing: order key é calculado como o round vezes 1000000000000000 mais o first snap position vezes 100000000 mais o kind sort order vezes 10000000 mais 0 se o second está vazio, em todos os outros casos o second snap position. |
-| **DR-128 Is Chosen** | Um firing é considerado um chosen se tudo o que segue é verdadeiro: o fired unit é 1; o indicador “target is conclusion” está ativado; e o order key é o target first fired order key. |
-| **DR-129 Card Text** | O campo “card text” do firing é determinado pela seguinte prioridade:<br>1. “Worked out by the ”, seguido de o kind wording, seguido de “ from “”, seguido de o first words, seguido de “””, seguido de “ and “”, seguido de o second words, seguido de “”” se pelo menos uma das seguintes é verdadeira: o kind é “chain” ou o kind é “transitive”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ has domain ”, seguido de o first property domain class, seguido de “”” se o kind é “domain”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ has range ”, seguido de o first property range class, seguido de “”” se o kind é “range”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ is a subproperty of ”, seguido de o target property, seguido de “””, seguido de um ponto, se o indicador “chosen” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. ⚠︎ mecânica <!-- rulespeak:reword --> |
-| **DR-130 Name** | Um firing: name é igual a firing ID. |
-| **DR-131 Rule Enabled** | Um disjoint check: rule enabled é verdadeiro quando o rule vinculado é enabled. |
-| **DR-132 First Holds** | Um disjoint check: first holds é verdadeiro quando o first vinculado é holds. |
-| **DR-133 Second Holds** | Um disjoint check: second holds é verdadeiro quando o second vinculado é holds. |
-| **DR-134 Subject Label** | Um disjoint check: subject label — obtido do first vinculado. |
-| **DR-135 Object Label** | Um disjoint check: object label — obtido do first vinculado. |
-| **DR-136 Violation Unit** | O campo “violation unit” do disjoint check é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds” está ativado; e o indicador “second holds” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-137 Alarm Text** | O campo “alarm text” do disjoint check é determinado pela seguinte prioridade:<br>1. “Contradiction found. ”, seguido de o subject label, seguido de “ is recorded as both parent and spouse of ”, seguido de o object label, seguido de “. Check those facts and the selected disjoint rule.”, se o violation unit é 1;<br>2. em todos os outros casos, uma cadeia vazia. |
-| **DR-138 Name** | Um disjoint check: name é igual a disjoint check ID. |
-| **DR-139 Name** | Um vocabulary: name é igual a label. |
-| **DR-140 Namespace** | Um vocabulary link: namespace — obtido do vocabulary vinculado. |
-| **DR-141 Thing Label** | Um vocabulary link: thing label — obtido do thing vinculado. |
-| **DR-142 Property Label** | Um vocabulary link: property label — obtido do property vinculado. |
-| **DR-143 Curie** | Um vocabulary link: curie é calculado como o vocabulary, seguido de “:”, seguido de o local name. |
-| **DR-144 Term Label** | O campo “term label” do vocabulary link é determinado pela seguinte prioridade:<br>1. o property label, se o thing está vazio;<br>2. em todos os outros casos, o thing label. |
-| **DR-145 Name** | Um vocabulary link: name é calculado como o term label, seguido de um espaço, seguido de o relation, seguido de um espaço, seguido de a curie. |
-| **DR-146 Name** | Um scenario: name é igual a label. |
-| **DR-147 Graph Has Facts to Add** | Um scenario: graph has facts to add é verdadeiro quando o graph vinculado tem um facts to add. |
-| **DR-148 Is Available** | Um scenario é considerado available se pelo menos uma das seguintes é verdadeira: o fact baseline não é “next” ou o indicador “graph has facts to add” está ativado. |
-| **DR-149 Name** | Um scenario fact change: name é igual a scenario fact change ID. |
-| **DR-150 Name** | Um scenario rule setting: name é igual a scenario rule setting ID. |
-| **DR-151 Name** | Um scenario pick: name é igual a scenario pick ID. |
-| **DR-152 Name** | Um scenario departure: name é igual a scenario departure ID. |
-| **DR-153 Name** | Um node layout: name é igual a node layout ID. |
-| **DR-154 Name** | Um layout slot: name é igual a layout slot ID. |
-| **DR-155 Name** | Um page text: name é igual a page text ID. |
-| **DR-156 Name** | Um engine: name é igual a label. |
-| **DR-157 Name** | Um rulebook tool: name é igual a label. |
-| **DR-158 Name** | Um stop: name é igual a label. |
-| **DR-159 Name** | Um rulebook version: name é calculado como “v”, seguido de o number. |
-| **DR-160 Name** | Um rulebook edit: name é calculado como o table name, seguido de um espaço, seguido de o row key. |
-| **DR-161 Name** | Um app user: name é igual a display name. |
-| **DR-162 Name** | Um app role: name é igual a title. |
-| **DR-163 Name** | Um town: name é igual a label. |
+| **DR-117 Target Property is Out of Ontology** | Um firing: target property is out of ontology é verdadeiro quando o target vinculado é out of ontology. |
+| **DR-118 Applies** | Um firing é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado e o indicador “target property is out of ontology” não está ativado. |
+| **DR-119 First Snap Position** | Um firing: first snap position — obtido do first vinculado. |
+| **DR-120 Second Snap Position** | Um firing: second snap position — obtido do second vinculado. |
+| **DR-121 Fired in Round1 Unit** | O campo “fired in round1 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first is in effect” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second is in effect” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-122 Fired in Round2 Unit** | O campo “fired in round2 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds after round1” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round1” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-123 Fired in Round3 Unit** | O campo “fired in round3 unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds after round2” está ativado; e pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds after round2” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-124 Round One Single Fired Unit** | O campo “round one single fired unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o fired in round1 unit é 1 e o second está vazio;<br>2. em todos os outros casos, 0. |
+| **DR-125 Round One Order Key** | Um firing: round one order key é calculado como o first sort order vezes 10 mais o kind sort order. |
+| **DR-126 Pending Unit** | O campo “pending unit” do firing é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “applies” está ativado; o indicador “first holds” está ativado; pelo menos uma das seguintes é verdadeira: o second está vazio ou o indicador “second holds” está ativado; e o indicador “target holds” não está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-127 Fired Unit** | Um firing: fired unit é igual a fired in round3 unit. |
+| **DR-128 Round** | O campo “round” do firing é determinado pela seguinte prioridade:<br>1. 1, se o fired in round1 unit é 1;<br>2. 2, se o fired in round2 unit é 1;<br>3. 3, se o fired in round3 unit é 1;<br>4. em todos os outros casos, 0. |
+| **DR-129 Order Key** | Um firing: order key é calculado como o round vezes 1000000000000000 mais o first snap position vezes 100000000 mais o kind sort order vezes 10000000 mais 0 se o second está vazio, em todos os outros casos o second snap position. |
+| **DR-130 Is Chosen** | Um firing é considerado um chosen se tudo o que segue é verdadeiro: o fired unit é 1; o indicador “target is conclusion” está ativado; e o order key é o target first fired order key. |
+| **DR-131 Card Text** | O campo “card text” do firing é determinado pela seguinte prioridade:<br>1. “Worked out by the ”, seguido de o kind wording, seguido de “ from “”, seguido de o first words, seguido de “””, seguido de “ and “”, seguido de o second words, seguido de “”” se pelo menos uma das seguintes é verdadeira: o kind é “chain” ou o kind é “transitive”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ has domain ”, seguido de o first property domain class, seguido de “”” se o kind é “domain”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ has range ”, seguido de o first property range class, seguido de “”” se o kind é “range”, em todos os outros casos “ and “”, seguido de o first property, seguido de “ is a subproperty of ”, seguido de o target property, seguido de “””, seguido de um ponto, se o indicador “chosen” está ativado;<br>2. em todos os outros casos, uma cadeia vazia. ⚠︎ mecânica <!-- rulespeak:reword --> |
+| **DR-132 Name** | Um firing: name é igual a firing ID. |
+| **DR-133 Rule Enabled** | Um disjoint check: rule enabled é verdadeiro quando o rule vinculado é enabled. |
+| **DR-134 First Holds** | Um disjoint check: first holds é verdadeiro quando o first vinculado é holds. |
+| **DR-135 Second Holds** | Um disjoint check: second holds é verdadeiro quando o second vinculado é holds. |
+| **DR-136 Subject Label** | Um disjoint check: subject label — obtido do first vinculado. |
+| **DR-137 Object Label** | Um disjoint check: object label — obtido do first vinculado. |
+| **DR-138 Violation Unit** | O campo “violation unit” do disjoint check é determinado pela seguinte prioridade:<br>1. 1, se tudo o que segue é verdadeiro: o indicador “rule enabled” está ativado; o indicador “first holds” está ativado; e o indicador “second holds” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-139 Alarm Text** | O campo “alarm text” do disjoint check é determinado pela seguinte prioridade:<br>1. “Contradiction found. ”, seguido de o subject label, seguido de “ is recorded as both parent and spouse of ”, seguido de o object label, seguido de “. Check those facts and the selected disjoint rule.”, se o violation unit é 1;<br>2. em todos os outros casos, uma cadeia vazia. |
+| **DR-140 Name** | Um disjoint check: name é igual a disjoint check ID. |
+| **DR-141 Name** | Um vocabulary: name é igual a label. |
+| **DR-142 Namespace** | Um vocabulary link: namespace — obtido do vocabulary vinculado. |
+| **DR-143 Thing Label** | Um vocabulary link: thing label — obtido do thing vinculado. |
+| **DR-144 Property Label** | Um vocabulary link: property label — obtido do property vinculado. |
+| **DR-145 Curie** | Um vocabulary link: curie é calculado como o vocabulary, seguido de “:”, seguido de o local name. |
+| **DR-146 Term Label** | O campo “term label” do vocabulary link é determinado pela seguinte prioridade:<br>1. o property label, se o thing está vazio;<br>2. em todos os outros casos, o thing label. |
+| **DR-147 Name** | Um vocabulary link: name é calculado como o term label, seguido de um espaço, seguido de o relation, seguido de um espaço, seguido de a curie. |
+| **DR-148 Name** | Um scenario: name é igual a label. |
+| **DR-149 Graph Has Facts to Add** | Um scenario: graph has facts to add é verdadeiro quando o graph vinculado tem um facts to add. |
+| **DR-150 Is Available** | Um scenario é considerado available se pelo menos uma das seguintes é verdadeira: o fact baseline não é “next” ou o indicador “graph has facts to add” está ativado. |
+| **DR-151 Name** | Um scenario fact change: name é igual a scenario fact change ID. |
+| **DR-152 Name** | Um scenario rule setting: name é igual a scenario rule setting ID. |
+| **DR-153 Name** | Um scenario pick: name é igual a scenario pick ID. |
+| **DR-154 Name** | Um scenario departure: name é igual a scenario departure ID. |
+| **DR-155 Name** | Um node layout: name é igual a node layout ID. |
+| **DR-156 Name** | Um layout slot: name é igual a layout slot ID. |
+| **DR-157 Name** | Um page text: name é igual a page text ID. |
+| **DR-158 Name** | Um engine: name é igual a label. |
+| **DR-159 Name** | Um rulebook tool: name é igual a label. |
+| **DR-160 Name** | Um stop: name é igual a label. |
+| **DR-161 Name** | Um rulebook version: name é calculado como “v”, seguido de o number. |
+| **DR-162 Name** | Um rulebook edit: name é calculado como o table name, seguido de um espaço, seguido de o row key. |
+| **DR-163 Name** | Um app user: name é igual a display name. |
+| **DR-164 Name** | Um app role: name é igual a title. |
+| **DR-165 Name** | Um town: name é igual a label. |
 
 ## 5 Rastreabilidade ao esquema
 
@@ -1584,14 +1588,16 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Firings.SecondHolds** | consulta | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | consulta | `Lookup(Statements.Holds via Target)` |
 | **Firings.TargetProperty** | consulta | `Lookup(Statements.Property via Target)` |
+| **Firings.TargetPropertyIsOutOfOntology** | consulta | `Lookup(Statements.PropertyIsOutOfOntology via Target)` |
+| **Firings.Applies** | fórmula | `And(RuleEnabled, Not(TargetPropertyIsOutOfOntology))` |
 | **Firings.FirstSnapPosition** | consulta | `Lookup(Statements.SnapPosition via First)` |
 | **Firings.SecondSnapPosition** | consulta | `Lookup(Statements.SnapPosition via Second)` |
-| **Firings.FiredInRound1Unit** | fórmula | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
-| **Firings.FiredInRound2Unit** | fórmula | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
-| **Firings.FiredInRound3Unit** | fórmula | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
+| **Firings.FiredInRound1Unit** | fórmula | `If(And(Applies, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
+| **Firings.FiredInRound2Unit** | fórmula | `If(And(Applies, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
+| **Firings.FiredInRound3Unit** | fórmula | `If(And(Applies, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | fórmula | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | fórmula | `FirstSortOrder * 10 + KindSortOrder` |
-| **Firings.PendingUnit** | fórmula | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
+| **Firings.PendingUnit** | fórmula | `If(And(Applies, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
 | **Firings.FiredUnit** | fórmula | `FiredInRound3Unit` |
 | **Firings.Round** | fórmula | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | fórmula | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |

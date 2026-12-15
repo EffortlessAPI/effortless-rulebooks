@@ -72,15 +72,19 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Big Schools | Số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “big school”. | _How many big schools the town has._ |
 | Is Consistent | Đúng khi tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of axiom violations là 0. | _No contradiction of her disjoint rule, and nothing the ontology's axioms forbid._ |
 | Count of Pending Ancestries | Số lượng ancestries liên quan đến reasoning đó, chỉ tính các bản ghi là “pending”. | _Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)._ |
+| Count of Defined Grandparent | Giá trị tổng cộng của trường “grandparent defined unit” trên các property definitions liên quan đến reasoning đó. | _1 when isGrandparentOf is in the town's ontology._ |
+| Grandparent is Defined | Đúng khi count of defined grandparent lớn hơn 0. | _isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent._ |
+| Count of Defined Ancestor | Giá trị tổng cộng của trường “ancestor defined unit” trên các property definitions liên quan đến reasoning đó. | _1 when isAncestorOf is in the town's ontology._ |
+| Ancestor is Defined | Đúng khi count of defined ancestor lớn hơn 0. | _isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either)._ |
 | Is Complete | Đúng khi count of pending ancestries là 0. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | Được tính bằng count of stated facts, tiếp theo là “ stated facts, ”, tiếp theo là count of conclusions, tiếp theo là “ conclusions, ”, tiếp theo là count of contradictions, tiếp theo là “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Count of Defined Grandparent ƒ | Grandparent is Defined ƒ | Count of Defined Ancestor ƒ | Ancestor is Defined ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 0 | false | 0 | false | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ đánh dấu cột được tính._
 
@@ -322,7 +326,8 @@ _ƒ đánh dấu cột được tính._
 | Lower Holds | Đúng khi bản ghi liên kết qua trường “lower link” là “parent of holds”. | _The lower isParentOf fact holds._ |
 | Links | Đúng khi tất cả các điều kiện sau đều đúng: upper child là lower parent và grandparent khác grandchild. | _The two parenthoods meet in one person, and lead from one person to another._ |
 | Chain is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _The Property chain rule's switch._ |
-| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “links” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. | _This path makes a grandparent: the rule is on, both parenthoods hold and they meet._ |
+| Grandparent is Defined | Đúng khi bản ghi liên kết qua trường “reasoning” là “defined”. | _Whether isGrandparentOf is in the town's ontology._ |
+| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “links” được bật, cờ “chain is on” được bật, cờ “grandparent is defined” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. | _This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet._ |
 | Holds Unit | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “holds” được bật; trong mọi trường hợp còn lại, 0. | _1 when the path holds._ |
 | Pair Key | Được xác định theo thứ tự ưu tiên: grandparent, tiếp theo là “|isGrandparentOf|”, tiếp theo là grandchild nếu cờ “links” được bật; trong mọi trường hợp còn lại, chuỗi rỗng. | _Her isGrandparentOf fact this path would conclude._ |
 | First Holding Path | Giá trị nhỏ nhất của trường “path number” trên các grandparenthoods liên quan đến grandparenthood đó, chỉ tính các bản ghi thỏa điều kiện “holds unit”. | _The lowest-numbered path that holds between the same two people._ |
@@ -331,10 +336,10 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
-| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
+| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Grandparent is Defined ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | false | — | 0 | — | 0 | — |
 
 _ƒ đánh dấu cột được tính._
 
@@ -352,9 +357,10 @@ _ƒ đánh dấu cột được tính._
 | Ancestor Label | Lấy từ bản ghi liên kết qua trường “ancestor”. | _The ancestor's name._ |
 | Descendant Label | Lấy từ bản ghi liên kết qua trường “descendant”. | _The descendant's name._ |
 | Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _The Subproperty rule's switch._ |
+| Ancestor is Defined | Đúng khi bản ghi liên kết qua trường “reasoning” là “defined”. | _Whether isAncestorOf is in the town's ontology._ |
 | Pair Key | Được tính bằng ancestor, tiếp theo là “|”, tiếp theo là descendant. | _The pair as a parenthood names it: ancestor\|descendant._ |
 | Holding Parenthood Count | Số lượng parenthoods liên quan đến ancestry đó, chỉ tính các bản ghi là “parent of holds”. | _Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on._ |
-| Follows From Parenthood | Đúng khi tất cả các điều kiện sau đều đúng: cờ “subproperty is on” được bật và holding parenthood count lớn hơn 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent._ |
+| Follows From Parenthood | Đúng khi tất cả các điều kiện sau đều đúng: cờ “subproperty is on” được bật, cờ “ancestor is defined” được bật và holding parenthood count lớn hơn 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent._ |
 | Holds Directly | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “stated” được bật hoặc cờ “follows from parenthood” được bật. | _TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE._ |
 | Count of Paths in Round1 | Giá trị tổng cộng của trường “fires in round1 unit” trên các ancestry paths liên quan đến ancestry đó. | _Paths that conclude this ancestry in the first round._ |
 | Holds After Round1 | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc count of paths in round1 lớn hơn 0. | _TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE._ |
@@ -372,11 +378,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Ancestor is Defined ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ đánh dấu cột được tính._
 
@@ -535,17 +541,19 @@ _ƒ đánh dấu cột được tính._
 | Reasoning | Thuộc tính đã được định nghĩa. | _The world this row belongs to._ |
 | Label | Thuộc tính đã được định nghĩa. | _How the page words the property._ |
 | Is Defined | Đúng khi chuỗi rỗng. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Grandparent Defined Unit | Được xác định theo thứ tự ưu tiên: 1 nếu tất cả các điều kiện sau đều đúng: cờ “defined” được bật và property definition ID là “isGrandparentOf”; trong mọi trường hợp còn lại, 0. | _1 when this row is isGrandparentOf and it is in the town's ontology._ |
+| Ancestor Defined Unit | Được xác định theo thứ tự ưu tiên: 1 nếu tất cả các điều kiện sau đều đúng: cờ “defined” được bật và property definition ID là “isAncestorOf”; trong mọi trường hợp còn lại, 0. | _1 when this row is isAncestorOf and it is in the town's ontology._ |
 | Pick Group | Thuộc tính đã được định nghĩa. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Position among her properties._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
-|---|---|---|---|---|
-| is parent of | is parent of | true | family | 1 |
-| is child of | is child of | true | family | 2 |
-| is spouse of | is spouse of | true | family | 3 |
+| Name ƒ | Label | Is Defined | Grandparent Defined Unit ƒ | Ancestor Defined Unit ƒ | Pick Group | Sort Order |
+|---|---|---|---|---|---|---|
+| is parent of | is parent of | true | 0 | 0 | family | 1 |
+| is child of | is child of | true | 0 | 0 | family | 2 |
+| is spouse of | is spouse of | true | 0 | 0 | family | 3 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -959,185 +967,193 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-34 Count of Big Schools** | Trường “count of big schools” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “big school”. |
 | **DR-35 Is Consistent** | Mỗi reasoning được coi là “consistent” nếu tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of axiom violations là 0. |
 | **DR-36 Count of Pending Ancestries** | Trường “count of pending ancestries” của mỗi reasoning là số lượng ancestries liên quan đến reasoning đó, chỉ tính các bản ghi là “pending”. |
-| **DR-37 Is Complete** | Mỗi reasoning được coi là “complete” nếu count of pending ancestries là 0. |
-| **DR-38 Summary** | Trường “summary” của mỗi reasoning được tính bằng count of stated facts, tiếp theo là “ stated facts, ”, tiếp theo là count of conclusions, tiếp theo là “ conclusions, ”, tiếp theo là count of contradictions, tiếp theo là “ contradictions”. |
-| **DR-39 Name** | Trường “name” của mỗi portrait có cùng giá trị với trường “display name” của chính portrait đó. |
-| **DR-40 Name** | Trường “name” của mỗi individual có cùng giá trị với trường “label” của chính individual đó. |
-| **DR-41 Portrait Image** | Trường “portrait image” của mỗi individual được lấy từ bản ghi liên kết qua trường “portrait”. |
-| **DR-42 Portrait Name** | Trường “portrait name” của mỗi individual là trường “display name” của bản ghi liên kết qua trường “portrait”. |
-| **DR-43 Portrait Page** | Trường “portrait page” của mỗi individual được lấy từ bản ghi liên kết qua trường “portrait”. |
-| **DR-44 Symmetric is on** | Trường “symmetric is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-45 Domain Range is on** | Trường “domain range is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-46 Subclass is on** | Trường “subclass is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-47 Has Age** | Mỗi individual được coi là có “age” nếu age có giá trị. |
-| **DR-48 Stated Fact Count** | Trường “stated fact count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “asserted person” được bật, cờ “asserted student” được bật, cờ “asserted school” được bật và cờ “age” được bật. |
-| **DR-49 Count of Grade Level Records** | Trường “count of grade level records” của mỗi individual là số lượng grade level records liên quan đến individual đó. |
-| **DR-50 Latest Grade Level Seq** | Trường “latest grade level seq” của mỗi individual là giá trị lớn nhất của trường “stated seq” trên các grade level records liên quan đến individual đó. |
-| **DR-51 Latest Grade Level Record** | Trường “latest grade level record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. individual ID, tiếp theo là “|hasGradeLevel|”, tiếp theo là latest grade level seq, nếu count of grade level records lớn hơn 0;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-52 Has Grade Level** | Trường “has grade level” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “latest grade level record” là “on”. |
-| **DR-53 Current Grade Level Record** | Trường “current grade level record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. latest grade level record, nếu cờ “grade level” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-54 Grade Level** | Trường “grade level” của mỗi individual được lấy từ bản ghi liên kết qua trường “current grade level record”. |
-| **DR-55 Count of Role Records** | Trường “count of role records” của mỗi individual là số lượng role records liên quan đến individual đó. |
-| **DR-56 Latest Role Seq** | Trường “latest role seq” của mỗi individual là giá trị lớn nhất của trường “stated seq” trên các role records liên quan đến individual đó. |
-| **DR-57 Latest Role Record** | Trường “latest role record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. individual ID, tiếp theo là “|hasRole|”, tiếp theo là latest role seq, nếu count of role records lớn hơn 0;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-58 Has Role** | Trường “has role” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “latest role record” là “on”. |
-| **DR-59 Current Role Record** | Trường “current role record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. latest role record, nếu cờ “role” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-60 Role** | Trường “role” của mỗi individual được lấy từ bản ghi liên kết qua trường “current role record”. |
-| **DR-61 School Count** | Trường “school count” của mỗi individual là số lượng enrollments liên quan đến individual đó. |
-| **DR-62 Student Count** | Trường “student count” của mỗi individual là số lượng enrollments liên quan đến individual đó. |
-| **DR-63 Has Student Evidence** | Mỗi individual được coi là có “student evidence” nếu ít nhất một trong các điều kiện sau đúng: school count lớn hơn 0, cờ “grade level” được bật hoặc cờ “role” được bật. |
-| **DR-64 Is Student by Domain** | Mỗi individual được coi là “student by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và cờ “student evidence” được bật. |
-| **DR-65 Is Student** | Mỗi individual được coi là “student” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted student” được bật hoặc cờ “student by domain” được bật. |
-| **DR-66 Is Student Concluded** | Mỗi individual được coi là “student concluded” nếu tất cả các điều kiện sau đều đúng: cờ “student by domain” được bật và cờ “asserted student” không được bật. |
-| **DR-67 Is Person by Subclass** | Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. |
-| **DR-68 Is Person** | Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted person” được bật hoặc cờ “person by subclass” được bật. |
-| **DR-69 Is Person Concluded** | Mỗi individual được coi là “person concluded” nếu tất cả các điều kiện sau đều đúng: cờ “person by subclass” được bật và cờ “asserted person” không được bật. |
-| **DR-70 Is School by Range** | Mỗi individual được coi là “school by range” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và student count lớn hơn 0. |
-| **DR-71 Is School** | Mỗi individual được coi là “school” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted school” được bật hoặc cờ “school by range” được bật. |
-| **DR-72 Is School Concluded** | Mỗi individual được coi là “school concluded” nếu tất cả các điều kiện sau đều đúng: cờ “school by range” được bật và cờ “asserted school” không được bật. |
-| **DR-73 Classes** | Trường “classes” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. “Person, Student, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Person, Student” nếu cờ “student” được bật, trong mọi trường hợp còn lại là “Person, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Person”, nếu cờ “person” được bật;<br>2. “Student, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Student”, nếu cờ “student” được bật;<br>3. “School”, nếu cờ “school” được bật;<br>4. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-74 Child Count** | Trường “child count” của mỗi individual là số lượng parenthoods liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”. |
-| **DR-75 Parent Count** | Trường “parent count” của mỗi individual là số lượng parenthoods liên quan đến individual đó, chỉ tính các bản ghi là “child of holds”. |
-| **DR-76 Grandchild Count** | Trường “grandchild count” của mỗi individual là số lượng grandparenthoods liên quan đến individual đó, chỉ tính các bản ghi là “concluded”. |
-| **DR-77 Grandparent Count** | Trường “grandparent count” của mỗi individual là số lượng grandparenthoods liên quan đến individual đó, chỉ tính các bản ghi là “concluded”. |
-| **DR-78 Descendant Count** | Trường “descendant count” của mỗi individual là số lượng ancestries liên quan đến individual đó, chỉ tính các bản ghi là “holds”. |
-| **DR-79 Ancestor Count** | Trường “ancestor count” của mỗi individual là số lượng ancestries liên quan đến individual đó, chỉ tính các bản ghi là “holds”. |
-| **DR-80 Stated Spouse Count** | Trường “stated spouse count” của mỗi individual là số lượng marriages liên quan đến individual đó. |
-| **DR-81 Mirrored Spouse Count** | Trường “mirrored spouse count” của mỗi individual là số lượng marriages liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. |
-| **DR-82 Spouse Count** | Trường “spouse count” của mỗi individual được tính bằng stated spouse count cộng mirrored spouse count. |
-| **DR-83 Stated Friend Count** | Trường “stated friend count” của mỗi individual là số lượng friendships liên quan đến individual đó. |
-| **DR-84 Mirrored Friend Count** | Trường “mirrored friend count” của mỗi individual là số lượng friendships liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. |
-| **DR-85 Friend Count** | Trường “friend count” của mỗi individual được tính bằng stated friend count cộng mirrored friend count. |
-| **DR-86 Big School Min Size** | Trường “big school min size” của mỗi individual được lấy từ bản ghi liên kết qua trường “reasoning”. |
-| **DR-87 Is Big School** | Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school min size. |
-| **DR-88 Is Empty Building** | Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count là 0. |
-| **DR-89 Big School Enrollment Count** | Trường “big school enrollment count” của mỗi individual là số lượng enrollments liên quan đến individual đó, chỉ tính các bản ghi là “school is big”. |
-| **DR-90 Attends Big School** | Mỗi individual được coi là thỏa điều kiện “attends big school” nếu big school enrollment count lớn hơn 0. |
-| **DR-91 Is Person and School** | Mỗi individual được coi là “person and school” nếu tất cả các điều kiện sau đều đúng: ít nhất một trong các điều kiện sau đúng: cờ “person” được bật hoặc cờ “student” được bật và cờ “school” được bật. |
-| **DR-92 Name** | Trường “name” của mỗi parenthood được tính bằng parent label, tiếp theo là “ is parent of ”, tiếp theo là child label. |
-| **DR-93 Parent Label** | Trường “parent label” của mỗi parenthood được lấy từ bản ghi liên kết qua trường “parent”. |
-| **DR-94 Child Label** | Trường “child label” của mỗi parenthood được lấy từ bản ghi liên kết qua trường “child”. |
-| **DR-95 Inverse is on** | Trường “inverse is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-96 Symmetric is on** | Trường “symmetric is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-97 Disjoint is on** | Trường “disjoint is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-98 Parent of Holds** | Mỗi parenthood được đánh dấu là “parent of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated as parent of” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “inverse is on” được bật và cờ “stated as child of” được bật. |
-| **DR-99 Child of Holds** | Mỗi parenthood được đánh dấu là “child of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated as child of” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “inverse is on” được bật và cờ “stated as parent of” được bật. |
-| **DR-100 Parent of is Concluded** | Mỗi parenthood được đánh dấu là “parent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và cờ “stated as parent of” không được bật. |
-| **DR-101 Child of is Concluded** | Mỗi parenthood được đánh dấu là “child of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “child of holds” được bật và cờ “stated as child of” không được bật. |
-| **DR-102 Parent Child Key** | Trường “parent child key” của mỗi parenthood được tính bằng parent, tiếp theo là “|”, tiếp theo là child. |
-| **DR-103 Child Parent Key** | Trường “child parent key” của mỗi parenthood được tính bằng child, tiếp theo là “|”, tiếp theo là parent. |
-| **DR-104 Spouse As Stated Count** | Trường “spouse as stated count” của mỗi parenthood là số lượng marriages liên quan đến parenthood đó. |
-| **DR-105 Spouse As Mirrored Count** | Trường “spouse as mirrored count” của mỗi parenthood là số lượng marriages liên quan đến parenthood đó. |
-| **DR-106 Parent is Spouse of Child** | Mỗi parenthood được đánh dấu là “parent is spouse of child” nếu ít nhất một trong các điều kiện sau đúng: spouse as stated count lớn hơn 0 hoặc tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và spouse as mirrored count lớn hơn 0. |
-| **DR-107 Is Contradiction** | Mỗi parenthood được coi là “contradiction” nếu tất cả các điều kiện sau đều đúng: cờ “disjoint is on” được bật, cờ “parent of holds” được bật và cờ “parent is spouse of child” được bật. |
-| **DR-108 Is Self Link** | Mỗi parenthood được coi là “self link” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và parent là child. |
-| **DR-109 Reverse Row Count** | Trường “reverse row count” của mỗi parenthood là số lượng parenthoods liên quan đến parenthood đó, chỉ tính các bản ghi là “parent of holds”. |
-| **DR-110 Is Reversed** | Mỗi parenthood được coi là “reversed” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật, reverse row count lớn hơn 0 và parent khác child. |
-| **DR-111 Name** | Trường “name” của mỗi marriage được tính bằng partner a label, tiếp theo là “ is spouse of ”, tiếp theo là partner b label. |
-| **DR-112 Partner a Label** | Trường “partner a label” của mỗi marriage được lấy từ bản ghi liên kết qua trường “partner a”. |
-| **DR-113 Partner B Label** | Trường “partner b label” của mỗi marriage được lấy từ bản ghi liên kết qua trường “partner b”. |
-| **DR-114 Symmetric is on** | Trường “symmetric is on” của mỗi marriage có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-115 Pair Key** | Trường “pair key” của mỗi marriage được tính bằng partner a, tiếp theo là “|”, tiếp theo là partner b. |
-| **DR-116 Reverse Key** | Trường “reverse key” của mỗi marriage được tính bằng partner b, tiếp theo là “|”, tiếp theo là partner a. |
-| **DR-117 Reverse Stated Count** | Trường “reverse stated count” của mỗi marriage là số lượng marriages liên quan đến marriage đó. |
-| **DR-118 Reverse is Stated** | Mỗi marriage được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
-| **DR-119 Mirror is Concluded** | Mỗi marriage được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và cờ “reverse is stated” không được bật. |
-| **DR-120 Is Self Link** | Mỗi marriage được coi là “self link” nếu partner a là partner b. |
-| **DR-121 Name** | Trường “name” của mỗi friendship được tính bằng friend a label, tiếp theo là “ is friend of ”, tiếp theo là friend b label. |
-| **DR-122 Friend a Label** | Trường “friend a label” của mỗi friendship được lấy từ bản ghi liên kết qua trường “friend a”. |
-| **DR-123 Friend B Label** | Trường “friend b label” của mỗi friendship được lấy từ bản ghi liên kết qua trường “friend b”. |
-| **DR-124 Symmetric is on** | Trường “symmetric is on” của mỗi friendship có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-125 Pair Key** | Trường “pair key” của mỗi friendship được tính bằng friend a, tiếp theo là “|”, tiếp theo là friend b. |
-| **DR-126 Reverse Key** | Trường “reverse key” của mỗi friendship được tính bằng friend b, tiếp theo là “|”, tiếp theo là friend a. |
-| **DR-127 Reverse Stated Count** | Trường “reverse stated count” của mỗi friendship là số lượng friendships liên quan đến friendship đó. |
-| **DR-128 Reverse is Stated** | Mỗi friendship được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
-| **DR-129 Mirror is Concluded** | Mỗi friendship được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và cờ “reverse is stated” không được bật. |
-| **DR-130 Is Self Link** | Mỗi friendship được coi là “self link” nếu friend a là friend b. |
-| **DR-131 Name** | Trường “name” của mỗi enrollment được tính bằng student label, tiếp theo là “ attends ”, tiếp theo là school label. |
-| **DR-132 Student Label** | Trường “student label” của mỗi enrollment được lấy từ bản ghi liên kết qua trường “student”. |
-| **DR-133 School Label** | Trường “school label” của mỗi enrollment được lấy từ bản ghi liên kết qua trường “school”. |
-| **DR-134 School is Big** | Trường “school is big” của mỗi enrollment có giá trị đúng khi bản ghi liên kết qua trường “school” là “big school”. |
-| **DR-135 Name** | Trường “name” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. grandparent label, tiếp theo là “ is grandparent of ”, tiếp theo là grandchild label, nếu cờ “links” được bật;<br>2. trong mọi trường hợp còn lại, “(”, tiếp theo là upper link, tiếp theo là “ does not lead to ”, tiếp theo là lower link, tiếp theo là “)”. |
-| **DR-136 Grandparent** | Trường “grandparent” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
-| **DR-137 Upper Child** | Trường “upper child” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
-| **DR-138 Lower Parent** | Trường “lower parent” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
-| **DR-139 Grandchild** | Trường “grandchild” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
-| **DR-140 Grandparent Label** | Trường “grandparent label” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
-| **DR-141 Grandchild Label** | Trường “grandchild label” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
-| **DR-142 Upper Holds** | Trường “upper holds” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “upper link” là “parent of holds”. |
-| **DR-143 Lower Holds** | Trường “lower holds” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “lower link” là “parent of holds”. |
-| **DR-144 Links** | Mỗi grandparenthood được đánh dấu là “links” nếu tất cả các điều kiện sau đều đúng: upper child là lower parent và grandparent khác grandchild. |
-| **DR-145 Chain is on** | Trường “chain is on” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-146 Holds** | Mỗi grandparenthood được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “links” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
-| **DR-147 Holds Unit** | Trường “holds unit” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-148 Pair Key** | Trường “pair key” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. grandparent, tiếp theo là “|isGrandparentOf|”, tiếp theo là grandchild, nếu cờ “links” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-149 First Holding Path** | Trường “first holding path” của mỗi grandparenthood là giá trị nhỏ nhất của trường “path number” trên các grandparenthoods liên quan đến grandparenthood đó, chỉ tính các bản ghi thỏa điều kiện “holds unit”. |
-| **DR-150 Is Concluded** | Mỗi grandparenthood được coi là “concluded” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và path number là first holding path. |
-| **DR-151 Name** | Trường “name” của mỗi ancestry được tính bằng ancestor label, tiếp theo là “ is ancestor of ”, tiếp theo là descendant label. |
-| **DR-152 Ancestor Label** | Trường “ancestor label” của mỗi ancestry được lấy từ bản ghi liên kết qua trường “ancestor”. |
-| **DR-153 Descendant Label** | Trường “descendant label” của mỗi ancestry được lấy từ bản ghi liên kết qua trường “descendant”. |
-| **DR-154 Subproperty is on** | Trường “subproperty is on” của mỗi ancestry có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-155 Pair Key** | Trường “pair key” của mỗi ancestry được tính bằng ancestor, tiếp theo là “|”, tiếp theo là descendant. |
-| **DR-156 Holding Parenthood Count** | Trường “holding parenthood count” của mỗi ancestry là số lượng parenthoods liên quan đến ancestry đó, chỉ tính các bản ghi là “parent of holds”. |
-| **DR-157 Follows From Parenthood** | Mỗi ancestry được coi là thỏa điều kiện “follows from parenthood” nếu tất cả các điều kiện sau đều đúng: cờ “subproperty is on” được bật và holding parenthood count lớn hơn 0. |
-| **DR-158 Holds Directly** | Mỗi ancestry được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated” được bật hoặc cờ “follows from parenthood” được bật. |
-| **DR-159 Count of Paths in Round1** | Trường “count of paths in round1” của mỗi ancestry là giá trị tổng cộng của trường “fires in round1 unit” trên các ancestry paths liên quan đến ancestry đó. |
-| **DR-160 Holds After Round1** | Mỗi ancestry được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc count of paths in round1 lớn hơn 0. |
-| **DR-161 Count of Paths in Round2** | Trường “count of paths in round2” của mỗi ancestry là giá trị tổng cộng của trường “fires in round2 unit” trên các ancestry paths liên quan đến ancestry đó. |
-| **DR-162 Holds After Round2** | Mỗi ancestry được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds after round1” được bật hoặc count of paths in round2 lớn hơn 0. |
-| **DR-163 Count of Paths in Round3** | Trường “count of paths in round3” của mỗi ancestry là giá trị tổng cộng của trường “fires in round3 unit” trên các ancestry paths liên quan đến ancestry đó. |
-| **DR-164 Holds After Round3** | Mỗi ancestry được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds after round2” được bật hoặc count of paths in round3 lớn hơn 0. |
-| **DR-165 Holds** | Mỗi ancestry được đánh dấu là “holds” chỉ khi ancestry đó được coi là thỏa điều kiện “holds after round3”. |
-| **DR-166 Is Concluded** | Mỗi ancestry được coi là “concluded” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “stated” không được bật. |
-| **DR-167 Is Concluded From Parenthood** | Mỗi ancestry được coi là “concluded from parenthood” nếu tất cả các điều kiện sau đều đúng: cờ “concluded” được bật và cờ “follows from parenthood” được bật. |
-| **DR-168 Is Concluded Through Others** | Mỗi ancestry được coi là “concluded through others” nếu tất cả các điều kiện sau đều đúng: cờ “concluded” được bật và cờ “follows from parenthood” không được bật. |
-| **DR-169 Count of Pending Paths** | Trường “count of pending paths” của mỗi ancestry là giá trị tổng cộng của trường “pending unit” trên các ancestry paths liên quan đến ancestry đó. |
-| **DR-170 Is Pending** | Mỗi ancestry được coi là “pending” nếu count of pending paths lớn hơn 0. |
-| **DR-171 Name** | Trường “name” của mỗi ancestry path được tính bằng ancestor label, tiếp theo là “ is ancestor of ”, tiếp theo là descendant label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-172 Ancestor Label** | Trường “ancestor label” của mỗi ancestry path được lấy từ bản ghi liên kết qua trường “upper”. |
-| **DR-173 Middle Label** | Trường “middle label” của mỗi ancestry path là trường “descendant label” của bản ghi liên kết qua trường “upper”. |
-| **DR-174 Descendant Label** | Trường “descendant label” của mỗi ancestry path được lấy từ bản ghi liên kết qua trường “lower”. |
-| **DR-175 Transitive is on** | Trường “transitive is on” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-176 Upper Holds Directly** | Trường “upper holds directly” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds directly”. |
-| **DR-177 Lower Holds Directly** | Trường “lower holds directly” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds directly”. |
-| **DR-178 Upper Holds After Round1** | Trường “upper holds after round1” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds after round1”. |
-| **DR-179 Lower Holds After Round1** | Trường “lower holds after round1” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds after round1”. |
-| **DR-180 Upper Holds After Round2** | Trường “upper holds after round2” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds after round2”. |
-| **DR-181 Lower Holds After Round2** | Trường “lower holds after round2” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds after round2”. |
-| **DR-182 Upper Holds** | Trường “upper holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds”. |
-| **DR-183 Lower Holds** | Trường “lower holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds”. |
-| **DR-184 Whole Holds** | Trường “whole holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “whole” thỏa điều kiện “holds”. |
-| **DR-185 Fires in Round1 Unit** | Trường “fires in round1 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds directly” được bật và cờ “lower holds directly” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-186 Fires in Round2 Unit** | Trường “fires in round2 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds after round1” được bật và cờ “lower holds after round1” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-187 Fires in Round3 Unit** | Trường “fires in round3 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds after round2” được bật và cờ “lower holds after round2” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-188 Pending Unit** | Trường “pending unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “whole holds” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-189 Name** | Trường “name” của mỗi grade level record được tính bằng individual label, tiếp theo là “ has grade level ”, tiếp theo là grade level. |
-| **DR-190 Individual Label** | Trường “individual label” của mỗi grade level record được lấy từ bản ghi liên kết qua trường “individual”. |
-| **DR-191 Individual Latest Seq** | Trường “individual latest seq” của mỗi grade level record là trường “latest grade level seq” của bản ghi liên kết qua trường “individual”. |
-| **DR-192 Is Current** | Mỗi grade level record được coi là “current” nếu tất cả các điều kiện sau đều đúng: cờ “on” được bật và stated seq là individual latest seq. |
-| **DR-193 Name** | Trường “name” của mỗi role record được tính bằng individual label, tiếp theo là “ has role ”, tiếp theo là role. |
-| **DR-194 Individual Label** | Trường “individual label” của mỗi role record được lấy từ bản ghi liên kết qua trường “individual”. |
-| **DR-195 Individual Latest Seq** | Trường “individual latest seq” của mỗi role record là trường “latest role seq” của bản ghi liên kết qua trường “individual”. |
-| **DR-196 Is Current** | Mỗi role record được coi là “current” nếu tất cả các điều kiện sau đều đúng: cờ “on” được bật và stated seq là individual latest seq. |
-| **DR-197 Name** | Trường “name” của mỗi other fact được tính bằng subject, tiếp theo là dấu cách, tiếp theo là property, tiếp theo là dấu cách, tiếp theo là object text. |
-| **DR-198 Symmetric is on** | Trường “symmetric is on” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-199 Property is Symmetric** | Trường “property is symmetric” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “property” là “symmetric”. |
-| **DR-200 Property is Individual** | Trường “property is individual” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “property” là “individual”. |
-| **DR-201 Pair Key** | Trường “pair key” của mỗi other fact được tính bằng property, tiếp theo là “|”, tiếp theo là subject, tiếp theo là “|”, tiếp theo là object text. |
-| **DR-202 Reverse Key** | Trường “reverse key” của mỗi other fact được tính bằng property, tiếp theo là “|”, tiếp theo là object text, tiếp theo là “|”, tiếp theo là subject. |
-| **DR-203 Reverse Stated Count** | Trường “reverse stated count” của mỗi other fact là số lượng other facts liên quan đến other fact đó. |
-| **DR-204 Reverse is Stated** | Mỗi other fact được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
-| **DR-205 Mirror is Concluded** | Mỗi other fact được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật, cờ “property is symmetric” được bật, cờ “property is individual” được bật và cờ “reverse is stated” không được bật. |
-| **DR-206 Name** | Trường “name” của mỗi other property có cùng giá trị với trường “label” của chính other property đó. |
-| **DR-207 Value is Individual** | Mỗi other property được đánh dấu là “value is individual” nếu property kind là “object”. |
-| **DR-208 Count of Stated Facts** | Trường “count of stated facts” của mỗi other property là số lượng other facts liên quan đến other property đó. |
-| **DR-209 Name** | Trường “name” của mỗi property definition có cùng giá trị với trường “label” của chính property definition đó. |
-| **DR-210 Name** | Trường “name” của mỗi pick group có cùng giá trị với trường “label” của chính pick group đó. |
-| **DR-211 Name** | Trường “name” của mỗi pick link có cùng giá trị với trường “pick link ID” của chính pick link đó. |
-| **DR-212 Name** | Trường “name” của mỗi street feature có cùng giá trị với trường “label” của chính street feature đó. |
-| **DR-213 Name** | Trường “name” của mỗi street feature group có cùng giá trị với trường “label” của chính street feature group đó. |
-| **DR-214 Name** | Trường “name” của mỗi fact pattern có cùng giá trị với trường “fact pattern ID” của chính fact pattern đó. |
-| **DR-215 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
+| **DR-37 Count of Defined Grandparent** | Trường “count of defined grandparent” của mỗi reasoning là giá trị tổng cộng của trường “grandparent defined unit” trên các property definitions liên quan đến reasoning đó. |
+| **DR-38 Grandparent is Defined** | Mỗi reasoning được đánh dấu là “grandparent is defined” nếu count of defined grandparent lớn hơn 0. |
+| **DR-39 Count of Defined Ancestor** | Trường “count of defined ancestor” của mỗi reasoning là giá trị tổng cộng của trường “ancestor defined unit” trên các property definitions liên quan đến reasoning đó. |
+| **DR-40 Ancestor is Defined** | Mỗi reasoning được đánh dấu là “ancestor is defined” nếu count of defined ancestor lớn hơn 0. |
+| **DR-41 Is Complete** | Mỗi reasoning được coi là “complete” nếu count of pending ancestries là 0. |
+| **DR-42 Summary** | Trường “summary” của mỗi reasoning được tính bằng count of stated facts, tiếp theo là “ stated facts, ”, tiếp theo là count of conclusions, tiếp theo là “ conclusions, ”, tiếp theo là count of contradictions, tiếp theo là “ contradictions”. |
+| **DR-43 Name** | Trường “name” của mỗi portrait có cùng giá trị với trường “display name” của chính portrait đó. |
+| **DR-44 Name** | Trường “name” của mỗi individual có cùng giá trị với trường “label” của chính individual đó. |
+| **DR-45 Portrait Image** | Trường “portrait image” của mỗi individual được lấy từ bản ghi liên kết qua trường “portrait”. |
+| **DR-46 Portrait Name** | Trường “portrait name” của mỗi individual là trường “display name” của bản ghi liên kết qua trường “portrait”. |
+| **DR-47 Portrait Page** | Trường “portrait page” của mỗi individual được lấy từ bản ghi liên kết qua trường “portrait”. |
+| **DR-48 Symmetric is on** | Trường “symmetric is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-49 Domain Range is on** | Trường “domain range is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-50 Subclass is on** | Trường “subclass is on” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-51 Has Age** | Mỗi individual được coi là có “age” nếu age có giá trị. |
+| **DR-52 Stated Fact Count** | Trường “stated fact count” của mỗi individual được tính bằng số điều kiện đúng trong các điều kiện sau: cờ “asserted person” được bật, cờ “asserted student” được bật, cờ “asserted school” được bật và cờ “age” được bật. |
+| **DR-53 Count of Grade Level Records** | Trường “count of grade level records” của mỗi individual là số lượng grade level records liên quan đến individual đó. |
+| **DR-54 Latest Grade Level Seq** | Trường “latest grade level seq” của mỗi individual là giá trị lớn nhất của trường “stated seq” trên các grade level records liên quan đến individual đó. |
+| **DR-55 Latest Grade Level Record** | Trường “latest grade level record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. individual ID, tiếp theo là “|hasGradeLevel|”, tiếp theo là latest grade level seq, nếu count of grade level records lớn hơn 0;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-56 Has Grade Level** | Trường “has grade level” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “latest grade level record” là “on”. |
+| **DR-57 Current Grade Level Record** | Trường “current grade level record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. latest grade level record, nếu cờ “grade level” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-58 Grade Level** | Trường “grade level” của mỗi individual được lấy từ bản ghi liên kết qua trường “current grade level record”. |
+| **DR-59 Count of Role Records** | Trường “count of role records” của mỗi individual là số lượng role records liên quan đến individual đó. |
+| **DR-60 Latest Role Seq** | Trường “latest role seq” của mỗi individual là giá trị lớn nhất của trường “stated seq” trên các role records liên quan đến individual đó. |
+| **DR-61 Latest Role Record** | Trường “latest role record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. individual ID, tiếp theo là “|hasRole|”, tiếp theo là latest role seq, nếu count of role records lớn hơn 0;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-62 Has Role** | Trường “has role” của mỗi individual có giá trị đúng khi bản ghi liên kết qua trường “latest role record” là “on”. |
+| **DR-63 Current Role Record** | Trường “current role record” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. latest role record, nếu cờ “role” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-64 Role** | Trường “role” của mỗi individual được lấy từ bản ghi liên kết qua trường “current role record”. |
+| **DR-65 School Count** | Trường “school count” của mỗi individual là số lượng enrollments liên quan đến individual đó. |
+| **DR-66 Student Count** | Trường “student count” của mỗi individual là số lượng enrollments liên quan đến individual đó. |
+| **DR-67 Has Student Evidence** | Mỗi individual được coi là có “student evidence” nếu ít nhất một trong các điều kiện sau đúng: school count lớn hơn 0, cờ “grade level” được bật hoặc cờ “role” được bật. |
+| **DR-68 Is Student by Domain** | Mỗi individual được coi là “student by domain” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và cờ “student evidence” được bật. |
+| **DR-69 Is Student** | Mỗi individual được coi là “student” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted student” được bật hoặc cờ “student by domain” được bật. |
+| **DR-70 Is Student Concluded** | Mỗi individual được coi là “student concluded” nếu tất cả các điều kiện sau đều đúng: cờ “student by domain” được bật và cờ “asserted student” không được bật. |
+| **DR-71 Is Person by Subclass** | Mỗi individual được coi là “person by subclass” nếu tất cả các điều kiện sau đều đúng: cờ “subclass is on” được bật và cờ “student” được bật. |
+| **DR-72 Is Person** | Mỗi individual được coi là “person” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted person” được bật hoặc cờ “person by subclass” được bật. |
+| **DR-73 Is Person Concluded** | Mỗi individual được coi là “person concluded” nếu tất cả các điều kiện sau đều đúng: cờ “person by subclass” được bật và cờ “asserted person” không được bật. |
+| **DR-74 Is School by Range** | Mỗi individual được coi là “school by range” nếu tất cả các điều kiện sau đều đúng: cờ “domain range is on” được bật và student count lớn hơn 0. |
+| **DR-75 Is School** | Mỗi individual được coi là “school” nếu ít nhất một trong các điều kiện sau đúng: cờ “asserted school” được bật hoặc cờ “school by range” được bật. |
+| **DR-76 Is School Concluded** | Mỗi individual được coi là “school concluded” nếu tất cả các điều kiện sau đều đúng: cờ “school by range” được bật và cờ “asserted school” không được bật. |
+| **DR-77 Classes** | Trường “classes” của mỗi individual được xác định theo thứ tự ưu tiên sau:<br>1. “Person, Student, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Person, Student” nếu cờ “student” được bật, trong mọi trường hợp còn lại là “Person, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Person”, nếu cờ “person” được bật;<br>2. “Student, School” nếu cờ “school” được bật, trong mọi trường hợp còn lại là “Student”, nếu cờ “student” được bật;<br>3. “School”, nếu cờ “school” được bật;<br>4. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-78 Child Count** | Trường “child count” của mỗi individual là số lượng parenthoods liên quan đến individual đó, chỉ tính các bản ghi là “parent of holds”. |
+| **DR-79 Parent Count** | Trường “parent count” của mỗi individual là số lượng parenthoods liên quan đến individual đó, chỉ tính các bản ghi là “child of holds”. |
+| **DR-80 Grandchild Count** | Trường “grandchild count” của mỗi individual là số lượng grandparenthoods liên quan đến individual đó, chỉ tính các bản ghi là “concluded”. |
+| **DR-81 Grandparent Count** | Trường “grandparent count” của mỗi individual là số lượng grandparenthoods liên quan đến individual đó, chỉ tính các bản ghi là “concluded”. |
+| **DR-82 Descendant Count** | Trường “descendant count” của mỗi individual là số lượng ancestries liên quan đến individual đó, chỉ tính các bản ghi là “holds”. |
+| **DR-83 Ancestor Count** | Trường “ancestor count” của mỗi individual là số lượng ancestries liên quan đến individual đó, chỉ tính các bản ghi là “holds”. |
+| **DR-84 Stated Spouse Count** | Trường “stated spouse count” của mỗi individual là số lượng marriages liên quan đến individual đó. |
+| **DR-85 Mirrored Spouse Count** | Trường “mirrored spouse count” của mỗi individual là số lượng marriages liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. |
+| **DR-86 Spouse Count** | Trường “spouse count” của mỗi individual được tính bằng stated spouse count cộng mirrored spouse count. |
+| **DR-87 Stated Friend Count** | Trường “stated friend count” của mỗi individual là số lượng friendships liên quan đến individual đó. |
+| **DR-88 Mirrored Friend Count** | Trường “mirrored friend count” của mỗi individual là số lượng friendships liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. |
+| **DR-89 Friend Count** | Trường “friend count” của mỗi individual được tính bằng stated friend count cộng mirrored friend count. |
+| **DR-90 Big School Min Size** | Trường “big school min size” của mỗi individual được lấy từ bản ghi liên kết qua trường “reasoning”. |
+| **DR-91 Is Big School** | Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school min size. |
+| **DR-92 Is Empty Building** | Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count là 0. |
+| **DR-93 Big School Enrollment Count** | Trường “big school enrollment count” của mỗi individual là số lượng enrollments liên quan đến individual đó, chỉ tính các bản ghi là “school is big”. |
+| **DR-94 Attends Big School** | Mỗi individual được coi là thỏa điều kiện “attends big school” nếu big school enrollment count lớn hơn 0. |
+| **DR-95 Is Person and School** | Mỗi individual được coi là “person and school” nếu tất cả các điều kiện sau đều đúng: ít nhất một trong các điều kiện sau đúng: cờ “person” được bật hoặc cờ “student” được bật và cờ “school” được bật. |
+| **DR-96 Name** | Trường “name” của mỗi parenthood được tính bằng parent label, tiếp theo là “ is parent of ”, tiếp theo là child label. |
+| **DR-97 Parent Label** | Trường “parent label” của mỗi parenthood được lấy từ bản ghi liên kết qua trường “parent”. |
+| **DR-98 Child Label** | Trường “child label” của mỗi parenthood được lấy từ bản ghi liên kết qua trường “child”. |
+| **DR-99 Inverse is on** | Trường “inverse is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-100 Symmetric is on** | Trường “symmetric is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-101 Disjoint is on** | Trường “disjoint is on” của mỗi parenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-102 Parent of Holds** | Mỗi parenthood được đánh dấu là “parent of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated as parent of” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “inverse is on” được bật và cờ “stated as child of” được bật. |
+| **DR-103 Child of Holds** | Mỗi parenthood được đánh dấu là “child of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated as child of” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “inverse is on” được bật và cờ “stated as parent of” được bật. |
+| **DR-104 Parent of is Concluded** | Mỗi parenthood được đánh dấu là “parent of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và cờ “stated as parent of” không được bật. |
+| **DR-105 Child of is Concluded** | Mỗi parenthood được đánh dấu là “child of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “child of holds” được bật và cờ “stated as child of” không được bật. |
+| **DR-106 Parent Child Key** | Trường “parent child key” của mỗi parenthood được tính bằng parent, tiếp theo là “|”, tiếp theo là child. |
+| **DR-107 Child Parent Key** | Trường “child parent key” của mỗi parenthood được tính bằng child, tiếp theo là “|”, tiếp theo là parent. |
+| **DR-108 Spouse As Stated Count** | Trường “spouse as stated count” của mỗi parenthood là số lượng marriages liên quan đến parenthood đó. |
+| **DR-109 Spouse As Mirrored Count** | Trường “spouse as mirrored count” của mỗi parenthood là số lượng marriages liên quan đến parenthood đó. |
+| **DR-110 Parent is Spouse of Child** | Mỗi parenthood được đánh dấu là “parent is spouse of child” nếu ít nhất một trong các điều kiện sau đúng: spouse as stated count lớn hơn 0 hoặc tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và spouse as mirrored count lớn hơn 0. |
+| **DR-111 Is Contradiction** | Mỗi parenthood được coi là “contradiction” nếu tất cả các điều kiện sau đều đúng: cờ “disjoint is on” được bật, cờ “parent of holds” được bật và cờ “parent is spouse of child” được bật. |
+| **DR-112 Is Self Link** | Mỗi parenthood được coi là “self link” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật và parent là child. |
+| **DR-113 Reverse Row Count** | Trường “reverse row count” của mỗi parenthood là số lượng parenthoods liên quan đến parenthood đó, chỉ tính các bản ghi là “parent of holds”. |
+| **DR-114 Is Reversed** | Mỗi parenthood được coi là “reversed” nếu tất cả các điều kiện sau đều đúng: cờ “parent of holds” được bật, reverse row count lớn hơn 0 và parent khác child. |
+| **DR-115 Name** | Trường “name” của mỗi marriage được tính bằng partner a label, tiếp theo là “ is spouse of ”, tiếp theo là partner b label. |
+| **DR-116 Partner a Label** | Trường “partner a label” của mỗi marriage được lấy từ bản ghi liên kết qua trường “partner a”. |
+| **DR-117 Partner B Label** | Trường “partner b label” của mỗi marriage được lấy từ bản ghi liên kết qua trường “partner b”. |
+| **DR-118 Symmetric is on** | Trường “symmetric is on” của mỗi marriage có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-119 Pair Key** | Trường “pair key” của mỗi marriage được tính bằng partner a, tiếp theo là “|”, tiếp theo là partner b. |
+| **DR-120 Reverse Key** | Trường “reverse key” của mỗi marriage được tính bằng partner b, tiếp theo là “|”, tiếp theo là partner a. |
+| **DR-121 Reverse Stated Count** | Trường “reverse stated count” của mỗi marriage là số lượng marriages liên quan đến marriage đó. |
+| **DR-122 Reverse is Stated** | Mỗi marriage được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
+| **DR-123 Mirror is Concluded** | Mỗi marriage được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và cờ “reverse is stated” không được bật. |
+| **DR-124 Is Self Link** | Mỗi marriage được coi là “self link” nếu partner a là partner b. |
+| **DR-125 Name** | Trường “name” của mỗi friendship được tính bằng friend a label, tiếp theo là “ is friend of ”, tiếp theo là friend b label. |
+| **DR-126 Friend a Label** | Trường “friend a label” của mỗi friendship được lấy từ bản ghi liên kết qua trường “friend a”. |
+| **DR-127 Friend B Label** | Trường “friend b label” của mỗi friendship được lấy từ bản ghi liên kết qua trường “friend b”. |
+| **DR-128 Symmetric is on** | Trường “symmetric is on” của mỗi friendship có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-129 Pair Key** | Trường “pair key” của mỗi friendship được tính bằng friend a, tiếp theo là “|”, tiếp theo là friend b. |
+| **DR-130 Reverse Key** | Trường “reverse key” của mỗi friendship được tính bằng friend b, tiếp theo là “|”, tiếp theo là friend a. |
+| **DR-131 Reverse Stated Count** | Trường “reverse stated count” của mỗi friendship là số lượng friendships liên quan đến friendship đó. |
+| **DR-132 Reverse is Stated** | Mỗi friendship được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
+| **DR-133 Mirror is Concluded** | Mỗi friendship được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật và cờ “reverse is stated” không được bật. |
+| **DR-134 Is Self Link** | Mỗi friendship được coi là “self link” nếu friend a là friend b. |
+| **DR-135 Name** | Trường “name” của mỗi enrollment được tính bằng student label, tiếp theo là “ attends ”, tiếp theo là school label. |
+| **DR-136 Student Label** | Trường “student label” của mỗi enrollment được lấy từ bản ghi liên kết qua trường “student”. |
+| **DR-137 School Label** | Trường “school label” của mỗi enrollment được lấy từ bản ghi liên kết qua trường “school”. |
+| **DR-138 School is Big** | Trường “school is big” của mỗi enrollment có giá trị đúng khi bản ghi liên kết qua trường “school” là “big school”. |
+| **DR-139 Name** | Trường “name” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. grandparent label, tiếp theo là “ is grandparent of ”, tiếp theo là grandchild label, nếu cờ “links” được bật;<br>2. trong mọi trường hợp còn lại, “(”, tiếp theo là upper link, tiếp theo là “ does not lead to ”, tiếp theo là lower link, tiếp theo là “)”. |
+| **DR-140 Grandparent** | Trường “grandparent” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
+| **DR-141 Upper Child** | Trường “upper child” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
+| **DR-142 Lower Parent** | Trường “lower parent” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
+| **DR-143 Grandchild** | Trường “grandchild” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
+| **DR-144 Grandparent Label** | Trường “grandparent label” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “upper link”. |
+| **DR-145 Grandchild Label** | Trường “grandchild label” của mỗi grandparenthood được lấy từ bản ghi liên kết qua trường “lower link”. |
+| **DR-146 Upper Holds** | Trường “upper holds” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “upper link” là “parent of holds”. |
+| **DR-147 Lower Holds** | Trường “lower holds” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “lower link” là “parent of holds”. |
+| **DR-148 Links** | Mỗi grandparenthood được đánh dấu là “links” nếu tất cả các điều kiện sau đều đúng: upper child là lower parent và grandparent khác grandchild. |
+| **DR-149 Chain is on** | Trường “chain is on” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-150 Grandparent is Defined** | Trường “grandparent is defined” của mỗi grandparenthood có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “defined”. |
+| **DR-151 Holds** | Mỗi grandparenthood được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “links” được bật, cờ “chain is on” được bật, cờ “grandparent is defined” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
+| **DR-152 Holds Unit** | Trường “holds unit” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-153 Pair Key** | Trường “pair key” của mỗi grandparenthood được xác định theo thứ tự ưu tiên sau:<br>1. grandparent, tiếp theo là “|isGrandparentOf|”, tiếp theo là grandchild, nếu cờ “links” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-154 First Holding Path** | Trường “first holding path” của mỗi grandparenthood là giá trị nhỏ nhất của trường “path number” trên các grandparenthoods liên quan đến grandparenthood đó, chỉ tính các bản ghi thỏa điều kiện “holds unit”. |
+| **DR-155 Is Concluded** | Mỗi grandparenthood được coi là “concluded” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và path number là first holding path. |
+| **DR-156 Name** | Trường “name” của mỗi ancestry được tính bằng ancestor label, tiếp theo là “ is ancestor of ”, tiếp theo là descendant label. |
+| **DR-157 Ancestor Label** | Trường “ancestor label” của mỗi ancestry được lấy từ bản ghi liên kết qua trường “ancestor”. |
+| **DR-158 Descendant Label** | Trường “descendant label” của mỗi ancestry được lấy từ bản ghi liên kết qua trường “descendant”. |
+| **DR-159 Subproperty is on** | Trường “subproperty is on” của mỗi ancestry có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-160 Ancestor is Defined** | Trường “ancestor is defined” của mỗi ancestry có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “defined”. |
+| **DR-161 Pair Key** | Trường “pair key” của mỗi ancestry được tính bằng ancestor, tiếp theo là “|”, tiếp theo là descendant. |
+| **DR-162 Holding Parenthood Count** | Trường “holding parenthood count” của mỗi ancestry là số lượng parenthoods liên quan đến ancestry đó, chỉ tính các bản ghi là “parent of holds”. |
+| **DR-163 Follows From Parenthood** | Mỗi ancestry được coi là thỏa điều kiện “follows from parenthood” nếu tất cả các điều kiện sau đều đúng: cờ “subproperty is on” được bật, cờ “ancestor is defined” được bật và holding parenthood count lớn hơn 0. |
+| **DR-164 Holds Directly** | Mỗi ancestry được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “stated” được bật hoặc cờ “follows from parenthood” được bật. |
+| **DR-165 Count of Paths in Round1** | Trường “count of paths in round1” của mỗi ancestry là giá trị tổng cộng của trường “fires in round1 unit” trên các ancestry paths liên quan đến ancestry đó. |
+| **DR-166 Holds After Round1** | Mỗi ancestry được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc count of paths in round1 lớn hơn 0. |
+| **DR-167 Count of Paths in Round2** | Trường “count of paths in round2” của mỗi ancestry là giá trị tổng cộng của trường “fires in round2 unit” trên các ancestry paths liên quan đến ancestry đó. |
+| **DR-168 Holds After Round2** | Mỗi ancestry được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds after round1” được bật hoặc count of paths in round2 lớn hơn 0. |
+| **DR-169 Count of Paths in Round3** | Trường “count of paths in round3” của mỗi ancestry là giá trị tổng cộng của trường “fires in round3 unit” trên các ancestry paths liên quan đến ancestry đó. |
+| **DR-170 Holds After Round3** | Mỗi ancestry được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds after round2” được bật hoặc count of paths in round3 lớn hơn 0. |
+| **DR-171 Holds** | Mỗi ancestry được đánh dấu là “holds” chỉ khi ancestry đó được coi là thỏa điều kiện “holds after round3”. |
+| **DR-172 Is Concluded** | Mỗi ancestry được coi là “concluded” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “stated” không được bật. |
+| **DR-173 Is Concluded From Parenthood** | Mỗi ancestry được coi là “concluded from parenthood” nếu tất cả các điều kiện sau đều đúng: cờ “concluded” được bật và cờ “follows from parenthood” được bật. |
+| **DR-174 Is Concluded Through Others** | Mỗi ancestry được coi là “concluded through others” nếu tất cả các điều kiện sau đều đúng: cờ “concluded” được bật và cờ “follows from parenthood” không được bật. |
+| **DR-175 Count of Pending Paths** | Trường “count of pending paths” của mỗi ancestry là giá trị tổng cộng của trường “pending unit” trên các ancestry paths liên quan đến ancestry đó. |
+| **DR-176 Is Pending** | Mỗi ancestry được coi là “pending” nếu count of pending paths lớn hơn 0. |
+| **DR-177 Name** | Trường “name” của mỗi ancestry path được tính bằng ancestor label, tiếp theo là “ is ancestor of ”, tiếp theo là descendant label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-178 Ancestor Label** | Trường “ancestor label” của mỗi ancestry path được lấy từ bản ghi liên kết qua trường “upper”. |
+| **DR-179 Middle Label** | Trường “middle label” của mỗi ancestry path là trường “descendant label” của bản ghi liên kết qua trường “upper”. |
+| **DR-180 Descendant Label** | Trường “descendant label” của mỗi ancestry path được lấy từ bản ghi liên kết qua trường “lower”. |
+| **DR-181 Transitive is on** | Trường “transitive is on” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-182 Upper Holds Directly** | Trường “upper holds directly” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds directly”. |
+| **DR-183 Lower Holds Directly** | Trường “lower holds directly” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds directly”. |
+| **DR-184 Upper Holds After Round1** | Trường “upper holds after round1” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds after round1”. |
+| **DR-185 Lower Holds After Round1** | Trường “lower holds after round1” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds after round1”. |
+| **DR-186 Upper Holds After Round2** | Trường “upper holds after round2” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds after round2”. |
+| **DR-187 Lower Holds After Round2** | Trường “lower holds after round2” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds after round2”. |
+| **DR-188 Upper Holds** | Trường “upper holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “holds”. |
+| **DR-189 Lower Holds** | Trường “lower holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “holds”. |
+| **DR-190 Whole Holds** | Trường “whole holds” của mỗi ancestry path có giá trị đúng khi bản ghi liên kết qua trường “whole” thỏa điều kiện “holds”. |
+| **DR-191 Fires in Round1 Unit** | Trường “fires in round1 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds directly” được bật và cờ “lower holds directly” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-192 Fires in Round2 Unit** | Trường “fires in round2 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds after round1” được bật và cờ “lower holds after round1” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-193 Fires in Round3 Unit** | Trường “fires in round3 unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds after round2” được bật và cờ “lower holds after round2” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-194 Pending Unit** | Trường “pending unit” của mỗi ancestry path được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “whole holds” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-195 Name** | Trường “name” của mỗi grade level record được tính bằng individual label, tiếp theo là “ has grade level ”, tiếp theo là grade level. |
+| **DR-196 Individual Label** | Trường “individual label” của mỗi grade level record được lấy từ bản ghi liên kết qua trường “individual”. |
+| **DR-197 Individual Latest Seq** | Trường “individual latest seq” của mỗi grade level record là trường “latest grade level seq” của bản ghi liên kết qua trường “individual”. |
+| **DR-198 Is Current** | Mỗi grade level record được coi là “current” nếu tất cả các điều kiện sau đều đúng: cờ “on” được bật và stated seq là individual latest seq. |
+| **DR-199 Name** | Trường “name” của mỗi role record được tính bằng individual label, tiếp theo là “ has role ”, tiếp theo là role. |
+| **DR-200 Individual Label** | Trường “individual label” của mỗi role record được lấy từ bản ghi liên kết qua trường “individual”. |
+| **DR-201 Individual Latest Seq** | Trường “individual latest seq” của mỗi role record là trường “latest role seq” của bản ghi liên kết qua trường “individual”. |
+| **DR-202 Is Current** | Mỗi role record được coi là “current” nếu tất cả các điều kiện sau đều đúng: cờ “on” được bật và stated seq là individual latest seq. |
+| **DR-203 Name** | Trường “name” của mỗi other fact được tính bằng subject, tiếp theo là dấu cách, tiếp theo là property, tiếp theo là dấu cách, tiếp theo là object text. |
+| **DR-204 Symmetric is on** | Trường “symmetric is on” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-205 Property is Symmetric** | Trường “property is symmetric” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “property” là “symmetric”. |
+| **DR-206 Property is Individual** | Trường “property is individual” của mỗi other fact có giá trị đúng khi bản ghi liên kết qua trường “property” là “individual”. |
+| **DR-207 Pair Key** | Trường “pair key” của mỗi other fact được tính bằng property, tiếp theo là “|”, tiếp theo là subject, tiếp theo là “|”, tiếp theo là object text. |
+| **DR-208 Reverse Key** | Trường “reverse key” của mỗi other fact được tính bằng property, tiếp theo là “|”, tiếp theo là object text, tiếp theo là “|”, tiếp theo là subject. |
+| **DR-209 Reverse Stated Count** | Trường “reverse stated count” của mỗi other fact là số lượng other facts liên quan đến other fact đó. |
+| **DR-210 Reverse is Stated** | Mỗi other fact được đánh dấu là “reverse is stated” nếu reverse stated count lớn hơn 0. |
+| **DR-211 Mirror is Concluded** | Mỗi other fact được đánh dấu là “mirror is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “symmetric is on” được bật, cờ “property is symmetric” được bật, cờ “property is individual” được bật và cờ “reverse is stated” không được bật. |
+| **DR-212 Name** | Trường “name” của mỗi other property có cùng giá trị với trường “label” của chính other property đó. |
+| **DR-213 Value is Individual** | Mỗi other property được đánh dấu là “value is individual” nếu property kind là “object”. |
+| **DR-214 Count of Stated Facts** | Trường “count of stated facts” của mỗi other property là số lượng other facts liên quan đến other property đó. |
+| **DR-215 Name** | Trường “name” của mỗi property definition có cùng giá trị với trường “label” của chính property definition đó. |
+| **DR-216 Grandparent Defined Unit** | Trường “grandparent defined unit” của mỗi property definition được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “defined” được bật và property definition ID là “isGrandparentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-217 Ancestor Defined Unit** | Trường “ancestor defined unit” của mỗi property definition được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “defined” được bật và property definition ID là “isAncestorOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-218 Name** | Trường “name” của mỗi pick group có cùng giá trị với trường “label” của chính pick group đó. |
+| **DR-219 Name** | Trường “name” của mỗi pick link có cùng giá trị với trường “pick link ID” của chính pick link đó. |
+| **DR-220 Name** | Trường “name” của mỗi street feature có cùng giá trị với trường “label” của chính street feature đó. |
+| **DR-221 Name** | Trường “name” của mỗi street feature group có cùng giá trị với trường “label” của chính street feature group đó. |
+| **DR-222 Name** | Trường “name” của mỗi fact pattern có cùng giá trị với trường “fact pattern ID” của chính fact pattern đó. |
+| **DR-223 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1182,6 +1198,10 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Reasoning.CountOfBigSchools** | tổng hợp | `Count(Individuals via Reasoning)` |
 | **Reasoning.IsConsistent** | công thức | `And(CountOfContradictions = 0, CountOfAxiomViolations = 0)` |
 | **Reasoning.CountOfPendingAncestries** | tổng hợp | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfDefinedGrandparent** | tổng hợp | `Sum(PropertyDefinitions.GrandparentDefinedUnit via Reasoning)` |
+| **Reasoning.GrandparentIsDefined** | công thức | `CountOfDefinedGrandparent > 0` |
+| **Reasoning.CountOfDefinedAncestor** | tổng hợp | `Sum(PropertyDefinitions.AncestorDefinedUnit via Reasoning)` |
+| **Reasoning.AncestorIsDefined** | công thức | `CountOfDefinedAncestor > 0` |
 | **Reasoning.IsComplete** | công thức | `CountOfPendingAncestries = 0` |
 | **Reasoning.Summary** | công thức | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | công thức | `DisplayName` |
@@ -1291,7 +1311,8 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Grandparenthoods.LowerHolds** | tra cứu | `Lookup(Parenthoods.ParentOfHolds via LowerLink)` |
 | **Grandparenthoods.Links** | công thức | `And(UpperChild = LowerParent, Grandparent <> Grandchild)` |
 | **Grandparenthoods.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **Grandparenthoods.Holds** | công thức | `If(And(Links, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **Grandparenthoods.GrandparentIsDefined** | tra cứu | `Lookup(Reasoning.GrandparentIsDefined via Reasoning)` |
+| **Grandparenthoods.Holds** | công thức | `If(And(Links, ChainIsOn, GrandparentIsDefined, UpperHolds, LowerHolds), True())` |
 | **Grandparenthoods.HoldsUnit** | công thức | `If(Holds, 1, 0)` |
 | **Grandparenthoods.PairKey** | công thức | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
 | **Grandparenthoods.FirstHoldingPath** | tổng hợp | `Min(Grandparenthoods.PathNumber via PairKey)` |
@@ -1300,9 +1321,10 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Ancestries.AncestorLabel** | tra cứu | `Lookup(Individuals.Label via Ancestor)` |
 | **Ancestries.DescendantLabel** | tra cứu | `Lookup(Individuals.Label via Descendant)` |
 | **Ancestries.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **Ancestries.AncestorIsDefined** | tra cứu | `Lookup(Reasoning.AncestorIsDefined via Reasoning)` |
 | **Ancestries.PairKey** | công thức | `Concat(Ancestor, "\|", Descendant)` |
 | **Ancestries.HoldingParenthoodCount** | tổng hợp | `Count(Parenthoods via ParentChildKey)` |
-| **Ancestries.FollowsFromParenthood** | công thức | `And(SubpropertyIsOn, HoldingParenthoodCount > 0)` |
+| **Ancestries.FollowsFromParenthood** | công thức | `And(SubpropertyIsOn, AncestorIsDefined, HoldingParenthoodCount > 0)` |
 | **Ancestries.HoldsDirectly** | công thức | `If(Or(IsStated, FollowsFromParenthood), True())` |
 | **Ancestries.CountOfPathsInRound1** | tổng hợp | `Sum(AncestryPaths.FiresInRound1Unit via Whole)` |
 | **Ancestries.HoldsAfterRound1** | công thức | `If(Or(HoldsDirectly, CountOfPathsInRound1 > 0), True())` |
@@ -1355,6 +1377,8 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **OtherProperties.ValueIsIndividual** | công thức | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | tổng hợp | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | công thức | `Label` |
+| **PropertyDefinitions.GrandparentDefinedUnit** | công thức | `If(And(IsDefined, PropertyDefinitionId = "isGrandparentOf"), 1, 0)` |
+| **PropertyDefinitions.AncestorDefinedUnit** | công thức | `If(And(IsDefined, PropertyDefinitionId = "isAncestorOf"), 1, 0)` |
 | **PickGroups.Name** | công thức | `Label` |
 | **PickLinks.Name** | công thức | `PickLinkId` |
 | **StreetFeatures.Name** | công thức | `Label` |

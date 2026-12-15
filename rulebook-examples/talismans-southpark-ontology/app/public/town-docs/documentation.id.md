@@ -72,15 +72,19 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Big Schools | Jumlah individuals dari reasoning tersebut yang tergolong “big school”. | _How many big schools the town has._ |
 | Is Consistent | Bernilai benar jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of axiom violations adalah 0. | _No contradiction of her disjoint rule, and nothing the ontology's axioms forbid._ |
 | Count of Pending Ancestries | Jumlah ancestries dari reasoning tersebut yang tergolong “pending”. | _Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)._ |
+| Count of Defined Grandparent | Nilai total grandparent defined unit pada seluruh property definitions yang terkait dengan reasoning tersebut. | _1 when isGrandparentOf is in the town's ontology._ |
+| Grandparent is Defined | Bernilai benar jika count of defined grandparent lebih dari 0. | _isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent._ |
+| Count of Defined Ancestor | Nilai total ancestor defined unit pada seluruh property definitions yang terkait dengan reasoning tersebut. | _1 when isAncestorOf is in the town's ontology._ |
+| Ancestor is Defined | Bernilai benar jika count of defined ancestor lebih dari 0. | _isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either)._ |
 | Is Complete | Bernilai benar jika count of pending ancestries adalah 0. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | Dihitung sebagai count of stated facts, diikuti “ stated facts, ”, diikuti count of conclusions, diikuti “ conclusions, ”, diikuti count of contradictions, diikuti “ contradictions”. | _The whole world in one line._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Count of Defined Grandparent ƒ | Grandparent is Defined ƒ | Count of Defined Ancestor ƒ | Ancestor is Defined ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | 0 | false | 0 | false | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ menandai kolom terhitung._
 
@@ -322,7 +326,8 @@ _ƒ menandai kolom terhitung._
 | Lower Holds | Bernilai benar jika lower link yang tertaut pada grandparenthood tersebut tergolong “parent of holds”. | _The lower isParentOf fact holds._ |
 | Links | Bernilai benar jika semua kondisi berikut terpenuhi: upper child adalah lower parent dan grandparent bukan grandchild. | _The two parenthoods meet in one person, and lead from one person to another._ |
 | Chain is on | Bernilai benar jika reasoning yang tertaut pada grandparenthood tersebut tergolong “on”. | _The Property chain rule's switch._ |
-| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “links” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. | _This path makes a grandparent: the rule is on, both parenthoods hold and they meet._ |
+| Grandparent is Defined | Bernilai benar jika reasoning yang tertaut pada grandparenthood tersebut tergolong “defined”. | _Whether isGrandparentOf is in the town's ontology._ |
+| Holds | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “links” aktif, penanda “chain is on” aktif, penanda “grandparent is defined” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. | _This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet._ |
 | Holds Unit | Ditentukan menurut prioritas: 1 jika penanda “holds” aktif; dalam semua kasus lainnya, 0. | _1 when the path holds._ |
 | Pair Key | Ditentukan menurut prioritas: grandparent, diikuti “|isGrandparentOf|”, diikuti grandchild jika penanda “links” aktif; dalam semua kasus lainnya, teks kosong. | _Her isGrandparentOf fact this path would conclude._ |
 | First Holding Path | Nilai minimum path number pada seluruh grandparenthoods dari grandparenthood tersebut yang memenuhi kondisi “holds unit”. | _The lowest-numbered path that holds between the same two people._ |
@@ -331,10 +336,10 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
-| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
+| Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Grandparent is Defined ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | false | — | 0 | — | 0 | — |
 
 _ƒ menandai kolom terhitung._
 
@@ -352,9 +357,10 @@ _ƒ menandai kolom terhitung._
 | Ancestor Label | Diambil dari ancestor yang tertaut. | _The ancestor's name._ |
 | Descendant Label | Diambil dari descendant yang tertaut. | _The descendant's name._ |
 | Subproperty is on | Bernilai benar jika reasoning yang tertaut pada ancestry tersebut tergolong “on”. | _The Subproperty rule's switch._ |
+| Ancestor is Defined | Bernilai benar jika reasoning yang tertaut pada ancestry tersebut tergolong “defined”. | _Whether isAncestorOf is in the town's ontology._ |
 | Pair Key | Dihitung sebagai ancestor, diikuti “|”, diikuti descendant. | _The pair as a parenthood names it: ancestor\|descendant._ |
 | Holding Parenthood Count | Jumlah parenthoods dari ancestry tersebut yang tergolong “parent of holds”. | _Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on._ |
-| Follows From Parenthood | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subproperty is on” aktif dan holding parenthood count lebih dari 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent._ |
+| Follows From Parenthood | Bernilai benar jika semua kondisi berikut terpenuhi: penanda “subproperty is on” aktif, penanda “ancestor is defined” aktif, dan holding parenthood count lebih dari 0. | _The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent._ |
 | Holds Directly | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated” aktif atau penanda “follows from parenthood” aktif. | _TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE._ |
 | Count of Paths in Round1 | Nilai total fires in round1 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. | _Paths that conclude this ancestry in the first round._ |
 | Holds After Round1 | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau count of paths in round1 lebih dari 0. | _TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE._ |
@@ -372,11 +378,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Ancestor is Defined ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ menandai kolom terhitung._
 
@@ -535,17 +541,19 @@ _ƒ menandai kolom terhitung._
 | Reasoning | Atribut terdefinisi. | _The world this row belongs to._ |
 | Label | Atribut terdefinisi. | _How the page words the property._ |
 | Is Defined | Bernilai benar jika teks kosong. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Grandparent Defined Unit | Ditentukan menurut prioritas: 1 jika semua kondisi berikut terpenuhi: penanda “defined” aktif dan property definition ID adalah “isGrandparentOf”; dalam semua kasus lainnya, 0. | _1 when this row is isGrandparentOf and it is in the town's ontology._ |
+| Ancestor Defined Unit | Ditentukan menurut prioritas: 1 jika semua kondisi berikut terpenuhi: penanda “defined” aktif dan property definition ID adalah “isAncestorOf”; dalam semua kasus lainnya, 0. | _1 when this row is isAncestorOf and it is in the town's ontology._ |
 | Pick Group | Atribut terdefinisi. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Sort Order | Atribut terdefinisi. | _Position among her properties._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
-|---|---|---|---|---|
-| is parent of | is parent of | true | family | 1 |
-| is child of | is child of | true | family | 2 |
-| is spouse of | is spouse of | true | family | 3 |
+| Name ƒ | Label | Is Defined | Grandparent Defined Unit ƒ | Ancestor Defined Unit ƒ | Pick Group | Sort Order |
+|---|---|---|---|---|---|---|
+| is parent of | is parent of | true | 0 | 0 | family | 1 |
+| is child of | is child of | true | 0 | 0 | family | 2 |
+| is spouse of | is spouse of | true | 0 | 0 | family | 3 |
 
 _ƒ menandai kolom terhitung._
 
@@ -959,185 +967,193 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-34 Count of Big Schools** | Untuk setiap reasoning, count of big schools adalah jumlah individuals dari reasoning tersebut yang tergolong “big school”. |
 | **DR-35 Is Consistent** | Setiap reasoning dianggap “consistent” jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of axiom violations adalah 0. |
 | **DR-36 Count of Pending Ancestries** | Untuk setiap reasoning, count of pending ancestries adalah jumlah ancestries dari reasoning tersebut yang tergolong “pending”. |
-| **DR-37 Is Complete** | Setiap reasoning dianggap “complete” jika count of pending ancestries adalah 0. |
-| **DR-38 Summary** | Untuk setiap reasoning, summary dihitung sebagai count of stated facts, diikuti “ stated facts, ”, diikuti count of conclusions, diikuti “ conclusions, ”, diikuti count of contradictions, diikuti “ contradictions”. |
-| **DR-39 Name** | Untuk setiap portrait, name sama dengan display name. |
-| **DR-40 Name** | Untuk setiap individual, name sama dengan label. |
-| **DR-41 Portrait Image** | Untuk setiap individual, portrait image diambil dari portrait yang tertaut. |
-| **DR-42 Portrait Name** | Untuk setiap individual, portrait name adalah display name dari portrait yang tertaut pada individual tersebut. |
-| **DR-43 Portrait Page** | Untuk setiap individual, portrait page diambil dari portrait yang tertaut. |
-| **DR-44 Symmetric is on** | Untuk setiap individual, symmetric is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-45 Domain Range is on** | Untuk setiap individual, domain range is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-46 Subclass is on** | Untuk setiap individual, subclass is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-47 Has Age** | Setiap individual dianggap memiliki “age” jika age memiliki nilai. |
-| **DR-48 Stated Fact Count** | Untuk setiap individual, stated fact count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “asserted person” aktif, penanda “asserted student” aktif, penanda “asserted school” aktif, dan penanda “age” aktif. |
-| **DR-49 Count of Grade Level Records** | Untuk setiap individual, count of grade level records adalah jumlah grade level records yang terkait dengan individual tersebut. |
-| **DR-50 Latest Grade Level Seq** | Untuk setiap individual, latest grade level seq adalah nilai maksimum stated seq pada seluruh grade level records yang terkait dengan individual tersebut. |
-| **DR-51 Latest Grade Level Record** | Untuk setiap individual, latest grade level record ditentukan menurut urutan prioritas berikut:<br>1. individual ID, diikuti “|hasGradeLevel|”, diikuti latest grade level seq, jika count of grade level records lebih dari 0;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-52 Has Grade Level** | Untuk setiap individual, has grade level bernilai benar jika latest grade level record yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-53 Current Grade Level Record** | Untuk setiap individual, current grade level record ditentukan menurut urutan prioritas berikut:<br>1. latest grade level record, jika penanda “grade level” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-54 Grade Level** | Untuk setiap individual, grade level diambil dari current grade level record yang tertaut. |
-| **DR-55 Count of Role Records** | Untuk setiap individual, count of role records adalah jumlah role records yang terkait dengan individual tersebut. |
-| **DR-56 Latest Role Seq** | Untuk setiap individual, latest role seq adalah nilai maksimum stated seq pada seluruh role records yang terkait dengan individual tersebut. |
-| **DR-57 Latest Role Record** | Untuk setiap individual, latest role record ditentukan menurut urutan prioritas berikut:<br>1. individual ID, diikuti “|hasRole|”, diikuti latest role seq, jika count of role records lebih dari 0;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-58 Has Role** | Untuk setiap individual, has role bernilai benar jika latest role record yang tertaut pada individual tersebut tergolong “on”. |
-| **DR-59 Current Role Record** | Untuk setiap individual, current role record ditentukan menurut urutan prioritas berikut:<br>1. latest role record, jika penanda “role” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-60 Role** | Untuk setiap individual, role diambil dari current role record yang tertaut. |
-| **DR-61 School Count** | Untuk setiap individual, school count adalah jumlah enrollments yang terkait dengan individual tersebut. |
-| **DR-62 Student Count** | Untuk setiap individual, student count adalah jumlah enrollments yang terkait dengan individual tersebut. |
-| **DR-63 Has Student Evidence** | Setiap individual dianggap memiliki “student evidence” jika paling sedikit satu dari kondisi berikut terpenuhi: school count lebih dari 0, penanda “grade level” aktif, atau penanda “role” aktif. |
-| **DR-64 Is Student by Domain** | Setiap individual dianggap “student by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan penanda “student evidence” aktif. |
-| **DR-65 Is Student** | Setiap individual dianggap “student” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted student” aktif atau penanda “student by domain” aktif. |
-| **DR-66 Is Student Concluded** | Setiap individual dianggap “student concluded” jika semua kondisi berikut terpenuhi: penanda “student by domain” aktif dan penanda “asserted student” tidak aktif. |
-| **DR-67 Is Person by Subclass** | Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “student” aktif. |
-| **DR-68 Is Person** | Setiap individual dianggap “person” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted person” aktif atau penanda “person by subclass” aktif. |
-| **DR-69 Is Person Concluded** | Setiap individual dianggap “person concluded” jika semua kondisi berikut terpenuhi: penanda “person by subclass” aktif dan penanda “asserted person” tidak aktif. |
-| **DR-70 Is School by Range** | Setiap individual dianggap “school by range” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan student count lebih dari 0. |
-| **DR-71 Is School** | Setiap individual dianggap “school” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted school” aktif atau penanda “school by range” aktif. |
-| **DR-72 Is School Concluded** | Setiap individual dianggap “school concluded” jika semua kondisi berikut terpenuhi: penanda “school by range” aktif dan penanda “asserted school” tidak aktif. |
-| **DR-73 Classes** | Untuk setiap individual, classes ditentukan menurut urutan prioritas berikut:<br>1. “Person, Student, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Person, Student” jika penanda “student” aktif, dan dalam semua kasus lainnya “Person, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Person”, jika penanda “person” aktif;<br>2. “Student, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Student”, jika penanda “student” aktif;<br>3. “School”, jika penanda “school” aktif;<br>4. dalam semua kasus lainnya, teks kosong. |
-| **DR-74 Child Count** | Untuk setiap individual, child count adalah jumlah parenthoods dari individual tersebut yang tergolong “parent of holds”. |
-| **DR-75 Parent Count** | Untuk setiap individual, parent count adalah jumlah parenthoods dari individual tersebut yang tergolong “child of holds”. |
-| **DR-76 Grandchild Count** | Untuk setiap individual, grandchild count adalah jumlah grandparenthoods dari individual tersebut yang tergolong “concluded”. |
-| **DR-77 Grandparent Count** | Untuk setiap individual, grandparent count adalah jumlah grandparenthoods dari individual tersebut yang tergolong “concluded”. |
-| **DR-78 Descendant Count** | Untuk setiap individual, descendant count adalah jumlah ancestries dari individual tersebut yang memenuhi kondisi “holds”. |
-| **DR-79 Ancestor Count** | Untuk setiap individual, ancestor count adalah jumlah ancestries dari individual tersebut yang memenuhi kondisi “holds”. |
-| **DR-80 Stated Spouse Count** | Untuk setiap individual, stated spouse count adalah jumlah marriages yang terkait dengan individual tersebut. |
-| **DR-81 Mirrored Spouse Count** | Untuk setiap individual, mirrored spouse count adalah jumlah marriages dari individual tersebut yang tergolong “mirror is concluded”. |
-| **DR-82 Spouse Count** | Untuk setiap individual, spouse count dihitung sebagai stated spouse count ditambah mirrored spouse count. |
-| **DR-83 Stated Friend Count** | Untuk setiap individual, stated friend count adalah jumlah friendships yang terkait dengan individual tersebut. |
-| **DR-84 Mirrored Friend Count** | Untuk setiap individual, mirrored friend count adalah jumlah friendships dari individual tersebut yang tergolong “mirror is concluded”. |
-| **DR-85 Friend Count** | Untuk setiap individual, friend count dihitung sebagai stated friend count ditambah mirrored friend count. |
-| **DR-86 Big School Min Size** | Untuk setiap individual, big school min size diambil dari reasoning yang tertaut. |
-| **DR-87 Is Big School** | Setiap individual dianggap “big school” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan student count tidak kurang dari big school min size. |
-| **DR-88 Is Empty Building** | Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan student count adalah 0. |
-| **DR-89 Big School Enrollment Count** | Untuk setiap individual, big school enrollment count adalah jumlah enrollments dari individual tersebut yang tergolong “school is big”. |
-| **DR-90 Attends Big School** | Setiap individual dianggap memenuhi kondisi “attends big school” jika big school enrollment count lebih dari 0. |
-| **DR-91 Is Person and School** | Setiap individual dianggap “person and school” jika semua kondisi berikut terpenuhi: paling sedikit satu dari kondisi berikut terpenuhi: penanda “person” aktif atau penanda “student” aktif dan penanda “school” aktif. |
-| **DR-92 Name** | Untuk setiap parenthood, name dihitung sebagai parent label, diikuti “ is parent of ”, diikuti child label. |
-| **DR-93 Parent Label** | Untuk setiap parenthood, parent label diambil dari parent yang tertaut. |
-| **DR-94 Child Label** | Untuk setiap parenthood, child label diambil dari child yang tertaut. |
-| **DR-95 Inverse is on** | Untuk setiap parenthood, inverse is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
-| **DR-96 Symmetric is on** | Untuk setiap parenthood, symmetric is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
-| **DR-97 Disjoint is on** | Untuk setiap parenthood, disjoint is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
-| **DR-98 Parent of Holds** | Setiap parenthood ditandai sebagai “parent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated as parent of” aktif atau semua kondisi berikut terpenuhi: penanda “inverse is on” aktif dan penanda “stated as child of” aktif. |
-| **DR-99 Child of Holds** | Setiap parenthood ditandai sebagai “child of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated as child of” aktif atau semua kondisi berikut terpenuhi: penanda “inverse is on” aktif dan penanda “stated as parent of” aktif. |
-| **DR-100 Parent of is Concluded** | Setiap parenthood ditandai sebagai “parent of is concluded” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan penanda “stated as parent of” tidak aktif. |
-| **DR-101 Child of is Concluded** | Setiap parenthood ditandai sebagai “child of is concluded” jika semua kondisi berikut terpenuhi: penanda “child of holds” aktif dan penanda “stated as child of” tidak aktif. |
-| **DR-102 Parent Child Key** | Untuk setiap parenthood, parent child key dihitung sebagai parent, diikuti “|”, diikuti child. |
-| **DR-103 Child Parent Key** | Untuk setiap parenthood, child parent key dihitung sebagai child, diikuti “|”, diikuti parent. |
-| **DR-104 Spouse As Stated Count** | Untuk setiap parenthood, spouse as stated count adalah jumlah marriages yang terkait dengan parenthood tersebut. |
-| **DR-105 Spouse As Mirrored Count** | Untuk setiap parenthood, spouse as mirrored count adalah jumlah marriages yang terkait dengan parenthood tersebut. |
-| **DR-106 Parent is Spouse of Child** | Setiap parenthood ditandai sebagai “parent is spouse of child” jika paling sedikit satu dari kondisi berikut terpenuhi: spouse as stated count lebih dari 0 atau semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan spouse as mirrored count lebih dari 0. |
-| **DR-107 Is Contradiction** | Setiap parenthood dianggap “contradiction” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “parent of holds” aktif, dan penanda “parent is spouse of child” aktif. |
-| **DR-108 Is Self Link** | Setiap parenthood dianggap “self link” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan parent adalah child. |
-| **DR-109 Reverse Row Count** | Untuk setiap parenthood, reverse row count adalah jumlah parenthoods dari parenthood tersebut yang tergolong “parent of holds”. |
-| **DR-110 Is Reversed** | Setiap parenthood dianggap “reversed” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif, reverse row count lebih dari 0, dan parent bukan child. |
-| **DR-111 Name** | Untuk setiap marriage, name dihitung sebagai partner a label, diikuti “ is spouse of ”, diikuti partner b label. |
-| **DR-112 Partner a Label** | Untuk setiap marriage, partner a label diambil dari partner a yang tertaut. |
-| **DR-113 Partner B Label** | Untuk setiap marriage, partner b label diambil dari partner b yang tertaut. |
-| **DR-114 Symmetric is on** | Untuk setiap marriage, symmetric is on bernilai benar jika reasoning yang tertaut pada marriage tersebut tergolong “on”. |
-| **DR-115 Pair Key** | Untuk setiap marriage, pair key dihitung sebagai partner a, diikuti “|”, diikuti partner b. |
-| **DR-116 Reverse Key** | Untuk setiap marriage, reverse key dihitung sebagai partner b, diikuti “|”, diikuti partner a. |
-| **DR-117 Reverse Stated Count** | Untuk setiap marriage, reverse stated count adalah jumlah marriages yang terkait dengan marriage tersebut. |
-| **DR-118 Reverse is Stated** | Setiap marriage ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
-| **DR-119 Mirror is Concluded** | Setiap marriage ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan penanda “reverse is stated” tidak aktif. |
-| **DR-120 Is Self Link** | Setiap marriage dianggap “self link” jika partner a adalah partner b. |
-| **DR-121 Name** | Untuk setiap friendship, name dihitung sebagai friend a label, diikuti “ is friend of ”, diikuti friend b label. |
-| **DR-122 Friend a Label** | Untuk setiap friendship, friend a label diambil dari friend a yang tertaut. |
-| **DR-123 Friend B Label** | Untuk setiap friendship, friend b label diambil dari friend b yang tertaut. |
-| **DR-124 Symmetric is on** | Untuk setiap friendship, symmetric is on bernilai benar jika reasoning yang tertaut pada friendship tersebut tergolong “on”. |
-| **DR-125 Pair Key** | Untuk setiap friendship, pair key dihitung sebagai friend a, diikuti “|”, diikuti friend b. |
-| **DR-126 Reverse Key** | Untuk setiap friendship, reverse key dihitung sebagai friend b, diikuti “|”, diikuti friend a. |
-| **DR-127 Reverse Stated Count** | Untuk setiap friendship, reverse stated count adalah jumlah friendships yang terkait dengan friendship tersebut. |
-| **DR-128 Reverse is Stated** | Setiap friendship ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
-| **DR-129 Mirror is Concluded** | Setiap friendship ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan penanda “reverse is stated” tidak aktif. |
-| **DR-130 Is Self Link** | Setiap friendship dianggap “self link” jika friend a adalah friend b. |
-| **DR-131 Name** | Untuk setiap enrollment, name dihitung sebagai student label, diikuti “ attends ”, diikuti school label. |
-| **DR-132 Student Label** | Untuk setiap enrollment, student label diambil dari student yang tertaut. |
-| **DR-133 School Label** | Untuk setiap enrollment, school label diambil dari school yang tertaut. |
-| **DR-134 School is Big** | Untuk setiap enrollment, school is big bernilai benar jika school yang tertaut pada enrollment tersebut tergolong “big school”. |
-| **DR-135 Name** | Untuk setiap grandparenthood, name ditentukan menurut urutan prioritas berikut:<br>1. grandparent label, diikuti “ is grandparent of ”, diikuti grandchild label, jika penanda “links” aktif;<br>2. dalam semua kasus lainnya, “(”, diikuti upper link, diikuti “ does not lead to ”, diikuti lower link, diikuti “)”. |
-| **DR-136 Grandparent** | Untuk setiap grandparenthood, grandparent diambil dari upper link yang tertaut. |
-| **DR-137 Upper Child** | Untuk setiap grandparenthood, upper child diambil dari upper link yang tertaut. |
-| **DR-138 Lower Parent** | Untuk setiap grandparenthood, lower parent diambil dari lower link yang tertaut. |
-| **DR-139 Grandchild** | Untuk setiap grandparenthood, grandchild diambil dari lower link yang tertaut. |
-| **DR-140 Grandparent Label** | Untuk setiap grandparenthood, grandparent label diambil dari upper link yang tertaut. |
-| **DR-141 Grandchild Label** | Untuk setiap grandparenthood, grandchild label diambil dari lower link yang tertaut. |
-| **DR-142 Upper Holds** | Untuk setiap grandparenthood, upper holds bernilai benar jika upper link yang tertaut pada grandparenthood tersebut tergolong “parent of holds”. |
-| **DR-143 Lower Holds** | Untuk setiap grandparenthood, lower holds bernilai benar jika lower link yang tertaut pada grandparenthood tersebut tergolong “parent of holds”. |
-| **DR-144 Links** | Setiap grandparenthood dianggap memenuhi kondisi “links” jika semua kondisi berikut terpenuhi: upper child adalah lower parent dan grandparent bukan grandchild. |
-| **DR-145 Chain is on** | Untuk setiap grandparenthood, chain is on bernilai benar jika reasoning yang tertaut pada grandparenthood tersebut tergolong “on”. |
-| **DR-146 Holds** | Setiap grandparenthood dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “links” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-147 Holds Unit** | Untuk setiap grandparenthood, holds unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-148 Pair Key** | Untuk setiap grandparenthood, pair key ditentukan menurut urutan prioritas berikut:<br>1. grandparent, diikuti “|isGrandparentOf|”, diikuti grandchild, jika penanda “links” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-149 First Holding Path** | Untuk setiap grandparenthood, first holding path adalah nilai minimum path number pada seluruh grandparenthoods dari grandparenthood tersebut yang memenuhi kondisi “holds unit”. |
-| **DR-150 Is Concluded** | Setiap grandparenthood dianggap “concluded” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan path number adalah first holding path. |
-| **DR-151 Name** | Untuk setiap ancestry, name dihitung sebagai ancestor label, diikuti “ is ancestor of ”, diikuti descendant label. |
-| **DR-152 Ancestor Label** | Untuk setiap ancestry, ancestor label diambil dari ancestor yang tertaut. |
-| **DR-153 Descendant Label** | Untuk setiap ancestry, descendant label diambil dari descendant yang tertaut. |
-| **DR-154 Subproperty is on** | Untuk setiap ancestry, subproperty is on bernilai benar jika reasoning yang tertaut pada ancestry tersebut tergolong “on”. |
-| **DR-155 Pair Key** | Untuk setiap ancestry, pair key dihitung sebagai ancestor, diikuti “|”, diikuti descendant. |
-| **DR-156 Holding Parenthood Count** | Untuk setiap ancestry, holding parenthood count adalah jumlah parenthoods dari ancestry tersebut yang tergolong “parent of holds”. |
-| **DR-157 Follows From Parenthood** | Setiap ancestry dianggap memenuhi kondisi “follows from parenthood” jika semua kondisi berikut terpenuhi: penanda “subproperty is on” aktif dan holding parenthood count lebih dari 0. |
-| **DR-158 Holds Directly** | Setiap ancestry dianggap memenuhi kondisi “holds directly” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated” aktif atau penanda “follows from parenthood” aktif. |
-| **DR-159 Count of Paths in Round1** | Untuk setiap ancestry, count of paths in round1 adalah nilai total fires in round1 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
-| **DR-160 Holds After Round1** | Setiap ancestry dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau count of paths in round1 lebih dari 0. |
-| **DR-161 Count of Paths in Round2** | Untuk setiap ancestry, count of paths in round2 adalah nilai total fires in round2 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
-| **DR-162 Holds After Round2** | Setiap ancestry dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds after round1” aktif atau count of paths in round2 lebih dari 0. |
-| **DR-163 Count of Paths in Round3** | Untuk setiap ancestry, count of paths in round3 adalah nilai total fires in round3 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
-| **DR-164 Holds After Round3** | Setiap ancestry dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds after round2” aktif atau count of paths in round3 lebih dari 0. |
-| **DR-165 Holds** | Setiap ancestry dianggap memenuhi kondisi “holds” hanya jika ancestry tersebut dianggap memenuhi kondisi “holds after round3”. |
-| **DR-166 Is Concluded** | Setiap ancestry dianggap “concluded” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “stated” tidak aktif. |
-| **DR-167 Is Concluded From Parenthood** | Setiap ancestry dianggap “concluded from parenthood” jika semua kondisi berikut terpenuhi: penanda “concluded” aktif dan penanda “follows from parenthood” aktif. |
-| **DR-168 Is Concluded Through Others** | Setiap ancestry dianggap “concluded through others” jika semua kondisi berikut terpenuhi: penanda “concluded” aktif dan penanda “follows from parenthood” tidak aktif. |
-| **DR-169 Count of Pending Paths** | Untuk setiap ancestry, count of pending paths adalah nilai total pending unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
-| **DR-170 Is Pending** | Setiap ancestry dianggap “pending” jika count of pending paths lebih dari 0. |
-| **DR-171 Name** | Untuk setiap ancestry path, name dihitung sebagai ancestor label, diikuti “ is ancestor of ”, diikuti descendant label, diikuti “ through ”, diikuti middle label. |
-| **DR-172 Ancestor Label** | Untuk setiap ancestry path, ancestor label diambil dari upper yang tertaut. |
-| **DR-173 Middle Label** | Untuk setiap ancestry path, middle label adalah descendant label dari upper yang tertaut pada ancestry path tersebut. |
-| **DR-174 Descendant Label** | Untuk setiap ancestry path, descendant label diambil dari lower yang tertaut. |
-| **DR-175 Transitive is on** | Untuk setiap ancestry path, transitive is on bernilai benar jika reasoning yang tertaut pada ancestry path tersebut tergolong “on”. |
-| **DR-176 Upper Holds Directly** | Untuk setiap ancestry path, upper holds directly bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds directly”. |
-| **DR-177 Lower Holds Directly** | Untuk setiap ancestry path, lower holds directly bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds directly”. |
-| **DR-178 Upper Holds After Round1** | Untuk setiap ancestry path, upper holds after round1 bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round1”. |
-| **DR-179 Lower Holds After Round1** | Untuk setiap ancestry path, lower holds after round1 bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round1”. |
-| **DR-180 Upper Holds After Round2** | Untuk setiap ancestry path, upper holds after round2 bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round2”. |
-| **DR-181 Lower Holds After Round2** | Untuk setiap ancestry path, lower holds after round2 bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round2”. |
-| **DR-182 Upper Holds** | Untuk setiap ancestry path, upper holds bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
-| **DR-183 Lower Holds** | Untuk setiap ancestry path, lower holds bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
-| **DR-184 Whole Holds** | Untuk setiap ancestry path, whole holds bernilai benar jika whole yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
-| **DR-185 Fires in Round1 Unit** | Untuk setiap ancestry path, fires in round1 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds directly” aktif, dan penanda “lower holds directly” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-186 Fires in Round2 Unit** | Untuk setiap ancestry path, fires in round2 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds after round1” aktif, dan penanda “lower holds after round1” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-187 Fires in Round3 Unit** | Untuk setiap ancestry path, fires in round3 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds after round2” aktif, dan penanda “lower holds after round2” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-188 Pending Unit** | Untuk setiap ancestry path, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “whole holds” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-189 Name** | Untuk setiap grade level record, name dihitung sebagai individual label, diikuti “ has grade level ”, diikuti grade level. |
-| **DR-190 Individual Label** | Untuk setiap grade level record, individual label diambil dari individual yang tertaut. |
-| **DR-191 Individual Latest Seq** | Untuk setiap grade level record, individual latest seq adalah latest grade level seq dari individual yang tertaut pada grade level record tersebut. |
-| **DR-192 Is Current** | Setiap grade level record dianggap “current” jika semua kondisi berikut terpenuhi: penanda “on” aktif dan stated seq adalah individual latest seq. |
-| **DR-193 Name** | Untuk setiap role record, name dihitung sebagai individual label, diikuti “ has role ”, diikuti role. |
-| **DR-194 Individual Label** | Untuk setiap role record, individual label diambil dari individual yang tertaut. |
-| **DR-195 Individual Latest Seq** | Untuk setiap role record, individual latest seq adalah latest role seq dari individual yang tertaut pada role record tersebut. |
-| **DR-196 Is Current** | Setiap role record dianggap “current” jika semua kondisi berikut terpenuhi: penanda “on” aktif dan stated seq adalah individual latest seq. |
-| **DR-197 Name** | Untuk setiap other fact, name dihitung sebagai subject, diikuti spasi, diikuti property, diikuti spasi, diikuti object text. |
-| **DR-198 Symmetric is on** | Untuk setiap other fact, symmetric is on bernilai benar jika reasoning yang tertaut pada other fact tersebut tergolong “on”. |
-| **DR-199 Property is Symmetric** | Untuk setiap other fact, property is symmetric bernilai benar jika property yang tertaut pada other fact tersebut tergolong “symmetric”. |
-| **DR-200 Property is Individual** | Untuk setiap other fact, property is individual bernilai benar jika property yang tertaut pada other fact tersebut tergolong “individual”. |
-| **DR-201 Pair Key** | Untuk setiap other fact, pair key dihitung sebagai property, diikuti “|”, diikuti subject, diikuti “|”, diikuti object text. |
-| **DR-202 Reverse Key** | Untuk setiap other fact, reverse key dihitung sebagai property, diikuti “|”, diikuti object text, diikuti “|”, diikuti subject. |
-| **DR-203 Reverse Stated Count** | Untuk setiap other fact, reverse stated count adalah jumlah other facts yang terkait dengan other fact tersebut. |
-| **DR-204 Reverse is Stated** | Setiap other fact ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
-| **DR-205 Mirror is Concluded** | Setiap other fact ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif, penanda “property is symmetric” aktif, penanda “property is individual” aktif, dan penanda “reverse is stated” tidak aktif. |
-| **DR-206 Name** | Untuk setiap other property, name sama dengan label. |
-| **DR-207 Value is Individual** | Setiap other property ditandai sebagai “value is individual” jika property kind adalah “object”. |
-| **DR-208 Count of Stated Facts** | Untuk setiap other property, count of stated facts adalah jumlah other facts yang terkait dengan other property tersebut. |
-| **DR-209 Name** | Untuk setiap property definition, name sama dengan label. |
-| **DR-210 Name** | Untuk setiap pick group, name sama dengan label. |
-| **DR-211 Name** | Untuk setiap pick link, name sama dengan pick link ID. |
-| **DR-212 Name** | Untuk setiap street feature, name sama dengan label. |
-| **DR-213 Name** | Untuk setiap street feature group, name sama dengan label. |
-| **DR-214 Name** | Untuk setiap fact pattern, name sama dengan fact pattern ID. |
-| **DR-215 Name** | Untuk setiap page text, name sama dengan page text ID. |
+| **DR-37 Count of Defined Grandparent** | Untuk setiap reasoning, count of defined grandparent adalah nilai total grandparent defined unit pada seluruh property definitions yang terkait dengan reasoning tersebut. |
+| **DR-38 Grandparent is Defined** | Setiap reasoning ditandai sebagai “grandparent is defined” jika count of defined grandparent lebih dari 0. |
+| **DR-39 Count of Defined Ancestor** | Untuk setiap reasoning, count of defined ancestor adalah nilai total ancestor defined unit pada seluruh property definitions yang terkait dengan reasoning tersebut. |
+| **DR-40 Ancestor is Defined** | Setiap reasoning ditandai sebagai “ancestor is defined” jika count of defined ancestor lebih dari 0. |
+| **DR-41 Is Complete** | Setiap reasoning dianggap “complete” jika count of pending ancestries adalah 0. |
+| **DR-42 Summary** | Untuk setiap reasoning, summary dihitung sebagai count of stated facts, diikuti “ stated facts, ”, diikuti count of conclusions, diikuti “ conclusions, ”, diikuti count of contradictions, diikuti “ contradictions”. |
+| **DR-43 Name** | Untuk setiap portrait, name sama dengan display name. |
+| **DR-44 Name** | Untuk setiap individual, name sama dengan label. |
+| **DR-45 Portrait Image** | Untuk setiap individual, portrait image diambil dari portrait yang tertaut. |
+| **DR-46 Portrait Name** | Untuk setiap individual, portrait name adalah display name dari portrait yang tertaut pada individual tersebut. |
+| **DR-47 Portrait Page** | Untuk setiap individual, portrait page diambil dari portrait yang tertaut. |
+| **DR-48 Symmetric is on** | Untuk setiap individual, symmetric is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-49 Domain Range is on** | Untuk setiap individual, domain range is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-50 Subclass is on** | Untuk setiap individual, subclass is on bernilai benar jika reasoning yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-51 Has Age** | Setiap individual dianggap memiliki “age” jika age memiliki nilai. |
+| **DR-52 Stated Fact Count** | Untuk setiap individual, stated fact count dihitung sebagai jumlah kondisi berikut yang terpenuhi: penanda “asserted person” aktif, penanda “asserted student” aktif, penanda “asserted school” aktif, dan penanda “age” aktif. |
+| **DR-53 Count of Grade Level Records** | Untuk setiap individual, count of grade level records adalah jumlah grade level records yang terkait dengan individual tersebut. |
+| **DR-54 Latest Grade Level Seq** | Untuk setiap individual, latest grade level seq adalah nilai maksimum stated seq pada seluruh grade level records yang terkait dengan individual tersebut. |
+| **DR-55 Latest Grade Level Record** | Untuk setiap individual, latest grade level record ditentukan menurut urutan prioritas berikut:<br>1. individual ID, diikuti “|hasGradeLevel|”, diikuti latest grade level seq, jika count of grade level records lebih dari 0;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-56 Has Grade Level** | Untuk setiap individual, has grade level bernilai benar jika latest grade level record yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-57 Current Grade Level Record** | Untuk setiap individual, current grade level record ditentukan menurut urutan prioritas berikut:<br>1. latest grade level record, jika penanda “grade level” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-58 Grade Level** | Untuk setiap individual, grade level diambil dari current grade level record yang tertaut. |
+| **DR-59 Count of Role Records** | Untuk setiap individual, count of role records adalah jumlah role records yang terkait dengan individual tersebut. |
+| **DR-60 Latest Role Seq** | Untuk setiap individual, latest role seq adalah nilai maksimum stated seq pada seluruh role records yang terkait dengan individual tersebut. |
+| **DR-61 Latest Role Record** | Untuk setiap individual, latest role record ditentukan menurut urutan prioritas berikut:<br>1. individual ID, diikuti “|hasRole|”, diikuti latest role seq, jika count of role records lebih dari 0;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-62 Has Role** | Untuk setiap individual, has role bernilai benar jika latest role record yang tertaut pada individual tersebut tergolong “on”. |
+| **DR-63 Current Role Record** | Untuk setiap individual, current role record ditentukan menurut urutan prioritas berikut:<br>1. latest role record, jika penanda “role” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-64 Role** | Untuk setiap individual, role diambil dari current role record yang tertaut. |
+| **DR-65 School Count** | Untuk setiap individual, school count adalah jumlah enrollments yang terkait dengan individual tersebut. |
+| **DR-66 Student Count** | Untuk setiap individual, student count adalah jumlah enrollments yang terkait dengan individual tersebut. |
+| **DR-67 Has Student Evidence** | Setiap individual dianggap memiliki “student evidence” jika paling sedikit satu dari kondisi berikut terpenuhi: school count lebih dari 0, penanda “grade level” aktif, atau penanda “role” aktif. |
+| **DR-68 Is Student by Domain** | Setiap individual dianggap “student by domain” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan penanda “student evidence” aktif. |
+| **DR-69 Is Student** | Setiap individual dianggap “student” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted student” aktif atau penanda “student by domain” aktif. |
+| **DR-70 Is Student Concluded** | Setiap individual dianggap “student concluded” jika semua kondisi berikut terpenuhi: penanda “student by domain” aktif dan penanda “asserted student” tidak aktif. |
+| **DR-71 Is Person by Subclass** | Setiap individual dianggap “person by subclass” jika semua kondisi berikut terpenuhi: penanda “subclass is on” aktif dan penanda “student” aktif. |
+| **DR-72 Is Person** | Setiap individual dianggap “person” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted person” aktif atau penanda “person by subclass” aktif. |
+| **DR-73 Is Person Concluded** | Setiap individual dianggap “person concluded” jika semua kondisi berikut terpenuhi: penanda “person by subclass” aktif dan penanda “asserted person” tidak aktif. |
+| **DR-74 Is School by Range** | Setiap individual dianggap “school by range” jika semua kondisi berikut terpenuhi: penanda “domain range is on” aktif dan student count lebih dari 0. |
+| **DR-75 Is School** | Setiap individual dianggap “school” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “asserted school” aktif atau penanda “school by range” aktif. |
+| **DR-76 Is School Concluded** | Setiap individual dianggap “school concluded” jika semua kondisi berikut terpenuhi: penanda “school by range” aktif dan penanda “asserted school” tidak aktif. |
+| **DR-77 Classes** | Untuk setiap individual, classes ditentukan menurut urutan prioritas berikut:<br>1. “Person, Student, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Person, Student” jika penanda “student” aktif, dan dalam semua kasus lainnya “Person, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Person”, jika penanda “person” aktif;<br>2. “Student, School” jika penanda “school” aktif, dan dalam semua kasus lainnya “Student”, jika penanda “student” aktif;<br>3. “School”, jika penanda “school” aktif;<br>4. dalam semua kasus lainnya, teks kosong. |
+| **DR-78 Child Count** | Untuk setiap individual, child count adalah jumlah parenthoods dari individual tersebut yang tergolong “parent of holds”. |
+| **DR-79 Parent Count** | Untuk setiap individual, parent count adalah jumlah parenthoods dari individual tersebut yang tergolong “child of holds”. |
+| **DR-80 Grandchild Count** | Untuk setiap individual, grandchild count adalah jumlah grandparenthoods dari individual tersebut yang tergolong “concluded”. |
+| **DR-81 Grandparent Count** | Untuk setiap individual, grandparent count adalah jumlah grandparenthoods dari individual tersebut yang tergolong “concluded”. |
+| **DR-82 Descendant Count** | Untuk setiap individual, descendant count adalah jumlah ancestries dari individual tersebut yang memenuhi kondisi “holds”. |
+| **DR-83 Ancestor Count** | Untuk setiap individual, ancestor count adalah jumlah ancestries dari individual tersebut yang memenuhi kondisi “holds”. |
+| **DR-84 Stated Spouse Count** | Untuk setiap individual, stated spouse count adalah jumlah marriages yang terkait dengan individual tersebut. |
+| **DR-85 Mirrored Spouse Count** | Untuk setiap individual, mirrored spouse count adalah jumlah marriages dari individual tersebut yang tergolong “mirror is concluded”. |
+| **DR-86 Spouse Count** | Untuk setiap individual, spouse count dihitung sebagai stated spouse count ditambah mirrored spouse count. |
+| **DR-87 Stated Friend Count** | Untuk setiap individual, stated friend count adalah jumlah friendships yang terkait dengan individual tersebut. |
+| **DR-88 Mirrored Friend Count** | Untuk setiap individual, mirrored friend count adalah jumlah friendships dari individual tersebut yang tergolong “mirror is concluded”. |
+| **DR-89 Friend Count** | Untuk setiap individual, friend count dihitung sebagai stated friend count ditambah mirrored friend count. |
+| **DR-90 Big School Min Size** | Untuk setiap individual, big school min size diambil dari reasoning yang tertaut. |
+| **DR-91 Is Big School** | Setiap individual dianggap “big school” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan student count tidak kurang dari big school min size. |
+| **DR-92 Is Empty Building** | Setiap individual dianggap “empty building” jika semua kondisi berikut terpenuhi: penanda “school” aktif dan student count adalah 0. |
+| **DR-93 Big School Enrollment Count** | Untuk setiap individual, big school enrollment count adalah jumlah enrollments dari individual tersebut yang tergolong “school is big”. |
+| **DR-94 Attends Big School** | Setiap individual dianggap memenuhi kondisi “attends big school” jika big school enrollment count lebih dari 0. |
+| **DR-95 Is Person and School** | Setiap individual dianggap “person and school” jika semua kondisi berikut terpenuhi: paling sedikit satu dari kondisi berikut terpenuhi: penanda “person” aktif atau penanda “student” aktif dan penanda “school” aktif. |
+| **DR-96 Name** | Untuk setiap parenthood, name dihitung sebagai parent label, diikuti “ is parent of ”, diikuti child label. |
+| **DR-97 Parent Label** | Untuk setiap parenthood, parent label diambil dari parent yang tertaut. |
+| **DR-98 Child Label** | Untuk setiap parenthood, child label diambil dari child yang tertaut. |
+| **DR-99 Inverse is on** | Untuk setiap parenthood, inverse is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
+| **DR-100 Symmetric is on** | Untuk setiap parenthood, symmetric is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
+| **DR-101 Disjoint is on** | Untuk setiap parenthood, disjoint is on bernilai benar jika reasoning yang tertaut pada parenthood tersebut tergolong “on”. |
+| **DR-102 Parent of Holds** | Setiap parenthood ditandai sebagai “parent of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated as parent of” aktif atau semua kondisi berikut terpenuhi: penanda “inverse is on” aktif dan penanda “stated as child of” aktif. |
+| **DR-103 Child of Holds** | Setiap parenthood ditandai sebagai “child of holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated as child of” aktif atau semua kondisi berikut terpenuhi: penanda “inverse is on” aktif dan penanda “stated as parent of” aktif. |
+| **DR-104 Parent of is Concluded** | Setiap parenthood ditandai sebagai “parent of is concluded” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan penanda “stated as parent of” tidak aktif. |
+| **DR-105 Child of is Concluded** | Setiap parenthood ditandai sebagai “child of is concluded” jika semua kondisi berikut terpenuhi: penanda “child of holds” aktif dan penanda “stated as child of” tidak aktif. |
+| **DR-106 Parent Child Key** | Untuk setiap parenthood, parent child key dihitung sebagai parent, diikuti “|”, diikuti child. |
+| **DR-107 Child Parent Key** | Untuk setiap parenthood, child parent key dihitung sebagai child, diikuti “|”, diikuti parent. |
+| **DR-108 Spouse As Stated Count** | Untuk setiap parenthood, spouse as stated count adalah jumlah marriages yang terkait dengan parenthood tersebut. |
+| **DR-109 Spouse As Mirrored Count** | Untuk setiap parenthood, spouse as mirrored count adalah jumlah marriages yang terkait dengan parenthood tersebut. |
+| **DR-110 Parent is Spouse of Child** | Setiap parenthood ditandai sebagai “parent is spouse of child” jika paling sedikit satu dari kondisi berikut terpenuhi: spouse as stated count lebih dari 0 atau semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan spouse as mirrored count lebih dari 0. |
+| **DR-111 Is Contradiction** | Setiap parenthood dianggap “contradiction” jika semua kondisi berikut terpenuhi: penanda “disjoint is on” aktif, penanda “parent of holds” aktif, dan penanda “parent is spouse of child” aktif. |
+| **DR-112 Is Self Link** | Setiap parenthood dianggap “self link” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif dan parent adalah child. |
+| **DR-113 Reverse Row Count** | Untuk setiap parenthood, reverse row count adalah jumlah parenthoods dari parenthood tersebut yang tergolong “parent of holds”. |
+| **DR-114 Is Reversed** | Setiap parenthood dianggap “reversed” jika semua kondisi berikut terpenuhi: penanda “parent of holds” aktif, reverse row count lebih dari 0, dan parent bukan child. |
+| **DR-115 Name** | Untuk setiap marriage, name dihitung sebagai partner a label, diikuti “ is spouse of ”, diikuti partner b label. |
+| **DR-116 Partner a Label** | Untuk setiap marriage, partner a label diambil dari partner a yang tertaut. |
+| **DR-117 Partner B Label** | Untuk setiap marriage, partner b label diambil dari partner b yang tertaut. |
+| **DR-118 Symmetric is on** | Untuk setiap marriage, symmetric is on bernilai benar jika reasoning yang tertaut pada marriage tersebut tergolong “on”. |
+| **DR-119 Pair Key** | Untuk setiap marriage, pair key dihitung sebagai partner a, diikuti “|”, diikuti partner b. |
+| **DR-120 Reverse Key** | Untuk setiap marriage, reverse key dihitung sebagai partner b, diikuti “|”, diikuti partner a. |
+| **DR-121 Reverse Stated Count** | Untuk setiap marriage, reverse stated count adalah jumlah marriages yang terkait dengan marriage tersebut. |
+| **DR-122 Reverse is Stated** | Setiap marriage ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
+| **DR-123 Mirror is Concluded** | Setiap marriage ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan penanda “reverse is stated” tidak aktif. |
+| **DR-124 Is Self Link** | Setiap marriage dianggap “self link” jika partner a adalah partner b. |
+| **DR-125 Name** | Untuk setiap friendship, name dihitung sebagai friend a label, diikuti “ is friend of ”, diikuti friend b label. |
+| **DR-126 Friend a Label** | Untuk setiap friendship, friend a label diambil dari friend a yang tertaut. |
+| **DR-127 Friend B Label** | Untuk setiap friendship, friend b label diambil dari friend b yang tertaut. |
+| **DR-128 Symmetric is on** | Untuk setiap friendship, symmetric is on bernilai benar jika reasoning yang tertaut pada friendship tersebut tergolong “on”. |
+| **DR-129 Pair Key** | Untuk setiap friendship, pair key dihitung sebagai friend a, diikuti “|”, diikuti friend b. |
+| **DR-130 Reverse Key** | Untuk setiap friendship, reverse key dihitung sebagai friend b, diikuti “|”, diikuti friend a. |
+| **DR-131 Reverse Stated Count** | Untuk setiap friendship, reverse stated count adalah jumlah friendships yang terkait dengan friendship tersebut. |
+| **DR-132 Reverse is Stated** | Setiap friendship ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
+| **DR-133 Mirror is Concluded** | Setiap friendship ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif dan penanda “reverse is stated” tidak aktif. |
+| **DR-134 Is Self Link** | Setiap friendship dianggap “self link” jika friend a adalah friend b. |
+| **DR-135 Name** | Untuk setiap enrollment, name dihitung sebagai student label, diikuti “ attends ”, diikuti school label. |
+| **DR-136 Student Label** | Untuk setiap enrollment, student label diambil dari student yang tertaut. |
+| **DR-137 School Label** | Untuk setiap enrollment, school label diambil dari school yang tertaut. |
+| **DR-138 School is Big** | Untuk setiap enrollment, school is big bernilai benar jika school yang tertaut pada enrollment tersebut tergolong “big school”. |
+| **DR-139 Name** | Untuk setiap grandparenthood, name ditentukan menurut urutan prioritas berikut:<br>1. grandparent label, diikuti “ is grandparent of ”, diikuti grandchild label, jika penanda “links” aktif;<br>2. dalam semua kasus lainnya, “(”, diikuti upper link, diikuti “ does not lead to ”, diikuti lower link, diikuti “)”. |
+| **DR-140 Grandparent** | Untuk setiap grandparenthood, grandparent diambil dari upper link yang tertaut. |
+| **DR-141 Upper Child** | Untuk setiap grandparenthood, upper child diambil dari upper link yang tertaut. |
+| **DR-142 Lower Parent** | Untuk setiap grandparenthood, lower parent diambil dari lower link yang tertaut. |
+| **DR-143 Grandchild** | Untuk setiap grandparenthood, grandchild diambil dari lower link yang tertaut. |
+| **DR-144 Grandparent Label** | Untuk setiap grandparenthood, grandparent label diambil dari upper link yang tertaut. |
+| **DR-145 Grandchild Label** | Untuk setiap grandparenthood, grandchild label diambil dari lower link yang tertaut. |
+| **DR-146 Upper Holds** | Untuk setiap grandparenthood, upper holds bernilai benar jika upper link yang tertaut pada grandparenthood tersebut tergolong “parent of holds”. |
+| **DR-147 Lower Holds** | Untuk setiap grandparenthood, lower holds bernilai benar jika lower link yang tertaut pada grandparenthood tersebut tergolong “parent of holds”. |
+| **DR-148 Links** | Setiap grandparenthood dianggap memenuhi kondisi “links” jika semua kondisi berikut terpenuhi: upper child adalah lower parent dan grandparent bukan grandchild. |
+| **DR-149 Chain is on** | Untuk setiap grandparenthood, chain is on bernilai benar jika reasoning yang tertaut pada grandparenthood tersebut tergolong “on”. |
+| **DR-150 Grandparent is Defined** | Untuk setiap grandparenthood, grandparent is defined bernilai benar jika reasoning yang tertaut pada grandparenthood tersebut tergolong “defined”. |
+| **DR-151 Holds** | Setiap grandparenthood dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “links” aktif, penanda “chain is on” aktif, penanda “grandparent is defined” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
+| **DR-152 Holds Unit** | Untuk setiap grandparenthood, holds unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-153 Pair Key** | Untuk setiap grandparenthood, pair key ditentukan menurut urutan prioritas berikut:<br>1. grandparent, diikuti “|isGrandparentOf|”, diikuti grandchild, jika penanda “links” aktif;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-154 First Holding Path** | Untuk setiap grandparenthood, first holding path adalah nilai minimum path number pada seluruh grandparenthoods dari grandparenthood tersebut yang memenuhi kondisi “holds unit”. |
+| **DR-155 Is Concluded** | Setiap grandparenthood dianggap “concluded” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan path number adalah first holding path. |
+| **DR-156 Name** | Untuk setiap ancestry, name dihitung sebagai ancestor label, diikuti “ is ancestor of ”, diikuti descendant label. |
+| **DR-157 Ancestor Label** | Untuk setiap ancestry, ancestor label diambil dari ancestor yang tertaut. |
+| **DR-158 Descendant Label** | Untuk setiap ancestry, descendant label diambil dari descendant yang tertaut. |
+| **DR-159 Subproperty is on** | Untuk setiap ancestry, subproperty is on bernilai benar jika reasoning yang tertaut pada ancestry tersebut tergolong “on”. |
+| **DR-160 Ancestor is Defined** | Untuk setiap ancestry, ancestor is defined bernilai benar jika reasoning yang tertaut pada ancestry tersebut tergolong “defined”. |
+| **DR-161 Pair Key** | Untuk setiap ancestry, pair key dihitung sebagai ancestor, diikuti “|”, diikuti descendant. |
+| **DR-162 Holding Parenthood Count** | Untuk setiap ancestry, holding parenthood count adalah jumlah parenthoods dari ancestry tersebut yang tergolong “parent of holds”. |
+| **DR-163 Follows From Parenthood** | Setiap ancestry dianggap memenuhi kondisi “follows from parenthood” jika semua kondisi berikut terpenuhi: penanda “subproperty is on” aktif, penanda “ancestor is defined” aktif, dan holding parenthood count lebih dari 0. |
+| **DR-164 Holds Directly** | Setiap ancestry dianggap memenuhi kondisi “holds directly” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “stated” aktif atau penanda “follows from parenthood” aktif. |
+| **DR-165 Count of Paths in Round1** | Untuk setiap ancestry, count of paths in round1 adalah nilai total fires in round1 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
+| **DR-166 Holds After Round1** | Setiap ancestry dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds directly” aktif atau count of paths in round1 lebih dari 0. |
+| **DR-167 Count of Paths in Round2** | Untuk setiap ancestry, count of paths in round2 adalah nilai total fires in round2 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
+| **DR-168 Holds After Round2** | Setiap ancestry dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds after round1” aktif atau count of paths in round2 lebih dari 0. |
+| **DR-169 Count of Paths in Round3** | Untuk setiap ancestry, count of paths in round3 adalah nilai total fires in round3 unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
+| **DR-170 Holds After Round3** | Setiap ancestry dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “holds after round2” aktif atau count of paths in round3 lebih dari 0. |
+| **DR-171 Holds** | Setiap ancestry dianggap memenuhi kondisi “holds” hanya jika ancestry tersebut dianggap memenuhi kondisi “holds after round3”. |
+| **DR-172 Is Concluded** | Setiap ancestry dianggap “concluded” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “stated” tidak aktif. |
+| **DR-173 Is Concluded From Parenthood** | Setiap ancestry dianggap “concluded from parenthood” jika semua kondisi berikut terpenuhi: penanda “concluded” aktif dan penanda “follows from parenthood” aktif. |
+| **DR-174 Is Concluded Through Others** | Setiap ancestry dianggap “concluded through others” jika semua kondisi berikut terpenuhi: penanda “concluded” aktif dan penanda “follows from parenthood” tidak aktif. |
+| **DR-175 Count of Pending Paths** | Untuk setiap ancestry, count of pending paths adalah nilai total pending unit pada seluruh ancestry paths yang terkait dengan ancestry tersebut. |
+| **DR-176 Is Pending** | Setiap ancestry dianggap “pending” jika count of pending paths lebih dari 0. |
+| **DR-177 Name** | Untuk setiap ancestry path, name dihitung sebagai ancestor label, diikuti “ is ancestor of ”, diikuti descendant label, diikuti “ through ”, diikuti middle label. |
+| **DR-178 Ancestor Label** | Untuk setiap ancestry path, ancestor label diambil dari upper yang tertaut. |
+| **DR-179 Middle Label** | Untuk setiap ancestry path, middle label adalah descendant label dari upper yang tertaut pada ancestry path tersebut. |
+| **DR-180 Descendant Label** | Untuk setiap ancestry path, descendant label diambil dari lower yang tertaut. |
+| **DR-181 Transitive is on** | Untuk setiap ancestry path, transitive is on bernilai benar jika reasoning yang tertaut pada ancestry path tersebut tergolong “on”. |
+| **DR-182 Upper Holds Directly** | Untuk setiap ancestry path, upper holds directly bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds directly”. |
+| **DR-183 Lower Holds Directly** | Untuk setiap ancestry path, lower holds directly bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds directly”. |
+| **DR-184 Upper Holds After Round1** | Untuk setiap ancestry path, upper holds after round1 bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round1”. |
+| **DR-185 Lower Holds After Round1** | Untuk setiap ancestry path, lower holds after round1 bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round1”. |
+| **DR-186 Upper Holds After Round2** | Untuk setiap ancestry path, upper holds after round2 bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round2”. |
+| **DR-187 Lower Holds After Round2** | Untuk setiap ancestry path, lower holds after round2 bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds after round2”. |
+| **DR-188 Upper Holds** | Untuk setiap ancestry path, upper holds bernilai benar jika upper yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
+| **DR-189 Lower Holds** | Untuk setiap ancestry path, lower holds bernilai benar jika lower yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
+| **DR-190 Whole Holds** | Untuk setiap ancestry path, whole holds bernilai benar jika whole yang tertaut pada ancestry path tersebut memenuhi kondisi “holds”. |
+| **DR-191 Fires in Round1 Unit** | Untuk setiap ancestry path, fires in round1 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds directly” aktif, dan penanda “lower holds directly” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-192 Fires in Round2 Unit** | Untuk setiap ancestry path, fires in round2 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds after round1” aktif, dan penanda “lower holds after round1” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-193 Fires in Round3 Unit** | Untuk setiap ancestry path, fires in round3 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds after round2” aktif, dan penanda “lower holds after round2” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-194 Pending Unit** | Untuk setiap ancestry path, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “transitive is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “whole holds” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-195 Name** | Untuk setiap grade level record, name dihitung sebagai individual label, diikuti “ has grade level ”, diikuti grade level. |
+| **DR-196 Individual Label** | Untuk setiap grade level record, individual label diambil dari individual yang tertaut. |
+| **DR-197 Individual Latest Seq** | Untuk setiap grade level record, individual latest seq adalah latest grade level seq dari individual yang tertaut pada grade level record tersebut. |
+| **DR-198 Is Current** | Setiap grade level record dianggap “current” jika semua kondisi berikut terpenuhi: penanda “on” aktif dan stated seq adalah individual latest seq. |
+| **DR-199 Name** | Untuk setiap role record, name dihitung sebagai individual label, diikuti “ has role ”, diikuti role. |
+| **DR-200 Individual Label** | Untuk setiap role record, individual label diambil dari individual yang tertaut. |
+| **DR-201 Individual Latest Seq** | Untuk setiap role record, individual latest seq adalah latest role seq dari individual yang tertaut pada role record tersebut. |
+| **DR-202 Is Current** | Setiap role record dianggap “current” jika semua kondisi berikut terpenuhi: penanda “on” aktif dan stated seq adalah individual latest seq. |
+| **DR-203 Name** | Untuk setiap other fact, name dihitung sebagai subject, diikuti spasi, diikuti property, diikuti spasi, diikuti object text. |
+| **DR-204 Symmetric is on** | Untuk setiap other fact, symmetric is on bernilai benar jika reasoning yang tertaut pada other fact tersebut tergolong “on”. |
+| **DR-205 Property is Symmetric** | Untuk setiap other fact, property is symmetric bernilai benar jika property yang tertaut pada other fact tersebut tergolong “symmetric”. |
+| **DR-206 Property is Individual** | Untuk setiap other fact, property is individual bernilai benar jika property yang tertaut pada other fact tersebut tergolong “individual”. |
+| **DR-207 Pair Key** | Untuk setiap other fact, pair key dihitung sebagai property, diikuti “|”, diikuti subject, diikuti “|”, diikuti object text. |
+| **DR-208 Reverse Key** | Untuk setiap other fact, reverse key dihitung sebagai property, diikuti “|”, diikuti object text, diikuti “|”, diikuti subject. |
+| **DR-209 Reverse Stated Count** | Untuk setiap other fact, reverse stated count adalah jumlah other facts yang terkait dengan other fact tersebut. |
+| **DR-210 Reverse is Stated** | Setiap other fact ditandai sebagai “reverse is stated” jika reverse stated count lebih dari 0. |
+| **DR-211 Mirror is Concluded** | Setiap other fact ditandai sebagai “mirror is concluded” jika semua kondisi berikut terpenuhi: penanda “symmetric is on” aktif, penanda “property is symmetric” aktif, penanda “property is individual” aktif, dan penanda “reverse is stated” tidak aktif. |
+| **DR-212 Name** | Untuk setiap other property, name sama dengan label. |
+| **DR-213 Value is Individual** | Setiap other property ditandai sebagai “value is individual” jika property kind adalah “object”. |
+| **DR-214 Count of Stated Facts** | Untuk setiap other property, count of stated facts adalah jumlah other facts yang terkait dengan other property tersebut. |
+| **DR-215 Name** | Untuk setiap property definition, name sama dengan label. |
+| **DR-216 Grandparent Defined Unit** | Untuk setiap property definition, grandparent defined unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “defined” aktif dan property definition ID adalah “isGrandparentOf”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-217 Ancestor Defined Unit** | Untuk setiap property definition, ancestor defined unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “defined” aktif dan property definition ID adalah “isAncestorOf”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-218 Name** | Untuk setiap pick group, name sama dengan label. |
+| **DR-219 Name** | Untuk setiap pick link, name sama dengan pick link ID. |
+| **DR-220 Name** | Untuk setiap street feature, name sama dengan label. |
+| **DR-221 Name** | Untuk setiap street feature group, name sama dengan label. |
+| **DR-222 Name** | Untuk setiap fact pattern, name sama dengan fact pattern ID. |
+| **DR-223 Name** | Untuk setiap page text, name sama dengan page text ID. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1182,6 +1198,10 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Reasoning.CountOfBigSchools** | agregasi | `Count(Individuals via Reasoning)` |
 | **Reasoning.IsConsistent** | rumus | `And(CountOfContradictions = 0, CountOfAxiomViolations = 0)` |
 | **Reasoning.CountOfPendingAncestries** | agregasi | `Count(Ancestries via Reasoning)` |
+| **Reasoning.CountOfDefinedGrandparent** | agregasi | `Sum(PropertyDefinitions.GrandparentDefinedUnit via Reasoning)` |
+| **Reasoning.GrandparentIsDefined** | rumus | `CountOfDefinedGrandparent > 0` |
+| **Reasoning.CountOfDefinedAncestor** | agregasi | `Sum(PropertyDefinitions.AncestorDefinedUnit via Reasoning)` |
+| **Reasoning.AncestorIsDefined** | rumus | `CountOfDefinedAncestor > 0` |
 | **Reasoning.IsComplete** | rumus | `CountOfPendingAncestries = 0` |
 | **Reasoning.Summary** | rumus | `Concat(CountOfStatedFacts, " stated facts, ", CountOfConclusions, " conclusions, ", CountOfContradictions, " contradictions")` |
 | **Portraits.Name** | rumus | `DisplayName` |
@@ -1291,7 +1311,8 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Grandparenthoods.LowerHolds** | pencarian | `Lookup(Parenthoods.ParentOfHolds via LowerLink)` |
 | **Grandparenthoods.Links** | rumus | `And(UpperChild = LowerParent, Grandparent <> Grandchild)` |
 | **Grandparenthoods.ChainIsOn** | pencarian | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **Grandparenthoods.Holds** | rumus | `If(And(Links, ChainIsOn, UpperHolds, LowerHolds), True())` |
+| **Grandparenthoods.GrandparentIsDefined** | pencarian | `Lookup(Reasoning.GrandparentIsDefined via Reasoning)` |
+| **Grandparenthoods.Holds** | rumus | `If(And(Links, ChainIsOn, GrandparentIsDefined, UpperHolds, LowerHolds), True())` |
 | **Grandparenthoods.HoldsUnit** | rumus | `If(Holds, 1, 0)` |
 | **Grandparenthoods.PairKey** | rumus | `If(Links, Concat(Grandparent, "\|isGrandparentOf\|", Grandchild), "")` |
 | **Grandparenthoods.FirstHoldingPath** | agregasi | `Min(Grandparenthoods.PathNumber via PairKey)` |
@@ -1300,9 +1321,10 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Ancestries.AncestorLabel** | pencarian | `Lookup(Individuals.Label via Ancestor)` |
 | **Ancestries.DescendantLabel** | pencarian | `Lookup(Individuals.Label via Descendant)` |
 | **Ancestries.SubpropertyIsOn** | pencarian | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **Ancestries.AncestorIsDefined** | pencarian | `Lookup(Reasoning.AncestorIsDefined via Reasoning)` |
 | **Ancestries.PairKey** | rumus | `Concat(Ancestor, "\|", Descendant)` |
 | **Ancestries.HoldingParenthoodCount** | agregasi | `Count(Parenthoods via ParentChildKey)` |
-| **Ancestries.FollowsFromParenthood** | rumus | `And(SubpropertyIsOn, HoldingParenthoodCount > 0)` |
+| **Ancestries.FollowsFromParenthood** | rumus | `And(SubpropertyIsOn, AncestorIsDefined, HoldingParenthoodCount > 0)` |
 | **Ancestries.HoldsDirectly** | rumus | `If(Or(IsStated, FollowsFromParenthood), True())` |
 | **Ancestries.CountOfPathsInRound1** | agregasi | `Sum(AncestryPaths.FiresInRound1Unit via Whole)` |
 | **Ancestries.HoldsAfterRound1** | rumus | `If(Or(HoldsDirectly, CountOfPathsInRound1 > 0), True())` |
@@ -1355,6 +1377,8 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **OtherProperties.ValueIsIndividual** | rumus | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | agregasi | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | rumus | `Label` |
+| **PropertyDefinitions.GrandparentDefinedUnit** | rumus | `If(And(IsDefined, PropertyDefinitionId = "isGrandparentOf"), 1, 0)` |
+| **PropertyDefinitions.AncestorDefinedUnit** | rumus | `If(And(IsDefined, PropertyDefinitionId = "isAncestorOf"), 1, 0)` |
 | **PickGroups.Name** | rumus | `Label` |
 | **PickLinks.Name** | rumus | `PickLinkId` |
 | **StreetFeatures.Name** | rumus | `Label` |

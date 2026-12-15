@@ -3192,6 +3192,21 @@ south-park-ontology-in-sdlaf:leave-all-done a south-park-ontology-in-sdlaf:PageT
     south-park-ontology-in-sdlaf:pageTextId "leave-all-done" ;
     south-park-ontology-in-sdlaf:text "Everyone has left town" .
 
+south-park-ontology-in-sdlaf:leave-all-confirm a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-all-confirm" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-all-confirm" ;
+    south-park-ontology-in-sdlaf:text "Take all {count} out of town? Undo brings them back." .
+
+south-park-ontology-in-sdlaf:leave-all-yes a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-all-yes" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-all-yes" ;
+    south-park-ontology-in-sdlaf:text "Yes, everyone leaves" .
+
+south-park-ontology-in-sdlaf:leave-all-cancel a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-all-cancel" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-all-cancel" ;
+    south-park-ontology-in-sdlaf:text "Cancel" .
+
 south-park-ontology-in-sdlaf:join-open a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "join-open" ;
     south-park-ontology-in-sdlaf:pageTextId "join-open" ;
@@ -4167,6 +4182,16 @@ south-park-ontology-in-sdlaf:town-group-none-title a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:pageTextId "town-group-none-title" ;
     south-park-ontology-in-sdlaf:text "Switch off everything in {group}." .
 
+south-park-ontology-in-sdlaf:props-all-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "props-all-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "props-all-title" ;
+    south-park-ontology-in-sdlaf:text "Switch on every relationship and class listed here, with the rules each needs." .
+
+south-park-ontology-in-sdlaf:props-none-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "props-none-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "props-none-title" ;
+    south-park-ontology-in-sdlaf:text "Switch off every relationship and class listed here. The rules stay as they are." .
+
 south-park-ontology-in-sdlaf:town-needs a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-needs" ;
     south-park-ontology-in-sdlaf:pageTextId "town-needs" ;
@@ -4461,6 +4486,22 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent-needs-defined-isA-BigS
     south-park-ontology-in-sdlaf:fromPick "defined:isA:BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:relation "needs" ;
     south-park-ontology-in-sdlaf:toPick "defined:isA:BigSchool" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:isGrandparentOf-needs-rule-chain a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "isGrandparentOf|needs|rule:chain" ;
+    south-park-ontology-in-sdlaf:pickLinkId "isGrandparentOf|needs|rule:chain" ;
+    south-park-ontology-in-sdlaf:fromPick "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "rule:chain" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:isGrandparentOf-reads-isParentOf a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "isGrandparentOf|reads|isParentOf" ;
+    south-park-ontology-in-sdlaf:pickLinkId "isGrandparentOf|reads|isParentOf" ;
+    south-park-ontology-in-sdlaf:fromPick "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:relation "reads" ;
+    south-park-ontology-in-sdlaf:toPick "isParentOf" ;
     south-park-ontology-in-sdlaf:isRequired true .
 
 # === Individuals: Portraits ===

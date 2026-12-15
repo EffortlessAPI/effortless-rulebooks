@@ -4,7 +4,8 @@
 //   TOWN_COPY_CPLN_ORG     the org
 //   TOWN_COPY_CPLN_GVC     the GVC the copies run in
 //   TOWN_COPY_IMAGE        the copy's image there, e.g. //image/southpark-town-copy:2026-12-14 (town-copy/Dockerfile, built for linux/amd64)
-const need = (name) => { const v = process.env[name]; if (!v) { console.error(`${name} is not set`); process.exit(1); } return v; };
+const HOW = { TOWN_COPY_CPLN_TOKEN: ': add it to this stage\'s Secrets (a key of the Control Plane service account southpark-town-copies)' };
+const need = (name) => { const v = process.env[name]; if (!v) { console.error(`${name} is not set${HOW[name] ?? ''}`); process.exit(1); } return v; };
 export const settings = () => ({ token: need('TOWN_COPY_CPLN_TOKEN'), org: need('TOWN_COPY_CPLN_ORG'), gvc: need('TOWN_COPY_CPLN_GVC'), api: process.env.CPLN_API_URL || 'https://api.cpln.io' });
 export const copyId = () => { const id = need('COPY_ID'); if (!/^[0-9a-f]{6,32}$/.test(id)) { console.error(`COPY_ID is ${JSON.stringify(id)}: not a copy's id`); process.exit(1); } return id; };
 export const nameOf = (id) => `southpark-copy-${id}`;

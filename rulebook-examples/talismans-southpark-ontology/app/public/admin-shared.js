@@ -885,7 +885,12 @@ window.RulebookAdmin = (function () {
       copy = f.copy;
       if (copy) {
         for (const a of el.querySelectorAll('a[href*="versions.html"], a[href="/v2/towns.html"]:not(#brand)')) (a.id === 'version' ? a.removeAttribute('href') : a.remove());
-        $('brand').addEventListener('click', (e) => { e.preventDefault(); ROOT.parent.postMessage({ type: 'town-home' }, copy.front); });
+        // (an admin's towns run in the front itself, at the top of the browser: its logo keeps what was saved and goes home, here)
+        $('brand').addEventListener('click', async (e) => {
+          e.preventDefault();
+          if (!copy.site) return ROOT.parent.postMessage({ type: 'town-home' }, copy.front);
+          try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/v2/towns.html'; }
+        });
         savedVersion = f.version;
       }
       // The engine is the one the town runs on (the app's own; a version is opened on the one it was saved with), unless this visit names one.
@@ -944,7 +949,11 @@ window.RulebookAdmin = (function () {
       if (!state) return;
       try {
         const now = await api('GET', '/api/admin/changes');
-        if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) { savedVersion = now.version; ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front); }
+        if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) {
+          savedVersion = now.version;
+          if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
+          else ROOT.parent.postMessage({ type: 'town-saved', version: now.version }, copy.front);
+        }
         if (!asked && now.engine && now.engine !== engineId && engines.some((e) => e.id === now.engine && e.ok)) await choose(now.engine, { told: true });   // chosen on another page
         if (mark(now) === shown) return;
         if (typing() || quiet()) return;
@@ -972,7 +981,11 @@ window.RulebookAdmin = (function () {
       engine: () => engineId,
       defaultId: () => defaultId,
       T, say, refresh, look, copy: () => copy,
-      timing: (ms) => { took = ms; renderEngines(); if (FRAME) parent.postMessage({ type: 'erb-timing', ms }, location.origin); },
+      timing: (ms) => {
+        took = ms; renderEngines();
+        const e = engines.find((x) => x.id === engineId);
+        if (FRAME) parent.postMessage({ type: 'erb-timing', ms, engine: engineId, label: e ? (texts[`engine-short-${e.id}`] ?? e.label) : engineId }, location.origin);
+      },
     };
   }
 

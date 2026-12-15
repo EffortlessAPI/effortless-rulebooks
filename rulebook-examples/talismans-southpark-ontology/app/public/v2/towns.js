@@ -122,15 +122,15 @@
       const run = t.closest('[data-run]');
       if (run && !run.disabled) { picked.set(Number(run.dataset.of), run.dataset.run); return render(); }
       const runNow = t.closest('[data-run-now]');
-      if (runNow && !runNow.disabled) { await api('POST', '/api/engine', { id: runNow.dataset.runNow }); await H.refresh(); return load(); }
+      if (runNow && !runNow.disabled) { await api('POST', '/api/engine', { id: runNow.dataset.runNow }); await H.refresh(); return await load(); }
       const mixEngine = t.closest('[data-mix-engine]');
       if (mixEngine && !mixEngine.disabled) { mix.engine = mixEngine.dataset.mixEngine; return render(); }
-      if (open && !open.disabled) { open.disabled = true; const n = Number(open.dataset.open); await api('POST', `/api/versions/${n}/switch`, picked.has(n) ? { engine: picked.get(n) } : undefined); await H.refresh(); return toTheTown(); }
+      if (open && !open.disabled) { open.disabled = true; const n = Number(open.dataset.open); await api('POST', `/api/versions/${n}/switch`, picked.has(n) ? { engine: picked.get(n) } : undefined); await H.refresh(); return await toTheTown(); }
       const take = t.closest('[data-take]');
       if (take && !take.disabled) { const part = take.dataset.take, n = Number(take.dataset.of); mix[part] = mix[part] === n ? null : n; return render(); }
       const moment = t.closest('[data-goto]');
       if (moment) { const card = document.querySelector(`.house-card[data-version="${moment.dataset.goto}"]`); if (card) { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash'); } return undefined; }
-      if (t.closest('#to-town')) return toTheTown();
+      if (t.closest('#to-town')) return await toTheTown();
       if (t.closest('#add-town')) { const m = $('models'); m.hidden = !m.hidden; t.closest('#add-town').setAttribute('aria-expanded', String(!m.hidden)); if (!m.hidden) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); return undefined; }
       const drop = t.closest('[data-drop]');
       if (drop) { mix[drop.dataset.drop] = null; return render(); }
@@ -141,7 +141,7 @@
         mix = { rules: null, facts: null, engine: null };
         await H.refresh();
         if (!r.changed) { V = r; render(); return say(r.message); }
-        return toTheTown();
+        return await toTheTown();
       }
       if (t.closest('#save-town')) {
         const name = $('town-name');
@@ -153,9 +153,9 @@
         await load();
         return say(r.message);
       }
-      if (t.closest('#discard-town')) { await api('POST', '/api/admin/discard'); await H.refresh(); return load(); }
+      if (t.closest('#discard-town')) { await api('POST', '/api/admin/discard'); await H.refresh(); return await load(); }
       const model = t.closest('[data-model]');
-      if (model && !model.disabled) { model.disabled = true; await api('POST', `/api/town/reset/${encodeURIComponent(model.dataset.model)}`); await H.refresh(); return toTheTown(); }
+      if (model && !model.disabled) { model.disabled = true; await api('POST', `/api/town/reset/${encodeURIComponent(model.dataset.model)}`); await H.refresh(); return await toTheTown(); }
       const first = t.closest('[data-first]');
       if (first && !first.disabled) {
         if (!window.confirm(T('versions-make-first-confirm', { number: first.dataset.first }))) return undefined;

@@ -1,3 +1,6 @@
+-- Memoised fields: refill once at the end of the seed, not after every row.
+SET erb.memo_seeding = 'on';
+
 -- ============================================================================
 -- INSERT DATA - Load data from rulebook
 -- ============================================================================
@@ -4336,7 +4339,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand', 'Effortless Towns') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand', 'Effortless Town Designer') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('brand-v2', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4702,10 +4705,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-saved', 'saved {ago}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-add', 'Add a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-add', 'Design a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('brand-home-towns', 'Back to your town''s saved versions, to open another or to mix two') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand-home-towns', 'Back to your town designs, to open another or to mix two') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-engine', 'Runs on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4720,10 +4723,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('settings-engine-hint', 'The engine that computes the town now. Every engine computes the same rulebook: Compare holds them to each other.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-open-title', 'Your town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open-title', 'Your town design') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-open-opening', 'Opening your town…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-open-opening', 'Opening your design…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-open-kept', 'Saved: it is house v{number} at home now.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4738,10 +4741,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-opening-template', 'Starting from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-copies-hint', 'A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-copies-hint', 'Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-your-towns', 'Your towns') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-your-towns', 'Your town designs') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-signed-in', 'Signed in as {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4753,7 +4756,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-title', 'New here?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-join-hint', 'Type your email to get a town of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-join-hint', 'Type your email to start designing a town of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-go', 'Join') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4762,25 +4765,16 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-done', 'You are in. Pick your name above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-new-town', 'Add a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-new-town', 'Design a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-templates-title', 'Start a new town from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-templates-title', 'Start a new design from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-template-file', 'The starter town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-template-by', 'by {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-template-mark', 'Offer as a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-template-unmark', 'Stop offering as a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-template-mark-hint', 'Everybody can start a new town from this version.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-town-new-name', '{name} town {number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4792,16 +4786,166 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-starter-version', 'The starter town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-town-made', '{label} is yours: open its first house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-town-made', '{label} is yours: open its first house and start designing.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-town-rename', 'Rename') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-is-template', 'Template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-intro', 'Each town you design is a street of houses: every Save is a house, the whole design as it was at that moment. Open a house to carry on designing from there. Or take the rules of one design and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('home-intro', 'Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('home-open-failed', 'This house could not be opened: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-title', 'Getting your town designer ready') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-ready', 'Your town designer is ready') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-failed', 'Your town designer could not start: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-step-moving-in', 'Moving everyone in') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-show', 'Show what it did') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hide', 'Hide') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-off', 'Your town designer is off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-start', 'Start') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-restart', 'Restart') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-restart-hint', 'Keeps what was saved in it, switches it off and starts a fresh one') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-stop', 'Stop') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-stop-hint', 'Keeps what was saved in it and switches it off; what was not saved goes with it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-site', 'Your designs open in this site itself') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-site-hint', 'As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-site-no-restart', 'Your designs open in this site itself: there is no designer of yours to start or stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-step-ground', 'Breaking ground') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hint-ground', 'A workload of your own is made on Control Plane, the designer’s image is pulled and its container starts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-step-foundations', 'Laying the foundations') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hint-foundations', 'Postgres starts inside your designer, the town’s two databases are loaded, and Postgres works out the whole town once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-step-rules', 'Teaching the town its rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hint-rules', 'The generated TypeScript and the OWL and SHACL rules each work out the whole town once, so every engine is warm.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-step-tools', 'Putting in the tools') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hint-tools', 'The rulebook editors, Excel in and out, and the documentation are checked to be in place.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-hint-moving-in', 'The street is worked out: who lives where, who goes to which school and how.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-part-editors', 'the editors') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-part-excel', 'Excel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-part-docs', 'the documentation') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-part-street', 'the street') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-in-engine', 'Open in your designer now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-in-engine-unsaved', 'Has changes you have not saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-graph-engine', '{engine} · {ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drag-hint', 'Click the house to open it. Drag it onto another house to bring its facts into that house''s rules.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-here', 'Drop to bring v{from}''s facts here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-self', 'A house dropped on itself brings nothing: drop it on another house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-title', 'The facts of v{from} in the rules of v{into}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-intro', 'The town will be {into}, with its rules and settings, and the facts you tick below from {from} in place of its own. Nothing is saved until you save it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-people', 'People and places from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-kinds', 'Facts from v{from}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-kind', '{label} ({count})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-settings', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-settings-take', 'Use v{from}''s settings instead of v{into}''s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-settings-hint', 'Left off, the rules, the relationships of the ontology and the big-school size stay those of v{into}, the house dropped on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-settings-line', 'v{number}: {rules} · relationships: {properties} · big school from {big} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-all', 'All') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-none', 'None') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-go', 'Open the mix') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-drop-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-delete', 'Delete this design') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-delete-confirm', 'Delete {label} and its {count} saved houses? This cannot be undone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-deleted', '{label} is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -5412,3 +5556,7 @@ VALUES ('admin', 'Admin', 'Sees and changes everything, manages who may sign in.
 INSERT INTO app_roles (app_role_id, title, description)
 VALUES ('member', 'Member', 'Uses the app.') ON CONFLICT (app_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
 
+
+-- The seed is done: refill the memos once.
+RESET erb.memo_seeding;
+DO $$ BEGIN IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF; END $$;

@@ -105,6 +105,10 @@ SELECT
   calc_reasoning_count_of_big_schools(t.reasoning_id) AS count_of_big_schools,  -- How many big schools the town has.
   calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.
   calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).
+  calc_reasoning_count_of_defined_grandparent(t.reasoning_id) AS count_of_defined_grandparent,-- 1 when isGrandparentOf is in the town's ontology.
+  calc_reasoning_grandparent_is_defined(t.reasoning_id) AS grandparent_is_defined,-- isGrandparentOf is in the town's ontology: switched off, the Property chain concludes no grandparent.
+  calc_reasoning_count_of_defined_ancestor(t.reasoning_id) AS count_of_defined_ancestor,-- 1 when isAncestorOf is in the town's ontology.
+  calc_reasoning_ancestor_is_defined(t.reasoning_id) AS ancestor_is_defined,    -- isAncestorOf is in the town's ontology: switched off, the Subproperty rule concludes no ancestor (and so Transitive none either).
   calc_reasoning_is_complete(t.reasoning_id) AS is_complete,                    -- True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
   calc_reasoning_summary(t.reasoning_id) AS summary                             -- The whole world in one line.
 FROM reasoning t;
@@ -314,7 +318,8 @@ SELECT
   calc_grandparenthoods_lower_holds(t.grandparenthood_id) AS lower_holds,       -- The lower isParentOf fact holds.
   calc_grandparenthoods_links(t.grandparenthood_id) AS links,                   -- The two parenthoods meet in one person, and lead from one person to another.
   calc_grandparenthoods_chain_is_on(t.grandparenthood_id) AS chain_is_on,       -- The Property chain rule's switch.
-  calc_grandparenthoods_holds(t.grandparenthood_id) AS holds,                   -- This path makes a grandparent: the rule is on, both parenthoods hold and they meet.
+  calc_grandparenthoods_grandparent_is_defined(t.grandparenthood_id) AS grandparent_is_defined,-- Whether isGrandparentOf is in the town's ontology.
+  calc_grandparenthoods_holds(t.grandparenthood_id) AS holds,                   -- This path makes a grandparent: the rule is on, grandparent is in the ontology, both parenthoods hold and they meet.
   calc_grandparenthoods_holds_unit(t.grandparenthood_id) AS holds_unit,         -- 1 when the path holds.
   calc_grandparenthoods_pair_key(t.grandparenthood_id) AS pair_key,             -- Her isGrandparentOf fact this path would conclude.
   calc_grandparenthoods_first_holding_path(t.grandparenthood_id) AS first_holding_path,-- The lowest-numbered path that holds between the same two people.
@@ -338,9 +343,10 @@ SELECT
   calc_ancestries_ancestor_label(t.ancestry_id) AS ancestor_label,              -- The ancestor's name.
   calc_ancestries_descendant_label(t.ancestry_id) AS descendant_label,          -- The descendant's name.
   calc_ancestries_subproperty_is_on(t.ancestry_id) AS subproperty_is_on,        -- The Subproperty rule's switch.
+  calc_ancestries_ancestor_is_defined(t.ancestry_id) AS ancestor_is_defined,    -- Whether isAncestorOf is in the town's ontology.
   calc_ancestries_pair_key(t.ancestry_id) AS pair_key,                          -- The pair as a parenthood names it: ancestor|descendant.
   calc_ancestries_holding_parenthood_count(t.ancestry_id) AS holding_parenthood_count,-- Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on.
-  calc_ancestries_follows_from_parenthood(t.ancestry_id) AS follows_from_parenthood,-- The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.
+  calc_ancestries_follows_from_parenthood(t.ancestry_id) AS follows_from_parenthood,-- The Subproperty rule: a parent is also an ancestor. True when the rule is on, ancestor is in the ontology and the first is known to be the second's parent.
   calc_ancestries_holds_directly(t.ancestry_id) AS holds_directly,              -- TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.
   calc_ancestries_count_of_paths_in_round1(t.ancestry_id) AS count_of_paths_in_round1,-- Paths that conclude this ancestry in the first round.
   calc_ancestries_holds_after_round1(t.ancestry_id) AS holds_after_round1,      -- TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE.
@@ -485,6 +491,8 @@ SELECT
   t.reasoning,                                                                  -- The world this row belongs to.
   t.label,                                                                      -- How the page words the property.
   t.is_defined,                                                                 -- The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.
+  calc_property_definitions_grandparent_defined_unit(t.property_definition_id) AS grandparent_defined_unit,-- 1 when this row is isGrandparentOf and it is in the town's ontology.
+  calc_property_definitions_ancestor_defined_unit(t.property_definition_id) AS ancestor_defined_unit,-- 1 when this row is isAncestorOf and it is in the town's ontology.
   t.pick_group,                                                                 -- The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.
   t.sort_order                                                                  -- Position among her properties.
 FROM property_definitions t;

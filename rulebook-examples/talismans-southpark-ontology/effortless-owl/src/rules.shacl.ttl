@@ -755,6 +755,44 @@ talismans-south-park-ontology-explainer-shapes:Firings_TargetProperty a sh:NodeS
             }
         """ ;
     ] .
+talismans-south-park-ontology-explainer-shapes:Firings_TargetPropertyIsOutOfOntology a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Firings_TargetPropertyIsOutOfOntology" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:targetPropertyIsOutOfOntology ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Firings .
+                OPTIONAL { $this talismans-south-park-ontology-explainer:target ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:propertyIsOutOfOntology ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+talismans-south-park-ontology-explainer-shapes:Firings_Applies a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Firings_Applies" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:applies ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Firings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
+    OPTIONAL { $this talismans-south-park-ontology-explainer:targetPropertyIsOutOfOntology ?target_property_is_out_of_ontology . }
+                BIND((COALESCE(?rule_enabled, false) && COALESCE((!(COALESCE(?target_property_is_out_of_ontology, false))), false)) AS ?_result)
+            }
+        """ ;
+    ] .
 talismans-south-park-ontology-explainer-shapes:Firings_FirstSnapPosition a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
     sh:order 18 ;
@@ -807,11 +845,11 @@ talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound1Unit a sh:No
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Firings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:applies ?applies . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firstIsInEffect ?first_is_in_effect . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
     OPTIONAL { $this talismans-south-park-ontology-explainer:secondIsInEffect ?second_is_in_effect . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_is_in_effect, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_is_in_effect, false)), false)), false), 1, 0)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?applies, false) && COALESCE(?first_is_in_effect, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_is_in_effect, false)), false)), false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -829,11 +867,11 @@ talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound2Unit a sh:No
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Firings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:applies ?applies . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firstHoldsAfterRound1 ?first_holds_after_round1 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
     OPTIONAL { $this talismans-south-park-ontology-explainer:secondHoldsAfterRound1 ?second_holds_after_round1 . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds_after_round1, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round1, false)), false)), false), 1, 0)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?applies, false) && COALESCE(?first_holds_after_round1, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round1, false)), false)), false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -851,11 +889,11 @@ talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound3Unit a sh:No
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Firings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:applies ?applies . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firstHoldsAfterRound2 ?first_holds_after_round2 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
     OPTIONAL { $this talismans-south-park-ontology-explainer:secondHoldsAfterRound2 ?second_holds_after_round2 . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds_after_round2, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round2, false)), false)), false), 1, 0)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?applies, false) && COALESCE(?first_holds_after_round2, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round2, false)), false)), false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -912,12 +950,12 @@ talismans-south-park-ontology-explainer-shapes:Firings_PendingUnit a sh:NodeShap
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Firings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:applies ?applies . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firstHolds ?first_holds . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
     OPTIONAL { $this talismans-south-park-ontology-explainer:secondHolds ?second_holds . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:targetHolds ?target_holds . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds, false)), false) && COALESCE((!(COALESCE(?target_holds, false))), false)), false), 1, 0)) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?applies, false) && COALESCE(?first_holds, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds, false)), false) && COALESCE((!(COALESCE(?target_holds, false))), false)), false), 1, 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3605,4 +3643,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 163 SHACL rules
+# Generated 165 SHACL rules

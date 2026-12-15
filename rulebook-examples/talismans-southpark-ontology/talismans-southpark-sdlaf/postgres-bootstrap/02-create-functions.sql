@@ -510,6 +510,46 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (COALESCE((calc_ancestries_count_of_pending_paths(erb_r1.ancestry_id))::NUMERIC, 0) > 0)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_defined_grandparent
+-- Field: Reasoning.CountOfDefinedGrandparent
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_defined_grandparent(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_defined, FALSE), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property_definition_id, ''), '') = 'isGrandparentOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM property_definitions erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_grandparent_is_defined
+-- Field: Reasoning.GrandparentIsDefined
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_grandparent_is_defined(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_reasoning_count_of_defined_grandparent(p_reasoning_id))::NUMERIC, 0) > 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_count_of_defined_ancestor
+-- Field: Reasoning.CountOfDefinedAncestor
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_defined_ancestor(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_defined, FALSE), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.property_definition_id, ''), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM property_definitions erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_ancestor_is_defined
+-- Field: Reasoning.AncestorIsDefined
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_ancestor_is_defined(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE((calc_reasoning_count_of_defined_ancestor(p_reasoning_id))::NUMERIC, 0) > 0)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_is_complete
 -- Field: Reasoning.IsComplete
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1974,6 +2014,17 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_grandparenthoods_grandparent_is_defined
+-- Field: Grandparenthoods.GrandparentIsDefined
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: GrandparentIsDefined from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_grandparenthoods_grandparent_is_defined(p_grandparenthood_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_reasoning_grandparent_is_defined(reasoning_id) FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM grandparenthoods WHERE grandparenthood_id = p_grandparenthood_id));
+$$ LANGUAGE sql STABLE;
+
 -- get_parenthoods_is_stated_as_parent_of
 -- Helper function: Get IsStatedAsParentOf from Parenthoods by ParenthoodId
 -- Used for join-free cross-table references in aggregations
@@ -2019,7 +2070,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_grandparenthoods_holds(p_grandparenthood_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_grandparenthoods_links(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_chain_is_on(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_upper_holds(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_lower_holds(p_grandparenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_grandparenthoods_links(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_chain_is_on(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_grandparent_is_defined(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_upper_holds(p_grandparenthood_id), FALSE) AND COALESCE(calc_grandparenthoods_lower_holds(p_grandparenthood_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_grandparenthoods_holds_unit
@@ -2095,6 +2146,17 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestries WHERE ancestry_id = p_ancestry_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_ancestries_ancestor_is_defined
+-- Field: Ancestries.AncestorIsDefined
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: AncestorIsDefined from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_ancestries_ancestor_is_defined(p_ancestry_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_reasoning_ancestor_is_defined(reasoning_id) FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM ancestries WHERE ancestry_id = p_ancestry_id));
+$$ LANGUAGE sql STABLE;
+
 -- calc_ancestries_name
 -- Field: Ancestries.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2132,7 +2194,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ancestries_follows_from_parenthood(p_ancestry_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(calc_ancestries_subproperty_is_on(p_ancestry_id), FALSE) AND COALESCE(COALESCE((calc_ancestries_holding_parenthood_count(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)));
+  SELECT ((COALESCE(calc_ancestries_subproperty_is_on(p_ancestry_id), FALSE) AND COALESCE(calc_ancestries_ancestor_is_defined(p_ancestry_id), FALSE) AND COALESCE(COALESCE((calc_ancestries_holding_parenthood_count(p_ancestry_id))::NUMERIC, 0) > 0, FALSE)));
 $$ LANGUAGE sql STABLE;
 
 -- calc_ancestries_holds_directly
@@ -2765,6 +2827,26 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_property_definitions_grandparent_defined_unit
+-- Field: PropertyDefinitions.GrandparentDefinedUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_grandparent_defined_unit(p_property_definition_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_defined FROM property_definitions WHERE property_definition_id = p_property_definition_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property_definition_id, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id), '') = 'isGrandparentOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_property_definitions_ancestor_defined_unit
+-- Field: PropertyDefinitions.AncestorDefinedUnit
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_ancestor_defined_unit(p_property_definition_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_defined FROM property_definitions WHERE property_definition_id = p_property_definition_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(property_definition_id, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id), '') = 'isAncestorOf', FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_pick_groups_name
 -- Field: PickGroups.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2989,7 +3071,7 @@ CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_dirty (id INTEGER PRIMARY KEY);
 CREATE OR REPLACE FUNCTION erb_memo_refill() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   DELETE FROM erb_memo_dirty;
-  IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
   RETURN NULL;
 END $$;
 DROP TRIGGER IF EXISTS erb_memo_refill ON erb_memo_dirty;
@@ -3014,6 +3096,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON role_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_definitions;
+CREATE TRIGGER erb_memo_invalidate AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON property_definitions FOR EACH STATEMENT EXECUTE FUNCTION erb_memo_invalidate();
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_links;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;

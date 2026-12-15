@@ -124,3 +124,6 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .app-header #version[data-popup] { cursor: pointer; }
 .app-header #version[data-popup]::after { content: "\00a0\25be"; }
 .app-header #version[data-popup][aria-expanded="true"]::after { content: "\00a0\00d7"; }
+
+/* The engine the graph is computed by and how long it took, beside the graph's title. */
+.stop-label .graph-engine { font-size: 0.8rem; color: var(--quiet); white-space: nowrap; }

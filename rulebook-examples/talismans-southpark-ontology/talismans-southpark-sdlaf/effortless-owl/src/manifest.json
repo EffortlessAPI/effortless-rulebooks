@@ -87,6 +87,10 @@
         "CountOfBigSchools": "https://example.org/south-park-ontology-in-sdlaf#countOfBigSchools",
         "IsConsistent": "https://example.org/south-park-ontology-in-sdlaf#isConsistent",
         "CountOfPendingAncestries": "https://example.org/south-park-ontology-in-sdlaf#countOfPendingAncestries",
+        "CountOfDefinedGrandparent": "https://example.org/south-park-ontology-in-sdlaf#countOfDefinedGrandparent",
+        "GrandparentIsDefined": "https://example.org/south-park-ontology-in-sdlaf#grandparentIsDefined",
+        "CountOfDefinedAncestor": "https://example.org/south-park-ontology-in-sdlaf#countOfDefinedAncestor",
+        "AncestorIsDefined": "https://example.org/south-park-ontology-in-sdlaf#ancestorIsDefined",
         "IsComplete": "https://example.org/south-park-ontology-in-sdlaf#isComplete",
         "Summary": "https://example.org/south-park-ontology-in-sdlaf#summary"
       }
@@ -275,6 +279,7 @@
         "LowerHolds": "https://example.org/south-park-ontology-in-sdlaf#lowerHolds",
         "Links": "https://example.org/south-park-ontology-in-sdlaf#links",
         "ChainIsOn": "https://example.org/south-park-ontology-in-sdlaf#chainIsOn",
+        "GrandparentIsDefined": "https://example.org/south-park-ontology-in-sdlaf#grandparentIsDefined",
         "Holds": "https://example.org/south-park-ontology-in-sdlaf#holds",
         "HoldsUnit": "https://example.org/south-park-ontology-in-sdlaf#holdsUnit",
         "PairKey": "https://example.org/south-park-ontology-in-sdlaf#pairKey",
@@ -296,6 +301,7 @@
         "AncestorLabel": "https://example.org/south-park-ontology-in-sdlaf#ancestorLabel",
         "DescendantLabel": "https://example.org/south-park-ontology-in-sdlaf#descendantLabel",
         "SubpropertyIsOn": "https://example.org/south-park-ontology-in-sdlaf#subpropertyIsOn",
+        "AncestorIsDefined": "https://example.org/south-park-ontology-in-sdlaf#ancestorIsDefined",
         "PairKey": "https://example.org/south-park-ontology-in-sdlaf#pairKey",
         "HoldingParenthoodCount": "https://example.org/south-park-ontology-in-sdlaf#holdingParenthoodCount",
         "FollowsFromParenthood": "https://example.org/south-park-ontology-in-sdlaf#followsFromParenthood",
@@ -425,6 +431,8 @@
         "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
         "IsDefined": "https://example.org/south-park-ontology-in-sdlaf#isDefined",
+        "GrandparentDefinedUnit": "https://example.org/south-park-ontology-in-sdlaf#grandparentDefinedUnit",
+        "AncestorDefinedUnit": "https://example.org/south-park-ontology-in-sdlaf#ancestorDefinedUnit",
         "PickGroup": "https://example.org/south-park-ontology-in-sdlaf#pickGroup",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
@@ -617,8 +625,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 215,
-    "fromAbsence": 132,
+    "derivedFields": 223,
+    "fromAbsence": 140,
     "neverFromAbsence": 83,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -631,10 +639,19 @@
       "Marriages",
       "OtherFacts",
       "Parenthoods",
+      "PropertyDefinitions",
       "RoleRecords"
     ],
     "tablesDeclaredComplete": [],
     "fields": [
+      {
+        "table": "Ancestries",
+        "field": "AncestorIsDefined",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.AncestorIsDefined"
+        ]
+      },
       {
         "table": "Ancestries",
         "field": "CountOfPathsInRound1",
@@ -696,6 +713,7 @@
         "field": "FollowsFromParenthood",
         "restsOn": [],
         "inherits": [
+          "Ancestries.AncestorIsDefined",
           "Ancestries.HoldingParenthoodCount"
         ]
       },
@@ -959,14 +977,41 @@
             "declaredComplete": false
           }
         ],
-        "inherits": []
+        "inherits": [
+          "Grandparenthoods.HoldsUnit"
+        ]
+      },
+      {
+        "table": "Grandparenthoods",
+        "field": "GrandparentIsDefined",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.GrandparentIsDefined"
+        ]
+      },
+      {
+        "table": "Grandparenthoods",
+        "field": "Holds",
+        "restsOn": [],
+        "inherits": [
+          "Grandparenthoods.GrandparentIsDefined"
+        ]
+      },
+      {
+        "table": "Grandparenthoods",
+        "field": "HoldsUnit",
+        "restsOn": [],
+        "inherits": [
+          "Grandparenthoods.Holds"
+        ]
       },
       {
         "table": "Grandparenthoods",
         "field": "IsConcluded",
         "restsOn": [],
         "inherits": [
-          "Grandparenthoods.FirstHoldingPath"
+          "Grandparenthoods.FirstHoldingPath",
+          "Grandparenthoods.Holds"
         ]
       },
       {
@@ -1551,6 +1596,14 @@
       },
       {
         "table": "Reasoning",
+        "field": "AncestorIsDefined",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.CountOfDefinedAncestor"
+        ]
+      },
+      {
+        "table": "Reasoning",
         "field": "CountOfAncestorsFromParenthoods",
         "restsOn": [
           {
@@ -1674,6 +1727,30 @@
         "inherits": [
           "RoleRecords.IsCurrent"
         ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfDefinedAncestor",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "PropertyDefinitions",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfDefinedGrandparent",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "PropertyDefinitions",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
       },
       {
         "table": "Reasoning",
@@ -2004,6 +2081,14 @@
         ],
         "inherits": [
           "Individuals.IsStudentConcluded"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "GrandparentIsDefined",
+        "restsOn": [],
+        "inherits": [
+          "Reasoning.CountOfDefinedGrandparent"
         ]
       },
       {

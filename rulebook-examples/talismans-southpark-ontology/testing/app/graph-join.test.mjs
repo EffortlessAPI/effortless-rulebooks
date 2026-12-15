@@ -106,3 +106,33 @@ test('a name typed as the object of a fact that is a portrait nobody wears is th
     assert.ok(after.tables.Friendships.rows.some((r) => [r.FriendA, r.FriendB].includes(cartman.IndividualId) && [r.FriendA, r.FriendB].includes('Randy')), 'and Randy is his friend');
   } finally { await page.close(); app.stop(); }
 });
+
+// Everyone leaves town, from the plus's list (owner, 2026-12-15: "This popup should have a link to make everyone leave town (and should confirm that action
+// before completing it)"): the first click only asks, Cancel leaves the town as it was, and Yes takes everybody out.
+test('the plus\'s list ends with Everyone leaves town, which asks first and only Yes empties the town', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 5 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 5}/sdlaf.html?frame=graph&backend=typescript`);
+  const people = async () => (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length;
+  try {
+    await page.size(1300, 1000);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('join-open')`, 'the graph and its plus');
+    const before = await people();
+    assert.ok(before > 0);
+    await page.run(`document.getElementById('join-open').click()`);
+    await page.until(`!document.getElementById('join-pop').hidden && document.getElementById('join-leave-all')`, 'the list, with Everyone leaves town at its foot');
+    await page.run(`document.getElementById('join-leave-all').click()`);
+    await page.until(`document.getElementById('join-leave-yes') && document.getElementById('join-leave-no')`, 'it asks first');
+    assert.equal(await page.run(`document.getElementById('join-pop').hidden`), false, 'the list stays open while it asks');
+    assert.equal(await people(), before, 'asking takes nobody out');
+    await page.run(`document.getElementById('join-leave-no').click()`);
+    await page.until(`document.getElementById('join-leave-all') && !document.getElementById('join-leave-yes')`, 'Cancel goes back to the link');
+    assert.equal(await people(), before, 'Cancel takes nobody out');
+    await page.run(`document.getElementById('join-leave-all').click()`);
+    await page.until(`document.getElementById('join-leave-yes')`, 'asked again');
+    await page.run(`document.getElementById('join-leave-yes').click()`);
+    const until = Date.now() + 15000;
+    while (await people() && Date.now() < until) await new Promise((r) => setTimeout(r, 200));
+    assert.equal(await people(), 0, 'Yes takes everybody out of town');
+    await page.until(`document.getElementById('join-pop').hidden`, 'and the list goes');
+  } finally { await page.close(); app.stop(); }
+});

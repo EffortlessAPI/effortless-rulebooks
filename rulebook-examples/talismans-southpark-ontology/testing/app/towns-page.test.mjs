@@ -64,7 +64,7 @@ test('every saved version is a house, newest first, with its time in words and w
     assert.equal(now.current, 2);
     assert.equal(now.unsaved, 0, 'exactly that version: nothing is unsaved');
     // the logo, in the header of the town, goes back to the houses; and the bare address of the site is home
-    await page.until(`document.getElementById('brand')?.textContent.includes('Effortless Towns')`, 'the header, named Effortless Towns');
+    await page.until(`document.getElementById('brand')?.textContent.includes('Effortless Town Designer')`, 'the header, named Effortless Town Designer');
     assert.equal(await page.run(`document.getElementById('brand').getAttribute('href')`), '/v2/towns.html');
     assert.equal(await page.run(`document.getElementById('brand-app').textContent`), 'One model, ten forms', 'with what this town shows under the name');
     await page.run(`location.href = '/'; true`);
