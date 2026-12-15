@@ -144,3 +144,27 @@ body.town-open { margin: 0; height: 100vh; overflow: hidden; background: var(--s
 .town-kept[hidden] { display: none; }
 /* Home, while a house is being opened in a copy of its own. */
 .opening-veil { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, var(--snow) 86%, transparent); font: 600 1.2rem var(--display); color: var(--ink); }
+
+/* Home on the front: the towns of whoever is signed in, each a street of its own. */
+body.front .wrap { padding-top: 12px; }
+.front-band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; color: #fff; background: linear-gradient(100deg, #1d1670, #4534c4); }
+body.towns a.front-brand, body.towns a.front-brand b, body.towns a.front-brand span { color: #fff; }
+.front-brand { display: grid; text-decoration: none; line-height: 1.15; }
+.front-brand b { font-family: var(--display); font-size: 1.1rem; }
+.front-brand span { font-size: 0.74rem; opacity: 0.8; }
+.join { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; max-width: 560px; margin: 18px auto; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 14px; background: var(--panel); }
+.join[hidden] { display: none; }
+.join b { font-family: var(--display); }
+.join span { color: var(--quiet); font-size: 0.9rem; }
+.join input { flex: 1 1 200px; }
+.towns-of-person { display: flex; flex-direction: column; gap: 22px; }
+.town-name { font-family: var(--display); font-size: 1.25rem; margin: 0 0 10px; display: flex; align-items: baseline; gap: 12px; }
+.town-name .towns-count { margin: 0; font: 600 0.85rem var(--body); }
+.towns-of-person > .add-town { flex: none; min-height: 110px; width: min(100%, 420px); flex-direction: row; }
+.template-mark { color: var(--flare); }
+.model-card .template-says { margin: 0 14px; }
+.model-card .template-says .says { margin: 0; }
+.model-card .new-town-name { margin: 8px 14px 0; width: calc(100% - 28px); }
+.model-card .house-actions { margin: 8px 14px 0; padding-top: 0; }
+.model-card .house-actions button { margin: 0; }
+.towns-locked.bad { background: var(--alarm-soft); border-color: var(--alarm); }

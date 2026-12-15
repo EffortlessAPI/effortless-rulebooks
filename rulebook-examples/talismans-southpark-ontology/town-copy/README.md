@@ -120,3 +120,21 @@ use; its peak, comparing the three engines on the tests' town three times over, 
 - **Excel, LinkML and Rebuild.** Excel and LinkML call the hosted catalog tools through the CLI, so they need the
   network. The header's Rebuild needs the whole repository and the local tool bus; it cannot work in a copy.
 - **Control Plane.** Nothing here is pushed anywhere. On Control Plane a copy would be this image as a workload.
+
+## Who starts a copy
+
+The site itself, run as the front (`./start.sh --front`, or `TOWN_COPY_START` and `TOWN_COPY_STOP` in its environment):
+`app/lib/copies.mjs` runs the start command with the copy's id, port and the three things only that copy and the front
+know (`TOWN_TOKEN`, `TOWN_TICKET`, `TOWN_FRONT_ORIGIN`) in its environment, hands the copy its town (`POST /api/town`),
+and runs the stop command when the house is closed or nobody has looked at it for ten minutes.
+
+| Where | Start | Stop | State |
+| --- | --- | --- | --- |
+| Docker on this machine | `town-copy/start-copy.sh` | `town-copy/stop-copy.sh` | In use (`./start.sh --front`) |
+| Control Plane | `town-copy/cpln/start-copy.mjs` | `town-copy/cpln/stop-copy.mjs` | Written, **not yet run** against Control Plane |
+| A process (tests only) | `testing/app/copy-as-process/start-copy.mjs` | `…/stop-copy.mjs` | `testing/app/front.test.mjs` |
+
+On Control Plane the front also needs, as settings of its stage: `TOWN_COPY_CPLN_TOKEN` (a Secret: a service-account
+key that may make and delete workloads in one GVC), `TOWN_COPY_CPLN_ORG`, `TOWN_COPY_CPLN_GVC`, `TOWN_COPY_IMAGE` (this
+image built for `linux/amd64` and pushed to the org's registry) and, since a workload pulls its image before it
+answers, `TOWN_COPY_START_LIMIT_MS`.

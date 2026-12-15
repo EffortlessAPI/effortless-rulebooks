@@ -2118,6 +2118,136 @@ def compute_erb_discount_tiers_fields(record: dict) -> dict:
 
     return result
 
+# =============================================================================
+# APPUSERS
+# The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.
+# =============================================================================
+
+# Level 1
+
+def calc_app_users_name(display_name):
+    """
+    Display label for this person.
+    
+    Formula: ={{DisplayName}}
+    """
+    return display_name
+
+
+def compute_app_users_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for AppUsers.
+    
+    The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_app_users_name(result.get('display_name'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# APPROLES
+# What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+# =============================================================================
+
+# Level 1
+
+def calc_app_roles_name(title):
+    """
+    Display label for this role.
+    
+    Formula: ={{Title}}
+    """
+    return title
+
+
+def compute_app_roles_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for AppRoles.
+    
+    What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_app_roles_name(result.get('title'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# ERBCUSTOMIZATIONS
+# SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL.
+# =============================================================================
+
+
+def compute_erb_customizations_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ERBCustomizations.
+    
+    SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL.
+    """
+    result = dict(record)
+
+    return result
+
+# =============================================================================
+# TOWNS
+# A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+# =============================================================================
+
+# Level 1
+
+def calc_towns_name(label):
+    """
+    Order 1. The town as it is named.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_towns_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for Towns.
+    
+    A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_towns_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
 
 # =============================================================================
 # DISPATCHER
@@ -2231,6 +2361,14 @@ _ERB_COMPUTE_BY_NAME = {
     'erb_proposal_lines': compute_erb_proposal_lines_fields,
     'ERBDiscountTiers': compute_erb_discount_tiers_fields,
     'erb_discount_tiers': compute_erb_discount_tiers_fields,
+    'AppUsers': compute_app_users_fields,
+    'app_users': compute_app_users_fields,
+    'AppRoles': compute_app_roles_fields,
+    'app_roles': compute_app_roles_fields,
+    'ERBCustomizations': compute_erb_customizations_fields,
+    'erb_customizations': compute_erb_customizations_fields,
+    'Towns': compute_towns_fields,
+    'towns': compute_towns_fields,
 }
 
 
@@ -2240,7 +2378,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 81
+CALCULATED_FIELD_COUNT = 84
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2478,7 +2616,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 515, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 536, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2508,7 +2646,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'RulebookVersions', 'file': 'rulebook_versions', 'rulebook_rows': 0, 'key': 'rulebook_version_id',
      'compute': compute_rulebook_versions_fields,
-     'fields': ['rulebook_version_id', 'number', 'version_name', 'hash', 'saved_at', 'base_number', 'engine', 'set_aside_at', 'rows_json', 'name'],
+     'fields': ['rulebook_version_id', 'number', 'version_name', 'hash', 'saved_at', 'base_number', 'engine', 'town', 'is_template', 'set_aside_at', 'rows_json', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2658,6 +2796,34 @@ ERB_TABLES = [
      'fields': ['erb_discount_tier_id', 'title', 'minimum_amount', 'percent', 'sort_order'],
      'datatypes': {},
      'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'AppUsers', 'file': 'app_users', 'rulebook_rows': 3, 'key': 'app_user_id',
+     'compute': compute_app_users_fields,
+     'fields': ['app_user_id', 'email_address', 'display_name', 'app_role', 'is_active', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'AppRoles', 'file': 'app_roles', 'rulebook_rows': 2, 'key': 'app_role_id',
+     'compute': compute_app_roles_fields,
+     'fields': ['app_role_id', 'title', 'description', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ERBCustomizations', 'file': 'erb_customizations', 'rulebook_rows': 2, 'key': 'erb_customization_id',
+     'compute': compute_erb_customizations_fields,
+     'fields': ['erb_customization_id', 'name', 'customization_type', 'sql_code', 'sql_target'],
+     'datatypes': {},
+     'calculated': set(),
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'Towns', 'file': 'towns', 'rulebook_rows': 0, 'key': 'town_id',
+     'compute': compute_towns_fields,
+     'fields': ['town_id', 'name', 'label', 'app_user', 'created_at', 'started_from'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
 ]

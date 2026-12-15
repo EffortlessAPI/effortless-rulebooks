@@ -154,6 +154,9 @@ ALTER TABLE scenario_departures ADD CONSTRAINT fk_scenario_departures_scenario
 ALTER TABLE rulebook_versions DROP CONSTRAINT IF EXISTS fk_rulebook_versions_engine;
 ALTER TABLE rulebook_versions ADD CONSTRAINT fk_rulebook_versions_engine
   FOREIGN KEY (engine) REFERENCES engines (engine_id);
+ALTER TABLE rulebook_versions DROP CONSTRAINT IF EXISTS fk_rulebook_versions_town;
+ALTER TABLE rulebook_versions ADD CONSTRAINT fk_rulebook_versions_town
+  FOREIGN KEY (town) REFERENCES towns (town_id);
 
 -- ERBTables
 ALTER TABLE erb_tables DROP CONSTRAINT IF EXISTS fk_erb_tables_tenant_parent_table;
@@ -242,4 +245,14 @@ ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_depend
 ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
   FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
 
--- 58 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- AppUsers
+ALTER TABLE app_users DROP CONSTRAINT IF EXISTS fk_app_users_app_role;
+ALTER TABLE app_users ADD CONSTRAINT fk_app_users_app_role
+  FOREIGN KEY (app_role) REFERENCES app_roles (app_role_id);
+
+-- Towns
+ALTER TABLE towns DROP CONSTRAINT IF EXISTS fk_towns_app_user;
+ALTER TABLE towns ADD CONSTRAINT fk_towns_app_user
+  FOREIGN KEY (app_user) REFERENCES app_users (app_user_id);
+
+-- 61 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

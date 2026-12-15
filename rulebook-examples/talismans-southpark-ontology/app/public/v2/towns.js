@@ -22,102 +22,10 @@
     return json;
   }
 
-  // ------------------------------------------------------------------ the time since a save, in words
-  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const daysAgo = (iso) => Math.round((startOfDay(new Date()) - startOfDay(new Date(iso))) / 86400000);
-  function ago(iso) {
-    const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
-    if (minutes < 1) return T('towns-ago-now');
-    if (minutes < 60) return T('towns-ago-minutes', { n: minutes });
-    if (daysAgo(iso) === 0 || minutes < 60 * 12) return T('towns-ago-hours', { n: Math.floor(minutes / 60) });
-    if (daysAgo(iso) === 1) return T('towns-ago-yesterday');
-    return T('towns-ago-days', { n: daysAgo(iso) });
-  }
-  const exactly = (iso) => new Date(iso).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  function dayOf(v) {
-    if (!v.savedAt || v.isOriginal) return T('towns-day-start');
-    const n = daysAgo(v.savedAt);
-    if (n === 0) return T('towns-day-today');
-    if (n === 1) return T('towns-day-yesterday');
-    return new Date(v.savedAt).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
-  }
-
-  // ------------------------------------------------------------------ a house
-  // Drawn as the street draws one (a coloured wall, a brown roof, a white gable with its number): four windows, and whoever was in
-  // town at them. With more people than windows the last window says how many more. The house the town is on has its lights on.
-  const WALLS = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  // Four windows; a town of five or more has a fifth, over the door.
-  const FOUR = [[40, 92], [164, 92], [40, 136], [164, 136]], FIVE = [[40, 92], [102, 92], [164, 92], [40, 136], [164, 136]];
-  function houseSvg(v, { pending = false, model = false } = {}) {
-    const people = (v.data?.people || []).filter((p) => p.kind !== 'place'), WINDOWS = people.length > 4 ? FIVE : FOUR;
-    const shown = people.length > WINDOWS.length ? people.slice(0, WINDOWS.length - 1) : people;
-    const more = people.length - shown.length;
-    const id = `h${String(v.number ?? v.id).replace(/[^a-zA-Z0-9]/g, '')}${pending ? 'p' : ''}`;
-    const wall = model ? '#eef3f8' : WALLS[(Number(v.number) || 0) % WALLS.length];
-    const windows = WINDOWS.map(([x, y], i) => {
-      const who = shown[i], clip = `${id}w${i}`;
-      const inside = who
-        ? (who.image ? `<clipPath id="${clip}"><rect x="${x}" y="${y}" width="36" height="34" rx="3"/></clipPath><image href="${esc(who.image)}" x="${x}" y="${y}" width="36" height="34" preserveAspectRatio="xMidYMin slice" clip-path="url(#${clip})"/>`
-          : `<text class="initial" x="${x + 18}" y="${y + 23}">${esc(who.label.slice(0, 1))}</text>`)
-        : (i === WINDOWS.length - 1 && more ? `<text class="more-count" x="${x + 18}" y="${y + 22}">+${more}</text>` : '');
-      const title = who ? who.label : (i === WINDOWS.length - 1 && more ? T('towns-more-people', { count: more }) : T('towns-empty-window'));
-      return `<g class="window${who || (i === WINDOWS.length - 1 && more) ? ' lit' : ''}"><title>${esc(title)}</title><rect class="pane" x="${x}" y="${y}" width="36" height="34" rx="3"/>${inside}<rect class="frame" x="${x}" y="${y}" width="36" height="34" rx="3"/></g>`;
-    }).join('');
-    const plate = v.number ? `v${v.number}` : '';
-    return `<svg class="house" viewBox="0 0 240 190" role="img" aria-hidden="true">
-      <rect class="lawn" x="0" y="172" width="240" height="18"/>
-      <g class="chimney"><rect x="166" y="30" width="18" height="34"/><circle class="puff p1" cx="175" cy="22" r="6"/><circle class="puff p2" cx="181" cy="10" r="8"/></g>
-      <rect class="wall" x="28" y="78" width="184" height="96" fill="${wall}"/>
-      <line class="floor" x1="28" x2="212" y1="130" y2="130"/>
-      <polygon class="roof" points="14,82 120,16 226,82"/>
-      <polygon class="gable" points="92,62 120,28 148,62"/>
-      ${plate ? `<rect class="plate" x="${120 - (plate.length * 4.2 + 8)}" y="48" width="${plate.length * 8.4 + 16}" height="18" rx="4"/><text class="plate-text" x="120" y="61.5">${esc(plate)}</text>` : ''}
-      <rect class="door" x="107" y="134" width="26" height="40"/><circle class="knob" cx="127" cy="155" r="1.8"/>
-      ${windows}
-      ${pending ? '<g class="scaffold"><line x1="20" x2="20" y1="70" y2="174"/><line x1="220" x2="220" y1="70" y2="174"/><line x1="20" x2="220" y1="104" y2="104"/><line x1="20" x2="220" y1="146" y2="146"/></g>' : ''}
-    </svg>`;
-  }
-
-  const ICON = {
-    rules: '<svg class="take-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
-    facts: '<svg class="take-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><ellipse cx="8" cy="3.6" rx="5" ry="2"/><path d="M3 3.6v8.8c0 1.1 2.2 2 5 2s5-.9 5-2V3.6M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>',
-  };
-  // The engine a house runs on: the one it was saved with, or the one picked on the house. On the house the town is on, it is the engine it runs on now,
-  // and a press changes it at once (POST /api/engine). Drawn as a switch: one of the rulebook's engines.
-  const engineLabel = (e) => texts[`engine-short-${e.id}`] ?? e.label;
-  function engineSwitch(current, attrs, { off = false } = {}) {
-    return `<div class="runs-on" title="${esc(T('towns-engine-hint'))}"><span class="runs-label">${esc(T('towns-engine'))}</span><span class="switch engine-pick" role="radiogroup" aria-label="${esc(T('towns-engine'))}">${V.engines.map((e) =>
-      `<button type="button" role="radio" aria-checked="${e.id === current}" aria-pressed="${e.id === current}" ${attrs}="${esc(e.id)}"${e.ok && !off ? '' : ' disabled'} title="${esc(e.ok ? `${e.label}: ${e.description}` : `${e.label}: ${e.reason}`)}">${esc(engineLabel(e))}</button>`).join('')}</span></div>`;
-  }
-  const nameOf = (v) => v.name || (v.isOriginal ? T('towns-original') : T('towns-unnamed'));
-  const whenOf = (v) => (v.savedAt ? ago(v.savedAt) : T('towns-original'));
-  // A house's first line: its number and how long ago it was saved (owner's sketch: "[ v2 - saved just now ] [ v1 - saved 10m ago ]").
-  const savedLine = (v) => `v${v.number} · ${v.savedAt ? T('towns-saved', { ago: ago(v.savedAt) }) : T('towns-original')}`;
-  // What a house says, in a line each: who and how much, the rules, and what changed since the version it was saved from.
-  function saysLines(v) {
-    const people = v.data.people.filter((p) => p.kind !== 'place').length;
-    const who = people === 0 ? T('towns-people-none') : people === 1 ? T('towns-people-one') : T('towns-people', { count: people });
-    const stated = v.data.facts === 1 ? T('towns-facts-one') : T('towns-facts', { stated: v.data.facts });
-    const follow = v.data.concluded == null ? '' : v.data.concluded === 1 ? T('towns-follow-one') : T('towns-follow', { count: v.data.concluded });
-    const rules = [T('towns-rules', { on: v.rules.on.length, count: v.rules.count }), v.rules.bigSchoolMinSize == null ? '' : T('towns-big', { count: v.rules.bigSchoolMinSize })].filter(Boolean).join(' · ');
-    const rulesHover = v.rules.all.map((r) => `${r.on ? '✓' : '–'} ${r.label}`).join('\n');
-    const factsHover = v.data.kinds.map((k) => `${k.count} × ${k.label}`).join('\n');
-    let since = '';
-    if (v.since && !v.mix) {              // (a mix says what it is a mix of, which is more than what it changed)
-      const s = v.since, list = (names) => names.join(', ');
-      const parts = [
-        s.came.length ? T('towns-since-came', { names: list(s.came) }) : '', s.left.length ? T('towns-since-left', { names: list(s.left) }) : '',
-        s.rulesOn.length ? T('towns-since-rules-on', { names: list(s.rulesOn) }) : '', s.rulesOff.length ? T('towns-since-rules-off', { names: list(s.rulesOff) }) : '',
-        s.facts > 0 ? T('towns-since-facts-more', { count: s.facts }) : s.facts < 0 ? T('towns-since-facts-fewer', { count: -s.facts }) : '',
-        s.bigSchoolMinSize != null ? T('towns-since-big', { count: s.bigSchoolMinSize }) : '',
-      ].filter(Boolean);
-      since = `<p class="since"><b>${esc(T('towns-since', { number: s.number }))}</b> ${esc(parts.length ? parts.join(' · ') : T('towns-since-quiet'))}</p>`;
-    }
-    return `<p class="says" title="${esc(factsHover)}">${esc([who, stated, follow].filter(Boolean).join(' · '))}</p><p class="says rules-line" title="${esc(rulesHover)}">${esc(rules)}</p>${since}`;
-  }
-
+  const { ago, exactly, dayOf, houseSvg, ICON, WALLS, nameOf, whenOf, savedLine, saysLines, engineSwitch: drawSwitch, drawMix } = window.Houses({ T, esc, texts: () => texts });
+  const engineSwitch = (current, attrs, options) => drawSwitch(V.engines, current, attrs, options);
   function houseCard(v) {
-    const here = !V.copies && v.number === V.current && !V.pending, locked = !!V.pending, off = locked ? ' disabled' : '';
+    const here = v.number === V.current && !V.pending, locked = !!V.pending, off = locked ? ' disabled' : '';
     const inRules = mix.rules === v.number, inFacts = mix.facts === v.number;
     return `<article class="house-card${here ? ' here' : ''}${v.number === fresh ? ' fresh' : ''}${inRules || inFacts ? ' in-mix' : ''}" data-version="${v.number}">
       <button type="button" class="house-open" data-open="${v.number}" title="${esc(here ? T('towns-here-hint') : T('towns-open-hint'))}" aria-label="${esc(`${T('towns-open')} v${v.number} ${nameOf(v)}`)}"${here ? ' disabled' : off}>${houseSvg(v)}</button>
@@ -131,7 +39,7 @@
           <button type="button" class="take small${inRules ? ' on' : ''}" data-take="rules" data-of="${v.number}" aria-pressed="${inRules}" title="${esc(T('towns-take-rules-hint'))}"${off}>${ICON.rules}${esc(T('towns-take-rules'))}</button>
           <button type="button" class="take small${inFacts ? ' on' : ''}" data-take="facts" data-of="${v.number}" aria-pressed="${inFacts}" title="${esc(T('towns-take-facts-hint'))}"${off}>${ICON.facts}${esc(T('towns-take-facts'))}</button>
           <details class="house-more"><summary aria-label="${esc(T('towns-more'))}" title="${esc(T('towns-more'))}">⋯</summary><div class="house-more-body">
-            ${V.copies ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${here ? ' disabled' : off}>${esc(T('versions-pull'))}</button>`}
+            <button type="button" class="small" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${here ? ' disabled' : off}>${esc(T('versions-pull'))}</button>
             ${v.number === 1 ? '' : `<button type="button" class="small" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`}
           </div></details>
         </div>
@@ -166,8 +74,6 @@
     document.title = T('towns-title', { town: V.town || '' });
     $('title').textContent = T('towns-title', { town: V.town || '' });
     $('count').textContent = V.versions.length === 1 ? T('towns-count-one') : T('towns-count', { count: V.versions.length });
-    $('to-town').hidden = !!V.copies;
-    $('copies-hint').hidden = !V.copies;
     $('locked').hidden = !V.pending;
     $('locked').textContent = V.pending ? T('towns-locked') : '';
     // Newest first is highest number first: a version's number is given when it is first saved, and version 1 is where the town started, whenever its file was last written.
@@ -186,7 +92,7 @@
     $('street').innerHTML = html;
     // The rail: the same houses as a line of moments, newest first. A press goes to the house.
     $('rail').innerHTML = (V.pending ? `<button type="button" class="moment pending here" data-goto="pending"><span class="dot"></span>${esc(T('towns-pending-title'))}</button>` : '') +
-      newestFirst.map((v) => `<button type="button" class="moment${!V.copies && v.number === V.current && !V.pending ? ' here' : ''}" data-goto="${v.number}" title="${esc(`v${v.number} ${nameOf(v)}${v.savedAt ? ` · ${exactly(v.savedAt)}` : ''}`)}"><span class="dot" style="background:${WALLS[v.number % WALLS.length]}"></span>${esc(whenOf(v))}</button>`).join('');
+      newestFirst.map((v) => `<button type="button" class="moment${v.number === V.current && !V.pending ? ' here' : ''}" data-goto="${v.number}" title="${esc(`v${v.number} ${nameOf(v)}${v.savedAt ? ` · ${exactly(v.savedAt)}` : ''}`)}"><span class="dot" style="background:${WALLS[v.number % WALLS.length]}"></span>${esc(whenOf(v))}</button>`).join('');
     const name = $('town-name');
     if (name) {
       const ready = () => { $('save-town').disabled = !name.value.trim(); };
@@ -202,36 +108,12 @@
 
   // The mix: which house gives the rules and which the facts. A part nobody picked stays as the town is now.
   function renderMix() {
-    const bar = $('mix'), any = mix.rules !== null || mix.facts !== null;
-    bar.hidden = !any;
-    document.body.classList.toggle('mixing', any);
-    document.body.classList.toggle('mix-wants-facts', mix.rules !== null && mix.facts === null);
-    document.body.classList.toggle('mix-wants-rules', mix.facts !== null && mix.rules === null);
-    if (!any) return;
-    const brings = { rules: (v) => T('towns-rules', { on: v.rules.on.length, count: v.rules.count }), facts: (v) => { const n = v.data.people.filter((x) => x.kind !== 'place').length; return `${n === 1 ? T('towns-people-one') : n ? T('towns-people', { count: n }) : T('towns-people-none')}, ${v.data.facts === 1 ? T('towns-facts-one') : T('towns-facts', { stated: v.data.facts })}`; } };
-    const slot = (part, label) => {
-      const v = V.versions.find((o) => o.number === mix[part]);
-      return `<span class="mix-slot${v ? ' filled' : ''}">${ICON[part]}<span class="mix-label">${esc(label)}</span> ${v
-        ? `<b>v${v.number}</b> ${esc(nameOf(v))} <span class="when">${esc(whenOf(v))} · ${esc(brings[part](v))}</span><button type="button" class="mix-drop" data-drop="${part}" aria-label="${esc(T('towns-mix-clear'))}">×</button>`
-        : `<i>${esc(V.copies && part === 'facts' ? T('towns-take-facts-hint') : T('towns-mix-now'))}</i>`}</span>`;
-    };
-    bar.innerHTML = `<b class="mix-title">${esc(T('towns-mix-title'))}</b>${slot('rules', T('towns-mix-rules-slot'))}<span class="mix-plus" aria-hidden="true">+</span>${slot('facts', T('towns-mix-facts-slot'))}
-      ${engineSwitch(mix.engine ?? V.engine, 'data-mix-engine')}
-      <span class="mix-actions"><button type="button" class="primary" id="mix-go"${V.pending || (V.copies && mix.facts === null) ? ' disabled' : ''}>${esc(T('towns-mix-go'))}</button><button type="button" class="linkish" id="mix-clear">${esc(T('towns-mix-clear'))}</button></span>
-      <p class="mix-hint">${esc(T('towns-mix-hint'))}</p>`;
+    drawMix({ bar: $('mix'), mix, find: (n) => V.versions.find((o) => o.number === n), engines: V.engines, engine: mix.engine ?? V.engine, ready: !V.pending, empty: () => T('towns-mix-now') });
   }
 
   // In the line of stops an opened town is seen on its first stop, the street.
   async function toTheTown() { const { stops } = await api('GET', '/api/stops'); location.href = `/v2/?stop=${encodeURIComponent(stops[0].StopId)}`; }
-  // A house opened in a copy of its own (the front, SAAS-PLAN.md): the copy is started and handed its town, then shown by town.html.
-  async function openInCopy(what, words) {
-    const veil = document.createElement('div');
-    veil.className = 'opening-veil'; veil.setAttribute('role', 'status'); veil.textContent = words;
-    document.body.append(veil);
-    try { const r = await api('POST', '/api/houses/open', what); location.href = `/v2/town.html#${encodeURIComponent(JSON.stringify(r))}`; }
-    catch (e) { veil.remove(); throw e; }
-  }
-  async function load() { V = await api('GET', '/api/versions'); if (V.copies) V.pending = null; for (const part of ['rules', 'facts']) if (mix[part] !== null && !V.versions.some((v) => v.number === mix[part])) mix[part] = null; render(); }
+  async function load() { V = await api('GET', '/api/versions'); for (const part of ['rules', 'facts']) if (mix[part] !== null && !V.versions.some((v) => v.number === mix[part])) mix[part] = null; render(); }
 
   document.addEventListener('click', async (e) => {
     const t = e.target;
@@ -243,7 +125,6 @@
       if (runNow && !runNow.disabled) { await api('POST', '/api/engine', { id: runNow.dataset.runNow }); await H.refresh(); return load(); }
       const mixEngine = t.closest('[data-mix-engine]');
       if (mixEngine && !mixEngine.disabled) { mix.engine = mixEngine.dataset.mixEngine; return render(); }
-      if (open && !open.disabled && V.copies) { const n = Number(open.dataset.open); return openInCopy({ facts: n, engine: picked.get(n) }, T('towns-opening', { number: n })); }
       if (open && !open.disabled) { open.disabled = true; const n = Number(open.dataset.open); await api('POST', `/api/versions/${n}/switch`, picked.has(n) ? { engine: picked.get(n) } : undefined); await H.refresh(); return toTheTown(); }
       const take = t.closest('[data-take]');
       if (take && !take.disabled) { const part = take.dataset.take, n = Number(take.dataset.of); mix[part] = mix[part] === n ? null : n; return render(); }
@@ -254,7 +135,6 @@
       const drop = t.closest('[data-drop]');
       if (drop) { mix[drop.dataset.drop] = null; return render(); }
       if (t.closest('#mix-clear')) { mix = { rules: null, facts: null, engine: null }; return render(); }
-      if (t.closest('#mix-go') && V.copies) return openInCopy({ facts: mix.facts, rules: mix.rules, engine: mix.engine }, T('towns-opening-mix'));
       if (t.closest('#mix-go')) {
         t.closest('#mix-go').disabled = true;
         const r = await api('POST', '/api/versions/mix', { rules: mix.rules, facts: mix.facts, engine: mix.engine });
@@ -275,7 +155,6 @@
       }
       if (t.closest('#discard-town')) { await api('POST', '/api/admin/discard'); await H.refresh(); return load(); }
       const model = t.closest('[data-model]');
-      if (model && !model.disabled && V.copies) return openInCopy({ facts: 1, template: model.dataset.model }, T('towns-opening-template', { label: models.find((m) => m.id === model.dataset.model).label }));
       if (model && !model.disabled) { model.disabled = true; await api('POST', `/api/town/reset/${encodeURIComponent(model.dataset.model)}`); await H.refresh(); return toTheTown(); }
       const first = t.closest('[data-first]');
       if (first && !first.disabled) {

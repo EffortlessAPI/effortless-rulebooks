@@ -1,13 +1,12 @@
 // A table of the rulebook that the app keeps in its own database (hub.mjs DATABASE_TABLES: the versions, the edits).
 // The build makes it like any table (a base table and its vw_ view); this finds both by name, as the Postgres engine
 // finds every table, and the column each of its fields has. One implementation for every such table.
-import pg from 'pg';
+import { openPool } from './dbpool.mjs';
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
 
 export function openTable({ databaseUrl, table, fields }) {
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });
-  pool.on('error', () => {});   // a dropped idle connection is reported by the next query
+  const pool = openPool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });   // (each statement as the app itself: dbpool.mjs)
   let names = null;             // { base, view, col: { field: column } }
 
   // The table's base table, view and columns, read from the database. A database built from a

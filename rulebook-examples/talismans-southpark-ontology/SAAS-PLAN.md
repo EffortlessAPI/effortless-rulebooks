@@ -71,6 +71,35 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
 - **A published stage gets a new field at its next publish.** The publish brings the stage's tables level with the
   rulebook (the columns); `migrations/` is for rows only. A publish is the owner's, from the Loops editor.
 
+## Before this is published
+
+- **The emailed code has its tenant** (2026-12-14): `talismans-southpark` on magiclink.effortlessapi.com, a tenant of
+  the project's own (its id is `tenantId` in `server/magic-links/magic-links.config.json`, a public value; the owner's
+  email owns it). The email is named "Effortless Towns" and wears the header's colours. A site started with `STAGE`
+  set to a published stage's name signs people in with it. Still to do there: the Sign in button's link (`login_url`,
+  once the site has its address), and Cloudflare's check for open sign-up, which the seed does not have.
+- **The first real admin** is a row of `AppUsers` with the role `admin`. The rulebook's two sample people
+  (`admin@southpark.test`, `stan@southpark.test`) are for this machine: no mailbox answers at those addresses.
+- **The sign-in rules reach a stage's database at its next publish**, front or not: every table is then behind
+  "signed in, or the system". The app's own connections say they are the system (`app/lib/dbpool.mjs`;
+  `testing/app/held-to-rls.test.mjs` proves it against a role held to the rules on this machine). What a real stage
+  grants its own role has not been seen.
+- **Copies on Control Plane** (2026-12-14). Proved from this machine: a front here opened a house as a workload in the
+  GVC `talismans-southpark-ontology` (made for this; aws-us-east-1) from the image
+  `//image/southpark-town-copy:2026-12-14a` (now `…:2026-12-14b`), framed it in the page over https (its cookie is partitioned to the
+  front's page), and deleted it on the way home. About 85 s from the press to the town: the workload pulls its image
+  first. `town-copy/cpln/` holds the two commands and the access they need (`access.yaml`: the service account
+  `southpark-town-copies`, allowed workloads in that one GVC). `effortless-app.json` names them, so on the platform
+  (Dev and every stage) the site IS the front.
+- **One Secret is the owner's to add**, on Dev and on each stage: `TOWN_COPY_CPLN_TOKEN`, a key of that service
+  account (`cpln serviceaccount add-key southpark-town-copies --org effortlessapi`). Whether the account's policy is
+  enough has not been tried with a key of its own: a refusal shows as "Control Plane ... answered 403" when a house
+  is opened.
+- **The copy's image is published by hand** (`town-copy/publish-image.sh <tag>`, then the tag in
+  `effortless-app.json`), after every change to the app or the build: a house runs the image, the site the release.
+- **The people a stage starts with** are migration `0004-people-who-sign-in` (the two roles, and the owner as admin).
+- **The chat's key** inside a copy, as a secret.
+
 ## Order of work
 
 1. **The street's settings are the town's.** *Done 2026-12-14.* What the street draws, the speed of its day and its
@@ -101,8 +130,14 @@ to effortlessapi.com, and a person or a town is never a project of their own (ow
    opened at home is handed to a copy started for it (`app/lib/copies.mjs`, `POST /api/houses/open`) and shown in a
    frame (`/v2/town.html`); what is saved there is pulled and kept as the next house; a copy nobody looks at for ten
    minutes is closed, its saves kept first. `testing/app/houses-open.test.mjs` (a copy is a process there).
-7. **People.** Sign-in in front of home (the sign-in seed; on this machine it is "pick who you are"), a person's own
-   towns and versions (tables of this rulebook kept in the front's database), a starter town for a new person, and
-   templates as versions we marked. Until then the houses are the site's own one list.
-8. **Published.** Two commands that start and delete a Control Plane workload, an amd64 image, the emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
+7. **People.** *Done 2026-12-14, on this machine.* The front's door is the platform's sign-in seed
+   (`server/magic-links`, 2.4.0; `AppUsers`, `AppRoles` and its database rules are in the rulebook). Anybody with an
+   email joins and is a person; somebody new is given a starter town whose first house is the rulebook file's
+   version 1. A person's `Towns` and each town's versions (`RulebookVersions.Town`) are theirs alone
+   (`app/lib/people.mjs`); home (`app/public/v2/home.js`) is a street of houses for each town, and the last card
+   starts a new town from a template: the file's version 1, or a version an admin marked (`IsTemplate`). The front
+   runs no town itself: every other route of the site is closed there. `testing/app/front.test.mjs`.
+   On this machine sign-in is the seed's "pick who you are"; nobody is emailed.
+8. **Published.** *Ready to publish 2026-12-14; not published.* See "Before this is published": the Secret, then the
+   publish. Was: two commands that start and delete a Control Plane workload, an amd64 image, the emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
    key as a secret, and a publish. Each of these is the owner's yes.

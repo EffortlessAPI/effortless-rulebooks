@@ -117,14 +117,14 @@
         "MetaKey": "version-fact-tables",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]",
+        "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]",
         "Name": "version-fact-tables"
       },
       {
         "MetaKey": "version-rule-tables",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\", \"CompetencyQuestions\"]",
+        "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]",
         "Name": "version-rule-tables"
       },
       {

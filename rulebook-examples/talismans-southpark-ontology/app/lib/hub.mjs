@@ -13,7 +13,9 @@ const STORED_TYPES = new Set(['raw', 'relationship']);
 // after version 1 (lib/versions.mjs). The build makes them in every database like any table; here they
 // are no part of the town: not read as rows, not hashed, not saved, not mirrored by an engine (each
 // engine computes ws.tables), and not handed to Excel or the concept form (rulebookWithRows).
-export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits']);
+// So are the tables of the people who sign in (the sign-in seed's AppUsers and AppRoles, and each person's Towns: lib/people.mjs), and the rulebook's
+// place for the database's own SQL (ERBCustomizations: the sign-in seed's rules, which the build runs): none of them says anything of the town.
+export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits', 'AppUsers', 'AppRoles', 'Towns', 'ERBCustomizations']);
 const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
 // A rulebook as the text of its file: standard JSON with single-line leaves (one field or one

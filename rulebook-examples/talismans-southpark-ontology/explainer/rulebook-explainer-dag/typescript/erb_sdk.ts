@@ -2416,6 +2416,10 @@ export interface RulebookVersionsRow {
   base_number: number | null;
   /** The engine the town was computed by when this version was saved (an Engines row): the engine it runs on when it is opened again, unless another is picked. Blank on a version saved before this was kept: it then runs on the default engine. */
   engine: string | null;
+  /** The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town. */
+  town: string | null;
+  /** Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one. */
+  is_template: boolean | null;
   /** Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them. */
   set_aside_at: string | null;
   /** The version's stored rows as JSON text: each table's name and its rows, stored fields only. */
@@ -2433,6 +2437,8 @@ const rulebookVersionsFieldTypes: Record<string, FieldType> = {
   saved_at: "*string",
   base_number: "*int",
   engine: "*string",
+  town: "*string",
+  is_template: "*bool",
   set_aside_at: "*string",
   rows_json: "*string",
   name: "*string",
@@ -3450,8 +3456,190 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
   return loadRows(file, { fields: eRBDiscountTiersFieldTypes }) as unknown as ERBDiscountTiersRow[];
 }
 
+// =============================================================================
+// APPUSERS TABLE
+// The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.
+// =============================================================================
+
+/** A row in the AppUsers table. */
+export interface AppUsersRow {
+  /** Stable id of the person. The seed uses the lower-cased email address. */
+  app_user_id: string;
+  /** The address the person signs in with. Matched case-blind against the email they prove. */
+  email_address: string;
+  /** How the app shows this person. */
+  display_name: string | null;
+  /** What the person may do: a row of AppRoles (admin, member, ...). */
+  app_role: string | null;
+  /** False keeps the row but lets the person in no more, open sessions included. */
+  is_active: boolean;
+  /** Display label for this person. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const appUsersFieldTypes: Record<string, FieldType> = {
+  app_user_id: "string",
+  email_address: "string",
+  display_name: "*string",
+  app_role: "*string",
+  is_active: "bool",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Display label for this person.
+ *  Formula: ={{DisplayName}} */
+export function calcAppUsersName(tc: AppUsersRow): string | null {
+  return toStringPtr(vStr(tc.display_name));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeAppUsers(tc: AppUsersRow): AppUsersRow {
+  // Level 1
+  calcGuard(tc, appUsersFieldTypes, "name", () => { tc.name = calcAppUsersName(tc); });
+  return tc;
+}
+
+/** Reads AppUsers rows from a JSON array file. */
+export function loadAppUsersRows(file: string): AppUsersRow[] {
+  return loadRows(file, { fields: appUsersFieldTypes }) as unknown as AppUsersRow[];
+}
+
+// =============================================================================
+// APPROLES TABLE
+// What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+// =============================================================================
+
+/** A row in the AppRoles table. */
+export interface AppRolesRow {
+  /** The role's key, as policies name it: admin, member, ... */
+  app_role_id: string;
+  /** How the app shows the role. */
+  title: string | null;
+  /** What someone holding it does. */
+  description: string | null;
+  /** Display label for this role. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const appRolesFieldTypes: Record<string, FieldType> = {
+  app_role_id: "string",
+  title: "*string",
+  description: "*string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Display label for this role.
+ *  Formula: ={{Title}} */
+export function calcAppRolesName(tc: AppRolesRow): string | null {
+  return toStringPtr(vStr(tc.title));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeAppRoles(tc: AppRolesRow): AppRolesRow {
+  // Level 1
+  calcGuard(tc, appRolesFieldTypes, "name", () => { tc.name = calcAppRolesName(tc); });
+  return tc;
+}
+
+/** Reads AppRoles rows from a JSON array file. */
+export function loadAppRolesRows(file: string): AppRolesRow[] {
+  return loadRows(file, { fields: appRolesFieldTypes }) as unknown as AppRolesRow[];
+}
+
+// =============================================================================
+// ERBCUSTOMIZATIONS TABLE
+// SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL.
+// =============================================================================
+
+/** A row in the ERBCustomizations table. */
+export interface ERBCustomizationsRow {
+  /** Stable id of the customization. */
+  erb_customization_id: string;
+  /** The file it becomes (02b-customize-functions.sql, 04b-customize-policies.sql, ...) or the object an override replaces. */
+  name: string;
+  /** FunctionOverride or SchemaOverride for an override; anything for a named file. */
+  customization_type: string | null;
+  /** The SQL. */
+  sql_code: string | null;
+  /** Empty or Postgres. */
+  sql_target: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const eRBCustomizationsFieldTypes: Record<string, FieldType> = {
+  erb_customization_id: "string",
+  name: "string",
+  customization_type: "*string",
+  sql_code: "*string",
+  sql_target: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBCustomizations(tc: ERBCustomizationsRow): ERBCustomizationsRow {
+  return tc;
+}
+
+/** Reads ERBCustomizations rows from a JSON array file. */
+export function loadERBCustomizationsRows(file: string): ERBCustomizationsRow[] {
+  return loadRows(file, { fields: eRBCustomizationsFieldTypes }) as unknown as ERBCustomizationsRow[];
+}
+
+// =============================================================================
+// TOWNS TABLE
+// A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none.
+// =============================================================================
+
+/** A row in the Towns table. */
+export interface TownsRow {
+  /** Key of the town: made when the town is. */
+  town_id: string;
+  /** Order 1. The town as it is named. */
+  name: string | null;
+  /** The town's name, as its owner sees it at home. */
+  label: string;
+  /** The person whose town it is (an AppUsers row). Only that person sees it and opens its versions. */
+  app_user: string;
+  /** When the town was made. */
+  created_at: string;
+  /** What the town was started from: the name of the template its first version was copied from. */
+  started_from: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const townsFieldTypes: Record<string, FieldType> = {
+  town_id: "string",
+  name: "*string",
+  label: "string",
+  app_user: "string",
+  created_at: "string",
+  started_from: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The town as it is named.
+ *  Formula: ={{Label}} */
+export function calcTownsName(tc: TownsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeTowns(tc: TownsRow): TownsRow {
+  // Level 1
+  calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc); });
+  return tc;
+}
+
+/** Reads Towns rows from a JSON array file. */
+export function loadTownsRows(file: string): TownsRow[] {
+  return loadRows(file, { fields: townsFieldTypes }) as unknown as TownsRow[];
+}
+
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 81;
+export const calculatedFieldCount = 84;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3764,7 +3952,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 515, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 536, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3797,8 +3985,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,
-    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
-    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "set_aside_at", "rows_json"],
+    columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", engine: "Engine", town: "Town", is_template: "IsTemplate", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
+    stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "engine", "town", "is_template", "set_aside_at", "rows_json"],
     compute: (row: any) => computeRulebookVersions(row as RulebookVersionsRow),
     calcs: [
       { field: "name", deps: ["number"], run: (tc: any) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc as RulebookVersionsRow); }) },],
@@ -3950,6 +4138,37 @@ export const erbTables: TableSpec[] = [
     stored: ["erb_discount_tier_id", "title", "minimum_amount", "percent", "sort_order"],
     compute: (row: any) => computeERBDiscountTiers(row as ERBDiscountTiersRow),
     calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "AppUsers", file: "app_users", rulebookRows: 3, fields: appUsersFieldTypes,
+    columns: { app_user_id: "AppUserId", email_address: "EmailAddress", display_name: "DisplayName", app_role: "AppRole", is_active: "IsActive", name: "Name" },
+    stored: ["app_user_id", "email_address", "display_name", "app_role", "is_active"],
+    compute: (row: any) => computeAppUsers(row as AppUsersRow),
+    calcs: [
+      { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, appUsersFieldTypes, "name", () => { tc.name = calcAppUsersName(tc as AppUsersRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "AppRoles", file: "app_roles", rulebookRows: 2, fields: appRolesFieldTypes,
+    columns: { app_role_id: "AppRoleId", title: "Title", description: "Description", name: "Name" },
+    stored: ["app_role_id", "title", "description"],
+    compute: (row: any) => computeAppRoles(row as AppRolesRow),
+    calcs: [
+      { field: "name", deps: ["title"], run: (tc: any) => calcGuard(tc, appRolesFieldTypes, "name", () => { tc.name = calcAppRolesName(tc as AppRolesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ERBCustomizations", file: "erb_customizations", rulebookRows: 2, fields: eRBCustomizationsFieldTypes,
+    columns: { erb_customization_id: "ERBCustomizationId", name: "Name", customization_type: "CustomizationType", sql_code: "SQLCode", sql_target: "SQLTarget" },
+    stored: ["erb_customization_id", "name", "customization_type", "sql_code", "sql_target"],
+    compute: (row: any) => computeERBCustomizations(row as ERBCustomizationsRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Towns", file: "towns", rulebookRows: 0, fields: townsFieldTypes,
+    columns: { town_id: "TownId", name: "Name", label: "Label", app_user: "AppUser", created_at: "CreatedAt", started_from: "StartedFrom" },
+    stored: ["town_id", "label", "app_user", "created_at", "started_from"],
+    compute: (row: any) => computeTowns(row as TownsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, townsFieldTypes, "name", () => { tc.name = calcTownsName(tc as TownsRow); }) },],
     lookups: [],
     aggregations: [] },
 ];

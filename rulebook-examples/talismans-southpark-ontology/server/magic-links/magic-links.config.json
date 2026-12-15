@@ -1,0 +1,21 @@
+{
+  "usersTable": "AppUsers",
+  "userKeyField": "AppUserId",
+  "emailField": "EmailAddress",
+  "nameField": "DisplayName",
+  "activeField": "IsActive",
+  "roleField": "AppRole",
+  "rolesTable": "AppRoles",
+  "roleKeyField": "AppRoleId",
+  "userRolesTable": "",
+  "userRolesUserField": "",
+  "userRolesRoleField": "",
+  "adminRole": "admin",
+  "sessionHours": "8",
+  "claims": "",
+  "protect": "/api",
+  "publicPaths": "/api/health,/api/join",
+  "cookieName": "ml_session",
+  "tenantId": "13c8b3bf-e0ee-4847-97b5-5c63a0f65581",
+  "magicLinkBaseUrl": "https://magiclink.effortlessapi.com"
+}

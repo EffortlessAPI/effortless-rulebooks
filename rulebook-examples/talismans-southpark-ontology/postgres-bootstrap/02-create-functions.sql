@@ -2497,6 +2497,33 @@ RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM engines WHERE engine_id = p_engine_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_towns_label
+-- Helper function: Get Label from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_label(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_towns_created_at
+-- Helper function: Get CreatedAt from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_created_at(p_town_id TEXT)
+RETURNS TIMESTAMPTZ AS $$
+  SELECT (SELECT created_at FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_towns_started_from
+-- Helper function: Get StartedFrom from Towns by TownId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_towns_started_from(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT started_from FROM towns WHERE town_id = p_town_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_rulebook_versions_name
 -- Field: RulebookVersions.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -3066,6 +3093,81 @@ RETURNS TEXT AS $$
   SELECT (SELECT accepted_by FROM erb_acceptance_criteria WHERE erb_acceptance_criterion_id = p_erb_acceptance_criterion_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_app_roles_title
+-- Helper function: Get Title from AppRoles by AppRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_roles_title(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT title FROM app_roles WHERE app_role_id = p_app_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_roles_description
+-- Helper function: Get Description from AppRoles by AppRoleId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_roles_description(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM app_roles WHERE app_role_id = p_app_role_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_app_users_name
+-- Field: AppUsers.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_app_users_name(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(display_name, '') FROM app_users WHERE app_user_id = p_app_user_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_app_roles_name
+-- Field: AppRoles.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_app_roles_name(p_app_role_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(title, '') FROM app_roles WHERE app_role_id = p_app_role_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_email_address
+-- Helper function: Get EmailAddress from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_email_address(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT email_address FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_display_name
+-- Helper function: Get DisplayName from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_display_name(p_app_user_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT display_name FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_app_users_is_active
+-- Helper function: Get IsActive from AppUsers by AppUserId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_app_users_is_active(p_app_user_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_active FROM app_users WHERE app_user_id = p_app_user_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_towns_name
+-- Field: Towns.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_towns_name(p_town_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM towns WHERE town_id = p_town_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- ============================================================================
 -- MANY-SIDE RELATIONSHIP FUNCTIONS
 -- These functions aggregate child records for many-side relationships
@@ -3363,3 +3465,6 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_status_snapshots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_story_dependencies;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_proposal_lines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_discount_tiers;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_users;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON app_roles;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON towns;

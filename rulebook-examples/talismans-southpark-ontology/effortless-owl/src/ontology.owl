@@ -21,6 +21,16 @@ erb:key a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "key" .
 
+# === Class: AppRoles ===
+talismans-south-park-ontology-explainer:AppRoles a owl:Class ;
+    rdfs:label "AppRoles" ;
+    rdfs:comment "What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own." .
+
+# === Class: AppUsers ===
+talismans-south-park-ontology-explainer:AppUsers a owl:Class ;
+    rdfs:label "AppUsers" ;
+    rdfs:comment "The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own." .
+
 # === Class: CompetencyQuestions ===
 talismans-south-park-ontology-explainer:CompetencyQuestions a owl:Class ;
     rdfs:label "CompetencyQuestions" ;
@@ -45,6 +55,11 @@ talismans-south-park-ontology-explainer:ERBBuildPhases a owl:Class ;
 talismans-south-park-ontology-explainer:ERBContextVariables a owl:Class ;
     rdfs:label "ERBContextVariables" ;
     rdfs:comment "The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role." .
+
+# === Class: ERBCustomizations ===
+talismans-south-park-ontology-explainer:ERBCustomizations a owl:Class ;
+    rdfs:label "ERBCustomizations" ;
+    rdfs:comment "SQL the rulebook's field model cannot express, carried with the rulebook to Dev and to every published stage (update-effortless-schema.sql). A row named for a lettered file is that file's SQL." .
 
 # === Class: ERBDeliveryDisciplines ===
 talismans-south-park-ontology-explainer:ERBDeliveryDisciplines a owl:Class ;
@@ -246,6 +261,11 @@ talismans-south-park-ontology-explainer:Things a owl:Class ;
     rdfs:label "Things" ;
     rdfs:comment "Every individual and class the page can draw." .
 
+# === Class: Towns ===
+talismans-south-park-ontology-explainer:Towns a owl:Class ;
+    rdfs:label "Towns" ;
+    rdfs:comment "A person's towns (SAAS-PLAN.md). A town is a list of versions (RulebookVersions rows whose Town is this row): each a snapshot of the whole town at a moment, shown at home as a house. The rows are kept in the site's own database, like RulebookVersions; the rulebook file holds none." .
+
 # === Class: Vocabularies ===
 talismans-south-park-ontology-explainer:Vocabularies a owl:Class ;
     rdfs:label "Vocabularies" ;
@@ -319,6 +339,30 @@ talismans-south-park-ontology-explainer:ancestorUnit a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "AncestorUnit" ;
     rdfs:comment "Order 16. 1 for a holding ancestor link." .
+
+talismans-south-park-ontology-explainer:appRole a owl:ObjectProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:AppUsers ;
+    rdfs:range talismans-south-park-ontology-explainer:AppRoles ;
+    rdfs:label "AppRole" ;
+    rdfs:comment "What the person may do: a row of AppRoles (admin, member, ...)." .
+
+talismans-south-park-ontology-explainer:appRoleId a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:AppRoles ;
+    rdfs:range xsd:string ;
+    rdfs:label "AppRoleId" ;
+    rdfs:comment "The role's key, as policies name it: admin, member, ..." .
+
+talismans-south-park-ontology-explainer:appUser a owl:ObjectProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Towns ;
+    rdfs:range talismans-south-park-ontology-explainer:AppUsers ;
+    rdfs:label "AppUser" ;
+    rdfs:comment "The person whose town it is (an AppUsers row). Only that person sees it and opens its versions." .
+
+talismans-south-park-ontology-explainer:appUserId a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:AppUsers ;
+    rdfs:range xsd:string ;
+    rdfs:label "AppUserId" ;
+    rdfs:comment "Stable id of the person. The seed uses the lower-cased email address." .
 
 talismans-south-park-ontology-explainer:baseNumber a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
@@ -554,6 +598,12 @@ talismans-south-park-ontology-explainer:countOfViolationsAsSecond a owl:Datatype
     rdfs:label "CountOfViolationsAsSecond" ;
     rdfs:comment "Order 18. Violated disjointness checks naming this fact second." .
 
+talismans-south-park-ontology-explainer:createdAt a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Towns ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "CreatedAt" ;
+    rdfs:comment "When the town was made." .
+
 talismans-south-park-ontology-explainer:criteriaAccepted a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBStatusSnapshots ;
     rdfs:range xsd:integer ;
@@ -583,6 +633,12 @@ talismans-south-park-ontology-explainer:currentValueWording a owl:DatatypeProper
     rdfs:range xsd:string ;
     rdfs:label "CurrentValueWording" ;
     rdfs:comment "How the Add fact form names a replaced value, as in 'Stan now has grade level 5'." .
+
+talismans-south-park-ontology-explainer:customizationType a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ERBCustomizations ;
+    rdfs:range xsd:string ;
+    rdfs:label "CustomizationType" ;
+    rdfs:comment "FunctionOverride or SchemaOverride for an override; anything for a named file." .
 
 talismans-south-park-ontology-explainer:datatype a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -657,6 +713,12 @@ talismans-south-park-ontology-explainer:eRBContextVariableId a owl:DatatypePrope
     rdfs:range xsd:string ;
     rdfs:label "ERBContextVariableId" ;
     rdfs:comment "The variable name used as {{name}} in filters and as app.name() in the database, for example email." .
+
+talismans-south-park-ontology-explainer:eRBCustomizationId a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ERBCustomizations ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERBCustomizationId" ;
+    rdfs:comment "Stable id of the customization." .
 
 talismans-south-park-ontology-explainer:eRBDeliveryDisciplineId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBDeliveryDisciplines ;
@@ -817,10 +879,8 @@ talismans-south-park-ontology-explainer:editorPath a owl:DatatypeProperty ;
     rdfs:comment "The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop." .
 
 talismans-south-park-ontology-explainer:emailAddress a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:ERBUsers ;
     rdfs:range xsd:string ;
-    rdfs:label "EmailAddress" ;
-    rdfs:comment "The email address the user signs in with. Unique." .
+    rdfs:label "EmailAddress" .
 
 talismans-south-park-ontology-explainer:emptyBuildingIsOn a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
@@ -1118,10 +1178,8 @@ talismans-south-park-ontology-explainer:isAccepted a owl:DatatypeProperty ;
     rdfs:comment "True once the client has accepted this criterion as met." .
 
 talismans-south-park-ontology-explainer:isActive a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:ERBUsers ;
     rdfs:range xsd:boolean ;
-    rdfs:label "IsActive" ;
-    rdfs:comment "False disables the account without deleting its history." .
+    rdfs:label "IsActive" .
 
 talismans-south-park-ontology-explainer:isAddition a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Rules ;
@@ -1310,6 +1368,12 @@ talismans-south-park-ontology-explainer:isSymmetric a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsSymmetric" ;
     rdfs:comment "The symmetric rule makes this link true in both directions." .
+
+talismans-south-park-ontology-explainer:isTemplate a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "IsTemplate" ;
+    rdfs:comment "Whether this version is offered to everybody as a template to start a new town from. Only an admin marks one." .
 
 talismans-south-park-ontology-explainer:isTenantExempt a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBRoles ;
@@ -1925,6 +1989,18 @@ talismans-south-park-ontology-explainer:rulesOn a owl:DatatypeProperty ;
     rdfs:label "RulesOn" ;
     rdfs:comment "The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on." .
 
+talismans-south-park-ontology-explainer:sQLCode a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ERBCustomizations ;
+    rdfs:range xsd:string ;
+    rdfs:label "SQLCode" ;
+    rdfs:comment "The SQL." .
+
+talismans-south-park-ontology-explainer:sQLTarget a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:ERBCustomizations ;
+    rdfs:range xsd:string ;
+    rdfs:label "SQLTarget" ;
+    rdfs:comment "Empty or Postgres." .
+
 talismans-south-park-ontology-explainer:savedAt a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
     rdfs:range xsd:dateTime ;
@@ -2055,6 +2131,12 @@ talismans-south-park-ontology-explainer:spikeCoveragePercent a owl:DatatypePrope
     rdfs:range xsd:decimal ;
     rdfs:label "SpikeCoveragePercent" ;
     rdfs:comment "How much of this story was prototyped before the bid, as a percentage." .
+
+talismans-south-park-ontology-explainer:startedFrom a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Towns ;
+    rdfs:range xsd:string ;
+    rdfs:label "StartedFrom" ;
+    rdfs:comment "What the town was started from: the name of the template its first version was copied from." .
 
 talismans-south-park-ontology-explainer:statementId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -2306,6 +2388,18 @@ talismans-south-park-ontology-explainer:title a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Title" .
 
+talismans-south-park-ontology-explainer:town a owl:ObjectProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
+    rdfs:range talismans-south-park-ontology-explainer:Towns ;
+    rdfs:label "Town" ;
+    rdfs:comment "The town this is a version of (a Towns row), when the site keeps towns for the people who sign in: Number then counts within that town. Blank: a version of the site's own one town." .
+
+talismans-south-park-ontology-explainer:townId a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Towns ;
+    rdfs:range xsd:string ;
+    rdfs:label "TownId" ;
+    rdfs:comment "Key of the town: made when the town is." .
+
 talismans-south-park-ontology-explainer:unitsAccepted a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBStatusSnapshots ;
     rdfs:range xsd:decimal ;
@@ -2385,6 +2479,17 @@ talismans-south-park-ontology-explainer:yearlyAmount a owl:DatatypeProperty ;
     rdfs:comment "For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only." .
 
 # === What the schema says about each table's rows ===
+talismans-south-park-ontology-explainer:AppRoles
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:AppRoles-admin talismans-south-park-ontology-explainer:member ) .
+
+talismans-south-park-ontology-explainer:AppUsers
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:appRole ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:admin-southpark.test talismans-south-park-ontology-explainer:stan-southpark.test talismans-south-park-ontology-explainer:AppUsers-ej-effortlessapi.com ) .
+
 talismans-south-park-ontology-explainer:CompetencyQuestions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:subject ; owl:someValuesFrom talismans-south-park-ontology-explainer:Things ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2423,6 +2528,11 @@ talismans-south-park-ontology-explainer:ERBContextVariables
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:user_id talismans-south-park-ontology-explainer:email talismans-south-park-ontology-explainer:role ) .
+
+talismans-south-park-ontology-explainer:ERBCustomizations
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:02b-customize-functions talismans-south-park-ontology-explainer:04b-customize-policies ) .
 
 talismans-south-park-ontology-explainer:ERBDeliveryDisciplines
     owl:hasKey ( erb:key ) .
@@ -2589,6 +2699,7 @@ talismans-south-park-ontology-explainer:RulebookTools
 
 talismans-south-park-ontology-explainer:RulebookVersions
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:engine ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:town ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
 talismans-south-park-ontology-explainer:Rules
@@ -2657,6 +2768,11 @@ talismans-south-park-ontology-explainer:Things
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Things-Randy talismans-south-park-ontology-explainer:Things-Sharon talismans-south-park-ontology-explainer:Things-Stan talismans-south-park-ontology-explainer:Things-Shelly talismans-south-park-ontology-explainer:Things-Kyle talismans-south-park-ontology-explainer:Things-SouthParkElementary talismans-south-park-ontology-explainer:Person talismans-south-park-ontology-explainer:School talismans-south-park-ontology-explainer:Student ) .
+
+talismans-south-park-ontology-explainer:Towns
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:appUser ; owl:someValuesFrom talismans-south-park-ontology-explainer:AppUsers ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:appUser ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( erb:key ) .
 
 talismans-south-park-ontology-explainer:Vocabularies
     owl:hasKey ( erb:key ) .

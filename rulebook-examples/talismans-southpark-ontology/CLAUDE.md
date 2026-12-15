@@ -405,9 +405,31 @@ runtime - so that we can reclaim that whole top computed by section".
   house; `/v2/town.html` frames the copy, says it is looked at every minute, and has saves kept (`/api/copies/:id/pull`, `keepSaved`: the next version here,
   or the version that already says the same). A copy not looked at for `TOWN_COPY_IDLE_MS` (ten minutes) is closed, its saves kept first; what was not
   saved goes with it, which is the Discard the owner asked for. With neither command set, a house opens in the site's own rows, as before.
+- **The front keeps towns for the people who sign in, and runs none itself** (2026-12-14). Sign-in is the platform's sign-in seed, mounted in
+  `app/server.js` only when the site is the front (`FRONT`: the two copy commands are set): `server/magic-links/` (never edit it: `UPGRADE.md` there), its
+  `magic-links.config.json`, and in the rulebook `AppUsers`, `AppRoles` and two `ERBCustomizations` rows (the database's sign-in rules; `install.mjs`
+  writes them, never by hand). Those tables, `Towns` and `ERBCustomizations` are `DATABASE_TABLES` (`hub.mjs`): no part of a town. On this machine the
+  seed is "pick who you are" (`POST /api/auth/simulated/sign-in`); `POST /api/join {email}` makes somebody new a person, and on a published stage an
+  address that asks for a code is made one first. `app/lib/people.mjs` is the one store of people, towns and a town's versions; every statement of it runs
+  through the seed's `asSystem`, and WHO MAY SEE WHAT is its WHERE clauses and `houseFor` / `myCopy` in `server.js` (a person's own towns; a template is
+  everybody's to read, its owner's to open). `GET /api/home` is a person's towns, houses and the templates; `POST /api/towns {from, label}` starts a town
+  from a template (`file` is the rulebook file's version 1); `POST /api/versions/<key>/template` is an admin's. What the front answers is `FRONT_API`:
+  add a route there or it answers 403. Home is `app/public/v2/home.js`; a house is drawn by `v2/houses.js`, shared with the site's own list (`towns.js`).
+- **Every statement the app makes on its own database says it is the system** (`app/lib/dbpool.mjs`, used by `dbtable.mjs` and the Postgres engine): the
+  sign-in rules hold every table to row-level security on a published stage, where a bare connection sees no rows. Never open a `pg.Pool` on
+  `DATABASE_URL` yourself. `testing/app/held-to-rls.test.mjs` fails without it (`new row violates row-level security policy`).
+- **On the platform the site is the front, and its copies are Control Plane workloads** (2026-12-14): `effortless-app.json` `env` names
+  `town-copy/cpln/start-copy.mjs` and `stop-copy.mjs` (REST, like the platform's own client; a `.mjs` command is run by the app's own node), the org, the
+  GVC `talismans-southpark-ontology` and the copy's image. The one Secret is `TOWN_COPY_CPLN_TOKEN` (a key of the service account
+  `southpark-town-copies`; `town-copy/cpln/access.yaml` is what it may do). **After a change to the app or a build, publish the copy's image**
+  (`town-copy/publish-image.sh <tag>`: a push to the org's registry, so the owner's yes) **and name the new tag in `effortless-app.json`**: a house runs
+  the image, the site runs the release, and nothing checks that the two are level. A stage's first people are migration `0004-people-who-sign-in`.
+  The sign-in tenant is the project's own (`tenantId` in `server/magic-links/magic-links.config.json`): with `STAGE` a published stage's name the door
+  emails a code; unset, it is "pick who you are". `./start.sh` on this machine is still the site's own one town; `./start.sh --front` is the front with
+  Docker copies.
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
-- Tests: `town-copy.test.mjs`, `houses-open.test.mjs`. They use ports 438xx.
+- Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
 
 ## The tests have a town of their own (2026-12-14)
 

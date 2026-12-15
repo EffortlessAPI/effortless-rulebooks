@@ -3,6 +3,46 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# === Individuals: AppRoles ===
+
+talismans-south-park-ontology-explainer:AppRoles-admin a talismans-south-park-ontology-explainer:AppRoles ;
+    erb:key "admin" ;
+    talismans-south-park-ontology-explainer:appRoleId "admin" ;
+    talismans-south-park-ontology-explainer:title "Admin" ;
+    talismans-south-park-ontology-explainer:description "Sees and changes everything, manages who may sign in." .
+
+talismans-south-park-ontology-explainer:member a talismans-south-park-ontology-explainer:AppRoles ;
+    erb:key "member" ;
+    talismans-south-park-ontology-explainer:appRoleId "member" ;
+    talismans-south-park-ontology-explainer:title "Member" ;
+    talismans-south-park-ontology-explainer:description "Uses the app." .
+
+# === Individuals: AppUsers ===
+
+talismans-south-park-ontology-explainer:admin-southpark.test a talismans-south-park-ontology-explainer:AppUsers ;
+    erb:key "admin@southpark.test" ;
+    talismans-south-park-ontology-explainer:appUserId "admin@southpark.test" ;
+    talismans-south-park-ontology-explainer:emailAddress "admin@southpark.test" ;
+    talismans-south-park-ontology-explainer:displayName "Town Admin" ;
+    talismans-south-park-ontology-explainer:appRole talismans-south-park-ontology-explainer:AppRoles-admin ;
+    talismans-south-park-ontology-explainer:isActive true .
+
+talismans-south-park-ontology-explainer:stan-southpark.test a talismans-south-park-ontology-explainer:AppUsers ;
+    erb:key "stan@southpark.test" ;
+    talismans-south-park-ontology-explainer:appUserId "stan@southpark.test" ;
+    talismans-south-park-ontology-explainer:emailAddress "stan@southpark.test" ;
+    talismans-south-park-ontology-explainer:displayName "Stan" ;
+    talismans-south-park-ontology-explainer:appRole talismans-south-park-ontology-explainer:member ;
+    talismans-south-park-ontology-explainer:isActive true .
+
+talismans-south-park-ontology-explainer:AppUsers-ej-effortlessapi.com a talismans-south-park-ontology-explainer:AppUsers ;
+    erb:key "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:appUserId "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:emailAddress "ej@effortlessapi.com" ;
+    talismans-south-park-ontology-explainer:displayName "EJ" ;
+    talismans-south-park-ontology-explainer:appRole talismans-south-park-ontology-explainer:AppRoles-admin ;
+    talismans-south-park-ontology-explainer:isActive true .
+
 # === Individuals: CompetencyQuestions ===
 
 talismans-south-park-ontology-explainer:cq-01 a talismans-south-park-ontology-explainer:CompetencyQuestions ;
@@ -1022,6 +1062,370 @@ talismans-south-park-ontology-explainer:role a talismans-south-park-ontology-exp
     talismans-south-park-ontology-explainer:resolverSql "select erb_role from public.vw_erb_users where lower(email_address) = lower(app.email()) limit 1" ;
     talismans-south-park-ontology-explainer:description "The role of the signed-in user, looked up in ERBUsers by email." .
 
+# === Individuals: ERBCustomizations ===
+
+talismans-south-park-ontology-explainer:02b-customize-functions a talismans-south-park-ontology-explainer:ERBCustomizations ;
+    erb:key "02b-customize-functions" ;
+    talismans-south-park-ontology-explainer:eRBCustomizationId "02b-customize-functions" ;
+    talismans-south-park-ontology-explainer:name "02b-customize-functions.sql" ;
+    talismans-south-park-ontology-explainer:customizationType "Custom" ;
+    talismans-south-park-ontology-explainer:sQLCode """-- >>> effortless-magic-links (02b-customize-functions.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)
+-- The database half of sign-in (effortless-magic-links). Becomes the seed's block in the
+-- project's ERBCustomizations row "02b-customize-functions.sql", so it reaches Dev (the build
+-- seeds postgres/02b-customize-functions.sql from it) and every published stage (the release
+-- runs it inside update-effortless-schema.sql, as the database owner). Idempotent.
+--
+-- The chain: a person proves an email (magic-links, checked by the project's server), the
+-- server asks auth.issue_session(email) for this app's own session, and every request runs
+-- inside auth.sign_in(session), which checks it and keeps the claims for that transaction.
+-- The policies (the 04b block) read app.session().
+--
+-- Sessions are HS256 tokens signed with a key that belongs to THIS database: made here on
+-- first install, kept in auth.ml_key, which no request role can read. A Dev session is worth
+-- nothing on Production, and there is no key to copy around.
+--
+-- Placeholders {{...}} are filled from magic-links.config.json by server/sql.js.
+
+CREATE SCHEMA IF NOT EXISTS auth;
+CREATE SCHEMA IF NOT EXISTS app;
+GRANT USAGE ON SCHEMA auth TO PUBLIC;
+GRANT USAGE ON SCHEMA app TO PUBLIC;
+
+CREATE TABLE IF NOT EXISTS auth.ml_key (
+  id         integer     PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  k_ipad     bytea       NOT NULL,
+  k_opad     bytea       NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- stage = 'live' once a published stage has started against this database. Never undone.
+CREATE TABLE IF NOT EXISTS auth.ml_settings (
+  key   text PRIMARY KEY,
+  value text NOT NULL
+);
+REVOKE ALL ON auth.ml_key, auth.ml_settings FROM PUBLIC;
+
+-- ---------------------------------------------------------------- bytes
+
+CREATE OR REPLACE FUNCTION auth.ml_xor(b bytea, pad integer) RETURNS bytea
+LANGUAGE plpgsql IMMUTABLE AS $f$
+DECLARE out bytea := b; i integer;
+BEGIN
+  FOR i IN 0 .. length(b) - 1 LOOP
+    out := set_byte(out, i, get_byte(b, i) # pad);
+  END LOOP;
+  RETURN out;
+END $f$;
+
+CREATE OR REPLACE FUNCTION auth.ml_b64url(b bytea) RETURNS text
+LANGUAGE sql IMMUTABLE AS $f$ SELECT translate(encode(b, 'base64'), E'+/=\\n', '-_') $f$;
+
+CREATE OR REPLACE FUNCTION auth.ml_b64url_decode(p text) RETURNS bytea
+LANGUAGE sql IMMUTABLE AS $f$
+  SELECT decode(translate(p, '-_', '+/') || repeat('=', (4 - length(p) % 4) % 4), 'base64')
+$f$;
+
+-- The key: 64 random bytes (the SHA-256 block size), stored as the two padded halves HMAC uses.
+-- gen_random_uuid() is core since Postgres 13 and draws from the strong random source.
+INSERT INTO auth.ml_key (id, k_ipad, k_opad)
+SELECT 1, auth.ml_xor(k, 54), auth.ml_xor(k, 92)
+  FROM (SELECT sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8'))
+            || sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8')) AS k) s
+ON CONFLICT (id) DO NOTHING;
+
+-- HMAC-SHA256(key, msg) = H(k_opad || H(k_ipad || msg)). Only the owner's own functions call it.
+CREATE OR REPLACE FUNCTION auth.ml_hmac(msg text) RETURNS bytea
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+  SELECT sha256(k.k_opad || sha256(k.k_ipad || convert_to(msg, 'UTF8'))) FROM auth.ml_key k WHERE k.id = 1
+$f$;
+REVOKE EXECUTE ON FUNCTION auth.ml_hmac(text) FROM PUBLIC;
+
+-- ---------------------------------------------------------------- live or simulated
+
+CREATE OR REPLACE FUNCTION auth.is_live() RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+  SELECT coalesce((SELECT s.value = 'live' FROM auth.ml_settings s WHERE s.key = 'stage'), false)
+$f$;
+
+-- One way. The project's server calls it when it starts on a published stage.
+CREATE OR REPLACE FUNCTION auth.go_live() RETURNS void
+LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+  INSERT INTO auth.ml_settings (key, value) VALUES ('stage', 'live')
+  ON CONFLICT (key) DO UPDATE SET value = 'live'
+$f$;
+
+-- ---------------------------------------------------------------- the people (the mapping)
+
+-- One approved person, read through the users view as the owner (row security off, so it
+-- works before anyone is signed in). Late-bound: a project whose users table has not been
+-- built yet still installs, and finds nobody.
+CREATE OR REPLACE FUNCTION auth.ml_user(p_email text, p_key text)
+RETURNS TABLE (user_key text, email text, name text, active boolean, roles text[], extra jsonb)
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$
+BEGIN
+  RETURN QUERY
+  SELECT (u."app_user_id")::text, lower((u."email_address")::text), (u."display_name")::text,
+         (coalesce(u."is_active", true)), (array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), '')), ('{}'::jsonb)
+    FROM public."vw_app_users" u
+   WHERE CASE WHEN p_key IS NOT NULL THEN (u."app_user_id")::text = p_key
+              ELSE lower((u."email_address")::text) = lower(p_email) END
+   ORDER BY (coalesce(u."is_active", true)) DESC
+   LIMIT 1;
+EXCEPTION WHEN undefined_table OR undefined_column THEN
+  RETURN;
+END $f$;
+REVOKE EXECUTE ON FUNCTION auth.ml_user(text, text) FROM PUBLIC;
+
+-- Before any code is sent: is this an approved, active person? Says nothing else.
+CREATE OR REPLACE FUNCTION auth.email_is_approved(p_email text) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+  SELECT coalesce((SELECT u.active FROM auth.ml_user(p_email, NULL) u), false)
+$f$;
+
+-- ---------------------------------------------------------------- sessions
+
+CREATE OR REPLACE FUNCTION auth.ml_sign(claims jsonb) RETURNS text
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+DECLARE input text;
+BEGIN
+  input := auth.ml_b64url(convert_to('{"alg":"HS256","typ":"JWT"}', 'UTF8'))
+        || '.' || auth.ml_b64url(convert_to(claims::text, 'UTF8'));
+  RETURN input || '.' || auth.ml_b64url(auth.ml_hmac(input));
+END $f$;
+REVOKE EXECUTE ON FUNCTION auth.ml_sign(jsonb) FROM PUBLIC;
+
+CREATE OR REPLACE FUNCTION auth.ml_issue(p_email text, p_simulated boolean) RETURNS text
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+DECLARE u record; now_s bigint := floor(extract(epoch FROM clock_timestamp()));
+BEGIN
+  IF p_simulated AND auth.is_live() THEN
+    RAISE EXCEPTION 'magic_links: this database has run real sign-in; simulated users are refused for good';
+  END IF;
+  SELECT * INTO u FROM auth.ml_user(p_email, NULL);
+  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;
+  RETURN auth.ml_sign(
+    u.extra
+    || jsonb_build_object('iss', 'effortless-magic-links', 'sub', u.user_key, 'email', u.email,
+                          'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1],
+                          'iat', now_s, 'exp', now_s + 28800)
+    || CASE WHEN p_simulated THEN '{"simulated": true}'::jsonb ELSE '{}'::jsonb END);
+END $f$;
+REVOKE EXECUTE ON FUNCTION auth.ml_issue(text, boolean) FROM PUBLIC;
+
+-- After the email is proven (the project's server checks the magic-links token). NULL when the
+-- address is not an approved, active person.
+CREATE OR REPLACE FUNCTION auth.issue_session(p_email text) RETURNS text
+LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, false) $f$;
+
+-- Dev's "pick your user": the same session, marked simulated. Refused on a live database.
+CREATE OR REPLACE FUNCTION auth.issue_simulated_session(p_email text) RETURNS text
+LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog AS $f$ SELECT auth.ml_issue(p_email, true) $f$;
+
+-- The claims of a good session, refreshed from the person's row (roles, name, extra claims), or
+-- NULL: a bad signature, expired, simulated on a live database, or the person is gone or inactive.
+CREATE OR REPLACE FUNCTION auth.read_session(token text) RETURNS jsonb
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog AS $f$
+DECLARE parts text[]; claims jsonb; u record;
+BEGIN
+  IF token IS NULL OR token !~ '^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$' THEN RETURN NULL; END IF;
+  parts := string_to_array(token, '.');
+  IF auth.ml_b64url(auth.ml_hmac(parts[1] || '.' || parts[2])) <> parts[3] THEN RETURN NULL; END IF;
+  claims := convert_from(auth.ml_b64url_decode(parts[2]), 'UTF8')::jsonb;
+  IF coalesce((claims ->> 'exp')::numeric, 0) <= extract(epoch FROM clock_timestamp()) THEN RETURN NULL; END IF;
+  IF coalesce((claims ->> 'simulated')::boolean, false) AND auth.is_live() THEN RETURN NULL; END IF;
+  SELECT * INTO u FROM auth.ml_user(NULL, claims ->> 'sub');
+  IF NOT FOUND OR NOT u.active THEN RETURN NULL; END IF;
+  RETURN claims || u.extra
+      || jsonb_build_object('email', u.email, 'name', u.name, 'roles', to_jsonb(u.roles), 'role', u.roles[1]);
+END $f$;
+
+-- Every request: BEGIN; SELECT auth.sign_in($session); <the query>; COMMIT.
+-- Keeps the claims for this transaction (app.jwt, which the editor's generated RBAC helpers read
+-- too) and, on a connection that row-level security does not hold (a superuser, as in Dev, or the
+-- tables' owner), switches to ml_app so it does. No SET clause on purpose: one would scope the
+-- role change to the function.
+CREATE OR REPLACE FUNCTION auth.sign_in(token text) RETURNS text
+LANGUAGE plpgsql VOLATILE AS $f$
+DECLARE c jsonb; unheld boolean;
+BEGIN
+  c := auth.read_session(token);
+  IF c IS NULL THEN
+    RAISE EXCEPTION 'invalid_session: sign in again' USING ERRCODE = '28000';
+  END IF;
+  PERFORM pg_catalog.set_config('app.jwt', c::text, true);
+  SELECT r.rolsuper OR r.rolbypassrls INTO unheld FROM pg_catalog.pg_roles r WHERE r.rolname = current_user;
+  IF NOT unheld THEN
+    unheld := EXISTS (SELECT 1 FROM pg_catalog.pg_class t JOIN pg_catalog.pg_namespace n ON n.oid = t.relnamespace
+                       WHERE n.nspname = 'public' AND t.relkind IN ('r', 'p') AND t.relowner = (SELECT oid FROM pg_catalog.pg_roles WHERE rolname = current_user));
+  END IF;
+  IF unheld THEN
+    IF NOT EXISTS (SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'ml_app')
+       OR NOT pg_catalog.pg_has_role(current_user, 'ml_app', 'MEMBER') THEN
+      RAISE EXCEPTION 'magic_links: % is not held to row-level security, and there is no ml_app role it may run as', current_user;
+    END IF;
+    PERFORM pg_catalog.set_config('role', 'ml_app', true);
+  END IF;
+  RETURN c ->> 'email';
+END $f$;
+
+-- Code that must act for nobody in particular (a webhook, bookkeeping) on a published stage,
+-- where the app's connection is held to row-level security: BEGIN; SELECT auth.as_system(); ...
+CREATE OR REPLACE FUNCTION auth.as_system() RETURNS void
+LANGUAGE sql VOLATILE AS $f$ SELECT pg_catalog.set_config('app.ml_system', 'on', true) $f$;
+
+-- Dev's pick-your-user list. Refused on a live database.
+CREATE OR REPLACE FUNCTION auth.simulated_users()
+RETURNS TABLE (user_key text, email text, name text, roles text[])
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$
+BEGIN
+  IF auth.is_live() THEN RAISE EXCEPTION 'magic_links: simulated users are refused on a live database'; END IF;
+  RETURN QUERY
+  SELECT (u."app_user_id")::text, lower((u."email_address")::text), (u."display_name")::text, (array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), ''))
+    FROM public."vw_app_users" u
+   WHERE (coalesce(u."is_active", true)) AND (u."email_address") IS NOT NULL
+   ORDER BY 4, 3, 2;
+EXCEPTION WHEN undefined_table OR undefined_column THEN
+  RETURN;
+END $f$;
+
+-- How many active people hold the admin role (the setup screen's "ready to publish").
+CREATE OR REPLACE FUNCTION auth.admin_count() RETURNS integer
+LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = pg_catalog, public SET row_security = off AS $f$
+DECLARE n integer;
+BEGIN
+  SELECT count(*) INTO n FROM public."vw_app_users" u
+   WHERE (coalesce(u."is_active", true)) AND EXISTS (SELECT 1 FROM unnest(array_remove(string_to_array(replace(coalesce(u."app_role"::text, ''), ' ', ''), ','), '')) r WHERE lower(r) = lower('admin'));
+  RETURN n;
+EXCEPTION WHEN undefined_table OR undefined_column THEN
+  RETURN 0;
+END $f$;
+
+-- ---------------------------------------------------------------- what policies read
+
+CREATE OR REPLACE FUNCTION app.session() RETURNS jsonb
+LANGUAGE sql STABLE AS $f$ SELECT coalesce(nullif(current_setting('app.jwt', true), '')::jsonb, '{}'::jsonb) $f$;
+
+CREATE OR REPLACE FUNCTION app.is_signed_in() RETURNS boolean
+LANGUAGE sql STABLE AS $f$ SELECT app.session() ? 'sub' $f$;
+
+CREATE OR REPLACE FUNCTION app.user_key() RETURNS text
+LANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'sub', '') $f$;
+
+CREATE OR REPLACE FUNCTION app.jwt_email() RETURNS text
+LANGUAGE sql STABLE AS $f$ SELECT nullif(app.session() ->> 'email', '') $f$;
+
+CREATE OR REPLACE FUNCTION app.claim(p_name text) RETURNS text
+LANGUAGE sql STABLE AS $f$ SELECT app.session() ->> p_name $f$;
+
+-- The parameter keeps bases' name (required_role): bases' core defines app.has_role too, and CREATE OR REPLACE
+-- cannot rename a parameter, so on a published stage a different name stops the release.
+CREATE OR REPLACE FUNCTION app.has_role(required_role text) RETURNS boolean
+LANGUAGE sql STABLE AS $f$
+  SELECT EXISTS (SELECT 1 FROM jsonb_array_elements_text(coalesce(app.session() -> 'roles', '[]'::jsonb)) r
+                  WHERE lower(r) = lower(required_role))
+$f$;
+
+CREATE OR REPLACE FUNCTION app.is_admin() RETURNS boolean
+LANGUAGE sql STABLE AS $f$ SELECT app.has_role('admin') $f$;
+
+CREATE OR REPLACE FUNCTION app.is_system() RETURNS boolean
+LANGUAGE sql STABLE AS $f$ SELECT coalesce(current_setting('app.ml_system', true), '') = 'on' $f$;
+-- <<< effortless-magic-links
+""" ;
+    talismans-south-park-ontology-explainer:sQLTarget "Postgres" .
+
+talismans-south-park-ontology-explainer:04b-customize-policies a talismans-south-park-ontology-explainer:ERBCustomizations ;
+    erb:key "04b-customize-policies" ;
+    talismans-south-park-ontology-explainer:eRBCustomizationId "04b-customize-policies" ;
+    talismans-south-park-ontology-explainer:name "04b-customize-policies.sql" ;
+    talismans-south-park-ontology-explainer:customizationType "Custom" ;
+    talismans-south-park-ontology-explainer:sQLCode """-- >>> effortless-magic-links (04b-customize-policies.sql; written by server/magic-links/scripts/install.mjs from magic-links.config.json: change the config and re-run it, never edit here)
+-- The database enforces (effortless-magic-links). Becomes the seed's block in the project's
+-- ERBCustomizations row "04b-customize-policies.sql": Dev runs it after every rebuild (the build
+-- seeds postgres/04b-customize-policies.sql from the row) and every published stage runs it on
+-- every publish (update-effortless-schema.sql, section 9, as the database owner), so policies a
+-- rebuild drops come straight back. Idempotent.
+--
+--   * Policies apply to every role that is not the tables' owner or a superuser: on a published
+--     stage that is the app's own connection (<database>_app); in Dev, where the API connects as a
+--     superuser, auth.sign_in switches to ml_app, made here when this connection may make roles.
+--   * every table gets ml_require_signed_in, RESTRICTIVE: whatever else a policy says, nobody who
+--     is not signed in (or system code, auth.as_system) reads or writes a row.
+--   * a table with no policy of the project's own also gets ml_allow_all, so out of the box any
+--     signed-in person can do anything. The moment the project writes a policy for a table (any
+--     name not starting ml_), that default steps aside and never ORs the stricter rule away.
+--     (effortless_app_all, the platform's own default for the app role, is not the project's.)
+--   * the people: you read your own row, an admin reads and changes everyone. The roles: anyone
+--     signed in reads them, an admin changes them.
+--   * every vw_* view runs as the caller (security_invoker), or it would walk past all of this.
+
+DO $ml$
+DECLARE r record; is_super boolean;
+BEGIN
+  IF current_setting('server_version_num')::int < 150000 THEN
+    RAISE EXCEPTION 'effortless-magic-links needs Postgres 15+ (security_invoker views); found %', current_setting('server_version');
+  END IF;
+
+  SELECT rolsuper INTO is_super FROM pg_roles WHERE rolname = current_user;
+  IF is_super AND NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ml_app') THEN
+    CREATE ROLE ml_app NOLOGIN;
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'ml_app') AND is_super THEN
+    GRANT USAGE ON SCHEMA public, app, auth TO ml_app;
+    GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO ml_app;
+    GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO ml_app;
+    GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO ml_app;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ml_app;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ml_app;
+  END IF;
+
+  FOR r IN SELECT c.relname, c.relkind
+             FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p', 'v') LOOP
+    IF r.relkind = 'v' THEN
+      EXECUTE format('ALTER VIEW public.%I SET (security_invoker = true)', r.relname);
+      CONTINUE;
+    END IF;
+
+    EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_require_signed_in ON public.%I', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_allow_all ON public.%I', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_people_read ON public.%I', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_people_write ON public.%I', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_roles_read ON public.%I', r.relname);
+    EXECUTE format('DROP POLICY IF EXISTS ml_roles_write ON public.%I', r.relname);
+
+    EXECUTE format($p$CREATE POLICY ml_require_signed_in ON public.%I AS RESTRICTIVE FOR ALL
+      USING ((SELECT app.is_system() OR app.is_signed_in()))
+      WITH CHECK ((SELECT app.is_system() OR app.is_signed_in()))$p$, r.relname);
+
+    IF r.relname = 'app_users' THEN
+      EXECUTE format($p$CREATE POLICY ml_people_read ON public.%I FOR SELECT
+        USING ((SELECT app.is_system() OR app.is_admin()) OR ("app_user_id"::text = app.user_key()))$p$, r.relname);
+      EXECUTE format($p$CREATE POLICY ml_people_write ON public.%I FOR ALL
+        USING ((SELECT app.is_system() OR app.is_admin()))
+        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);
+    ELSIF r.relname = NULL THEN
+      EXECUTE format($p$CREATE POLICY ml_people_read ON public.%I FOR SELECT
+        USING ((SELECT app.is_system() OR app.is_admin()) OR (false))$p$, r.relname);
+      EXECUTE format($p$CREATE POLICY ml_people_write ON public.%I FOR ALL
+        USING ((SELECT app.is_system() OR app.is_admin()))
+        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);
+    ELSIF r.relname = 'app_roles' THEN
+      EXECUTE format('CREATE POLICY ml_roles_read ON public.%I FOR SELECT USING (true)', r.relname);
+      EXECUTE format($p$CREATE POLICY ml_roles_write ON public.%I FOR ALL
+        USING ((SELECT app.is_system() OR app.is_admin()))
+        WITH CHECK ((SELECT app.is_system() OR app.is_admin()))$p$, r.relname);
+    ELSIF NOT EXISTS (SELECT 1 FROM pg_policies
+                       WHERE schemaname = 'public' AND tablename = r.relname
+                         AND policyname NOT LIKE 'ml\\_%' AND policyname <> 'effortless_app_all') THEN
+      EXECUTE format('CREATE POLICY ml_allow_all ON public.%I FOR ALL USING (true) WITH CHECK (true)', r.relname);
+    END IF;
+  END LOOP;
+END $ml$;
+-- <<< effortless-magic-links
+""" ;
+    talismans-south-park-ontology-explainer:sQLTarget "Postgres" .
+
 # === Individuals: ERBDeliveryDisciplines ===
 
 talismans-south-park-ontology-explainer:build a talismans-south-park-ontology-explainer:ERBDeliveryDisciplines ;
@@ -1811,7 +2215,7 @@ talismans-south-park-ontology-explainer:US-032 a talismans-south-park-ontology-e
 
 # === Individuals: ERBUsers ===
 
-talismans-south-park-ontology-explainer:ej-effortlessapi.com a talismans-south-park-ontology-explainer:ERBUsers ;
+talismans-south-park-ontology-explainer:ERBUsers-ej-effortlessapi.com a talismans-south-park-ontology-explainer:ERBUsers ;
     erb:key "ej@effortlessapi.com" ;
     talismans-south-park-ontology-explainer:eRBUserId "ej@effortlessapi.com" ;
     talismans-south-park-ontology-explainer:emailAddress "ej@effortlessapi.com" ;
@@ -9267,6 +9671,111 @@ talismans-south-park-ontology-explainer:towns-copies-hint a talismans-south-park
     erb:key "towns-copies-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "towns-copies-hint" ;
     talismans-south-park-ontology-explainer:text "A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it." .
+
+talismans-south-park-ontology-explainer:home-your-towns a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-your-towns" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-your-towns" ;
+    talismans-south-park-ontology-explainer:text "Your towns" .
+
+talismans-south-park-ontology-explainer:home-signed-in a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-signed-in" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-signed-in" ;
+    talismans-south-park-ontology-explainer:text "Signed in as {name}" .
+
+talismans-south-park-ontology-explainer:home-sign-out a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-sign-out" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-sign-out" ;
+    talismans-south-park-ontology-explainer:text "Sign out" .
+
+talismans-south-park-ontology-explainer:home-join-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-join-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-join-title" ;
+    talismans-south-park-ontology-explainer:text "New here?" .
+
+talismans-south-park-ontology-explainer:home-join-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-join-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-join-hint" ;
+    talismans-south-park-ontology-explainer:text "Type your email to get a town of your own." .
+
+talismans-south-park-ontology-explainer:home-join-go a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-join-go" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-join-go" ;
+    talismans-south-park-ontology-explainer:text "Join" .
+
+talismans-south-park-ontology-explainer:home-join-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-join-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-join-done" ;
+    talismans-south-park-ontology-explainer:text "You are in. Pick your name above." .
+
+talismans-south-park-ontology-explainer:home-new-town a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-new-town" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-new-town" ;
+    talismans-south-park-ontology-explainer:text "Add a new town from a template" .
+
+talismans-south-park-ontology-explainer:home-templates-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-templates-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-templates-title" ;
+    talismans-south-park-ontology-explainer:text "Start a new town from" .
+
+talismans-south-park-ontology-explainer:home-template-file a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-template-file" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-template-file" ;
+    talismans-south-park-ontology-explainer:text "The starter town" .
+
+talismans-south-park-ontology-explainer:home-template-by a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-template-by" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-template-by" ;
+    talismans-south-park-ontology-explainer:text "by {name}" .
+
+talismans-south-park-ontology-explainer:home-template-mark a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-template-mark" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-template-mark" ;
+    talismans-south-park-ontology-explainer:text "Offer as a template" .
+
+talismans-south-park-ontology-explainer:home-template-unmark a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-template-unmark" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-template-unmark" ;
+    talismans-south-park-ontology-explainer:text "Stop offering as a template" .
+
+talismans-south-park-ontology-explainer:home-template-mark-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-template-mark-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-template-mark-hint" ;
+    talismans-south-park-ontology-explainer:text "Everybody can start a new town from this version." .
+
+talismans-south-park-ontology-explainer:home-town-new-name a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-new-name" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-new-name" ;
+    talismans-south-park-ontology-explainer:text "{name} town {number}" .
+
+talismans-south-park-ontology-explainer:home-starter-name a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-starter-name" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-starter-name" ;
+    talismans-south-park-ontology-explainer:text "My first town" .
+
+talismans-south-park-ontology-explainer:home-starter-version a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-starter-version" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-starter-version" ;
+    talismans-south-park-ontology-explainer:text "The starter town" .
+
+talismans-south-park-ontology-explainer:home-town-made a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-made" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-made" ;
+    talismans-south-park-ontology-explainer:text "{label} is yours: open its first house." .
+
+talismans-south-park-ontology-explainer:home-town-rename a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-town-rename" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-town-rename" ;
+    talismans-south-park-ontology-explainer:text "Rename" .
+
+talismans-south-park-ontology-explainer:home-is-template a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-is-template" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-is-template" ;
+    talismans-south-park-ontology-explainer:text "Template" .
+
+talismans-south-park-ontology-explainer:home-intro a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-intro" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-intro" ;
+    talismans-south-park-ontology-explainer:text "Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens." .
 
 # === Individuals: PortraitAliases ===
 

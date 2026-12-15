@@ -4740,6 +4740,69 @@ VALUES ('towns-opening-template', 'Starting from {label}…') ON CONFLICT (page_
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-copies-hint', 'A house opens in a town of its own. What you save there becomes the next house here; what you do not save is gone when you leave it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-your-towns', 'Your towns') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-signed-in', 'Signed in as {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-sign-out', 'Sign out') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-join-title', 'New here?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-join-hint', 'Type your email to get a town of your own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-join-go', 'Join') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-join-done', 'You are in. Pick your name above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-new-town', 'Add a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-templates-title', 'Start a new town from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-file', 'The starter town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-by', 'by {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-mark', 'Offer as a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-unmark', 'Stop offering as a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-mark-hint', 'Everybody can start a new town from this version.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-new-name', '{name} town {number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-starter-name', 'My first town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-starter-version', 'The starter town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-made', '{label} is yours: open its first house.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-town-rename', 'Rename') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-is-template', 'Template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-intro', 'Each of your towns is a street of houses: every Save is a house, the whole town as it was at that moment. Open a house to go into the town as it was then. Or take the rules of one and the facts of another, and see what happens.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
@@ -5327,4 +5390,25 @@ VALUES ('US-023-needs-US-019', 'US-023', 'US-019', 'The model is one of the form
 
 INSERT INTO erb_story_dependencies (erb_story_dependency_id, erb_user_story, depends_on_story, note)
 VALUES ('US-028-needs-US-015', 'US-028', 'US-015', 'The concepts it returns are the concept tables.') ON CONFLICT (erb_story_dependency_id) DO UPDATE SET erb_user_story = EXCLUDED.erb_user_story, depends_on_story = EXCLUDED.depends_on_story, note = EXCLUDED.note;
+
+-- ----------------------------------------------------------------------------
+-- AppUsers: The people who may sign in. There is no sign-up: a proven email address only gets someone in when it is a row here and IsActive. Roles come from this table, never from a token. Added by the effortless-magic-links seed because the project had no table of people of its own.
+-- ----------------------------------------------------------------------------
+INSERT INTO app_users (app_user_id, email_address, display_name, app_role, is_active)
+VALUES ('admin@southpark.test', 'admin@southpark.test', 'Town Admin', 'admin', TRUE) ON CONFLICT (app_user_id) DO UPDATE SET email_address = EXCLUDED.email_address, display_name = EXCLUDED.display_name, app_role = EXCLUDED.app_role, is_active = EXCLUDED.is_active;
+
+INSERT INTO app_users (app_user_id, email_address, display_name, app_role, is_active)
+VALUES ('stan@southpark.test', 'stan@southpark.test', 'Stan', 'member', TRUE) ON CONFLICT (app_user_id) DO UPDATE SET email_address = EXCLUDED.email_address, display_name = EXCLUDED.display_name, app_role = EXCLUDED.app_role, is_active = EXCLUDED.is_active;
+
+INSERT INTO app_users (app_user_id, email_address, display_name, app_role, is_active)
+VALUES ('ej@effortlessapi.com', 'ej@effortlessapi.com', 'EJ', 'admin', TRUE) ON CONFLICT (app_user_id) DO UPDATE SET email_address = EXCLUDED.email_address, display_name = EXCLUDED.display_name, app_role = EXCLUDED.app_role, is_active = EXCLUDED.is_active;
+
+-- ----------------------------------------------------------------------------
+-- AppRoles: What a signed-in person may be. A person's AppRole points here; policies ask app.has_role('<AppRoleId>'). Added by the effortless-magic-links seed because the project had no roles of its own.
+-- ----------------------------------------------------------------------------
+INSERT INTO app_roles (app_role_id, title, description)
+VALUES ('admin', 'Admin', 'Sees and changes everything, manages who may sign in.') ON CONFLICT (app_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
+
+INSERT INTO app_roles (app_role_id, title, description)
+VALUES ('member', 'Member', 'Uses the app.') ON CONFLICT (app_role_id) DO UPDATE SET title = EXCLUDED.title, description = EXCLUDED.description;
 

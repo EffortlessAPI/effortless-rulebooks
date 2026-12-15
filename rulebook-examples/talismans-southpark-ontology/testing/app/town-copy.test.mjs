@@ -122,3 +122,26 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
     assert.deepEqual((await told()).filter((m) => m.type === 'town-saved'), [{ type: 'town-saved', version: 2 }], 'told once');
   } finally { await page.close(); front.close(); app.stop(); }
 });
+
+test('a town whose questions name somebody who is not in it is still opened: those questions go, and nothing else', async () => {
+  // (owner, 2026-12-14: "Why can't I open any of the stan town snapshots?" A mix had put the rules of one house, which then carried the competency questions,
+  // over the facts of a house Randy had left; the version saved from it named Randy in six questions and could not be opened again.)
+  const app = await startApp({ engine: 'typescript', port: PORT + 4, env });
+  try {
+    const town = fullTown();
+    const asks = town.CompetencyQuestions.data.filter((q) => q.Subject === 'Marvin' || q.Object === 'Marvin').map((q) => q.CompetencyQuestionId);
+    assert.ok(asks.length > 0, 'the tests\' town asks something about Marvin');
+    // Marvin is not in this town, nor any fact about him; the questions about him are left behind
+    town.Things.data = town.Things.data.filter((t) => t.ThingId !== 'Marvin');
+    town.Statements.data = town.Statements.data.filter((r) => r.Subject !== 'Marvin' && r.ObjectThing !== 'Marvin');
+    town.VocabularyLinks.data = town.VocabularyLinks.data.filter((l) => l.Thing !== 'Marvin');
+    const laid = await asFront(PORT + 4, 'POST', '/api/town', { town });
+    assert.equal(laid.version, 1, 'the town is opened');
+    const people = await peopleOf(PORT + 4);
+    assert.ok(!people.includes('Marvin') && people.includes('Randy'), `Marvin is not in it (${people.join(', ')})`);
+    const kept = (await asFront(PORT + 4, 'GET', '/api/admin/tables/CompetencyQuestions')).rows.map((q) => q.CompetencyQuestionId);
+    assert.deepEqual(kept.filter((id) => asks.includes(id)), [], 'the questions about him are gone');
+    assert.equal(kept.length, town.CompetencyQuestions.data.length - asks.length, 'and the others are all there');
+    assert.equal((await asFront(PORT + 4, 'GET', '/api/admin/changes')).unsavedTotal, 0);
+  } finally { app.stop(); }
+});

@@ -16,6 +16,12 @@
      house, what it says and what changed since the one before are the server's (GET /api/versions); every word is a PageTexts row. -->
 <body class="admin towns">
 <div id="app-header"></div>
+<!-- The front: who is signed in, and the sign-in itself (the platform's sign-in seed draws it; on this machine it is "pick who you are"). -->
+<div id="front" hidden>
+  <header class="front-band"><a class="front-brand" href="/v2/towns.html"><b id="front-name"></b><span id="front-sub"></span></a></header>
+  <form id="join" class="join" hidden><b id="join-title"></b><span id="join-hint"></span><input type="email" id="join-email" required autocomplete="email" placeholder="you@example.org"><button type="submit" class="primary small" id="join-go"></button><span id="join-said" role="status"></span></form>
+  <ml-gate id="gate"></ml-gate>
+</div>
 <div class="wrap wide">
   <header class="towns-head">
     <h1 id="title"></h1>
@@ -36,6 +42,8 @@
 <!-- The mix: the rules of one house and the facts of another. It is there once either is picked. -->
 <aside id="mix" class="mix-bar" hidden aria-live="polite"></aside>
 <script src="/admin-shared.js"></script>
-<script src="/v2/towns.js"></script>
+<script src="/v2/houses.js"></script>
+<!-- The site as it is run decides which: its own one town's versions (towns.js), or, when it keeps towns for the people who sign in, theirs (home.js). -->
+<script>fetch('/api/health').then((r) => r.json()).then((h) => { const s = document.createElement('script'); s.src = h.front ? '/v2/home.js' : '/v2/towns.js'; document.body.append(s); });</script>
 </body>
 </html>

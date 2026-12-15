@@ -16,12 +16,15 @@ import crypto from 'node:crypto';
 import net from 'node:net';
 import { spawn } from 'node:child_process';
 
-const START_LIMIT_MS = 120000;         // a copy that has not answered by then did not start
+// A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (TOWN_COPY_START_LIMIT_MS).
+const START_LIMIT_MS = Number(process.env.TOWN_COPY_START_LIMIT_MS || 120000);
 const CALL_LIMIT_MS = 60000;           // one call to a copy
 
 function run(command, env, limitMs) {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, [], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+    // A command that is a script of this app's own language is run by this app's own node: a release does not always keep a file's executable bit.
+    const child = /\.m?js$/.test(command) ? spawn(process.execPath, [command], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] })
+      : spawn(command, [], { env: { ...process.env, ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '', err = '';
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { err += d; });

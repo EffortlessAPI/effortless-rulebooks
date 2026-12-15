@@ -8,6 +8,7 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import pg from 'pg';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
@@ -22,8 +23,9 @@ import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
 import { createDiscuss } from './lib/discuss.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
-import { layTown } from './lib/laytown.mjs';
+import { layTown, dropOrphans, townTables } from './lib/laytown.mjs';
 import { createCopies } from './lib/copies.mjs';
+import { createPeople } from './lib/people.mjs';
 import { rulebookWithRows, readHub, parseHub, storedRows, layOut } from './lib/hub.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -232,6 +234,17 @@ const TOWN = AS_TOWN ? { token: process.env.TOWN_TOKEN, ticket: process.env.TOWN
 if (AS_TOWN) for (const [name, value] of [['TOWN_TOKEN', TOWN.token], ['TOWN_TICKET', TOWN.ticket], ['TOWN_FRONT_ORIGIN', TOWN.front]]) {
   if (!value || (name !== 'TOWN_FRONT_ORIGIN' && value.length < 24)) throw new Error(`RUN_AS=town needs ${name}${name === 'TOWN_FRONT_ORIGIN' ? ' (the address of the site that shows this copy, e.g. https://example.org)' : ' (at least 24 characters, made by the front for this one copy)'}`);
 }
+// The other way: the FRONT. With the two commands that start and stop a copy set (lib/copies.mjs), this site keeps towns for the people who sign in
+// (lib/people.mjs) and runs none itself: a house opened at home runs in a copy. Sign-in is the platform's sign-in seed (server/magic-links), mounted
+// where requests enter, below; on this machine it is "pick who you are", on a published stage an emailed code.
+// (a command named relative to the app's own folder is found there, wherever the app was started from: effortless-app.json names them so)
+const commandAt = (value) => (value ? path.resolve(HERE, value) : value);
+const LAUNCH = { start: commandAt(process.env.TOWN_COPY_START), stop: commandAt(process.env.TOWN_COPY_STOP) };
+if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('TOWN_COPY_START and TOWN_COPY_STOP go together: the command that starts a copy of the site and the one that stops it');
+if (AS_TOWN && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=town) starts no copies of its own');
+const FRONT = !!LAUNCH.start;
+// (the front runs no town of its own, so it has no rulebook editors to pass requests on to)
+if (FRONT) app.use('/editor', (req, res) => res.status(404).type('text/plain').send('The rulebook editors are inside a town: open a house.'));
 const sameText = (a, b) => typeof a === 'string' && a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
 const fromFront = (req) => AS_TOWN && sameText(req.get('X-Town-Token'), TOWN.token);
 if (AS_TOWN) {
@@ -275,6 +288,31 @@ app.use('/editor/:form', (req, res, next) => {
   req.pipe(upstream);
 });
 app.use(express.json({ limit: '5mb' }));
+// The front's door. Everything under /api needs a session but the two paths the seed's settings name as public (the health check, and joining).
+// Anyone with an email may have a town (owner, 2026-12-14), and the seed sends a code only to somebody it knows: so an address that asks for a code is
+// made a person first, a member. What the front answers is listed (FRONT_API): the rest of the site's routes change a town, and the front has none.
+const MEMBER = 'member';                 // the AppRoles row a person who joins is given
+let signIn = null, people = null;
+if (FRONT) {
+  const { magicLinks } = await import(new URL('../server/magic-links/server/index.js', import.meta.url));
+  signIn = magicLinks({ pool: new pg.Pool({ connectionString: DATABASE_URL, max: 4, connectionTimeoutMillis: 8000 }) });
+  people = createPeople({ databaseUrl: DATABASE_URL, run: signIn.asSystem });
+  const anAddress = (x) => typeof x === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.trim());
+  app.post('/api/auth/request-code', async (req, res, next) => {
+    try { if (anAddress(req.body?.email)) await people.join({ email: req.body.email, role: MEMBER }); next(); } catch (e) { console.error(e.message); res.status(500).json({ error: e.message }); }
+  });
+  app.post('/api/join', async (req, res) => {
+    try { const r = await people.join({ email: req.body?.email, name: req.body?.name, role: MEMBER }); res.json({ joined: r.created, mode: signIn.mode }); } catch (e) { res.status(400).json({ error: e.message }); }
+  });
+  app.use(signIn.middleware);
+  const FRONT_API = [/^\/api\/health$/, /^\/api\/frame$/, /^\/api\/home$/, /^\/api\/towns(\/|$)/, /^\/api\/houses\/open$/, /^\/api\/copies\//, /^\/api\/versions\/[^/]+\/template$/];
+  const FRONT_PAGES = ['/v2/towns.html', '/v2/town.html'];
+  app.use((req, res, next) => {
+    if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps towns for the people who sign in, and runs none itself: open a house to change a town.' });
+    if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/v2/towns.html');
+    return next();
+  });
+}
 // Before the first request that reads or changes rows is answered, the concept rulebook file gets its first look (see firstLook).
 app.use('/api', (req, res, next) => {
   if (conceptFileSeen !== undefined || req.path === '/health') return next();
@@ -291,7 +329,10 @@ const action = (fn) => route((req) => write(async () => {
 }));
 
 // ------------------------------------------------------------------ the explainer
-app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list() })));
+// (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.)
+const DOOR_WORDS = ['brand', 'brand-v2', 'home-join-title', 'home-join-hint', 'home-join-go', 'home-join-done'];
+app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list(), front: FRONT,
+  ...(FRONT ? { door: { mode: signIn.mode, words: Object.fromEntries(DOOR_WORDS.map((k) => [k, explainer.text(k)])) } } : {}) })));
 app.get('/api/page', route(async (req) => { await takeFiles(engineOf(req)); return explainer.page(engineOf(req)); }));
 app.get('/api/rows', route(async () => ws.data));        // stored rows, for the explainer's witness
 app.get('/api/engines', route(async () => ({ engines: await engines.list(), defaultId: engines.defaultId(), engine: runningEngine() })));
@@ -1321,6 +1362,7 @@ async function takeParts(from, engine) {
 // left with no person or property to stand on. Unsaved, like any change. said: the words for that refusal ({part} of version {number}).
 async function layRows(sources, engine, said) {
   ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)])));
+  dropOrphans(ws, townTables(ws));                // what names somebody or something the mix does not have goes (laytown.mjs)
   const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
   if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { ...said, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
   engines.forgetSchema();
@@ -1331,6 +1373,14 @@ async function layRows(sources, engine, said) {
 // What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
 // with a person or a school (a take of version 1 over a town with Ike said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
 const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
+// What a version changed since another: who came and went, which rules were switched, how many more facts. Both sides are what the engine said of each.
+function changedSince(v, was) {
+  const ids = (side) => new Set(side.data.people.map((x) => x.id)), before = ids(was), after = ids(v), wasOn = new Set(was.rules.on);
+  return { number: was.number,
+    came: v.data.people.filter((x) => !before.has(x.id)).map((x) => x.label), left: was.data.people.filter((x) => !after.has(x.id)).map((x) => x.label),
+    rulesOn: v.rules.all.filter((r) => r.on && !wasOn.has(r.id)).map((r) => r.label), rulesOff: v.rules.all.filter((r) => !r.on && wasOn.has(r.id)).map((r) => r.label),
+    facts: v.data.facts - was.data.facts, bigSchoolMinSize: v.rules.bigSchoolMinSize !== was.rules.bigSchoolMinSize ? v.rules.bigSchoolMinSize : null };
+}
 const versionsView = async () => {
   const list = await versionList(), pending = await pendingVersion();
   for (const v of list) Object.assign(v, await saysOfSchools(() => (v.number === 1 ? first.rows : versions.read(v.number)), v.hash));
@@ -1340,16 +1390,10 @@ const versionsView = async () => {
   for (const v of [...list, ...(pending ? [pending] : [])]) {
     const was = list.find((o) => o.number === v.baseNumber && o !== v);
     if (!was) continue;
-    const ids = (side) => new Set(side.data.people.map((x) => x.id)), before = ids(was), after = ids(v), wasOn = new Set(was.rules.on), nowOn = new Set(v.rules.on);
-    v.since = { number: was.number,
-      came: v.data.people.filter((x) => !before.has(x.id)).map((x) => x.label), left: was.data.people.filter((x) => !after.has(x.id)).map((x) => x.label),
-      rulesOn: v.rules.all.filter((r) => r.on && !wasOn.has(r.id)).map((r) => r.label), rulesOff: v.rules.all.filter((r) => !r.on && wasOn.has(r.id)).map((r) => r.label),
-      facts: v.data.facts - was.data.facts, bigSchoolMinSize: v.rules.bigSchoolMinSize !== was.rules.bigSchoolMinSize ? v.rules.bigSchoolMinSize : null };
+    v.since = changedSince(v, was);
   }
   return { current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
     unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending, town: ws.rows('Graphs')[0]?.Label ?? null,
-    // (the front opens a house in a copy of its own: home then has no house the town "is on")
-    copies: !!copies,
     engine: runningEngine(), engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
 };
 // What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
@@ -1453,74 +1497,121 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
 })));
 // (an unsaved town that began as a mix says so on its house, until it is saved or discarded: a Save, a Discard and a Switch each begin a new baseline)
 let mixed = null;
-// ------------------------------------------------------------------ the front: a house is opened in a copy of its own (SAAS-PLAN.md)
-// With TOWN_COPY_START and TOWN_COPY_STOP set, this site is the front: a house opened at home is not laid into this site's own rows but handed to a copy of
-// the site started for it (lib/copies.mjs), which the page /v2/town.html shows in a frame. What is saved in the copy is pulled and kept here as the next
-// version (a house); what is not saved goes with the copy. With neither set, a house is opened here, in this site's own rows, as it always was.
-const LAUNCH = { start: process.env.TOWN_COPY_START, stop: process.env.TOWN_COPY_STOP };
-if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('TOWN_COPY_START and TOWN_COPY_STOP go together: the command that starts a copy of the site and the one that stops it');
-if (AS_TOWN && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=town) starts no copies of its own');
-// Keeps what was saved in a copy as versions here: each a house. A version that says what one here says already is that one. Returns the numbers kept.
+// ------------------------------------------------------------------ the front: people, their towns, and a house opened in a copy of its own (SAAS-PLAN.md)
+// A person's towns are streets of houses at home (/v2/towns.html): each house a version of that town, a whole rulebook's rows. A house is opened in a copy
+// of the site started for it (lib/copies.mjs) and shown in a frame (/v2/town.html); what is saved in the copy is pulled and kept as the town's next
+// version; what is not saved goes with the copy. A new town starts from a template: the rulebook file's own version 1, or a version an admin marked.
+const whoIs = (req) => {
+  const c = req.signIn?.claims;
+  if (!c) throw new Error('Sign in first');
+  return { id: c.sub, email: c.email, name: c.name, admin: (c.roles || []).includes(signIn.config.adminRole) };
+};
+// A version's rows as a whole rulebook of this build (a table this build has and the version does not is as version 1 has it).
+const fullRows = (rows) => Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? first.rows[name]]));
+const FILE_TEMPLATE = 'file';            // the template every site has: the rulebook file's version 1
+// A town of a person's own, begun from a template's rows as its version 1.
+async function newTown(who, { rows, label, from, name, engine }) {
+  const town = await people.createTown({ person: who.id, label, startedFrom: from });
+  await people.record({ town, name, hash: contentHash(ws.hub, fullRows(rows)), baseNumber: null, engine: engine ?? engines.defaultId(), rows: fullRows(rows) });
+  return town;
+}
+// Somebody who has no town yet is given one (owner, 2026-12-14: "they start with one starter town, and a 1st version of it"). One at a time for a person.
+const starting = new Map();
+function ensureStarter(who) {
+  const run = (starting.get(who.id) ?? Promise.resolve()).catch(() => {}).then(async () => {
+    if ((await people.townsOf(who.id)).length) return;
+    await newTown(who, { rows: first.rows, label: explainer.text('home-starter-name'), from: explainer.text('home-template-file'), name: explainer.text('home-starter-version') });
+  });
+  starting.set(who.id, run);
+  return run;
+}
+// A version a person may read: one of their own towns', or a template.
+async function houseFor(who, key, { own = false } = {}) {
+  const h = await people.house(String(key));
+  if (!h || (h.owner !== who.id && (own || !h.isTemplate))) throw new Error('That is not one of your houses');
+  return h;
+}
+app.get('/api/home', route(async (req) => {
+  const who = whoIs(req);
+  await ensureStarter(who);
+  const towns = await people.townsOf(who.id), templates = await people.templates();
+  const say = async (h) => ({ ...h, ...(await saysOfSchools(() => people.rowsOf(h.key).then(fullRows), h.hash)) });
+  const houses = [];
+  for (const h of await people.housesOf(who.id)) houses.push(await say(h));
+  for (const h of houses) { const was = houses.find((o) => o.town === h.town && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
+  const offered = [{ key: FILE_TEMPLATE, name: explainer.text('home-template-file'), builtIn: true, savedAt: first.savedAt, engine: engines.defaultId(), ...(await saysOfSchools(first.rows, first.hash)) }];
+  for (const t of templates) offered.push(await say(t));
+  return { who, mode: signIn.mode, towns: towns.map((t) => ({ ...t, houses: houses.filter((h) => h.town === t.id) })), templates: offered, defaultEngine: engines.defaultId(),
+    engines: (await engines.list()).map((e) => ({ id: e.id, label: e.label, ok: e.ok, reason: e.reason ?? null, description: e.description ?? '' })) };
+}));
+// A new town, from a template: its first house is the template's rows.
+app.post('/api/towns', route(async (req) => {
+  const who = whoIs(req), from = String(req.body?.from ?? '');
+  const label = String(req.body?.label ?? '').trim();
+  if (!label) throw new Error('A town needs a name');
+  if (from === FILE_TEMPLATE) return { town: await newTown(who, { rows: first.rows, label, from: explainer.text('home-template-file'), name: explainer.text('home-template-file') }) };
+  const t = await houseFor(who, from);
+  return { town: await newTown(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
+}));
+app.post('/api/towns/:id/rename', route(async (req) => {
+  const label = String(req.body?.label ?? '').trim();
+  if (!label) throw new Error('A town needs a name');
+  await people.renameTown({ person: whoIs(req).id, town: req.params.id, label });
+  return { ok: true };
+}));
+// An admin offers a version of their own to everybody as a template, or stops offering it.
+app.post('/api/versions/:key/template', route(async (req) => {
+  const who = whoIs(req);
+  if (!who.admin) throw new Error('Only an admin offers a version as a template');
+  const h = await houseFor(who, req.params.key, { own: true });
+  await people.setTemplate(h.key, !!req.body?.on);
+  return { ok: true };
+}));
+// Keeps what was saved in a copy as the next versions of the town it was opened from. Returns the numbers kept.
 async function keepSaved(copy, saved) {
   const kept = [];
   for (const v of [...saved].sort((a, b) => a.number - b.number)) {
     const rows = storedRows(parseHub(JSON.stringify(v.rulebook), `copy ${copy.id}`));
     for (const name of Object.keys(ws.tables)) if (!rows[name]) throw new Error(`The version saved in the copy has no table ${name}: it is not a version of this rulebook`);
-    const hash = contentHash(ws.hub, rows), same = await versionOfHash(hash);
-    let number = same?.number;
-    if (!same) {
-      number = await versions.next(Math.max(...(await versionList()).map((x) => x.number)));
-      rows.__meta__.find((r) => r.MetaKey === VERSION_KEY).StringValue = String(number);
-      await versions.record({ number, name: v.name, hash, baseNumber: copy.of.numbers[v.baseNumber] ?? copy.of.version, engine: v.engine, rows });
-    }
-    copy.of.numbers[v.number] = number;
-    kept.push(number);
+    const made = await people.record({ town: copy.of.town, name: v.name, hash: contentHash(ws.hub, rows), baseNumber: copy.of.numbers[v.baseNumber] ?? null, engine: v.engine, rows });
+    copy.of.numbers[v.number] = made.number;
+    kept.push(made.number);
   }
   return kept;
 }
-const copies = LAUNCH.start ? createCopies({ ...LAUNCH, idleMs: Number(process.env.TOWN_COPY_IDLE_MS || 10 * 60 * 1000), onClose: keepSaved }) : null;
-const needCopies = () => { if (!copies) throw new Error('This site opens a house in its own rows: it starts no copies (TOWN_COPY_START and TOWN_COPY_STOP are not set)'); return copies; };
-const rowsOfVersion = async (n) => (n === 1 ? first.rows : versions.read(n));
-// A house is opened: { facts: <version>, rules?: <another version, for a mix>, engine?, template?: <a model town to start again from> }.
+const copies = FRONT ? createCopies({ ...LAUNCH, idleMs: Number(process.env.TOWN_COPY_IDLE_MS || 10 * 60 * 1000), onClose: keepSaved }) : null;
+const myCopy = (req) => { const copy = copies.get(req.params.id); return copy && copy.of.person === whoIs(req).id ? copy : null; };
+// A house is opened: { facts: <a house of one's own>, rules?: <another house or a template, for a mix>, engine? }.
 app.post('/api/houses/open', route(async (req) => {
-  const launcher = needCopies();
-  const facts = Number(req.body?.facts), rules = req.body?.rules == null ? null : Number(req.body.rules);
-  await needVersion(facts, req.body?.facts);
-  if (rules !== null) await needVersion(rules, req.body.rules);
-  const list = await versionList(), mine = list.find((v) => v.number === facts);
-  const engine = req.body?.engine ?? (rules !== null ? list.find((v) => v.number === rules).engine : mine.engine);
+  if (!FRONT) throw new Error('This site opens a house in its own rows: it starts no copies (TOWN_COPY_START and TOWN_COPY_STOP are not set)');
+  const who = whoIs(req);
+  const facts = await houseFor(who, req.body?.facts, { own: true }), rules = req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);
+  const engine = req.body?.engine ?? (rules ?? facts).engine ?? engines.defaultId();
   if (!(await engines.list()).some((e) => e.id === engine && e.ok)) throw new Error(fill(explainer.text('engine-unavailable'), { engine, reason: (await engines.list()).find((e) => e.id === engine)?.reason ?? 'the rulebook has no such engine' }));
-  const town = rulebookWithRows(ws.hub, await rowsOfVersion(facts));
+  const town = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(facts.key)));
   let changes = null;
-  if (rules !== null && rules !== facts) {
-    const theirs = rulebookWithRows(ws.hub, await rowsOfVersion(rules));
+  if (rules) {
+    const theirs = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(rules.key)));
     changes = Object.fromEntries(JSON.parse(first.rows.__meta__.find((r) => r.MetaKey === PARTS.rules).JsonValue).map((name) => [name, { data: theirs[name].data }]));
   }
-  const template = req.body?.template ?? null;
-  if (template !== null && ws.need('Scenarios', template).ButtonGroup !== 'reset') throw new Error(`${template} is not one of the town's templates`);
   const front = `${req.get('X-Forwarded-Proto') || req.protocol}://${req.get('host')}`;
-  const copy = await launcher.open({ town, changes, engine, front, of: { version: facts, rules, numbers: { 1: facts } } });
-  // A template is the town's own reset, run in the copy: the copy's town is then that template, not saved yet.
-  if (template !== null) {
-    const res = await fetch(`${copy.url}/api/town/reset/${encodeURIComponent(template)}`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-Town-Token': copy.token } });
-    if (!res.ok) { await launcher.close(copy.id); throw new Error((await res.json().catch(() => ({}))).error || `The copy could not start from ${template}`); }
-  }
+  const copy = await copies.open({ town, changes, engine, front, of: { person: who.id, town: facts.town, numbers: { 1: facts.number } } });
   return { copy: copy.id, url: `${copy.url}/v2/?ticket=${copy.ticket}` };
 }));
 // The page that shows a copy says it is still looked at; asks for what was saved in it to be kept; and closes it (what is not saved goes with it).
-app.post('/api/copies/:id/touch', route(async (req) => ({ open: needCopies().touch(req.params.id) })));
-app.get('/api/copies/:id', route(async (req) => ({ open: !!needCopies().get(req.params.id) })));        // asked without it counting as a look
+app.post('/api/copies/:id/touch', route(async (req) => { const copy = myCopy(req); if (copy) copies.touch(copy.id); return { open: !!copy }; }));
+app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
 app.post('/api/copies/:id/pull', route(async (req) => {
-  const launcher = needCopies(), copy = launcher.get(req.params.id);
+  const copy = myCopy(req);
   if (!copy) throw new Error('That town is not open any more');
-  launcher.touch(copy.id);
-  return { kept: await keepSaved(copy, await launcher.pull(copy.id)) };
+  copies.touch(copy.id);
+  return { kept: await keepSaved(copy, await copies.pull(copy.id)) };
 }));
 app.post('/api/copies/:id/close', route(async (req) => {
-  const launcher = needCopies(), copy = launcher.get(req.params.id);
+  const copy = myCopy(req);
   if (!copy) return { kept: [], closed: false };
-  const kept = await keepSaved(copy, await launcher.pull(copy.id));
-  await launcher.close(copy.id);
+  const kept = await keepSaved(copy, await copies.pull(copy.id));
+  await copies.close(copy.id);
   return { kept, closed: true };
 }));
 for (const signal of ['SIGINT', 'SIGTERM']) if (copies) process.on(signal, () => { copies.closeAll().finally(() => process.exit(0)); });
@@ -1729,6 +1820,8 @@ app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/
 // /rulespeak (the documentation) is app/public/rulespeak: its build step writes inside the app's folder, so a published
 // stage, which has no generated file from outside it, makes the page at publish (effortless.json, rulebooktorulespeak).
 app.use('/effortless-xlsx', express.static(path.join(PROJECT, 'effortless-xlsx')));
+// (the rulebook file the app runs on, wherever it is: a test's copy, a town's; the folder beside it is the project's)
+app.get(`/rulebook/${path.basename(HUB)}`, (req, res) => res.sendFile(HUB));
 app.use('/rulebook', express.static(path.join(PROJECT, 'effortless-rulebook')));
 // The concept rulebook's folder: its file, its documentation and its explainer, as the build wrote them.
 app.use('/concept-rulebook', express.static(path.join(PROJECT, 'concept-rulebook'), { maxAge: 0 }));

@@ -23,7 +23,8 @@ import { openTable } from './dbtable.mjs';
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
 const TABLE = 'RulebookVersions';
-const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'SetAsideAt', 'RowsJson'];
+// (Town: the versions here are the site's own one town's, the rows with no Town. A person's town's versions are lib/people.mjs's.)
+const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'Engine', 'Town', 'SetAsideAt', 'RowsJson'];
 
 // The hash of what a rulebook says. hub: the parsed file (its tables); rows: the stored rows by
 // table, the file's own or rows not written yet (a Save asks what it is about to keep).
@@ -41,7 +42,7 @@ export function createVersions({ databaseUrl }) {
   async function list() {
     const { view, col } = await mapping();
     const r = await pool.query(`SELECT ${col.RulebookVersionId} AS id, ${col.Number} AS number, ${col.VersionName} AS name, ${col.Hash} AS hash, ${col.SavedAt} AS saved_at, ${col.BaseNumber} AS base, ${col.Engine} AS engine
-      FROM ${view} WHERE ${col.SetAsideAt} IS NULL ORDER BY ${col.Number}`);
+      FROM ${view} WHERE ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL ORDER BY ${col.Number}`);
     return r.rows.map((row) => ({ id: row.id, number: Number(row.number), name: row.name || null, hash: row.hash,
       savedAt: row.saved_at ? new Date(row.saved_at).toISOString() : null, baseNumber: row.base === null ? null : Number(row.base), engine: row.engine || null }));
   }
@@ -51,7 +52,7 @@ export function createVersions({ databaseUrl }) {
     // A version's stored rows, by table.
     async read(number) {
       const { view, col } = await mapping();
-      const r = await pool.query(`SELECT ${col.RowsJson} AS rows FROM ${view} WHERE ${col.Number} = $1 AND ${col.SetAsideAt} IS NULL`, [number]);
+      const r = await pool.query(`SELECT ${col.RowsJson} AS rows FROM ${view} WHERE ${col.Number} = $1 AND ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL`, [number]);
       if (r.rows.length !== 1) throw new Error(`There is no version ${number} in this app's database; there are ${[1, ...(await list()).map((v) => v.number)].join(', ')}`);
       return JSON.parse(r.rows[0].rows);
     },
@@ -69,12 +70,12 @@ export function createVersions({ databaseUrl }) {
     // Back to only version 1: every version is deleted (those set aside by Make v1 stay set aside).
     async forgetAll() {
       const { base, col } = await mapping();
-      await pool.query(`DELETE FROM ${base} WHERE ${col.SetAsideAt} IS NULL`);
+      await pool.query(`DELETE FROM ${base} WHERE ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL`);
     },
     // Make v1: the versions kept until now are set aside, not deleted.
     async setAside() {
       const { base, col } = await mapping();
-      await pool.query(`UPDATE ${base} SET ${col.SetAsideAt} = now() WHERE ${col.SetAsideAt} IS NULL`);
+      await pool.query(`UPDATE ${base} SET ${col.SetAsideAt} = now() WHERE ${col.SetAsideAt} IS NULL AND ${col.Town} IS NULL`);
     },
   };
 }
