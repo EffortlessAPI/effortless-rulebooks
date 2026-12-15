@@ -450,7 +450,7 @@ runtime - so that we can reclaim that whole top computed by section".
 - **Build this project with `tools/build.sh`, never a bare `effortless build`** (2026-12-15). A build's last step drops and reloads this machine's
   database, and the people who joined, their towns and every saved version exist ONLY there. The script copies those three tables out first (with a
   `pg_dump` of the server's own version: Homebrew's older one refuses, which is how two towns and eight versions were lost that day while the build ran
-  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`.
+  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main.
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
