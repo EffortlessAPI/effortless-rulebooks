@@ -1749,9 +1749,11 @@ const siteOrCopy = (copy) => (copy === SITE ? {
 } : { ready: copy.ready, pull: () => copies.pull(copy.id), now: () => copies.now(copy), lay: (o) => copies.lay(copy, o) });
 const statusOf = (copy) => (copy === SITE ? { id: SITE.id, state: 'ready', site: true, steps: [], error: null, of: SITE.of ? { town: SITE.of.town, number: SITE.of.at ?? null } : null, parked: [...SITE.parked.keys()] } : copies.status(copy));
 const myCopy = (req) => { const who = whoIs(req); if (req.params.id === SITE.id) return inSite(who) ? SITE : null; const copy = copies.get(req.params.id); return copy && copy.person === who.id ? copy : null; };
-// The engine of whoever asks, as it is (null when it is off). Asked by every page of the front while it is in view, so it is also how a page says it is
-// looked at. It does not start an engine: home does (GET /api/home), and Start.
-app.get('/api/copies/mine', route(async (req) => {
+// The engine of whoever asks, as it is (null when it is off), with how long it has left (offInMs). Asking does not hold it (owner, 2026-12-16: "It should
+// reset when activity is taken in the site - not just having the tab open"): touch does, which a page sends when its person does something. It does not
+// start an engine: home does (GET /api/home), and Start.
+app.get('/api/copies/mine', route(async (req) => ({ engine: statusOf(engineFor(whoIs(req), req, { start: false })) })));
+app.post('/api/copies/mine/touch', route(async (req) => {
   const copy = engineFor(whoIs(req), req, { start: false });
   if (copy && copy !== SITE) copies.touch(copy.id);
   return { engine: statusOf(copy) };
@@ -1826,7 +1828,13 @@ app.post('/api/houses/open', route(async (req) => {
 }));
 // The page that shows the engine says it is still looked at, and asks for what was saved in it to be kept. Closing it is for going away for good (what is
 // not saved goes with it); going home leaves it running.
-app.post('/api/copies/:id/touch', route(async (req) => { const copy = myCopy(req); if (copy) copies.touch(copy.id); return { open: !!copy }; }));
+// The page around an open town: { active: true } when its person did something in it since it last said (the count starts again), false when it only
+// asks whether the engine is still there.
+app.post('/api/copies/:id/touch', route(async (req) => {
+  const copy = myCopy(req);
+  if (copy && copy !== SITE && req.body?.active === true) copies.touch(copy.id);
+  return { open: !!copy, offInMs: copy && copy !== SITE ? statusOf(copy).offInMs : null };
+}));
 app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
 app.post('/api/copies/:id/pull', route(async (req) => {
   const copy = myCopy(req);

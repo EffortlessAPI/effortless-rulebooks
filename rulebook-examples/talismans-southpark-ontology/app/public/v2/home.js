@@ -73,7 +73,7 @@
   // ------------------------------------------------------------------ the person's town engine
   // One for each person (the server's lib/copies.mjs): it starts when they are home, from any browser, and every house they open is put in it. While it
   // starts, the bottom of the page lists what it is putting in place, as the engine itself reports each step; then one line. Asking how it is (GET
-  // /api/copies/mine) is also how this page says it is in view: the engine is switched off thirty minutes after no page of the site was.
+  // /api/copies/mine) does not hold it: something done on a page does (active, below); thirty minutes after the last, it is switched off.
   // In the band at the top right (owner, 2026-12-15: "This should move up into title bar next to an account/logout icon"): one line that says how the designer
   // is (the step it is on while it starts); a click on it shows every step, and Start, or Restart and Stop.
   let ENGINE = null, enginePop = false;
@@ -97,8 +97,12 @@
     const buttons = state === 'off' ? `<button type="button" class="small" data-engine="start">${esc(T('boot-start'))}</button>`
       : state === 'site' || state === 'starting' ? ''
       : `<button type="button" class="small" data-engine="restart" title="${esc(T('boot-restart-hint'))}">${esc(T('boot-restart'))}</button>${state === 'ready' ? `<button type="button" class="small" data-engine="stop" title="${esc(T('boot-stop-hint'))}">${esc(T('boot-stop'))}</button>` : ''}`;
+    // How long it has left before it is switched off for being idle, beside Stop: counted from the last thing done on any page of the site (touch, below).
+    offAt = state === 'ready' && ENGINE.offInMs != null ? Date.now() + ENGINE.offInMs : null;
+    const countdown = offAt ? `<span class="es-countdown" id="engine-off-in" title="${esc(T('boot-off-in-hint'))}"></span>` : '';
     el.innerHTML = `<button type="button" id="engine-open" class="es-pill" aria-expanded="${enginePop}" aria-controls="engine-pop" title="${esc(state === 'site' ? T('boot-site-hint') : head)}"><span class="es-dot" aria-hidden="true"></span><span class="es-text">${esc(pill)}</span></button>
-      <div id="engine-pop" class="front-pop engine-pop"${enginePop ? '' : ' hidden'}><div class="es-head"><span>${esc(head)}</span></div>${state === 'site' ? `<p class="es-hint">${esc(T('boot-site-hint'))}</p>` : list}${buttons ? `<div class="es-buttons">${buttons}</div>` : ''}</div>`;
+      <div id="engine-pop" class="front-pop engine-pop"${enginePop ? '' : ' hidden'}><div class="es-head"><span>${esc(head)}</span></div>${state === 'site' ? `<p class="es-hint">${esc(T('boot-site-hint'))}</p>` : list}${buttons ? `<div class="es-buttons">${countdown}${buttons}</div>` : ''}</div>`;
+    tick();
     // a house waiting for the engine shows the same steps in its veil
     const veil = document.querySelector('.opening-veil .veil-steps');
     if (veil) veil.innerHTML = state === 'ready' ? '' : `<div class="es-head"><span>${esc(head)}</span></div>${list}`;
@@ -113,6 +117,23 @@
       ${session.admin && session.setup ? `<a href="${esc(session.setup)}" data-kind="page">${esc(T('account-setup'))}</a>` : ''}
       <button type="button" class="small" id="account-out">${esc(T(session.mode === 'dev' ? 'account-switch' : 'account-sign-out'))}</button>`;
   }
+  // The countdown beside Stop, kept true every second between looks at the engine.
+  let offAt = null;
+  function tick() {
+    const el = $('engine-off-in');
+    if (!el || offAt == null) return;
+    const s = Math.max(0, Math.round((offAt - Date.now()) / 1000));
+    el.textContent = T('boot-off-in', { time: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` });
+  }
+  setInterval(tick, 1000); // effortless: not-a-schedule (a clock on the page, drawn from the engine's own deadline)
+  // Something done on this page (a click, a key, a scroll) holds the engine: it is said at most every fifteen seconds. Having the page open does not.
+  let saidActive = 0;
+  const active = async () => {
+    if (!HOME || !ENGINE || ENGINE.site || Date.now() - saidActive < 15000) return;
+    saidActive = Date.now();
+    try { ENGINE = (await api('POST', '/api/copies/mine/touch')).engine; drawEngine(); } catch (e) { console.error(e); }
+  };
+  for (const kind of ['pointerdown', 'keydown', 'wheel', 'touchstart']) document.addEventListener(kind, active, { capture: true, passive: true });
   let engineTimer = null;
   async function lookAtEngine() {
     clearTimeout(engineTimer);

@@ -45,6 +45,14 @@ the Loops branch, three `backup/*` branches, the `video/*` tags). The platform w
 effortlessapi-www `1710cdde`. A clone made before then has the old history: reset its main to `origin/main`. A rewrite
 like that switches the ruleset off for its one push and back on (main still holds 24 merge commits from before).
 
+**A pull request into main can only be squashed (2026-12-15).** The repository offers "Squash and merge" alone (merge
+commits and "Rebase and merge" are switched off; the squashed commit's message is the pull request's title and
+description). A Loops branch may hold any number of merges: it reaches main as one commit through its pull request, never
+by a push or a fast-forward of the branch. South Park's `tools/push-with-loops.sh` pushes its branch and keeps that pull
+request open, and carries new work onto the branch when the branch was started again from main after a squash. On
+2026-12-15 the 150 commits of that branch since 14 December (21 of them merges) went onto main as 7 commits, and the
+branch was started again from them.
+
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
 There is no privileged child folder among the demos: every governed subdirectory of `rulebook-examples/` and `toy-rulebooks/` is an ordinary Effortless project, all with **the same shape**, so any effortless-rulebook-project viewer/editor can open any of them. The repo root is also an Effortless project (`effortless.json` + `effortless-rulebook/effortless-rulebook.json`) — and unlike those demos, the root additionally IS the platform: the CLI orchestrator (`./start.sh`, `orchestration/orchestrate.sh`), the local transpiler bus (`effortless serve -port 4242` over `effortless-tools/`), the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here.
