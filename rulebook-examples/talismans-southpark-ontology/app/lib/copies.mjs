@@ -206,7 +206,8 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
       return copy;
     },
     // How far a copy has come, for the pages: never its token or ticket.
-    status: (copy) => (copy ? { id: copy.id, state: copy.state, steps: copy.steps.map((x) => ({ ...x })), error: copy.error, of: copy.of ? { town: copy.of.town, number: copy.of.at ?? null } : null, parked: [...copy.parked.keys()] } : null),
+    // offInMs: how long it has left before it is closed for being idle (counted from the last thing its person did: touch), while it is ready.
+    status: (copy) => (copy ? { id: copy.id, state: copy.state, steps: copy.steps.map((x) => ({ ...x })), error: copy.error, of: copy.of ? { town: copy.of.town, number: copy.of.at ?? null } : null, parked: [...copy.parked.keys()], offInMs: copy.state === 'ready' ? Math.max(0, copy.seen + idleMs - Date.now()) : null } : null),
     // Hands the copy a town, in place of the one it has. town: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the town as it was
     // left); engine: the engine it runs on; of: what the front remembers about it ({ town, numbers }).
     // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the town it replaces).

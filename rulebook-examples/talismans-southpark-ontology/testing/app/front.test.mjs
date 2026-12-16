@@ -328,9 +328,9 @@ test('a copy nobody looks at is closed, and what was saved in it is kept first',
     const copy = await inCopy(opened.url);
     await copy.ok('POST', '/api/rules/chain/switch', { on: false });
     assert.equal((await copy.ok('POST', '/api/admin/save', { name: 'Saved, then left' })).version, 2);
-    // looked at, it stays: the page around it says so
+    // used, it stays: the page around it says somebody did something in it
     await new Promise((r) => setTimeout(r, 3500));
-    assert.deepEqual(await wendy.ok('POST', `/api/copies/${opened.copy}/touch`), { open: true });
+    assert.equal((await wendy.ok('POST', `/api/copies/${opened.copy}/touch`, { active: true })).open, true);
     await new Promise((r) => setTimeout(r, 3500));
     assert.equal((await copy.ok('GET', '/api/admin/changes')).version, 2, 'still there, seven seconds after it was opened');
     // left alone, it is closed within the idle time, and its save is a house of her town
@@ -338,6 +338,32 @@ test('a copy nobody looks at is closed, and what was saved in it is kept first',
     for (let i = 0; i < 40 && !gone; i++) { await new Promise((r) => setTimeout(r, 500)); gone = !(await wendy.ok('GET', `/api/copies/${opened.copy}`)).open; }
     assert.ok(gone, 'closed for being idle');
     assert.deepEqual((await wendy.ok('GET', '/api/home')).towns[0].houses.map((h) => [h.number, h.name]), [[1, 'The starter town'], [2, 'Saved, then left']], 'what was saved in it was kept');
+  } finally { app.stop(); }
+});
+
+// Owner, 2026-12-16: "a countdown ... next to the stop button. It should reset when activity is taken in the site - not just having the tab open."
+test('an engine counts down from the last thing its person did, and a page that is only open does not hold it', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 13, env: launcher({ TOWN_COPY_IDLE_MS: '6000' }) });
+  try {
+    const wendy = await signedIn(PORT + 13, 'wendy@example.org');
+    const first = (await wendy.ok('GET', '/api/home')).towns[0].houses[0];
+    const opened = await wendy.ok('POST', '/api/houses/open', { facts: first.key });
+    const left = async () => (await wendy.ok('GET', '/api/copies/mine')).engine?.offInMs;
+    const start = await left();
+    assert.ok(start > 0 && start <= 6000, `the engine says how long it has left: ${start}`);
+    await new Promise((r) => setTimeout(r, 1500));
+    const later = await left();
+    assert.ok(later < start - 1000, `asking how it is does not hold it: ${start} then ${later}`);
+    assert.equal((await wendy.ok('POST', `/api/copies/${opened.copy}/touch`, { active: false })).open, true, 'the open page still learns the engine is there');
+    assert.ok(await left() < start - 1000, 'and that does not hold it either');
+    const touched = (await wendy.ok('POST', '/api/copies/mine/touch')).engine.offInMs;
+    assert.ok(touched > 5000, `something done at home starts the count again: ${touched}`);
+    await new Promise((r) => setTimeout(r, 1500));
+    assert.ok((await wendy.ok('POST', `/api/copies/${opened.copy}/touch`, { active: true })).offInMs > 5000, 'and so does something done in the town');
+    // only asking, every half second, it is closed within the idle time
+    let gone = false;
+    for (let i = 0; i < 30 && !gone; i++) { await new Promise((r) => setTimeout(r, 500)); gone = (await wendy.ok('GET', '/api/copies/mine')).engine === null; }
+    assert.ok(gone, 'a page that is only open lets it go');
   } finally { app.stop(); }
 });
 
@@ -435,6 +461,10 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     const shown = JSON.parse(decodeURIComponent(await page.run(`location.hash.slice(1)`)));
     assert.ok(shown.copy && !shown.url.includes('ticket'), 'the ticket is not left in the address');
     await new Promise((r) => setTimeout(r, 4000));
+    // a click inside the town (another site, in the frame) tells the page around it, which is what holds the engine
+    await page.run(`window.townActive = 0; addEventListener('message', (e) => { if (e.data?.type === 'town-active') window.townActive++; })`);
+    await page.click(700, 600);
+    await page.until(`window.townActive > 0`, 'something done in the town is said to the page around it');
     await page.click(60, 26);                                   // the logo of the town inside the frame
     await page.until(`location.pathname === '/v2/towns.html' && document.querySelectorAll('.town').length === 2`, 'home again, still signed in');
     assert.equal(await page.run(`fetch('/api/copies/${shown.copy}').then((r) => r.json()).then((j) => j.open)`), true, 'and the engine is still running');
@@ -450,6 +480,12 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     await page.run(`document.getElementById('engine-open').click()`);
     assert.equal(await page.run(`document.getElementById('engine-pop').hidden`), false, 'a click on it shows what it did');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-pop [data-engine]')].map((b) => b.dataset.engine)`), ['restart', 'stop']);
+    // beside Stop, how long it has left, counting down (owner, 2026-12-16)
+    assert.equal(await page.run(`document.querySelector('#engine-pop .es-buttons').firstElementChild.id`), 'engine-off-in', 'the countdown is beside Restart and Stop');
+    const countdown = () => page.run(`document.getElementById('engine-off-in').textContent`);
+    const was = await countdown();
+    assert.match(was, /^Switches off in (29:[0-5]\d|30:00)$/, 'thirty minutes from what was just done');
+    await page.until(`document.getElementById('engine-off-in').textContent !== ${JSON.stringify(was)}`, 'it counts down by itself');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#engine-status li[data-step]')].map((li) => li.querySelector('span:not(.mark)').firstChild.textContent)`), ['Breaking ground', 'Laying the foundations', 'Teaching the town its rules', 'Putting in the tools', 'Moving everyone in'], 'and what it did, once asked, in five friendly steps');
     await page.run(`fetch('/api/copies/${shown.copy}/close', { method: 'POST' })`);
     // the account: who is signed in, and the way out
