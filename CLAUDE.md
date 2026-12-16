@@ -53,6 +53,12 @@ request open, and carries new work onto the branch when the branch was started a
 2026-12-15 the 150 commits of that branch since 14 December (21 of them merges) went onto main as 7 commits, and the
 branch was started again from them.
 
+**A publish squashes it (2026-12-16).** South Park's `effortless-app.json` says `"publishToMain": true`, so every
+successful publish from Loops (any stage) squash-merges the branch's pull request into main and starts the branch again
+from it (effortlessapi-www `bcdb1e11`, `stages/publish.js` over `github-user/link.js` `mergePr`); nobody merges by hand,
+and a failure to merge is in the publish's log. The same day main from `f52cd4c1` (2026-12-03) was squashed to one commit
+per day; every original is on `backup/main-before-daily-squash-2026-12-16`, so the IDs the videos pin still resolve.
+
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
 There is no privileged child folder among the demos: every governed subdirectory of `rulebook-examples/` and `toy-rulebooks/` is an ordinary Effortless project, all with **the same shape**, so any effortless-rulebook-project viewer/editor can open any of them. The repo root is also an Effortless project (`effortless.json` + `effortless-rulebook/effortless-rulebook.json`) — and unlike those demos, the root additionally IS the platform: the CLI orchestrator (`./start.sh`, `orchestration/orchestrate.sh`), the local transpiler bus (`effortless serve -port 4242` over `effortless-tools/`), the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here.
