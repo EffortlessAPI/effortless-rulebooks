@@ -892,6 +892,23 @@ window.RulebookAdmin = (function () {
           try { await fetch('/api/copies/site/pull', { method: 'POST' }); } finally { ROOT.location.href = '/v2/towns.html'; }
         });
         savedVersion = f.version;
+        // What its person does in the town (a click, a key, a scroll, in this page or any frame of this site inside it: the street, the graph, an
+        // editor) is what holds the engine (owner, 2026-12-16): the page around it is told, at most every fifteen seconds, and tells the front.
+        if (!copy.site && window === ROOT) {
+          let said = 0;
+          const tell = () => { if (Date.now() - said < 15000) return; said = Date.now(); ROOT.parent.postMessage({ type: 'town-active' }, copy.front); };
+          const watch = (w) => {
+            let doc;
+            try { doc = w.document; } catch { return; }          // a frame of another site (an editor on a port of its own): its clicks are its own
+            if (!doc || w.erbActiveWatched) return;
+            w.erbActiveWatched = true;
+            for (const kind of ['pointerdown', 'keydown', 'wheel', 'touchstart']) doc.addEventListener(kind, tell, { capture: true, passive: true });
+            const frames = () => { for (const fr of doc.querySelectorAll('iframe')) { if (!fr.erbActiveWatched) { fr.erbActiveWatched = true; fr.addEventListener('load', () => watch(fr.contentWindow)); } watch(fr.contentWindow); } };
+            frames();
+            new w.MutationObserver(frames).observe(doc, { childList: true, subtree: true });
+          };
+          watch(window);
+        }
       }
       // The engine is the one the town runs on (the app's own; a version is opened on the one it was saved with), unless this visit names one.
       engineId ??= f.engine;

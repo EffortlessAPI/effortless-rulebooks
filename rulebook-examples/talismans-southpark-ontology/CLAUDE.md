@@ -415,9 +415,11 @@ runtime - so that we can reclaim that whole top computed by section".
   the ones after are paced over the fresh address's wait (`ADDRESS_WAIT_MS` in `copies.mjs`, measured about 50 s), and what the copy itself reports
   (`GET /api/town/boot`: `bootChecks`, and before the app starts `town-copy/boot-status.mjs` with the entrypoint's `TOWN_BOOT_LOG`) replaces them with
   their real states and times; moving everyone in is done only when the copy is ready. Home draws them in the band at the top right, beside the account icon (`#engine-status`: one line, its steps and Start / Restart / Stop under it on a click; `#account`: who is signed in and Sign out, the seed's `POST /api/auth/logout`; the seed's own pill is hidden by `::part(badge)` once signed in; owner, 2026-12-15), words `boot-*` and `account-*`. `/v2/town.html`
-  frames it, says it is looked at every minute, and has saves kept (`/api/copies/:id/pull`, `keepSaved`); going home leaves it running. Every page of
-  the front asks `GET /api/copies/mine`, which is how an engine knows it is looked at; one not looked at for `TOWN_COPY_IDLE_MS` (thirty minutes) is
-  closed, its saves kept first. `POST /api/copies/mine/start|stop|restart` are home's buttons. With neither command set, a house opens in the site's own
+  frames it and has saves kept (`/api/copies/:id/pull`, `keepSaved`); going home leaves it running. **An engine is held by what its person DOES,
+  never by a page being open** (owner, 2026-12-16): a click, a key, a scroll on home (`POST /api/copies/mine/touch`) or inside the town (the copy's
+  `admin-shared.js` watches its own frames and posts `town-active` to `town.html`, which sends `/api/copies/:id/touch {active: true}`), each said at most
+  every 15 s; `GET /api/copies/mine` and `touch {active: false}` only ask. One nobody has done anything in for `TOWN_COPY_IDLE_MS` (thirty minutes) is
+  closed, its saves kept first; its status carries `offInMs`, the countdown beside Stop (`boot-off-in`). `POST /api/copies/mine/start|stop|restart` are home's buttons. With neither command set, a house opens in the site's own
   rows, as before.
 - **An admin's towns run in the site itself, on every stage, Dev included; a member's in an engine of their own, Dev included** (owner, 2026-12-15: "ej and admin on dev run it locally - but make stan a user that opens up the external engine like it does on production"; `SITE` in `server.js`). The sign-in reads its session only under `/api`, so for a page the front reads it from the seed's own cookie with the seed's `readSession` (without it `/v2/` sent a signed-in admin home: "The town is not opening"): an admin passessuch a person passes the front's gate to every page
   and route, a house is laid into the front's own rows in memory (`layHere` with `files: false`, over `layTownInto`; the files stay the build's), and the
@@ -450,7 +452,7 @@ runtime - so that we can reclaim that whole top computed by section".
 - **Build this project with `tools/build.sh`, never a bare `effortless build`** (2026-12-15). A build's last step drops and reloads this machine's
   database, and the people who joined, their towns and every saved version exist ONLY there. The script copies those three tables out first (with a
   `pg_dump` of the server's own version: Homebrew's older one refuses, which is how two towns and eight versions were lost that day while the build ran
-  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`.
+  on), stops before building if the copy fails or is empty, builds, and puts them back. Push with `tools/push-with-loops.sh`: it pushes the Loops branch and keeps its one pull request into main open; main takes it only by "Squash and merge" (the only merge GitHub offers here since 2026-12-15). Never push the branch to main.
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
