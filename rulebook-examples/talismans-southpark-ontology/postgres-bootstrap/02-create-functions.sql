@@ -1112,6 +1112,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT street_student_cap_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_street_go_to_school_is_on
+-- Helper function: Get StreetGoToSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_go_to_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_go_to_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_graphs_street_big_school_is_on
 -- Helper function: Get StreetBigSchoolIsOn from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations

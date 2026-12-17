@@ -90,6 +90,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
     assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
     // The stop's words stand in the row of houses as one more house (so they never cover one), and the line above the sides leaves them out.
+    // the note starts closed (owner, 2026-12-16); its ? opens it
+    await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden`), 'the note starts closed');
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
     assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 South Park' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
@@ -106,6 +110,10 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {
     await page.size(1500, 900);
+    // it starts closed (owner, 2026-12-16: "the help should be hidden right out of the gate (until someone presses the ? button)")
+    await page.until(inFrame('stop-editor', `d.defaultView.street && d.defaultView.street.plan() && !d.getElementById('words-open').hidden`), 'the note starts closed: a question mark');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text')`)), null, 'no note at first');
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note');
     assert.equal(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words-text')).backgroundColor`)), 'rgb(255, 243, 168)', 'the note is yellow');
     assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');

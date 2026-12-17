@@ -43,6 +43,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StreetFavoriteColorIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A favorite color rings a picture\" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetAddressIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A physical address is a house plate\" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetStudentCapIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A student wears a graduation cap\" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
+      {"name": "StreetGoToSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"Children go to school\" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetBigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A big school is drawn big, with the BIG sign\" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetSchoolBusIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"The big school's bus\" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetEmptySchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"The EMPTY sign\" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
@@ -99,7 +100,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolMinSize": 2, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "InverseIsOn": true, "SymmetricIsOn": true, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 1, "StreetNoteIsClosed": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolMinSize": 2, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "InverseIsOn": true, "SymmetricIsOn": true, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true}
     ]
   },
   "Portraits": {
@@ -694,7 +695,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PickLinkId": "defined:isA:BigSchoolStudent|reads|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "reads", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
       {"PickLinkId": "defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool", "FromPick": "defined:isA:BigSchoolStudent", "Relation": "needs", "ToPick": "defined:isA:BigSchool", "IsRequired": true},
       {"PickLinkId": "isGrandparentOf|needs|rule:chain", "Name": null, "FromPick": "isGrandparentOf", "Relation": "needs", "ToPick": "rule:chain", "IsRequired": true},
-      {"PickLinkId": "isGrandparentOf|reads|isParentOf", "Name": null, "FromPick": "isGrandparentOf", "Relation": "reads", "ToPick": "isParentOf", "IsRequired": true}
+      {"PickLinkId": "isGrandparentOf|reads|isParentOf", "Name": null, "FromPick": "isGrandparentOf", "Relation": "reads", "ToPick": "isParentOf", "IsRequired": true},
+      {"PickLinkId": "isAncestorOf|needs|rule:subproperty", "Name": null, "FromPick": "isAncestorOf", "Relation": "needs", "ToPick": "rule:subproperty", "IsRequired": true},
+      {"PickLinkId": "isAncestorOf|needs|rule:transitive", "Name": null, "FromPick": "isAncestorOf", "Relation": "needs", "ToPick": "rule:transitive", "IsRequired": true}
     ]
   },
   "StreetFeatures": {
@@ -716,9 +719,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StreetFeatureId": "favoriteColor", "Reasoning": "south-park", "Label": "A favorite color rings a picture", "Description": "A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.", "StreetFeatureGroup": "whoTheyAre", "SortOrder": 4, "SwitchField": "StreetFavoriteColorIsOn"},
       {"StreetFeatureId": "address", "Reasoning": "south-park", "Label": "A physical address is a house plate", "Description": "A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.", "StreetFeatureGroup": "whoTheyAre", "SortOrder": 5, "SwitchField": "StreetAddressIsOn"},
       {"StreetFeatureId": "studentCap", "Reasoning": "south-park", "Label": "A student wears a graduation cap", "Description": "Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.", "StreetFeatureGroup": "whoTheyAre", "SortOrder": 6, "SwitchField": "StreetStudentCapIsOn"},
-      {"StreetFeatureId": "bigSchool", "Reasoning": "south-park", "Label": "A big school is drawn big, with the BIG sign", "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.", "StreetFeatureGroup": "schools", "SortOrder": 7, "SwitchField": "StreetBigSchoolIsOn"},
-      {"StreetFeatureId": "schoolBus", "Reasoning": "south-park", "Label": "The big school's bus", "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.", "StreetFeatureGroup": "schools", "SortOrder": 8, "SwitchField": "StreetSchoolBusIsOn"},
-      {"StreetFeatureId": "emptySchool", "Reasoning": "south-park", "Label": "The EMPTY sign", "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.", "StreetFeatureGroup": "schools", "SortOrder": 9, "SwitchField": "StreetEmptySchoolIsOn"}
+      {"StreetFeatureId": "goToSchool", "Reasoning": "south-park", "Label": "Children go to school", "Description": "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school.", "StreetFeatureGroup": "schools", "SortOrder": 7, "SwitchField": "StreetGoToSchoolIsOn"},
+      {"StreetFeatureId": "bigSchool", "Reasoning": "south-park", "Label": "A big school is drawn big, with the BIG sign", "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.", "StreetFeatureGroup": "schools", "SortOrder": 8, "SwitchField": "StreetBigSchoolIsOn"},
+      {"StreetFeatureId": "schoolBus", "Reasoning": "south-park", "Label": "The big school's bus", "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.", "StreetFeatureGroup": "schools", "SortOrder": 9, "SwitchField": "StreetSchoolBusIsOn"},
+      {"StreetFeatureId": "emptySchool", "Reasoning": "south-park", "Label": "The EMPTY sign", "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.", "StreetFeatureGroup": "schools", "SortOrder": 10, "SwitchField": "StreetEmptySchoolIsOn"}
     ]
   },
   "StreetFeatureGroups": {
@@ -733,7 +737,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"StreetFeatureGroupId": "outAndAbout", "Label": "Out and about", "Description": "What people do on the street: play, juggle, fight.", "SortOrder": 1},
       {"StreetFeatureGroupId": "whoTheyAre", "Label": "Who they are", "Description": "What a person's picture and house say about them: a color, an address, a cap.", "SortOrder": 2},
-      {"StreetFeatureGroupId": "schools", "Label": "Schools", "Description": "How schools are drawn: big, with a bus, or empty.", "SortOrder": 3}
+      {"StreetFeatureGroupId": "schools", "Label": "Schools", "Description": "Whether children go to school, and how schools are drawn: big, with a bus, or empty.", "SortOrder": 3}
     ]
   },
   "FactPatterns": {
@@ -1143,6 +1147,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "town-needs", "Text": "needs {rules}"},
       {"PageTextId": "town-needs-title", "Text": "Without {rules}, {what} is only a one-way link or has nothing to conclude from: switch {rules} on."},
       {"PageTextId": "town-also-on", "Text": "Also switched on: {rules} (it is what {what} needs)."},
+      {"PageTextId": "town-also-off", "Text": "{rules} went off with {what}: nothing switched on needs it any more."},
       {"PageTextId": "town-in-templates", "Text": "In the templates: {names}"},
       {"PageTextId": "town-in-no-template", "Text": "In no template but the full town"},
       {"PageTextId": "town-needs-hover", "Text": "This relationship is incomplete without {rules}: ticking it switches {rules} on too."},
@@ -7650,7 +7655,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Reasoning": [
-        "A reasoning **must** have a label; a big school min size; and a street speed, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is closed; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
+        "A reasoning **must** have a label; a big school min size; and a street speed, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is closed; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
       ],
       "Portraits": [
         "A portrait **must** have a display name; a page; an image; and a sort order."
@@ -7784,4 +7789,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "d2105e32ce68e7d9" };
+}, stamp: "3174429f18465cd0" };

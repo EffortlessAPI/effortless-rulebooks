@@ -2204,6 +2204,12 @@ talismans-south-park-ontology-explainer:streetFriendsPlayIsOn a owl:DatatypeProp
     rdfs:label "StreetFriendsPlayIsOn" ;
     rdfs:comment "Whether the street draws \"Friends play at the park\" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says." .
 
+talismans-south-park-ontology-explainer:streetGoToSchoolIsOn a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "StreetGoToSchoolIsOn" ;
+    rdfs:comment "Whether the street draws \"Children go to school\" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says." .
+
 talismans-south-park-ontology-explainer:streetJugglerIsOn a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:boolean ;

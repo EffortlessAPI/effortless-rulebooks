@@ -39,6 +39,7 @@
         "StreetFavoriteColorIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetFavoriteColorIsOn",
         "StreetAddressIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetAddressIsOn",
         "StreetStudentCapIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetStudentCapIsOn",
+        "StreetGoToSchoolIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetGoToSchoolIsOn",
         "StreetBigSchoolIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetBigSchoolIsOn",
         "StreetSchoolBusIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetSchoolBusIsOn",
         "StreetEmptySchoolIsOn": "https://example.org/south-park-ontology-in-sdlaf#streetEmptySchoolIsOn",

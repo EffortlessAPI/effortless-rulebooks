@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
+//   plan(view) -> { toSchool, people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules, in the order of their priority (owner, 2026-12-13: "the house NUMBER overrides everything else. No house numbers then get matched with the same
@@ -25,7 +25,7 @@
 // makes someone a juggler, or a bus rider"): every drawing above is a feature of the town's StreetFeatures catalog (StreetFeatureId), and which are off is the
 // town's (each row's SwitchField names a field of the one world row; street.js reads it and its gear writes it): `plan(view, { off })` takes the ids of the features switched off. An off
 // feature is not drawn and has no effect on this plan (no friends, no juggler, no fights, no colour, no address, no cap, no big school, no bus, no empty
-// sign); the fact stays in the model and on the graph, and the street decides nothing about it. With no `off`, everything is drawn.
+// sign, nobody at school); the fact stays in the model and on the graph, and the street decides nothing about it. With no `off`, everything is drawn.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   function plan(view, options = {}) {
     const rows = (name) => { if (!view.tables[name]) throw new Error(`The town model has no table ${name}`); return view.tables[name].rows; };
@@ -89,7 +89,8 @@
       siblingsOf.get(r.Subject).add(r.ObjectText); siblingsOf.get(r.ObjectText).add(r.Subject);
     }
     const attends = new Map();
-    for (const r of rows('Enrollments')) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);
+    // Going to school is a feature too (goToSchool): off, nobody goes, so nobody walks or rides to a school and no bus runs; the schools and the facts stay.
+    for (const r of draws('goToSchool') ? rows('Enrollments') : []) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);
 
     // Households: the people joined by the rules above, in this order: the same address first; then spouses; then each child without an address of their own
     // to a parent. A join that would put two different addresses in one house is not made. A child who is a parent themselves lives with their own family,
@@ -176,9 +177,9 @@
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
       // big: drawn big (a bigger building, a parking lot, the BIG sign); bus: the big school's bus runs, and its children wear the bus badge. The bus
-      // is the big school's, so with no big school there is none. empty: the EMPTY sign and a bare playground.
+      // is the big school's, so with no big school there is none, and with nobody going to school none runs. empty: the EMPTY sign and a bare playground.
       const big = s.IsBigSchool === true && shows('IsBigSchool') && draws('bigSchool');
-      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big, bus: big && draws('schoolBus'), minSize: s.BigSchoolMinSize ?? null,
+      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big, bus: big && draws('schoolBus') && draws('goToSchool'), minSize: s.BigSchoolMinSize ?? null,
         empty: s.IsEmptyBuilding === true && shows('IsEmptyBuilding') && draws('emptySchool') };
     });
     const busOf = new Map(schools.map((s) => [s.id, s.bus]));
@@ -189,7 +190,7 @@
     const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) && draws('emptySchool') }));
-    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true && busOf.get(attends.get(p.IndividualId)) === true, student: p.IsStudent === true && draws('studentCap'), color: colorOf.get(p.IndividualId) ?? null, juggler: jugglers.has(p.IndividualId), address: addressOf.get(p.IndividualId) ?? null })), households, schools,
+    return { toSchool: draws('goToSchool'), structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true && busOf.get(attends.get(p.IndividualId)) === true, student: p.IsStudent === true && draws('studentCap'), color: colorOf.get(p.IndividualId) ?? null, juggler: jugglers.has(p.IndividualId), address: addressOf.get(p.IndividualId) ?? null })), households, schools,
       homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };

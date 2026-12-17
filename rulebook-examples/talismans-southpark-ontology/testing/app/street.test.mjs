@@ -262,33 +262,32 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const speedOf = () => page.run(`[street.speed(), document.getElementById('wall-clock').dataset.speed].join()`);
     const press = () => page.run(`document.getElementById('wall-clock').click()`);
     const badge = () => page.run(`(() => { const e = document.getElementById('clock-speed'); return e.hidden ? '' : e.textContent; })()`);
-    assert.equal(await speedOf(), '1,1', 'it starts at 1x');
-    assert.equal(await badge(), '', 'with nothing shown');
-    await press();
-    assert.equal(await speedOf(), '2,2', 'a press goes faster: 2x');
+    assert.equal(await speedOf(), '2,2', 'it starts at 2x (owner, 2026-12-16: "the speed should be 2x by default")');
     assert.equal(await badge(), '2x', 'and says so beside the clock');
     await press();
-    assert.equal(await speedOf(), '4,4', 'then 4x');
+    assert.equal(await speedOf(), '4,4', 'a press goes faster: 4x');
     await press();
     assert.equal(await speedOf(), '10,10', 'then 10x');
     await press();
-    assert.equal(await speedOf(), '1,1', 'and after the fastest it is back to 1x');
-    assert.equal(await badge(), '', 'with nothing shown again');
+    assert.equal(await speedOf(), '1,1', 'after the fastest it is back to 1x');
+    assert.equal(await badge(), '', 'with nothing shown');
+    await press();
+    assert.equal(await speedOf(), '2,2', 'and then 2x again');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
     // The hands are the time of the day, and the pace is the town's (Reasoning.StreetSpeed): another visit runs at the speed the town says.
     const townSpeed = async (n) => { for (let i = 0; i < 80; i++) { if ((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].StreetSpeed === n) return; await new Promise((r) => setTimeout(r, 100)); } assert.fail(`the town never said the day goes by at ${n}x`); };
-    await townSpeed(1);
+    await townSpeed(2);
     await page.run(`street.setTime(0.3)`);                                      // 8:30
     await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
     assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
-    await press();                                                              // 2x
+    await press();                                                              // 4x
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
+    await townSpeed(4);
+    await page.until(`street.speed() === 4`, 'another visit runs at 4x: the town says so');
+    await press(); await press(); await press();                                // 10x, 1x and back to 2x
+    assert.equal(await speedOf(), '2,2');
     await townSpeed(2);
-    await page.until(`street.speed() === 2`, 'another visit runs at 2x: the town says so');
-    await press(); await press(); await press();                                // 4x, 10x and back to its own pace
-    assert.equal(await speedOf(), '1,1');
-    await townSpeed(1);
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
@@ -780,7 +779,7 @@ test('an empty school\'s playground has no equipment; somebody attending it brin
 // What the street can draw (owner, 2026-12-13): "The UI just shows what it is given ... But has no understanding of what gives someone a sibling, or what makes someone
 // a juggler, or a bus rider." Each drawing the street can do is a feature of the town's StreetFeatures catalog (key); which are off is the town's (a field of
 // its world row each; the street's gear writes them): plan(view, { off }) takes the ids. An off feature is not drawn and has no effect on the plan, while the fact is still in the model.
-const FEATURES = ['friendsPlay', 'juggler', 'siblingFights', 'favoriteColor', 'address', 'studentCap', 'bigSchool', 'schoolBus', 'emptySchool'];
+const FEATURES = ['friendsPlay', 'juggler', 'siblingFights', 'favoriteColor', 'address', 'studentCap', 'goToSchool', 'bigSchool', 'schoolBus', 'emptySchool'];
 function featureTown() {
   const view = town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle', 'Gerald'], schools: ['Elementary', 'NorthPark'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']],
     attends: [['Stan', 'Elementary'], ['Shelly', 'Elementary'], ['Kyle', 'Elementary']], big: ['Elementary'], friends: [['Stan', 'Kyle'], ['Kyle', 'Stan']],
@@ -818,6 +817,14 @@ test('a street feature that is switched off is not drawn and has no effect on th
   const walk = off('schoolBus');
   assert.deepEqual([walk.schools[0].big, walk.schools[0].bus, walk.people.find((x) => x.id === 'Stan').bigSchool], [true, false, false], 'a big school, with no bus and no badge');
   assert.deepEqual([off('emptySchool').schools.find((s) => s.id === 'NorthPark').empty], [false], 'no EMPTY sign');
+  // Going to school off (owner, 2026-12-16: "Going to school should be an option on the UI settings. I should be able to disable it."): nobody goes to school, so
+  // nobody walks or rides there and no bus runs; the schools stay, as big or as empty as the town says, and the students are still students.
+  const home = off('goToSchool');
+  assert.deepEqual(home.attends, {}, 'nobody goes to school');
+  assert.ok(home.schools.every((s) => s.students.length === 0 && s.bus === false), 'no school has anybody coming, and no bus runs');
+  assert.deepEqual([home.schools.find((s) => s.id === 'Elementary').big, home.schools.find((s) => s.id === 'NorthPark').empty], [true, true], 'the schools are as the town says');
+  assert.ok(home.people.every((x) => !x.bigSchool), 'nobody wears the bus badge');
+  assert.ok(home.people.find((x) => x.id === 'Stan').student, 'a student is still a student');
   // Each switch is its own: with one off, every other thing the plan says is as it was.
   for (const id of FEATURES) {
     const rest = JSON.parse(JSON.stringify(off(id))), was = JSON.parse(JSON.stringify(on));

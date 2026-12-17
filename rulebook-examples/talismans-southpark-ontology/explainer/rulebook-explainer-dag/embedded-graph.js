@@ -50,6 +50,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StreetFavoriteColorIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A favorite color rings a picture\" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetAddressIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A physical address is a house plate\" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetStudentCapIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A student wears a graduation cap\" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
+      {"name": "StreetGoToSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"Children go to school\" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetBigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"A big school is drawn big, with the BIG sign\" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetSchoolBusIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"The big school's bus\" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
       {"name": "StreetEmptySchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the street draws \"The EMPTY sign\" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."},
@@ -74,7 +75,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 1, "StreetNoteIsClosed": false, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 8, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 10, "HasFactsToAdd": true, "NextFactSortOrder": 7, "MaxActivationSeq": 23, "NextActivationSeq": 24, "MaxListedSortOrder": 23, "NextListedSortOrder": 24, "MaxSortOrder": 100467, "NextCandidateSortOrder": 100468}
+      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true, "StreetFriendsPlayIsOn": true, "StreetJugglerIsOn": true, "StreetSiblingFightsIsOn": true, "StreetFavoriteColorIsOn": true, "StreetAddressIsOn": true, "StreetStudentCapIsOn": true, "StreetGoToSchoolIsOn": true, "StreetBigSchoolIsOn": true, "StreetSchoolBusIsOn": true, "StreetEmptySchoolIsOn": true, "StreetSpeed": 2, "StreetNoteIsClosed": true, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 8, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 10, "HasFactsToAdd": true, "NextFactSortOrder": 7, "MaxActivationSeq": 23, "NextActivationSeq": 24, "MaxListedSortOrder": 23, "NextListedSortOrder": 24, "MaxSortOrder": 100467, "NextCandidateSortOrder": 100468}
     ]
   },
   "Rules": {
@@ -2050,7 +2051,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "towns-opening", "Text": "Opening v{number}…", "Name": "towns-opening"},
       {"PageTextId": "towns-opening-mix", "Text": "Opening the mix…", "Name": "towns-opening-mix"},
       {"PageTextId": "towns-opening-template", "Text": "Starting from {label}…", "Name": "towns-opening-template"},
-      {"PageTextId": "towns-copies-hint", "Text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it.", "Name": "towns-copies-hint"},
+      {"PageTextId": "towns-copies-hint", "Text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.", "Name": "towns-copies-hint"},
       {"PageTextId": "home-your-towns", "Text": "Your town designs", "Name": "home-your-towns"},
       {"PageTextId": "home-signed-in", "Text": "Signed in as {name}", "Name": "home-signed-in"},
       {"PageTextId": "home-sign-out", "Text": "Sign out", "Name": "home-sign-out"},
@@ -2058,6 +2059,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-join-hint", "Text": "Type your email to start designing a town of your own.", "Name": "home-join-hint"},
       {"PageTextId": "home-join-go", "Text": "Join", "Name": "home-join-go"},
       {"PageTextId": "home-join-done", "Text": "You are in. Pick your name above.", "Name": "home-join-done"},
+      {"PageTextId": "landing-title", "Text": "Design a town, and watch it work out the rest", "Name": "landing-title"},
+      {"PageTextId": "landing-lead", "Text": "Put people in a town. Say who is married to whom, whose parent somebody is and which school each child goes to, and switch the rules on and off. The town works out everything that follows, the same on every engine, and every design you save is a house on its street that you can go back to, or mix with another.", "Name": "landing-lead"},
+      {"PageTextId": "landing-sign-in", "Text": "Sign in to design a town of your own", "Name": "landing-sign-in"},
+      {"PageTextId": "landing-video-title", "Text": "Build the Town by Asking", "Name": "landing-video-title"},
+      {"PageTextId": "landing-video-url", "Text": "https://youtu.be/cT7leHvBPu0", "Name": "landing-video-url"},
+      {"PageTextId": "landing-shorts-title", "Text": "Shorts", "Name": "landing-shorts-title"},
+      {"PageTextId": "landing-short-1-title", "Text": "Shelly's First Day of School", "Name": "landing-short-1-title"},
+      {"PageTextId": "landing-short-1-url", "Text": "https://youtu.be/cRDlDqvWHgc", "Name": "landing-short-1-url"},
+      {"PageTextId": "landing-short-2-title", "Text": "Every Version Comes Back", "Name": "landing-short-2-title"},
+      {"PageTextId": "landing-short-2-url", "Text": "https://youtu.be/ggjto1l6zW8", "Name": "landing-short-2-url"},
+      {"PageTextId": "landing-short-3-title", "Text": "Same Coffee in Every Cup", "Name": "landing-short-3-title"},
+      {"PageTextId": "landing-short-3-url", "Text": "https://youtu.be/tMLIRYlTS0s", "Name": "landing-short-3-url"},
+      {"PageTextId": "landing-watch", "Text": "Watch on YouTube", "Name": "landing-watch"},
       {"PageTextId": "home-new-town", "Text": "Design a new town from a template", "Name": "home-new-town"},
       {"PageTextId": "home-templates-title", "Text": "Start a new design from", "Name": "home-templates-title"},
       {"PageTextId": "home-template-file", "Text": "The starter town", "Name": "home-template-file"},
@@ -2081,6 +2095,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "boot-restart-hint", "Text": "Keeps what was saved in it, switches it off and starts a fresh one", "Name": "boot-restart-hint"},
       {"PageTextId": "boot-stop", "Text": "Stop", "Name": "boot-stop"},
       {"PageTextId": "boot-stop-hint", "Text": "Keeps what was saved in it and switches it off; what was not saved goes with it", "Name": "boot-stop-hint"},
+      {"PageTextId": "boot-off-in", "Text": "Switches off in {time}", "Name": "boot-off-in"},
+      {"PageTextId": "boot-off-in-hint", "Text": "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.", "Name": "boot-off-in-hint"},
       {"PageTextId": "boot-site", "Text": "Your designs open in this site itself", "Name": "boot-site"},
       {"PageTextId": "boot-site-hint", "Text": "As an admin, your designs open in the site’s own process: a change to its code is there as soon as the site restarts, and there is no designer to start or stop. The newest house of each admin design is a template for everybody.", "Name": "boot-site-hint"},
       {"PageTextId": "boot-site-no-restart", "Text": "Your designs open in this site itself: there is no designer of yours to start or stop.", "Name": "boot-site-no-restart"},
@@ -2100,6 +2116,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-in-engine", "Text": "Open in your designer now", "Name": "home-in-engine"},
       {"PageTextId": "home-in-engine-unsaved", "Text": "Has changes you have not saved", "Name": "home-in-engine-unsaved"},
       {"PageTextId": "stop-graph-engine", "Text": "{engine} · {ms} ms", "Name": "stop-graph-engine"},
+      {"PageTextId": "account-title", "Text": "{name}: your account", "Name": "account-title"},
+      {"PageTextId": "account-sign-out", "Text": "Sign out", "Name": "account-sign-out"},
+      {"PageTextId": "account-switch", "Text": "Switch person", "Name": "account-switch"},
+      {"PageTextId": "account-setup", "Text": "Sign-in setup", "Name": "account-setup"},
       {"PageTextId": "home-drag-hint", "Text": "Click the house to open it. Drag it onto another house to bring its facts into that house's rules.", "Name": "home-drag-hint"},
       {"PageTextId": "home-drop-here", "Text": "Drop to bring v{from}'s facts here", "Name": "home-drop-here"},
       {"PageTextId": "home-drop-self", "Text": "A house dropped on itself brings nothing: drop it on another house.", "Name": "home-drop-self"},
@@ -2118,7 +2138,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "home-drop-cancel", "Text": "Cancel", "Name": "home-drop-cancel"},
       {"PageTextId": "home-town-delete", "Text": "Delete this design", "Name": "home-town-delete"},
       {"PageTextId": "home-town-delete-confirm", "Text": "Delete {label} and its {count} saved houses? This cannot be undone.", "Name": "home-town-delete-confirm"},
-      {"PageTextId": "home-town-deleted", "Text": "{label} is deleted.", "Name": "home-town-deleted"}
+      {"PageTextId": "home-town-deleted", "Text": "{label} is deleted.", "Name": "home-town-deleted"},
+      {"PageTextId": "home-house-delete", "Text": "Delete this house", "Name": "home-house-delete"},
+      {"PageTextId": "home-house-delete-confirm", "Text": "Delete house v{number} of {label}? This cannot be undone.", "Name": "home-house-delete-confirm"},
+      {"PageTextId": "home-house-delete-last-confirm", "Text": "v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone.", "Name": "home-house-delete-last-confirm"},
+      {"PageTextId": "home-house-deleted", "Text": "House v{number} of {label} is deleted.", "Name": "home-house-deleted"}
     ]
   },
   "Engines": {
@@ -7464,7 +7488,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; a big school min size; and a street speed, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is closed."
+        "A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; a big school min size; and a street speed, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is closed."
       ],
       "Rules": [
         "A rule **must** have a label; an explanation; and a sort order, and record whether it is enabled and whether it is an addition."
@@ -12502,7 +12526,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "في كل سجل «graph»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «literal quote»، وحقل «literal type marker»، وحقل «built in source text»، وحقل «user source text»، وحقل «no conclusions text»، وحقل «rounds»، وحقل «big school min size»، وحقل «street speed»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «closed»."
+        "في كل سجل «graph»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «literal quote»، وحقل «literal type marker»، وحقل «built in source text»، وحقل «user source text»، وحقل «no conclusions text»، وحقل «rounds»، وحقل «big school min size»، وحقل «street speed»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «closed»."
       ],
       "Rules": [
         "في كل سجل «rule»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «explanation»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «enabled» وما إذا كان مصنّفًا على أنه «addition»."
@@ -17540,7 +17564,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Ein Graph **muss** ein Label; eine Literal Quote; ein Literal Type Marker; ein Built in Source Text; ein User Source Text; ein No Conclusions Text; ein Rounds; eine Big School Min Size; und ein Street Speed haben und erfassen, ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; und ob es ist closed."
+        "Ein Graph **muss** ein Label; eine Literal Quote; ein Literal Type Marker; ein Built in Source Text; ein User Source Text; ein No Conclusions Text; ein Rounds; eine Big School Min Size; und ein Street Speed haben und erfassen, ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; ob es ist on; und ob es ist closed."
       ],
       "Rules": [
         "Eine Rule **muss** ein Label; eine Explanation; und ein Sort Order haben und erfassen, ob es ist enabled und ob es ist eine Addition."
@@ -22578,7 +22602,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; y un street speed, y registrar si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; y si es closed."
+        "Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; y un street speed, y registrar si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; si es on; y si es closed."
       ],
       "Rules": [
         "Un rule **debe** tener un label; un explanation; y un sort order, y registrar si es enabled y si es un addition."
@@ -27616,7 +27640,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; et un street speed, et consigner si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; et si il est closed."
+        "Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; et un street speed, et consigner si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; si il est on; et si il est closed."
       ],
       "Rules": [
         "Un rule **doit** avoir un label; une explanation; et un sort order, et consigner si il est enabled et si il est une addition."
@@ -32654,7 +32678,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size और street speed रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “closed” है या नहीं दर्ज करना **अनिवार्य** है।"
+        "graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size और street speed रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “closed” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "Rules": [
         "rule को label, explanation और sort order रखना, तथा यह कि वह “enabled” है या नहीं और यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।"
@@ -37692,7 +37716,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size, dan street speed, serta menyatakan apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, dan apakah tergolong “closed”."
+        "Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size, dan street speed, serta menyatakan apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, apakah tergolong “on”, dan apakah tergolong “closed”."
       ],
       "Rules": [
         "Setiap rule **harus** memiliki label, explanation, dan sort order, serta menyatakan apakah tergolong “enabled” dan apakah tergolong “addition”."
@@ -42730,7 +42754,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **deve** avere un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; e un street speed, e registrare se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; e se è closed."
+        "Un graph **deve** avere un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; un big school min size; e un street speed, e registrare se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; se è on; e se è closed."
       ],
       "Rules": [
         "Un rule **deve** avere un label; un explanation; e un sort order, e registrare se è enabled e se è un addition."
@@ -47768,7 +47792,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、big school min size、およびstreet speed を持た、かつ 「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、および「Closed」であるかどうかを記録し**なければなりません**。"
+        "graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、big school min size、およびstreet speed を持た、かつ 「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、および「Closed」であるかどうかを記録し**なければなりません**。"
       ],
       "Rules": [
         "ruleは label、explanation、およびsort order を持た、かつ 「Enabled」であるかどうかおよび「Addition」であるかどうかを記録し**なければなりません**。"
@@ -52806,7 +52830,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’, ‘rounds’, ‘big school min size’ 및 ‘street speed’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부 및 해당 레코드가 ‘closed’에 해당하는지 여부를 기록**해야 합니다**."
+        "‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’, ‘rounds’, ‘big school min size’ 및 ‘street speed’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부 및 해당 레코드가 ‘closed’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "Rules": [
         "‘rule’ 레코드는 ‘label’, ‘explanation’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘enabled’에 해당하는지 여부 및 해당 레코드가 ‘addition’에 해당하는지 여부를 기록**해야 합니다**."
@@ -57844,7 +57868,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; een big school min size; en een street speed hebben, en vastleggen of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; en of het is closed."
+        "Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; een big school min size; en een street speed hebben, en vastleggen of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; of het is on; en of het is closed."
       ],
       "Rules": [
         "Een rule **moet** een label; een explanation; en een sort order hebben, en vastleggen of het is enabled en of het is een addition."
@@ -62882,7 +62906,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Um graph **deve** ter um label; um literal quote; um literal type marker; um built in source text; um user source text; um no conclusions text; um rounds; um big school min size; e um street speed, e registrar se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; e se é closed."
+        "Um graph **deve** ter um label; um literal quote; um literal type marker; um built in source text; um user source text; um no conclusions text; um rounds; um big school min size; e um street speed, e registrar se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; se é on; e se é closed."
       ],
       "Rules": [
         "Um rule **deve** ter um label; um explanation; e um sort order, e registrar se é enabled e se é um addition."
@@ -67920,7 +67944,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; big school min size; и street speed, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «closed» ли."
+        "Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; big school min size; и street speed, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «closed» ли."
       ],
       "Rules": [
         "Rule **обязан** иметь label; explanation; и sort order, а также фиксировать то, он является «enabled» ли и то, он является «addition» ли."
@@ -72958,7 +72982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "“graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı, “big school min size” alanı ve “street speed” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “closed” olup olmadığı bilgisini kaydetmek **zorundadır**."
+        "“graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı, “big school min size” alanı ve “street speed” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “closed” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "Rules": [
         "“rule” kaydı, “label” alanı, “explanation” alanı ve “sort order” alanı dolu olmak, ayrıca “enabled” olup olmadığı bilgisini ve “addition” olup olmadığı bilgisini kaydetmek **zorundadır**."
@@ -77996,7 +78020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size và street speed, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không và là “closed” hay không."
+        "Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, big school min size và street speed, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không và là “closed” hay không."
       ],
       "Rules": [
         "Mỗi rule **phải** có label, explanation và sort order, đồng thời được ghi nhận rõ là “enabled” hay không và là “addition” hay không."
@@ -83034,7 +83058,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、big school min size,且street speed,并记录其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否,且其是“Closed”与否。"
+        "graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、big school min size,且street speed,并记录其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否,且其是“Closed”与否。"
       ],
       "Rules": [
         "rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。"
@@ -83204,4 +83228,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Towns": "town"
     }
   }
-}, stamp: "691fe0d8d2847a6b" };
+}, stamp: "18b1b051ee92be53" };

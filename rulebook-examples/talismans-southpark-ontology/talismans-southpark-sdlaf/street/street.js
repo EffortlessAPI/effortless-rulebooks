@@ -45,11 +45,12 @@
     layout(); drawStatic(); syncPeople(); notes();        // the note's slot in the row of houses comes and goes with it
     patchWorld({ StreetNoteIsClosed: closed });
   }
-  let wordsClosed = false;
+  let wordsClosed = true;             // the note starts closed (its ? in the corner opens it), and a town that says nothing about it has it closed (owner, 2026-12-16)
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
   let townPace = null;               // the speed the town last said (Reasoning.StreetSpeed): the day follows it when it changes
-  let plan = null, L = null, playing = true, level = 0, speed = 1, u = 0.05, day = 1, last = 0;
-  const SPEEDS = [1, 2, 4, 10];    // the day starts at 1x; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
+  let plan = null, L = null, playing = true, level = 1, speed = 2, u = 0.05, day = 1, last = 0;
+  const DEFAULT_PACE = 2;          // the day starts at 2x, and a town that says no speed runs at it (owner, 2026-12-16: "the speed should be 2x by default")
+  const SPEEDS = [1, 2, 4, 10];    // the day starts at DEFAULT_PACE; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   const fightClouds = new Map();     // 'a|b' -> the cloud over two siblings who are fighting
   let buses = [];                    // one per big school
@@ -969,8 +970,8 @@
     // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
     const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
     const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
-    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.students.length ? (s.bus ? '' : 'walk') : 'empty'}">${!s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot'}</span>
-      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
+    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${!plan.toSchool ? 'empty' : s.students.length ? (s.bus ? '' : 'walk') : 'empty'}">${!plan.toSchool ? 'nobody goes' : !s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot'}</span>
+      <small>${!plan.toSchool ? 'Going to school is switched off in the street\'s settings: everybody stays home today.' : !s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
       + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
       + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
       || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
@@ -1180,9 +1181,9 @@
     const w = world();
     if (w && !mine && !writing) {
       if (!fromAddress) { const next = townOff(); if (next.size !== off.size || [...next].some((id) => !off.has(id))) { off = next; renderSettings(); } }
-      const closed = w.row.StreetNoteIsClosed === true; if (closed !== wordsClosed) { wordsClosed = closed; seen = ''; }
+      const closed = w.row.StreetNoteIsClosed !== false; if (closed !== wordsClosed) { wordsClosed = closed; seen = ''; }
       const pace = w.row.StreetSpeed;
-      if (pace !== townPace) { townPace = pace; level = Math.max(0, SPEEDS.indexOf(pace)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
+      if (pace !== townPace) { townPace = pace; level = pace == null ? SPEEDS.indexOf(DEFAULT_PACE) : Math.max(0, SPEEDS.indexOf(pace)); setSpeed(); if (pace != null && !SPEEDS.includes(pace)) say(`The town says the day goes by at ${pace}x, a speed the clock does not have (${SPEEDS.join(', ')}): it runs at 1x.`); }
     }
     const sig = JSON.stringify(view.tables);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }

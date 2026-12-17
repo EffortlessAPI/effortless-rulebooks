@@ -800,6 +800,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT street_student_cap_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_reasoning_street_go_to_school_is_on
+-- Helper function: Get StreetGoToSchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_go_to_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_go_to_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_street_big_school_is_on
 -- Helper function: Get StreetBigSchoolIsOn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations

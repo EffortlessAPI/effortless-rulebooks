@@ -4207,6 +4207,11 @@ south-park-ontology-in-sdlaf:town-also-on a south-park-ontology-in-sdlaf:PageTex
     south-park-ontology-in-sdlaf:pageTextId "town-also-on" ;
     south-park-ontology-in-sdlaf:text "Also switched on: {rules} (it is what {what} needs)." .
 
+south-park-ontology-in-sdlaf:town-also-off a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-also-off" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-also-off" ;
+    south-park-ontology-in-sdlaf:text "{rules} went off with {what}: nothing switched on needs it any more." .
+
 south-park-ontology-in-sdlaf:town-in-templates a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-in-templates" ;
     south-park-ontology-in-sdlaf:pageTextId "town-in-templates" ;
@@ -4504,6 +4509,22 @@ south-park-ontology-in-sdlaf:isGrandparentOf-reads-isParentOf a south-park-ontol
     south-park-ontology-in-sdlaf:toPick "isParentOf" ;
     south-park-ontology-in-sdlaf:isRequired true .
 
+south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-subproperty a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "isAncestorOf|needs|rule:subproperty" ;
+    south-park-ontology-in-sdlaf:pickLinkId "isAncestorOf|needs|rule:subproperty" ;
+    south-park-ontology-in-sdlaf:fromPick "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "rule:subproperty" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
+south-park-ontology-in-sdlaf:isAncestorOf-needs-rule-transitive a south-park-ontology-in-sdlaf:PickLinks ;
+    erb:key "isAncestorOf|needs|rule:transitive" ;
+    south-park-ontology-in-sdlaf:pickLinkId "isAncestorOf|needs|rule:transitive" ;
+    south-park-ontology-in-sdlaf:fromPick "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:relation "needs" ;
+    south-park-ontology-in-sdlaf:toPick "rule:transitive" ;
+    south-park-ontology-in-sdlaf:isRequired true .
+
 # === Individuals: Portraits ===
 
 south-park-ontology-in-sdlaf:Marvin a south-park-ontology-in-sdlaf:Portraits ;
@@ -4770,11 +4791,12 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     south-park-ontology-in-sdlaf:streetFavoriteColorIsOn true ;
     south-park-ontology-in-sdlaf:streetAddressIsOn true ;
     south-park-ontology-in-sdlaf:streetStudentCapIsOn true ;
+    south-park-ontology-in-sdlaf:streetGoToSchoolIsOn true ;
     south-park-ontology-in-sdlaf:streetBigSchoolIsOn true ;
     south-park-ontology-in-sdlaf:streetSchoolBusIsOn true ;
     south-park-ontology-in-sdlaf:streetEmptySchoolIsOn true ;
-    south-park-ontology-in-sdlaf:streetSpeed 1 ;
-    south-park-ontology-in-sdlaf:streetNoteIsClosed false ;
+    south-park-ontology-in-sdlaf:streetSpeed 2 ;
+    south-park-ontology-in-sdlaf:streetNoteIsClosed true ;
     south-park-ontology-in-sdlaf:inverseIsOn true ;
     south-park-ontology-in-sdlaf:symmetricIsOn true ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
@@ -4815,7 +4837,7 @@ south-park-ontology-in-sdlaf:schools a south-park-ontology-in-sdlaf:StreetFeatur
     erb:key "schools" ;
     south-park-ontology-in-sdlaf:streetFeatureGroupId "schools" ;
     south-park-ontology-in-sdlaf:label "Schools" ;
-    south-park-ontology-in-sdlaf:description "How schools are drawn: big, with a bus, or empty." ;
+    south-park-ontology-in-sdlaf:description "Whether children go to school, and how schools are drawn: big, with a bus, or empty." ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 # === Individuals: StreetFeatures ===
@@ -4880,6 +4902,16 @@ south-park-ontology-in-sdlaf:studentCap a south-park-ontology-in-sdlaf:StreetFea
     south-park-ontology-in-sdlaf:switchField "StreetStudentCapIsOn" ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
+south-park-ontology-in-sdlaf:goToSchool a south-park-ontology-in-sdlaf:StreetFeatures ;
+    erb:key "goToSchool" ;
+    south-park-ontology-in-sdlaf:streetFeatureId "goToSchool" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "Children go to school" ;
+    south-park-ontology-in-sdlaf:description "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school." ;
+    south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
+    south-park-ontology-in-sdlaf:switchField "StreetGoToSchoolIsOn" ;
+    south-park-ontology-in-sdlaf:sortOrder 7 .
+
 south-park-ontology-in-sdlaf:bigSchool a south-park-ontology-in-sdlaf:StreetFeatures ;
     erb:key "bigSchool" ;
     south-park-ontology-in-sdlaf:streetFeatureId "bigSchool" ;
@@ -4888,7 +4920,7 @@ south-park-ontology-in-sdlaf:bigSchool a south-park-ontology-in-sdlaf:StreetFeat
     south-park-ontology-in-sdlaf:description "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school." ;
     south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:switchField "StreetBigSchoolIsOn" ;
-    south-park-ontology-in-sdlaf:sortOrder 7 .
+    south-park-ontology-in-sdlaf:sortOrder 8 .
 
 south-park-ontology-in-sdlaf:schoolBus a south-park-ontology-in-sdlaf:StreetFeatures ;
     erb:key "schoolBus" ;
@@ -4898,7 +4930,7 @@ south-park-ontology-in-sdlaf:schoolBus a south-park-ontology-in-sdlaf:StreetFeat
     south-park-ontology-in-sdlaf:description "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school." ;
     south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:switchField "StreetSchoolBusIsOn" ;
-    south-park-ontology-in-sdlaf:sortOrder 8 .
+    south-park-ontology-in-sdlaf:sortOrder 9 .
 
 south-park-ontology-in-sdlaf:emptySchool a south-park-ontology-in-sdlaf:StreetFeatures ;
     erb:key "emptySchool" ;
@@ -4908,7 +4940,7 @@ south-park-ontology-in-sdlaf:emptySchool a south-park-ontology-in-sdlaf:StreetFe
     south-park-ontology-in-sdlaf:description "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building." ;
     south-park-ontology-in-sdlaf:streetFeatureGroup south-park-ontology-in-sdlaf:schools ;
     south-park-ontology-in-sdlaf:switchField "StreetEmptySchoolIsOn" ;
-    south-park-ontology-in-sdlaf:sortOrder 9 .
+    south-park-ontology-in-sdlaf:sortOrder 10 .
 
 # === Individuals: Vocabularies ===
 
