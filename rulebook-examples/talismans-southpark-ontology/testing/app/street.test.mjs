@@ -98,6 +98,24 @@ test('the rules of the street: spouses live together, every child lives with the
   assert.deepEqual(homes(plan(t)), ['A', 'B']);
 });
 
+// Somebody nothing is known about is in no house (owner, 2026-12-17: "When we know nothing about an individual there should be list of unknowns over on the
+// right side. don't put them in a house."): a person added from the avatars, with a face and nothing said about them, waits in the list of unknowns until
+// something is said (a link, a school, an address, a color, an age). Without a face it is still the empty building (above).
+test('somebody nothing is known about is in the list of unknowns, not in a house; anything said about them moves them in', () => {
+  const v = town({ people: ['Randy', 'Stan', 'Butters', 'Wendy'], parents: [['Randy', 'Stan']], bare: ['Butters', 'Wendy'], said: [['Wendy', 'hasFavoriteColor', 'red']] });
+  for (const r of v.tables.Individuals.rows) if (r.IndividualId === 'Butters' || r.IndividualId === 'Wendy') r.PortraitImage = `https://example.org/${r.IndividualId}.png`;
+  const p = plan(v);
+  assert.deepEqual(p.unknowns.map((x) => [x.id, x.label, x.image]), [['Butters', 'Butters', 'https://example.org/Butters.png']], 'Butters: a face and nothing else');
+  assert.deepEqual(homes(p), ['Randy+Stan', 'Wendy'], 'nobody nothing is known about has a house; a favorite color is something known');
+  assert.ok(!p.people.some((x) => x.id === 'Butters') && !p.structures.some((x) => x.id === 'Butters') && !p.empty.some((x) => x.id === 'Butters'), 'and is neither a person on the street nor a building');
+  // A link is something known: Butters, a friend of Stan's, moves in.
+  const f = town({ people: ['Randy', 'Stan', 'Butters'], parents: [['Randy', 'Stan']], bare: ['Butters'], friends: [['Butters', 'Stan', true]] });
+  f.tables.Individuals.rows.find((r) => r.IndividualId === 'Butters').PortraitImage = 'x.png';
+  f.tables.Individuals.rows.find((r) => r.IndividualId === 'Butters').FriendCount = 1;
+  assert.deepEqual(plan(f).unknowns, []);
+  assert.deepEqual(homes(plan(f)), ['Butters', 'Randy+Stan']);
+});
+
 // Every house has a number (owner, 2026-12-13: "The addresses should be 101, 102, 103, etc main st. So we put together a house for '101 main st' for anyone with a
 // specific house number attribute. And everyone else just gets the next number assigned after any predefined numbers. And the house NUMBER overrides everything else.
 // No house numbers then get matched with the same housing arrangements that currently drive the town. But it means that we can put anyone in the same house by just
@@ -253,6 +271,17 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Annex'), 'and it is no household');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Annex' }] });
     await page.until(`!document.querySelector('.building[data-building="Annex"]')`, 'and gone again');
+    // Somebody with a face and nothing known about them is in the list of unknowns at the right side, in no house; a click opens their card.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Butters', Label: 'Butters', Portrait: 'Butters', Reasoning: 'south-park', SortOrder: 21 } }] });
+    await page.until(`document.querySelector('#unknowns:not([hidden]) [data-unknown="Butters"] img')`, 'Butters in the list of unknowns');
+    assert.ok(await page.run(`(() => { const u = document.getElementById('unknowns').getBoundingClientRect(), s = document.getElementById('street').getBoundingClientRect(); return u.right > s.left + s.width * 0.75; })()`), 'at the right side of the street');
+    assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Butters') && !(await page.run(`street.plan().people.some((p) => p.id === 'Butters')`)), 'and in no house');
+    const [bx, by] = await page.run(`(() => { const r = document.querySelector('[data-unknown="Butters"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.click(bx, by);
+    await page.until(`!document.getElementById('card-pop')?.hidden`, 'his card, to say something about him');
+    await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Butters' }] });
+    await page.until(`document.getElementById('unknowns').hidden`, 'no unknowns, no list');
     await page.run(`street.setTime(0.05)`);
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married and their children live with them (Stan goes to school, Shelly does not); Marvin, a grandparent, lives alone');
@@ -500,7 +529,7 @@ test('nobody walks a child to school: a parent stays at home all day, and a scho
   } finally { await page.close(); app.stop(); }
 });
 
-test('a spouse dragged out of the house is no longer married and has a house of their own; dragged back onto her husband\'s house, they are spouses again', async () => {
+test('a spouse dragged out of the house is no longer married, and with nothing else known about her waits in the list of unknowns; dragged from it onto her husband\'s house, they are spouses again', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43298 });
   const page = await openPage('http://127.0.0.1:43298/sdlaf-model/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -516,20 +545,21 @@ test('a spouse dragged out of the house is no longer married and has a house of 
     await new Promise((r) => setTimeout(r, 900));
     assert.deepEqual(await homes(), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'a grandparent lives alone, the married couple with their children');
     assert.deepEqual(await married(), ['Randy+Sharon']);
-    // Out of the house, into the sky: the marriage is gone, so she has a house of her own.
+    // Out of the house, into the sky: the marriage is gone, and nothing else is known about Sharon (owner, 2026-12-17: somebody nothing is known about is in
+    // no house), so she waits in the list of unknowns at the right side.
     const [sx, sy] = await centre('.person[data-person="Sharon"] .ring');
     const sky = await page.run(`(() => { const r = document.getElementById('street').getBoundingClientRect(); return [r.x + 30, r.y + 30]; })()`);
     await page.drag(sx, sy, sky[0], sky[1]);
-    await page.until(`street.plan().households.some((h) => h.members.join() === 'Sharon')`, 'Sharon has a house of her own');
-    assert.deepEqual(await homes(), ['Kyle', 'Marvin', 'Randy+Shelly+Stan', 'Sharon']);
+    await page.until(`street.plan().unknowns.some((p) => p.id === 'Sharon') && document.querySelector('#unknowns [data-unknown="Sharon"]')`, 'Sharon in the list of unknowns');
+    assert.deepEqual(await homes(), ['Kyle', 'Marvin', 'Randy+Shelly+Stan']);
     assert.deepEqual(await married(), [], 'the town says they are not married: it is a fact, not a mark of the street');
     // It is the town's: loaded again, she is still in her own house.
     await page.run(`window.__before = true; location.reload()`);
-    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.households.some((h) => h.members.join() === 'Sharon')`, 'still on her own after a reload');
-    // Dragged onto Randy's house, they are married again and live together.
+    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.unknowns.some((p) => p.id === 'Sharon')`, 'still unknown after a reload');
+    // Dragged from the list onto Randy's house, they are married again and live together.
     await page.run(`street.setTime(0.05)`);
     await new Promise((r) => setTimeout(r, 900));
-    const [ax, ay] = await centre('.person[data-person="Sharon"] .ring');
+    const [ax, ay] = await centre('#unknowns [data-unknown="Sharon"]');
     const randy = await page.run(`street.layout().home.get('Randy').i`);
     const [hx, hy] = await centre(`.house[data-house="${randy}"] > rect`);
     await page.drag(ax, ay, hx, hy);

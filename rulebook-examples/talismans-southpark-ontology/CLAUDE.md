@@ -607,7 +607,8 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   `node --test testing/app/street-night.test.mjs`.
 - **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
   by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
-  never in the alley beside a building (`zx`), in front of a building or in its playground.
+  never in the alley beside a building (`zx`), in front of a building or in its playground. Since 2026-12-17 (owner: "very repetitive and not realistic at all, even for a cartoon") they grow in groves with clearings between them (a density over a few grove centres, never a grid): spruces, firs, bare winter trees, bushes, rocks and tufts, each of its own size, green, lean and snow, smaller further back.
+- **Somebody nothing is known about has no house (2026-12-17; owner: "there should be list of unknowns over on the right side. don't put them in a house")**: an individual with a face and nothing else (no class, link, school, age, grade, role, nothing said about or naming them) is `plan.unknowns`, drawn as the list `#unknowns` at the right of the scene under its tools; a click opens their card. Without a face it is still the empty building. `testing/app/street.test.mjs`.
 - **The street is two rows and a U (2026-12-10; owner: more mobile friendly)**: the houses on top, the schools and other buildings on a second row (the first
   moved down by `DY`, in the group `layers.row2`), and the street a U round the right side: the road under the houses, down the right, the road under
   the second row. Children who walk go out of the house, along the sidewalk to the zebra crossing at the side of the school (`zx`), across, down the

@@ -452,8 +452,11 @@
     mk('title', {}, n).textContent = `${s.label}: an empty building, nobody attends it. Drop somebody here and they will.`;
   }
 
-  // Trees and shrubs fill the yard behind the second row and beside the buildings, small ones: in the same places every time for the same street,
-  // never in the alley the children walk down (beside each building), in front of a building, or in the playground.
+  // Trees and shrubs fill the yard behind the second row and beside the buildings, in the same places every time for the same street, never in
+  // the alley the children walk down (beside each building), in front of a building, or in the playground. They grow as a wood does, not on a grid
+  // (owner, 2026-12-17: "very repetitive and not realistic at all, even for a cartoon"): groves with clearings between them, a few loners, several kinds
+  // (tall spruces, broad firs, bare winter trees, bushes, rocks and tufts poking through the snow), each of its own height, width, green and lean,
+  // smaller further back, with snow on every tier and a shadow on the ground.
   function drawPlants() {
     const g = mk('g', { id: 'plants' }, layers.ground), keep = [];
     for (const st of [...L.schools, ...L.buildings]) {
@@ -465,23 +468,74 @@
     }
     let seed = (Math.floor(L.W) % 997) + 7;
     const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const pick = (list) => list[Math.floor(rnd() * list.length)];
+    const y0 = 380, y1 = 252 + DY + 24, x0 = 10, x1 = L.RX - 40;
+    // Groves: a few centres, each a soft patch; a spot is planted with the chance the groves around it give, so the yard has woods and clearings.
+    const groves = Array.from({ length: Math.max(3, Math.round((x1 - x0) / 170)) }, () => ({ x: x0 + rnd() * (x1 - x0), y: y0 + rnd() * (y1 - y0), r: 45 + rnd() * 70, w: 0.6 + rnd() * 0.5 }));
+    const density = (x, y) => Math.min(0.95, 0.07 + groves.reduce((d, c) => d + c.w * Math.exp(-((x - c.x) ** 2 + ((y - c.y) * 1.6) ** 2) / (2 * c.r * c.r)), 0));
     const spots = [];
-    for (let y = 384; y < 252 + DY + 24; y += 26) for (let x = 18 + ((y / 26) % 2) * 20; x < L.RX - 44; x += 40) {
-      const px = x + (rnd() - 0.5) * 22, py = y + (rnd() - 0.5) * 12, kind = rnd() < 0.6 ? 'tree' : 'shrub', k = 0.45 + rnd() * 0.3;
-      if (keep.some((r) => px > r.x0 && px < r.x1 && py > r.y0 && py < r.y1)) continue;
-      spots.push({ px, py, kind, k });
+    for (let y = y0; y < y1; y += 17) for (let x = x0 + rnd() * 18; x < x1; x += 16 + rnd() * 18) {
+      const px = x + (rnd() - 0.5) * 12, py = y + (rnd() - 0.5) * 12, d = density(px, py);
+      if (rnd() > d || keep.some((r) => px > r.x0 && px < r.x1 && py > r.y0 && py < r.y1)) continue;
+      if (spots.some((o) => Math.abs(o.px - px) < 13 && Math.abs(o.py - py) < 7)) continue;          // no two on one spot
+      // In a wood the trees are tall and close; in the open it is bushes, a bare tree, a rock or a tuft.
+      const r = rnd(), kind = d > 0.45 ? (r < 0.55 ? 'spruce' : r < 0.8 ? 'fir' : r < 0.9 ? 'bush' : 'bare') : (r < 0.25 ? 'spruce' : r < 0.4 ? 'bare' : r < 0.65 ? 'bush' : r < 0.82 ? 'tuft' : 'rock');
+      spots.push({ px, py, kind, k: (0.55 + 0.35 * (py - y0) / (y1 - y0)) * (0.75 + rnd() * 0.55) });
     }
+    const greens = ['#2f6b4f', '#2a5f47', '#36785a', '#24543f', '#3d7f5c', '#2c6650'];
+    const jag = (cx, top, bottom, half, teeth) => {     // one tier of a conifer: a triangle with a sawn lower edge
+      const pts = [`${cx},${top}`];
+      for (let i = 0; i <= teeth; i++) { const t = i / teeth, x = cx + half - 2 * half * t; pts.push(`${(x).toFixed(1)},${(bottom - (i % 2 ? 4 + rnd() * 3 : 0)).toFixed(1)}`); }
+      return pts.join(' ');
+    };
+    const snowCap = (cx, top, half, depth) => {          // snow lying on a tier: its top, with a ragged lower edge
+      const pts = [`${cx},${top}`, `${(cx + half).toFixed(1)},${(top + depth).toFixed(1)}`];
+      for (let i = 1; i < 5; i++) { const t = i / 5; pts.push(`${(cx + half - 2 * half * t).toFixed(1)},${(top + depth - (i % 2 ? 2 + rnd() * 3 : -1 - rnd() * 2)).toFixed(1)}`); }
+      pts.push(`${(cx - half).toFixed(1)},${(top + depth).toFixed(1)}`);
+      return pts.join(' ');
+    };
     for (const { px, py, kind, k } of spots.sort((a, b) => a.py - b.py)) {
-      const p = mk('g', { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${k.toFixed(2)})` }, g);
-      if (kind === 'tree') {
-        mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, p);
-        for (const [dy, w] of [[8, 30], [-6, 24], [-18, 17]]) mk('polygon', { points: `0,${dy - 18} ${-w / 2},${dy + 8} ${w / 2},${dy + 8}`, fill: '#2f6b4f' }, p);
-        mk('polygon', { points: '0,-36 -7,-24 7,-24', fill: '#fff' }, p);
+      const at = mk('g', { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)})`, 'data-plant': kind }, g);
+      const p = mk('g', { transform: `scale(${(rnd() < 0.5 ? -k : k).toFixed(2)} ${k.toFixed(2)}) rotate(${((rnd() - 0.5) * 6).toFixed(1)} 0 36)` }, at);
+      const shadow = (rx) => mk('ellipse', { cx: 4, cy: 37, rx, ry: rx * 0.22, fill: '#9fb3c8', opacity: 0.45 }, p);
+      if (kind === 'spruce' || kind === 'fir') {
+        const fir = kind === 'fir', h = (fir ? 44 : 56) + rnd() * 28, w = (fir ? 50 : 34) + rnd() * 14, tiers = 3 + Math.floor(rnd() * (fir ? 2 : 3)), green = pick(greens);
+        shadow(w * 0.55);
+        mk('rect', { x: -2.5, y: 26, width: 5, height: 11, fill: pick(['#6b4a2b', '#5a3d22', '#7a5533']) }, p);
+        const top = 28 - h;
+        for (let i = 0; i < tiers; i++) {
+          const t0 = top + (h * 0.78 * i) / tiers - (i ? 4 : 0), t1 = top + (h * 0.78 * (i + 1)) / tiers + 10, half = (w / 2) * (0.45 + 0.55 * (i + 1) / tiers);
+          mk('polygon', { points: jag(0, t0, t1, half, 6 + 2 * Math.floor(rnd() * 2)), fill: green }, p);
+          mk('polygon', { points: jag(0, t0 + 2, t1, half * 0.5, 4), fill: '#000', opacity: 0.12, transform: `translate(${(half * 0.45).toFixed(1)} 0)` }, p);     // the side away from the sun
+          if (rnd() < 0.85) mk('polygon', { points: snowCap(0, t0, half * (0.55 + rnd() * 0.25), (t1 - t0) * (0.3 + rnd() * 0.25)), fill: '#fff' }, p);
+        }
+      } else if (kind === 'bare') {
+        const h = 40 + rnd() * 22, trunk = pick(['#5a3d22', '#6b4a2b', '#4c3420']);
+        shadow(13);
+        const branch = (x, y, len, ang, width, depth) => {
+          const x2 = x + Math.sin(ang) * len, y2 = y - Math.cos(ang) * len;
+          mk('line', { x1: x.toFixed(1), y1: y.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: trunk, 'stroke-width': width.toFixed(1), 'stroke-linecap': 'round' }, p);
+          if (depth > 2 && rnd() < 0.7) mk('line', { x1: (x - 0.5).toFixed(1), y1: (y - 0.8).toFixed(1), x2: (x2 - 0.5).toFixed(1), y2: (y2 - 0.8).toFixed(1), stroke: '#fff', 'stroke-width': (width * 0.35).toFixed(1), 'stroke-linecap': 'round' }, p);
+          if (depth > 0) for (let i = 0; i < 2 + (rnd() < 0.3 ? 1 : 0); i++) branch(x2, y2, len * (0.6 + rnd() * 0.2), ang + (i ? 1 : -1) * (0.3 + rnd() * 0.5), width * 0.62, depth - 1);
+        };
+        branch(0, 37, h * 0.42, (rnd() - 0.5) * 0.15, 5.5, 3);
+      } else if (kind === 'bush') {
+        const n = 3 + Math.floor(rnd() * 3), w = 22 + rnd() * 18, green = pick(greens);
+        shadow(w * 0.7);
+        const blobs = Array.from({ length: n }, (_, i) => ({ x: -w / 2 + (w * (i + 0.5)) / n + (rnd() - 0.5) * 5, r: 7 + rnd() * 6 }));
+        for (const b of blobs) mk('circle', { cx: b.x.toFixed(1), cy: (35 - b.r * 0.8).toFixed(1), r: b.r.toFixed(1), fill: green }, p);
+        for (const b of blobs) mk('circle', { cx: (b.x + b.r * 0.35).toFixed(1), cy: (35 - b.r * 0.6).toFixed(1), r: (b.r * 0.7).toFixed(1), fill: '#000', opacity: 0.1 }, p);
+        for (const b of blobs) if (rnd() < 0.8) mk('ellipse', { cx: (b.x - b.r * 0.15).toFixed(1), cy: (35 - b.r * 1.55).toFixed(1), rx: (b.r * 0.75).toFixed(1), ry: (b.r * 0.32).toFixed(1), fill: '#fff' }, p);
+      } else if (kind === 'rock') {
+        const w = 10 + rnd() * 10;
+        shadow(w * 0.6);
+        mk('path', { d: `M${-w / 2} 37 Q${-w / 2} ${30 - rnd() * 4} ${-w / 6} ${27 - rnd() * 4} Q${w / 4} ${25 - rnd() * 3} ${w / 2} 37 Z`, fill: pick(['#8b949c', '#7d868f', '#9aa2a9']) }, p);
+        mk('path', { d: `M${-w / 3} ${30} Q${-w / 8} ${26} ${w / 4} ${28}`, stroke: '#fff', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round' }, p);
       } else {
-        mk('ellipse', { cx: 0, cy: 30, rx: 24, ry: 13, fill: '#3b7a55' }, p);
-        mk('ellipse', { cx: -13, cy: 33, rx: 15, ry: 10, fill: '#2f6b4f' }, p);
-        mk('ellipse', { cx: 13, cy: 33, rx: 15, ry: 10, fill: '#2f6b4f' }, p);
-        mk('ellipse', { cx: 0, cy: 21, rx: 15, ry: 4.5, fill: '#fff', opacity: 0.9 }, p);
+        for (let i = 0; i < 4 + Math.floor(rnd() * 4); i++) {
+          const x = (rnd() - 0.5) * 12;
+          mk('path', { d: `M${x.toFixed(1)} 37 q${((rnd() - 0.5) * 6).toFixed(1)} -${(5 + rnd() * 7).toFixed(1)} ${((rnd() - 0.5) * 8).toFixed(1)} -${(7 + rnd() * 7).toFixed(1)}`, stroke: pick(['#5f7f4a', '#6e8a52', '#4f6e3f', '#8a7a4a']), 'stroke-width': 1.6, fill: 'none', 'stroke-linecap': 'round' }, p);
+        }
       }
     }
   }
@@ -962,7 +1016,44 @@
   }
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links, e.data.focus); });
 
+  // Whoever nothing is known about has no house: they wait in a list at the right side of the street, a face and a name each, and a click opens
+  // their card to say something about them (then they move in).
+  function unknownsList() {
+    const box = $('unknowns');
+    box.hidden = !plan.unknowns.length;
+    box.innerHTML = plan.unknowns.length ? `<h3 title="Nothing is known about them yet: no link, no school, no address. Say something about one of them and they move into the street.">Unknown</h3>`
+      + plan.unknowns.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="Nothing is known about ${esc(p.label)} yet. Click to say something about them.">${p.image ? `<img src="${esc(p.image)}" alt="">` : '<span class="face">?</span>'}<span>${esc(p.label)}</span></button>`).join('') : '';
+    for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => fromList(b, e));
+  }
+  // Somebody in the list is dragged out of it the way a person on the street is: onto a school or a building they attend it, onto a house with a grown-up
+  // who has no spouse they marry them; either is something known, so they move in. A press that does not move opens their card.
+  function fromList(b, e) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const id = b.dataset.unknown, start = { x: e.clientX, y: e.clientY };
+    const ghost = b.cloneNode(true); ghost.className = 'unknown ghost'; ghost.hidden = true; document.body.append(ghost);
+    let moved = false;
+    const at = (ev) => { ghost.style.left = `${ev.clientX - 16}px`; ghost.style.top = `${ev.clientY - 16}px`; };
+    const lit = (ev) => {
+      const place = placeAt(ev), house = place ? null : houseAt(ev);
+      for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('drop', !!place && placeIdOf(el) === place);
+      for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', house !== null && Number(el.dataset.house) === house && partnerAt(id, house) !== null);
+      return { place, house };
+    };
+    const move = (ev) => { if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 5) { moved = true; ghost.hidden = false; } if (moved) { at(ev); lit(ev); } };
+    const up = async (ev) => {
+      document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up);
+      ghost.remove();
+      if (!moved || ev.type !== 'pointerup') { if (!moved) showCard(id, b); return; }
+      const { place, house } = lit(ev);
+      for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
+      const partner = house === null ? null : partnerAt(id, house);
+      try { if (place) await moveStudent(id, null, place); else if (partner !== null) await marryTo(id, partner); } catch (err) { console.error(err); say(err.message); }
+    };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+  }
   function notes() {
+    unknownsList();
     const name = (id) => plan.people.find((p) => p.id === id).label;
     $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b>${h.address ? `<span class="tag">${esc(h.address)}</span>` : ''}<small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
       || '<li>Nobody lives on this street yet.</li>';

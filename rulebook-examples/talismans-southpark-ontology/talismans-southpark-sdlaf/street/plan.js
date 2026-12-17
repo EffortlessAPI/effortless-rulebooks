@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { toSchool, people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
+//   plan(view) -> { toSchool, people, unknowns, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules, in the order of their priority (owner, 2026-12-13: "the house NUMBER overrides everything else. No house numbers then get matched with the same
@@ -46,7 +46,15 @@
     const nothing = (p) => !(p.IsPerson === true || p.IsStudent === true || p.PortraitImage || ['StatedFactCount', 'ChildCount', 'ParentCount', 'SpouseCount', 'FriendCount', 'SchoolCount', 'StudentCount'].some((f) => Number(p[f]) > 0));
     const empty = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !attended.has(p.IndividualId) && nothing(p));
     const places = new Set([...unknown, ...empty].map((p) => p.IndividualId));
-    const people = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !places.has(p.IndividualId));
+    // Somebody with a face and nothing else known about them (owner, 2026-12-17: "When we know nothing about an individual there should be list of unknowns
+    // over on the right side. don't put them in a house."): no class, no link, no school, no age, grade or role, and nothing said about them or naming them
+    // (a color, an address, a sibling). They wait beside the street, in `unknowns`, until something is said.
+    const mentioned = new Set(rows('OtherFacts').flatMap((r) => [r.Subject, r.ObjectText]));
+    const unknownPerson = (p) => !(p.IsPerson === true || p.IsStudent === true || mentioned.has(p.IndividualId)
+      || ['StatedFactCount', 'ChildCount', 'ParentCount', 'SpouseCount', 'FriendCount', 'SchoolCount', 'StudentCount', 'CountOfGradeLevelRecords', 'CountOfRoleRecords'].some((f) => Number(p[f]) > 0));
+    const unknowns = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !places.has(p.IndividualId) && unknownPerson(p));
+    const unknownIds = new Set(unknowns.map((p) => p.IndividualId));
+    const people = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !places.has(p.IndividualId) && !unknownIds.has(p.IndividualId));
     const person = new Map(people.map((p) => [p.IndividualId, p]));
     const label = (id) => (person.get(id) || individuals.find((p) => p.IndividualId === id) || { Label: id }).Label;
 
@@ -190,7 +198,7 @@
     const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) && draws('emptySchool') }));
-    return { toSchool: draws('goToSchool'), structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true && busOf.get(attends.get(p.IndividualId)) === true, student: p.IsStudent === true && draws('studentCap'), color: colorOf.get(p.IndividualId) ?? null, juggler: jugglers.has(p.IndividualId), address: addressOf.get(p.IndividualId) ?? null })), households, schools,
+    return { toSchool: draws('goToSchool'), structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknowns: unknowns.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true && busOf.get(attends.get(p.IndividualId)) === true, student: p.IsStudent === true && draws('studentCap'), color: colorOf.get(p.IndividualId) ?? null, juggler: jugglers.has(p.IndividualId), address: addressOf.get(p.IndividualId) ?? null })), households, schools,
       homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
