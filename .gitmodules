@@ -1,0 +1,5 @@
+[submodule "rulebook-examples/talismans-southpark-ontology"]
+	path = rulebook-examples/talismans-southpark-ontology
+	url = https://github.com/EffortlessAPI/talismans-towns.git
+	branch = main
+	ignore = all

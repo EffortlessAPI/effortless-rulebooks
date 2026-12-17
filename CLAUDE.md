@@ -59,6 +59,17 @@ from it (effortlessapi-www `bcdb1e11`, `stages/publish.js` over `github-user/lin
 and a failure to merge is in the publish's log. The same day main from `f52cd4c1` (2026-12-03) was squashed to one commit
 per day; every original is on `backup/main-before-daily-squash-2026-12-16`, so the IDs the videos pin still resolve.
 
+# South Park is a repository of its own, and a sub-repo here (2026-12-17)
+
+`rulebook-examples/talismans-southpark-ontology` is no longer files of this repository: it is `EffortlessAPI/talismans-towns`
+(private; main's history of the folder went with it), held here as a git sub-repo (`.gitmodules`). Its Loops branch, its pull
+request and "a publish squashes it" (above) are that repository's now; this one has no Loops branch any more. After a clone:
+`git submodule update --init` (it needs access to the private repository; without it the folder is empty and everything that
+reads the project, the ontology form's tests among them, fails by name). Work on the project is committed and pushed inside the
+folder, which is that repository; this repository records one commit of it and does not show it as changed (`ignore = all`):
+to move the pointer, `git add rulebook-examples/talismans-southpark-ontology && git commit`. The plan this is the first step of,
+towns as files and South Park out of every name and out of this repository's history, is the project's `TOWNS-PLAN.md`.
+
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
 There is no privileged child folder among the demos: every governed subdirectory of `rulebook-examples/` and `toy-rulebooks/` is an ordinary Effortless project, all with **the same shape**, so any effortless-rulebook-project viewer/editor can open any of them. The repo root is also an Effortless project (`effortless.json` + `effortless-rulebook/effortless-rulebook.json`) — and unlike those demos, the root additionally IS the platform: the CLI orchestrator (`./start.sh`, `orchestration/orchestrate.sh`), the local transpiler bus (`effortless serve -port 4242` over `effortless-tools/`), the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here.
