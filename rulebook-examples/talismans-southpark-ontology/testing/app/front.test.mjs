@@ -395,6 +395,19 @@ test('in a browser: pick who you are, see your town\'s houses, open one in its f
     assert.match(await page.run(`document.querySelector('#landing-film iframe').src`), /youtube-nocookie\.com\/embed\/cT7leHvBPu0/, 'the film is embedded');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#landing-shorts iframe')].map((f) => f.src.split('/').pop())`), ['cRDlDqvWHgc', 'ggjto1l6zW8', 'tMLIRYlTS0s'], 'the three shorts');
     assert.ok(await page.run(`document.getElementById('landing').contains(document.getElementById('gate'))`), 'the sign-in is on the landing page');
+    // (owner, 2026-12-17: "a full how to on the town ... targeted at knowledge management and ontology experts", legible to anybody) every step is said
+    // twice, in plain words and in ontology terms; the ten forms are the Stops rows with their pictures; the limits are said; every link of its nav lands
+    const words = (await (await fetch(`http://localhost:${PORT + 6}/api/health`)).json()).door.words;
+    const steps = Object.keys(words).filter((k) => /^landing-step-\d+-title$/.test(k)).length;
+    assert.ok(steps >= 10, 'ten steps or more');
+    assert.equal(await page.run(`document.querySelectorAll('#landing-steps > li').length`), steps, 'a step for each row');
+    assert.equal(await page.run(`document.querySelectorAll('#landing-steps > li .landing-expert').length`), steps, 'each step in ontology terms too');
+    assert.equal(await page.run(`document.querySelectorAll('#landing-forms .landing-form').length`), 10, 'the ten forms');
+    assert.equal(await page.run(`document.querySelectorAll('#landing-limits li').length`), Object.keys(words).filter((k) => /^landing-limit-\d+$/.test(k)).length, 'where it stops');
+    assert.ok(await page.run(`[...document.querySelectorAll('#landing-nav a')].every((a) => document.querySelector(a.getAttribute('href')))`), 'every link of the nav lands');
+    const pictures = await page.run(`[...document.querySelectorAll('#landing img')].map((i) => new URL(i.getAttribute('src'), location.href).href)`);
+    assert.ok(pictures.length >= 13, 'the pictures');
+    for (const src of pictures) assert.equal((await fetch(src)).status, 200, `${src} is there before sign-in`);
     await page.run(gate(`[...r.querySelectorAll('button')].find((b) => /Stan/.test(b.textContent)).click()`));
     await page.until(`document.querySelectorAll('.town .house-card').length === 1`, 'Stan\'s starter town, one house');
     assert.equal(await page.run(`document.getElementById('landing').hidden`), true, 'signed in: the landing page is gone');
