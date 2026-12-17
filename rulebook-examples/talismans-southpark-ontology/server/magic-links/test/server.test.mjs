@@ -29,7 +29,7 @@ test('Dev: pick your user, see what they see, switch, sign out', opts, async () 
     assert.equal((await srv.call('POST', '/api/auth/simulated/sign-in', { email: 'nobody@example.com' })).status, 403);
 
     r = await srv.call('POST', '/api/auth/simulated/sign-in', { email: 'bob@example.com' });
-    assert.equal(r.status, 200); assert.match(r.setCookie, /^ml_session=.+HttpOnly; SameSite=Lax/); assert.doesNotMatch(r.setCookie, /Secure/);
+    assert.equal(r.status, 200); assert.match(r.setCookie, /^ml_session_\d+=.+HttpOnly; SameSite=Lax/); assert.doesNotMatch(r.setCookie, /Secure/);
     r = await srv.call('GET', '/api/auth/session');
     assert.equal(r.body.signedIn, true); assert.equal(r.body.simulated, true); assert.deepEqual(r.body.user.roles, ['member']); assert.equal(r.body.admin, false);
     assert.equal((await srv.call('GET', '/api/tables/AppUsers')).body.rows.length, 1, 'Bob sees Bob');
@@ -48,10 +48,33 @@ test('Dev: pick your user, see what they see, switch, sign out', opts, async () 
     assert.equal(srv.jar(), '');
     assert.equal((await srv.call('GET', '/api/tables/AppUsers')).status, 401);
 
-    srv.setJar('ml_session=aaa.bbb.ccc');
+    srv.setJar(`ml_session_${new URL(srv.base).port}=aaa.bbb.ccc`);
     r = await srv.call('GET', '/api/tables/AppUsers');
     assert.equal(r.status, 401); assert.match(r.setCookie, /Max-Age=0/, 'a stale cookie is cleared');
   } finally { await srv.close(); await api.close(); await db.drop(); }
+});
+
+// Two apps on one machine (owner of the South Park project, 2026-12-17: "Every time I click I get signed out now"): a browser keeps cookies by host, not by
+// port, so localhost:43210 and localhost:43483 share them. With one name, each app found the other's session, could not read it, and cleared it. Off a
+// published stage the cookie's name carries the port, so each app keeps its own and never touches another's.
+test('Dev: two apps on one host each keep their own session cookie, and neither clears the other\'s', opts, async () => {
+  const db = await dev('srv_two_apps', S.appUsers.sql, loadConfigFrom({}));
+  const api = await generatedApi(db.url);
+  const a = await projectServer({ dbUrl: db.url, apiUrl: api.url });
+  const b = await projectServer({ dbUrl: db.url, apiUrl: api.url });
+  try {
+    const port = (srv) => new URL(srv.base).port;
+    const r = await a.call('POST', '/api/auth/simulated/sign-in', { email: 'bob@example.com' });
+    assert.match(r.setCookie, new RegExp(`^ml_session_${port(a)}=.+HttpOnly; SameSite=Lax`), 'the cookie is named for the app\'s port');
+    assert.equal((await a.call('GET', '/api/auth/session')).body.signedIn, true);
+    // the browser sends A's cookie to B too (same host): B does not take it for its own, and clears nothing
+    b.setJar(a.jar());
+    const there = await b.call('GET', '/api/auth/session');
+    assert.equal(there.body.signedIn, false);
+    assert.equal(there.setCookie, null, 'B sets no cookie: the session of A is not for B to clear');
+    assert.equal((await b.call('GET', '/api/tables/AppUsers')).setCookie, null);
+    assert.equal((await a.call('GET', '/api/auth/session')).body.signedIn, true, 'and A is still signed in');
+  } finally { await a.close(); await b.close(); await api.close(); await db.drop(); }
 });
 
 test('a published stage: email, code, session; strangers get no code and no clue', opts, async () => {

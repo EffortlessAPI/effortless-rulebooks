@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.0 (2026-12-17)
+
+Two apps on one machine no longer sign each other out.
+
+- A browser keeps cookies by host, not by port, so `localhost:43210` and `localhost:43483` shared the session cookie:
+  each app found a session it could not read and cleared it, and a person was signed out on every request of the other.
+  Off a published stage (Dev, a developer's machine) the cookie's name now carries the port the request came in on
+  (`ml_session_43210`). A published stage has a host of its own and keeps the plain `cookieName`.
+- `magicLinks(...)` also returns `cookieNameOf(req)`, for a project that reads the session cookie itself (a page, not
+  an `/api` path): read the cookie by that name, never by `config.cookieName`.
+- Nothing else for a project to do beyond taking the new files (UPGRADE.md step 1). People signed in on a developer's
+  machine sign in once more.
+
 ## 2.4.0 (2026-12-10)
 
 The sign-in card inside a page of the app's own, such as a welcome page with the sign-in beside a list.

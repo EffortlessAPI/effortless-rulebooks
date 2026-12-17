@@ -25,7 +25,7 @@ function visitor(origin) {
     return { status: r.status, location: r.headers.get('location'), body: await r.json().catch(() => null) };
   };
   const ok = async (method, url, body) => { const r = await ask(method, url, body); if (r.status !== 200) throw new Error(`${method} ${url}: ${r.status} ${r.body?.error ?? r.body?.message ?? ''}`); return r.body; };
-  return { ask, ok };
+  return { ask, ok, cookie: () => cookie };
 }
 // Somebody signs in on this machine: the seed's "pick who you are" (a simulated session), after joining when they are new.
 async function signedIn(port, email, { join = true } = {}) {
@@ -395,6 +395,15 @@ test('without the two commands the site is still the front: the door, people and
     await stan.ok('POST', '/api/rules/chain/switch', { on: false });
     assert.equal((await stan.ok('POST', '/api/town-admin/save', { name: 'No chain' })).version, 2);
     assert.equal((await stan.ask('POST', '/api/versions/mix', { rules: 1 })).status, 404, 'the rules/facts mix is gone');
+    // Another site on the same host (owner, 2026-12-17: "Every time I click I get signed out now": the Loops preview on localhost:43483 and ./start.sh on
+    // localhost:43210 shared one cookie, and each cleared the other's): a browser sends Stan's cookie there too, and it is left alone.
+    const other = await startApp({ engine: 'typescript', port: PORT + 7, env: { RUN_AS: '' } });
+    try {
+      const r = await fetch(`http://localhost:${PORT + 7}/api/home`, { headers: { cookie: stan.cookie() } });
+      assert.equal(r.status, 401);
+      assert.equal(r.headers.get('set-cookie'), null, 'the other site clears nothing');
+      assert.equal((await stan.ask('GET', '/api/home')).status, 200, 'and Stan is still signed in here');
+    } finally { other.stop(); }
     // the tests' one town: no door, no home
     const engine = await startApp({ engine: 'typescript', port: PORT + 6 });
     try {

@@ -319,7 +319,7 @@ if (FRONT) {
   app.use(async (req, res, next) => {
     if (req.signIn || req.path.startsWith('/api/')) return next();
     try {
-      const token = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === signIn.config.cookieName)?.[1];
+      const token = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === signIn.cookieNameOf(req))?.[1];
       req.signIn = { mode: signIn.mode, claims: token ? await signIn.readSession(decodeURIComponent(token)) : null };
       next();
     } catch (e) { next(e); }
