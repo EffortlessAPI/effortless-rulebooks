@@ -12,8 +12,8 @@ SET erb.memo_seeding = 'on';
 -- ----------------------------------------------------------------------------
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
-INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size, big_school_is_on, big_school_student_is_on, empty_building_is_on, street_friends_play_is_on, street_juggler_is_on, street_sibling_fights_is_on, street_favorite_color_is_on, street_address_is_on, street_student_cap_is_on, street_big_school_is_on, street_school_bus_is_on, street_empty_school_is_on, street_speed, street_note_is_closed)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 2, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, 1, FALSE) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size, big_school_is_on = EXCLUDED.big_school_is_on, big_school_student_is_on = EXCLUDED.big_school_student_is_on, empty_building_is_on = EXCLUDED.empty_building_is_on, street_friends_play_is_on = EXCLUDED.street_friends_play_is_on, street_juggler_is_on = EXCLUDED.street_juggler_is_on, street_sibling_fights_is_on = EXCLUDED.street_sibling_fights_is_on, street_favorite_color_is_on = EXCLUDED.street_favorite_color_is_on, street_address_is_on = EXCLUDED.street_address_is_on, street_student_cap_is_on = EXCLUDED.street_student_cap_is_on, street_big_school_is_on = EXCLUDED.street_big_school_is_on, street_school_bus_is_on = EXCLUDED.street_school_bus_is_on, street_empty_school_is_on = EXCLUDED.street_empty_school_is_on, street_speed = EXCLUDED.street_speed, street_note_is_closed = EXCLUDED.street_note_is_closed;
+INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size, big_school_is_on, big_school_student_is_on, empty_building_is_on, street_friends_play_is_on, street_juggler_is_on, street_sibling_fights_is_on, street_favorite_color_is_on, street_address_is_on, street_student_cap_is_on, street_go_to_school_is_on, street_big_school_is_on, street_school_bus_is_on, street_empty_school_is_on, street_speed, street_note_is_closed)
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 2, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, 2, TRUE) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size, big_school_is_on = EXCLUDED.big_school_is_on, big_school_student_is_on = EXCLUDED.big_school_student_is_on, empty_building_is_on = EXCLUDED.empty_building_is_on, street_friends_play_is_on = EXCLUDED.street_friends_play_is_on, street_juggler_is_on = EXCLUDED.street_juggler_is_on, street_sibling_fights_is_on = EXCLUDED.street_sibling_fights_is_on, street_favorite_color_is_on = EXCLUDED.street_favorite_color_is_on, street_address_is_on = EXCLUDED.street_address_is_on, street_student_cap_is_on = EXCLUDED.street_student_cap_is_on, street_go_to_school_is_on = EXCLUDED.street_go_to_school_is_on, street_big_school_is_on = EXCLUDED.street_big_school_is_on, street_school_bus_is_on = EXCLUDED.street_school_bus_is_on, street_empty_school_is_on = EXCLUDED.street_empty_school_is_on, street_speed = EXCLUDED.street_speed, street_note_is_closed = EXCLUDED.street_note_is_closed;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -4741,7 +4741,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('towns-opening-template', 'Starting from {label}…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('towns-copies-hint', 'Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('towns-copies-hint', 'Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-your-towns', 'Your town designs') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4763,6 +4763,45 @@ VALUES ('home-join-go', 'Join') ON CONFLICT (page_text_id) DO UPDATE SET text = 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-join-done', 'You are in. Pick your name above.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-title', 'Design a town, and watch it work out the rest') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-lead', 'Put people in a town. Say who is married to whom, whose parent somebody is and which school each child goes to, and switch the rules on and off. The town works out everything that follows, the same on every engine, and every design you save is a house on its street that you can go back to, or mix with another.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-sign-in', 'Sign in to design a town of your own') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-video-title', 'Build the Town by Asking') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-video-url', 'https://youtu.be/cT7leHvBPu0') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-shorts-title', 'Shorts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-1-title', 'Shelly''s First Day of School') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-1-url', 'https://youtu.be/cRDlDqvWHgc') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-2-title', 'Every Version Comes Back') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-2-url', 'https://youtu.be/ggjto1l6zW8') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-3-title', 'Same Coffee in Every Cup') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-short-3-url', 'https://youtu.be/tMLIRYlTS0s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-watch', 'Watch on YouTube') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-new-town', 'Design a new town from a template') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4834,6 +4873,12 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-stop-hint', 'Keeps what was saved in it and switches it off; what was not saved goes with it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-off-in', 'Switches off in {time}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('boot-off-in-hint', 'Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('boot-site', 'Your designs open in this site itself') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4891,6 +4936,18 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-graph-engine', '{engine} · {ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('account-title', '{name}: your account') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('account-sign-out', 'Sign out') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('account-switch', 'Switch person') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('account-setup', 'Sign-in setup') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-drag-hint', 'Click the house to open it. Drag it onto another house to bring its facts into that house''s rules.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4946,6 +5003,18 @@ VALUES ('home-town-delete-confirm', 'Delete {label} and its {count} saved houses
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-town-deleted', '{label} is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-house-delete', 'Delete this house') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-house-delete-confirm', 'Delete house v{number} of {label}? This cannot be undone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-house-delete-last-confirm', 'v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-house-deleted', 'House v{number} of {label} is deleted.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

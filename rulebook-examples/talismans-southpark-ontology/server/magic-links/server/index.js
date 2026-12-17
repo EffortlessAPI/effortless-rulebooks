@@ -123,13 +123,21 @@ export function magicLinks({ pool, dir = SEED_DIR, env = process.env, fetchImpl 
   };
 
   const secure = mode === 'live';
-  const cookie = (token, seconds) => `${cfg.cookieName}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${seconds}${secure ? '; Secure' : ''}`;
+  // The cookie's name. A browser keeps cookies by host, not by port, so off a published stage (Dev, a developer's machine) two apps on one host
+  // (localhost:43210 and localhost:43483) would share one cookie, each find a session it cannot read, and clear the other's: there the name carries
+  // the port the request came in on. A published stage has a host of its own and keeps the plain name.
+  const cookieNameOf = (req) => {
+    if (secure) return cfg.cookieName;
+    const port = /:(\d+)$/.exec(req?.headers?.host || '')?.[1];
+    return port ? `${cfg.cookieName}_${port}` : cfg.cookieName;
+  };
+  const cookie = (req, token, seconds) => `${cookieNameOf(req)}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${seconds}${secure ? '; Secure' : ''}`;
   const ctx = {
     cfg, mode, names, tenant, pool, env, dir, apiUrl, readSession, isAdmin, asCaller, ensureReady,
     // Effortless owns the tenant: it sets MAGICLINK_TENANT_ID on published stages, and MAGICLINK_MANAGED on Dev.
     tenantManaged: !!(env.MAGICLINK_TENANT_ID || env.MAGICLINK_MANAGED),
-    setSession: (res, token) => res.setHeader('Set-Cookie', cookie(token, Math.round(cfg.sessionHours * 3600))),
-    clearSession: (res) => res.setHeader('Set-Cookie', cookie('', 0)),
+    setSession: (res, token) => res.setHeader('Set-Cookie', cookie(res.req, token, Math.round(cfg.sessionHours * 3600))),
+    clearSession: (res) => res.setHeader('Set-Cookie', cookie(res.req, '', 0)),
     forget: (token) => cache.delete(token),
   };
 
@@ -151,7 +159,7 @@ export function magicLinks({ pool, dir = SEED_DIR, env = process.env, fetchImpl 
   const tokenOf = (req) => {
     const auth = req.headers.authorization || '';
     if (/^Bearer /i.test(auth)) return { token: auth.slice(7).trim(), via: 'bearer' };
-    const c = parseCookies(req.headers.cookie)[cfg.cookieName];
+    const c = parseCookies(req.headers.cookie)[cookieNameOf(req)];
     return c ? { token: c, via: 'cookie' } : { token: null, via: null };
   };
 
@@ -187,5 +195,5 @@ export function magicLinks({ pool, dir = SEED_DIR, env = process.env, fetchImpl 
     }
   };
 
-  return { middleware, ready, mode, config: cfg, asCaller, asSystem, readSession };
+  return { middleware, ready, mode, config: cfg, asCaller, asSystem, readSession, cookieNameOf };
 }

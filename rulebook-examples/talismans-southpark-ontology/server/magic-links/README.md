@@ -84,7 +84,7 @@ Names are **rulebook** names (PascalCase); the seed works out what Postgres call
 | `claims` | (blank) | `company=CompanyName,region=Region` | any time | the SQL rows: re-run install.mjs, rebuild | More facts from the person's row carried in the session, claim=Field, comma-separated. Policies read them as app.claim('company'), the app from /api/auth/session. |
 | `protect` | `/api` | `/api,/reports` | any time | the server: restart it | Path prefixes the project's server refuses (401) without a session, comma-separated. /api/auth and /api/magic-links are always open. |
 | `publicPaths` | `/api/server/health` | `/api/server/health,/api/webhooks` | any time | the server: restart it | Path prefixes inside the protected ones that stay open (health checks, webhooks that sign their own requests), comma-separated. |
-| `cookieName` | `ml_session` | `acme_session` | any time | the server: restart it | The HttpOnly cookie that holds the session on the app's own address. |
+| `cookieName` | `ml_session` | `acme_session` | any time | the server: restart it | The HttpOnly cookie that holds the session on the app's own address. Off a published stage its name carries the port (`ml_session_43210`), so two apps on one machine keep their own. |
 | `tenantId` | (blank) | `f3a1c2d4-...` | any time | the server: restart it | The project's tenant at magiclink.effortlessapi.com. Leave blank on Effortless: the platform mints one and sets MAGICLINK_TENANT_ID, which wins. Elsewhere, create one at magiclink.effortlessapi.com and put its id here. Public. |
 | `magicLinkBaseUrl` | `https://magiclink.effortlessapi.com` | `https://magiclink.effortlessapi.com` | any time | the server: restart it | Where the tenant lives. MAGICLINK_BASE_URL in the environment wins. |
 

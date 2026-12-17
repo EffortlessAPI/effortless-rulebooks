@@ -28,17 +28,17 @@ function copyOfHub() {
 }
 const asked = { 'X-ERB-Backend': ENGINE };
 async function job(kind, body) {
-  const answer = await fetch(`${BASE}/api/admin/jobs/${kind}`, { method: 'POST', headers: body ? asked : { ...asked, 'content-type': 'application/json' }, ...(body ? { body } : {}) });
+  const answer = await fetch(`${BASE}/api/town-admin/jobs/${kind}`, { method: 'POST', headers: body ? asked : { ...asked, 'content-type': 'application/json' }, ...(body ? { body } : {}) });
   const started = await answer.json();
   assert.equal(answer.status, 200, `${kind}: ${started.error}`);
   for (;;) {
-    const now = await (await fetch(`${BASE}/api/admin/jobs/${kind.split('?')[0]}`)).json();
+    const now = await (await fetch(`${BASE}/api/town-admin/jobs/${kind.split('?')[0]}`)).json();
     if (!now.running) return now;
     await new Promise((r) => setTimeout(r, 250));
   }
 }
 const download = async (kind, file) => {
-  const res = await fetch(`${BASE}/api/admin/jobs/${kind}/download${file ? `?file=${file}` : ''}`);
+  const res = await fetch(`${BASE}/api/town-admin/jobs/${kind}/download${file ? `?file=${file}` : ''}`);
   assert.equal(res.status, 200, `the ${kind} download`);
   return Buffer.from(await res.arrayBuffer());
 };
@@ -58,7 +58,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
       concluded: [...town.conclusions].sort(), hers: page.graph.count_of_conclusions, contradictions: town.contradictions.length,
       rules: [...page.rules, ...page.addedRules].filter((r) => r.is_enabled).map((r) => r.rule_id).sort() };
   };
-  const unsaved = async () => (await api('GET', '/api/admin/changes')).unsavedTotal;
+  const unsaved = async () => (await api('GET', '/api/town-admin/changes')).unsavedTotal;
   const rule = async (label, on) => {
     const page = await api('GET', '/api/page');
     const found = [...page.rules, ...page.addedRules].find((r) => r.label === label);
@@ -144,7 +144,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     // The ontology's own tables: the Inverse and the Property chain rules, switched on in the Rules table.
     concluded.push('Randy|isChildOf|Marvin', 'Stan|isChildOf|Randy', 'Shelly|isChildOf|Randy', 'Marvin|isGrandparentOf|Stan', 'Marvin|isGrandparentOf|Shelly');
     await stop('5 Ontology editor', async () => {
-      for (const id of ['inverse', 'chain']) await api('PATCH', `/api/admin/tables/Rules/rows/${id}`, { IsEnabled: true });
+      for (const id of ['inverse', 'chain']) await api('PATCH', `/api/town-admin/tables/Rules/rows/${id}`, { IsEnabled: true });
     }, { stated, concluded });
 
     // The concept form: a row in the table of the property attends; and the Domain and range rule.
@@ -171,7 +171,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     });
 
     await t.test('the lap can be saved as a version, and version 1 is still the town it started from', async () => {
-      const saved = await api('POST', '/api/admin/save', { name: 'The lap' });
+      const saved = await api('POST', '/api/town-admin/save', { name: 'The lap' });
       assert.equal(await unsaved(), 0, saved.message);
       const mine = await state();
       assert.deepEqual(mine.stated, [...stated].sort());

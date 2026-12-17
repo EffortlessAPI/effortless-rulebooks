@@ -67,6 +67,8 @@ const portIsFree = (port) => new Promise((resolve) => {
 // start, stop: the two commands. ports: [first, last] this machine may give a copy. idleMs: how long a copy nobody looks at is kept.
 // onClose(copy): called before a copy is stopped for being idle (the front keeps what was saved in it).
 // steps: the ids of the steps a copy of this build reports as it gets ready (server.js BOOT_STEPS), shown as waiting from the start; ground comes first.
+// One thing at a time to a copy (or to the site's own engine, which has a queue too): a town is never laid while another is laid or pulled.
+export const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
 export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
   if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: TOWN_COPY_START and TOWN_COPY_STOP');
   const copies = new Map();          // id -> { id, person, state, steps, error, url, port, token, ticket, front, opened, seen, pulled, of, parked, ready, queue }
@@ -106,8 +108,6 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     if (answer.saved.length) copy.pulled = Math.max(...answer.saved.map((v) => v.number));
     return answer;
   }
-  // One thing at a time to a copy: a town is never laid while another is laid or pulled.
-  const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
   // A step the copy reports: { id, state: 'working' | 'done' | 'failed', note }. The first, breaking ground, is the front's own: the start command at work
   // (the workload made, its image pulled, its container started); the copy reports the rest, ending with moving everyone in.
   const setStep = (copy, id, state, note = '') => {

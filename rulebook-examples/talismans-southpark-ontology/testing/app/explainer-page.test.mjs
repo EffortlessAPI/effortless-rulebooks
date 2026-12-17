@@ -144,11 +144,11 @@ test('Tab 1: the words on two links between the same two people never sit on eac
     for (const rule of ['inverse', 'symmetric', 'chain', 'domain']) await app.api('POST', `/api/rules/${rule}/switch`, { on: true });
     for (const rule of ['disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // two links a pair, as in the film (every rule is on in version 1)
     // a family drawn as a tree: each parent straight above the child (the layout the teaser film used)
-    const rows = new Map((await app.api('GET', '/api/admin/tables/NodeLayouts')).rows.map((r) => [r.NodeLayoutId, r]));
+    const rows = new Map((await app.api('GET', '/api/town-admin/tables/NodeLayouts')).rows.map((r) => [r.NodeLayoutId, r]));
     for (const [key, x, y] of [['Marvin', 180, 40], ['Randy', 180, 150], ['Stan', 180, 270], ['Sharon', 320, 150]]) {
       const id = `default:${key}`;
-      if (rows.has(id)) await app.api('PATCH', `/api/admin/tables/NodeLayouts/rows/${encodeURIComponent(id)}`, { X: x, Y: y });
-      else await app.api('POST', '/api/admin/tables/NodeLayouts/rows', { NodeLayoutId: id, Layout: 'default', NodeKey: key, X: x, Y: y });
+      if (rows.has(id)) await app.api('PATCH', `/api/town-admin/tables/NodeLayouts/rows/${encodeURIComponent(id)}`, { X: x, Y: y });
+      else await app.api('POST', '/api/town-admin/tables/NodeLayouts/rows', { NodeLayoutId: id, Layout: 'default', NodeKey: key, X: x, Y: y });
     }
     await page.run(`location.reload()`);
     await page.until(`document.querySelectorAll('#graph g[data-edge]').length > 8`, 'the graph with the rules on');

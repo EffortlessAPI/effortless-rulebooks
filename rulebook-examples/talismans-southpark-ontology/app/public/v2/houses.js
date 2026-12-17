@@ -1,6 +1,6 @@
 // How a saved version of a town is drawn, wherever it is: a house as the street draws one, with who was in town at its windows; the time since
 // it was saved, in words; what it says, in a line each; and the engine it runs on, as a switch. Used by the site's own list of versions
-// (towns.js) and by a person's towns at home (home.js). It decides nothing about a town: every figure is handed to it.
+// (once towns.js, retired 2026-12-17) and by a person's towns at home (home.js). It decides nothing about a town: every figure is handed to it.
 //   const draw = window.Houses({ T, esc, texts: () => texts });        // T: the page's words; texts: every page text, for an engine's short name
 window.Houses = function ({ T, esc, texts }) {
   // ------------------------------------------------------------------ the time since a save, in words

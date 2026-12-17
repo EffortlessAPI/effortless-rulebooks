@@ -10,7 +10,7 @@ import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43471;
-const statement = async (app, id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
+const statement = async (app, id) => (await app.api('GET', '/api/town-admin/tables/Statements')).rows.find((r) => r.StatementId === id);
 const definition = (view, id) => view.tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === id).IsDefined;
 
 // The switches of the rules and of the defined classes: the fields of the world row their FactPatterns rows name (a rule's switch row, a defined
@@ -26,7 +26,7 @@ test('a property taken out of the ontology keeps its facts, none in effect; put 
     assert.equal(definition(out, 'isFriendOf'), false);
     assert.equal(out.tables.Friendships.rows.length, 0, 'the town holds no friendship');
     assert.equal((await statement(app, 'Stan|isFriendOf|Kyle')).IsStated, true, 'her ontology keeps the fact, stated');
-    assert.equal((await app.api('GET', '/api/admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf').IsOutOfOntology, true, 'and says the property is not in the ontology');
+    assert.equal((await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((r) => r.PropertyId === 'isFriendOf').IsOutOfOntology, true, 'and says the property is not in the ontology');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isFriendOf', values: { IsDefined: true } }] });
     const back = await app.api('GET', '/api/sdlaf');
     assert.ok(back.tables.Friendships.rows.some((r) => r.FriendA === 'Stan' && r.FriendB === 'Kyle'), 'ticked again, the friendship is back');
@@ -56,7 +56,7 @@ test('the full town is version 1 with everything on; the basic town is her famil
     assert.ok(basic.tables.Individuals.rows.every((r) => r.IsBigSchool !== true), 'the basic town has no big school (her page has none)');
     assert.equal(basic.tables.Reasoning.rows[0].ChainIsOn, false, 'the bells and whistles are off');
     assert.equal((await statement(app, 'Shelly|isJuggler|true')).IsStated, true, 'the juggler is kept in her ontology');
-    assert.ok((await app.api('GET', '/api/admin/changes')).unsavedTotal > 0, 'unsaved, like any change');
+    assert.ok((await app.api('GET', '/api/town-admin/changes')).unsavedTotal > 0, 'unsaved, like any change');
 
     await app.api('POST', '/api/town/reset/full-town');
     const again = await app.api('GET', '/api/sdlaf');

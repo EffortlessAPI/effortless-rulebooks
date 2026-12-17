@@ -273,6 +273,13 @@
         "Description": "Whether the street draws \"A student wears a graduation cap\" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."
       },
       {
+        "name": "StreetGoToSchoolIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Whether the street draws \"Children go to school\" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."
+      },
+      {
         "name": "StreetBigSchoolIsOn",
         "datatype": "boolean",
         "type": "raw",
@@ -464,11 +471,12 @@
         "StreetFavoriteColorIsOn": true,
         "StreetAddressIsOn": true,
         "StreetStudentCapIsOn": true,
+        "StreetGoToSchoolIsOn": true,
         "StreetBigSchoolIsOn": true,
         "StreetSchoolBusIsOn": true,
         "StreetEmptySchoolIsOn": true,
-        "StreetSpeed": 1,
-        "StreetNoteIsClosed": false,
+        "StreetSpeed": 2,
+        "StreetNoteIsClosed": true,
         "Name": "South Park",
         "CountOfStatedFacts": 10,
         "CountOfConclusions": 8,
@@ -52450,7 +52458,7 @@
       },
       {
         "PageTextId": "towns-copies-hint",
-        "Text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it.",
+        "Text": "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it.",
         "Name": "towns-copies-hint"
       },
       {
@@ -52487,6 +52495,71 @@
         "PageTextId": "home-join-done",
         "Text": "You are in. Pick your name above.",
         "Name": "home-join-done"
+      },
+      {
+        "PageTextId": "landing-title",
+        "Text": "Design a town, and watch it work out the rest",
+        "Name": "landing-title"
+      },
+      {
+        "PageTextId": "landing-lead",
+        "Text": "Put people in a town. Say who is married to whom, whose parent somebody is and which school each child goes to, and switch the rules on and off. The town works out everything that follows, the same on every engine, and every design you save is a house on its street that you can go back to, or mix with another.",
+        "Name": "landing-lead"
+      },
+      {
+        "PageTextId": "landing-sign-in",
+        "Text": "Sign in to design a town of your own",
+        "Name": "landing-sign-in"
+      },
+      {
+        "PageTextId": "landing-video-title",
+        "Text": "Build the Town by Asking",
+        "Name": "landing-video-title"
+      },
+      {
+        "PageTextId": "landing-video-url",
+        "Text": "https://youtu.be/cT7leHvBPu0",
+        "Name": "landing-video-url"
+      },
+      {
+        "PageTextId": "landing-shorts-title",
+        "Text": "Shorts",
+        "Name": "landing-shorts-title"
+      },
+      {
+        "PageTextId": "landing-short-1-title",
+        "Text": "Shelly's First Day of School",
+        "Name": "landing-short-1-title"
+      },
+      {
+        "PageTextId": "landing-short-1-url",
+        "Text": "https://youtu.be/cRDlDqvWHgc",
+        "Name": "landing-short-1-url"
+      },
+      {
+        "PageTextId": "landing-short-2-title",
+        "Text": "Every Version Comes Back",
+        "Name": "landing-short-2-title"
+      },
+      {
+        "PageTextId": "landing-short-2-url",
+        "Text": "https://youtu.be/ggjto1l6zW8",
+        "Name": "landing-short-2-url"
+      },
+      {
+        "PageTextId": "landing-short-3-title",
+        "Text": "Same Coffee in Every Cup",
+        "Name": "landing-short-3-title"
+      },
+      {
+        "PageTextId": "landing-short-3-url",
+        "Text": "https://youtu.be/tMLIRYlTS0s",
+        "Name": "landing-short-3-url"
+      },
+      {
+        "PageTextId": "landing-watch",
+        "Text": "Watch on YouTube",
+        "Name": "landing-watch"
       },
       {
         "PageTextId": "home-new-town",
@@ -52604,6 +52677,16 @@
         "Name": "boot-stop-hint"
       },
       {
+        "PageTextId": "boot-off-in",
+        "Text": "Switches off in {time}",
+        "Name": "boot-off-in"
+      },
+      {
+        "PageTextId": "boot-off-in-hint",
+        "Text": "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not.",
+        "Name": "boot-off-in-hint"
+      },
+      {
         "PageTextId": "boot-site",
         "Text": "Your designs open in this site itself",
         "Name": "boot-site"
@@ -52699,6 +52782,26 @@
         "Name": "stop-graph-engine"
       },
       {
+        "PageTextId": "account-title",
+        "Text": "{name}: your account",
+        "Name": "account-title"
+      },
+      {
+        "PageTextId": "account-sign-out",
+        "Text": "Sign out",
+        "Name": "account-sign-out"
+      },
+      {
+        "PageTextId": "account-switch",
+        "Text": "Switch person",
+        "Name": "account-switch"
+      },
+      {
+        "PageTextId": "account-setup",
+        "Text": "Sign-in setup",
+        "Name": "account-setup"
+      },
+      {
         "PageTextId": "home-drag-hint",
         "Text": "Click the house to open it. Drag it onto another house to bring its facts into that house's rules.",
         "Name": "home-drag-hint"
@@ -52792,6 +52895,26 @@
         "PageTextId": "home-town-deleted",
         "Text": "{label} is deleted.",
         "Name": "home-town-deleted"
+      },
+      {
+        "PageTextId": "home-house-delete",
+        "Text": "Delete this house",
+        "Name": "home-house-delete"
+      },
+      {
+        "PageTextId": "home-house-delete-confirm",
+        "Text": "Delete house v{number} of {label}? This cannot be undone.",
+        "Name": "home-house-delete-confirm"
+      },
+      {
+        "PageTextId": "home-house-delete-last-confirm",
+        "Text": "v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone.",
+        "Name": "home-house-delete-last-confirm"
+      },
+      {
+        "PageTextId": "home-house-deleted",
+        "Text": "House v{number} of {label} is deleted.",
+        "Name": "home-house-deleted"
       }
     ]
   },

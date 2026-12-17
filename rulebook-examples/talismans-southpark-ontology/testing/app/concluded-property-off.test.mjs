@@ -18,7 +18,7 @@ const copy = () => { const dir = tempDir('southpark-concluded-off-'), file = pat
 const env = () => ({ RULEBOOK_PATH: copy() });
 
 const define = (app, id, on) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: id, values: { IsDefined: on } }] });
-const holding = async (app, property) => (await app.api('GET', '/api/admin/tables/Statements?computed=1')).rows.filter((r) => r.Property === property && r.Holds === true).length;
+const holding = async (app, property) => (await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.filter((r) => r.Property === property && r.Holds === true).length;
 const town = (app) => app.api('GET', '/api/sdlaf');
 // (a click on the page changes its own box at once; the server's answer comes after it)
 async function soon(read, ok, what) {

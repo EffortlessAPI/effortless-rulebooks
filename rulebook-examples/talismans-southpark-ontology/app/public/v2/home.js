@@ -4,7 +4,7 @@
 // is "pick who you are", on a published site an emailed code; somebody new types their email and is given a town.
 //
 // The page decides nothing about a town or about who may see it: GET /api/home is the signed-in person's towns, houses and the templates, with
-// what each house says; the houses are drawn by houses.js, the same as the site's own list of versions (towns.js).
+// what each house says; the houses are drawn by houses.js.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const { esc } = window.RulebookAdmin;
@@ -30,22 +30,39 @@
   $('front-name').textContent = T('brand');
   $('front-sub').textContent = T('brand-v2');
   for (const id of ['title', 'count', 'to-town', 'rail', 'copies-hint']) $(id).hidden = true;
-  // The landing page around the door: the designer's film beside the sign-in, and its shorts under them. A film is a YouTube address in a row; it is played
-  // from youtube-nocookie.com, and its title links to it on YouTube.
+  // The landing page around the door (owner, 2026-12-15 and 2026-12-17: the designer's own landing page, then "a full how to on the town", for
+  // ontology and knowledge-management people first and legible to anybody): what it is and the sign-in, beside the film; who it is for; the steps,
+  // each in plain words and then in ontology terms; the ten forms (the Stops rows, with their pictures); where it stops; the films. Every word is a
+  // PageTexts row landing-*, and every numbered list is as long as its rows: another step, limit or short is a row, never code. A film is a YouTube
+  // address in a row, played from youtube-nocookie.com, its title a link to it on YouTube.
   document.title = T('brand');
-  $('landing-title').textContent = T('landing-title');
-  $('landing-lead').textContent = T('landing-lead');
-  $('landing-sign-in').textContent = T('landing-sign-in');
-  $('landing-shorts-title').textContent = T('landing-shorts-title');
+  const each = (prefix, suffix) => { const out = []; for (let n = 1; texts[`${prefix}${n}${suffix}`] != null; n++) out.push(n); return out; };
+  for (const id of ['landing-title', 'landing-lead', 'landing-sign-in', 'landing-how-title', 'landing-how-lead', 'landing-forms-title', 'landing-forms-lead',
+    'landing-forms-expert', 'landing-limits-title', 'landing-limits-lead', 'landing-shorts-title', 'landing-films-lead', 'landing-credit']) $(id).textContent = T(id);
+  $('landing-nav').innerHTML = [['landing-how', 'landing-nav-how'], ['landing-forms-wrap', 'landing-nav-forms'], ['landing-limits-wrap', 'landing-nav-limits'], ['landing-films', 'landing-nav-films']]
+    .map(([to, key]) => `<a href="#${to}">${esc(T(key))}</a>`).join('');
+  const credit = $('landing-credit-link');
+  credit.href = T('landing-credit-url'); credit.textContent = T('landing-credit-link');
+  $('landing-cta').textContent = T('landing-cta');
+  $('landing-cta').addEventListener('click', () => { $('landing-sign-in').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const expert = (text) => `<aside class="landing-expert"><b>${esc(T('landing-expert-label'))}</b><p>${esc(text)}</p></aside>`;
+  $('landing-for').innerHTML = each('landing-for-', '-title').map((n) => `<article class="landing-for-card"><h2>${esc(T(`landing-for-${n}-title`))}</h2><p>${esc(T(`landing-for-${n}-body`))}</p></article>`).join('');
+  $('landing-steps').innerHTML = each('landing-step-', '-title').map((n) => {
+    const picture = texts[`landing-step-${n}-picture`];
+    return `<li class="landing-step${picture ? ' has-picture' : ''}" id="landing-step-${n}"><div class="step-words"><h3><span class="step-number">${n}</span>${esc(T(`landing-step-${n}-title`))}</h3>
+      <p>${esc(T(`landing-step-${n}-body`))}</p>${expert(T(`landing-step-${n}-expert`))}</div>
+      ${picture ? `<img class="step-picture" src="${esc(picture)}" alt="${esc(T(`landing-step-${n}-title`))}" loading="lazy">` : ''}</li>`;
+  }).join('');
+  $('landing-forms').innerHTML = door.stops.map((s) => `<article class="landing-form"><img src="/v2/landing/stop-${esc(s.id)}.jpg" alt="${esc(s.label)}" loading="lazy">
+    <h3><span class="step-number">${s.number}</span>${esc(s.label)}</h3><p>${esc(s.shows)}</p></article>`).join('');
+  $('landing-limits').innerHTML = each('landing-limit-', '').map((n) => `<li>${esc(T(`landing-limit-${n}`))}</li>`).join('');
   const film = (url, title, short) => {
     const id = new URL(url).pathname.split('/').filter(Boolean).pop();
     return `<div class="film-frame${short ? ' short' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${esc(title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
       <figcaption><a href="${esc(url)}" target="_blank" rel="noopener" data-kind="newtab" title="${esc(T('landing-watch'))}">${esc(title)}</a></figcaption>`;
   };
   $('landing-film').innerHTML = film(T('landing-video-url'), T('landing-video-title'));
-  const shorts = [];
-  for (let n = 1; texts[`landing-short-${n}-url`] != null; n++) shorts.push(`<figure class="landing-short">${film(T(`landing-short-${n}-url`), T(`landing-short-${n}-title`), true)}</figure>`);
-  $('landing-shorts').innerHTML = shorts.join('');
+  $('landing-shorts').innerHTML = each('landing-short-', '-url').map((n) => `<figure class="landing-short">${film(T(`landing-short-${n}-url`), T(`landing-short-${n}-title`), true)}</figure>`).join('');
   document.querySelector('.towns-intro').hidden = true;
   // Somebody new, on this machine: their email makes them a person, and the gate's list then has them. (On a published site the gate's own email
   // form does it: an address that asks for a code is made a person first.)

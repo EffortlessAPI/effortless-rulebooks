@@ -238,7 +238,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
   const env = { RULEBOOK_PATH: hub, DATABASE_URL: app.databaseUrl };
   try {
     const { api } = app;
-    let state = await api('GET', '/api/admin/changes');
+    let state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.file.exists, state.file.changedOnDisk, state.news], [1, true, false, null]);
 
     // 1. Saved from the editor: a new person and a fact about them. Taken in at the next look, as version 2.
@@ -248,14 +248,14 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     document.isFriendOf.data.push({ isFriendOfId: 'made in the editor', Subject: 'Butters', Object: 'Stan' });
     asAnEditorSaves(conceptFile, document);
     const asSaved = fs.readFileSync(conceptFile, 'utf8');
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.version, 2, 'the editor\'s Save is the next version');
     assert.equal(state.changes.total, 0, 'and it is saved, not left as unsaved changes');
     assert.deepEqual([state.news.form, state.news.bad, state.file.changedOnDisk], ['concept', false, false]);
     assert.match(state.news.message, /^Rulebook v2: .*concepts\.json was saved from outside this app .* and has been taken into the ontology\.$/);
     assert.equal(fs.readFileSync(hub, 'utf8'), hubText, 'the rulebook file is not written');
     assert.equal(fs.readFileSync(conceptFile, 'utf8'), asSaved, 'nor the concept file: it is as the editor left it');
-    assert.ok((await api('GET', '/api/admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan' && s.IsStated === true), 'the rows hold it');
+    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan' && s.IsStated === true), 'the rows hold it');
     const page = await api('GET', '/api/page');
     assert.ok(facts(page).includes('Butters is friend of Stan') && page.version === 2, 'the explainer page shows it');
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2]);
@@ -263,7 +263,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     // 2. Saved again saying the same (the editor rewrites the whole file): nothing happens.
     const news = state.news.id;
     asAnEditorSaves(conceptFile, read(conceptFile));
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.news.id, state.file.changedOnDisk, state.changes.total], [2, news, false, 0]);
 
     // 3. With unsaved changes here it waits, and says so once.
@@ -271,18 +271,18 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     document = read(conceptFile);
     document.isFriendOf.data.push({ isFriendOfId: 'x', Subject: 'Butters', Object: 'Kyle' });
     asAnEditorSaves(conceptFile, document);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.file.changedOnDisk, state.news.form, state.news.bad], [2, true, 'concept', true]);
     assert.match(state.news.message, /changed on disk.*There are unsaved changes here, so it was not loaded by itself\./);
     assert.ok(state.changes.total > 0 && !state.changes.tables.Things, 'the unsaved changes are still only the reader\'s own');
     const waiting = state.news.id;
-    assert.equal((await api('GET', '/api/admin/changes')).news.id, waiting, 'said once');
+    assert.equal((await api('GET', '/api/town-admin/changes')).news.id, waiting, 'said once');
 
     // 4. Saved here meanwhile, the rows have moved on: the file was saved from an earlier version,
     //    and laying it over this one would undo the save. It is the reader's to load.
-    const saved = await api('POST', '/api/admin/save', { name: 'A test' });
+    const saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(saved.version, 3);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk], [3, 0, true]);
     assert.equal(state.file.why, 'It was saved from rulebook v2 and the rulebook is now v3, so loading it would undo what was saved since.');
     assert.match(state.news.message, /saved from rulebook v/);
@@ -291,7 +291,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     const loaded = await api('POST', '/api/concepts/load-file');
     assert.ok([...loaded.changes.tables.Statements.added, ...loaded.changes.tables.Statements.changed.map((c) => c.key)].includes('Butters|isFriendOf|Kyle'));
     assert.deepEqual([loaded.file.changedOnDisk, loaded.file.why], [false, null]);
-    await api('POST', '/api/admin/discard');
+    await api('POST', '/api/town-admin/discard');
     //    Overwriting it from the rows is putting it back to version 1: refused at version 3, done at version 1.
     await assert.rejects(api('POST', '/api/concepts/write-file'), /concept form of version 1/);
     await api('POST', '/api/versions/1/switch');
@@ -301,11 +301,11 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 
     // 5. A file the mapping refuses: nothing changes, the reason is said, and it is not tried again.
     fs.writeFileSync(conceptFile, '{"not": "a concept rulebook"}');
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk, state.news.bad], [1, 0, true, true]);
     assert.match(state.file.why, /^It could not be loaded: /);
     const refused = state.news.id;
-    assert.equal((await api('GET', '/api/admin/changes')).news.id, refused, 'said once');
+    assert.equal((await api('GET', '/api/town-admin/changes')).news.id, refused, 'said once');
     assert.ok((await api('GET', '/api/page')).facts.length > 0, 'the page still answers');
     written = await api('POST', '/api/concepts/write-file');
     assert.deepEqual([written.file.changedOnDisk, written.file.why], [false, null]);
@@ -319,11 +319,11 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     asAnEditorSaves(conceptFile, document);
     const edited = fs.readFileSync(conceptFile, 'utf8');
     app = await startApp({ engine: 'typescript', port: 43288, env });
-    state = await app.api('GET', '/api/admin/changes');
+    state = await app.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk], [1, 0, true]);
     assert.match(state.file.why, /already said something other than the rulebook when this app started/);
     await app.api('POST', '/api/rules/symmetric/switch', { on: false });
-    await app.api('POST', '/api/admin/save', { name: 'A test' });
+    await app.api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(fs.readFileSync(conceptFile, 'utf8'), edited, 'and Save does not overwrite it');
     //    One that agrees with the rulebook is the app's own: nothing waits.
     await app.api('POST', '/api/versions/1/switch');
@@ -332,7 +332,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     await sleep(300);
     asAnEditorSaves(conceptFile, read(conceptFile));
     app = await startApp({ engine: 'typescript', port: 43288, env });
-    state = await app.api('GET', '/api/admin/changes');
+    state = await app.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.file.changedOnDisk, state.file.why, state.news], [false, null, null]);
   } finally {
     app.stop();
@@ -349,7 +349,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
   const app = await startApp({ engine: 'typescript', port: 43289, env: { RULEBOOK_PATH: hub } });
   try {
     const { api } = app;
-    await api('GET', '/api/admin/changes');
+    await api('GET', '/api/town-admin/changes');
     const others = () => [fs.readFileSync(conceptFile, 'utf8'), fs.readFileSync(modelFile, 'utf8')];
     const untouched = others();
 
@@ -359,13 +359,13 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     document.Things.data.push({ ...document.Things.data.find((t) => t.ThingId === 'Stan'), ThingId: 'Butters', Label: 'Butters', SortOrder: 30, Portrait: null });
     asAnEditorSaves(hub, document);
     const asSaved = fs.readFileSync(hub, 'utf8');
-    let state = await api('GET', '/api/admin/changes');
+    let state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.hubChangedOnDisk, state.news.form, state.news.bad], [1, 0, false, 'ontology', false]);
     assert.match(state.news.message, /rulebook\.json was saved from outside this app .* is version 1 now/);
     const page = await api('GET', '/api/page');
     assert.ok(page.things.some((t) => t.label === 'Grandpa Marvin') && page.version === 1, 'the explainer page shows it');
     //    The candidate facts the new thing implies were made, and are part of version 1.
-    assert.ok((await api('GET', '/api/admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan'), 'the new thing has its candidate facts');
+    assert.ok((await api('GET', '/api/town-admin/tables/Statements')).rows.some((s) => s.StatementId === 'Butters|isFriendOf|Stan'), 'the new thing has its candidate facts');
     //    Nothing is left to save (found 2026-11-28, when every page's header began counting the model's
     //    rows), and no file was written: not the rulebook file, not the concept file, not the model's.
     assert.deepEqual([state.model.changes, state.unsavedTotal], [0, 0], 'nothing is left to save');
@@ -376,24 +376,24 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     // 2. Saved again saying the same: no new version, nothing said.
     const news = state.news.id;
     asAnEditorSaves(hub, read(hub));
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.news.id, state.hubChangedOnDisk], [1, news, false]);
 
     // 3. Taken in while the rows are a later version: the file is version 1 again, and the versions kept stay.
     await api('POST', '/api/rules/disjoint/switch', { on: false });
-    assert.equal((await api('POST', '/api/admin/save', { name: 'A test' })).version, 2);
+    assert.equal((await api('POST', '/api/town-admin/save', { name: 'A test' })).version, 2);
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Marvin').Label = 'Marvin';
     document.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '40';   // whatever number it carries
     asAnEditorSaves(hub, document);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, versionIn(read(hub)), state.hubChangedOnDisk], [1, '40', false]);
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2], 'version 2 is still there');
     //    The concept file was the concept form of the file before: an editor's Save of it now waits.
     document = read(conceptFile);
     document.isFriendOf.data.push({ isFriendOfId: 'z', Subject: 'Stan', Object: 'Wendy' });
     asAnEditorSaves(conceptFile, document);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.file.changedOnDisk, state.changes.total], [1, true, 0]);
     assert.match(state.file.why, /saved from the rulebook file as it was before .*rulebook\.json was saved from outside/);
     fs.writeFileSync(conceptFile, untouched[0]);
@@ -403,31 +403,31 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
     asAnEditorSaves(hub, document);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.hubChangedOnDisk, state.news.bad], [1, true, true]);
     assert.match(state.news.message, /The rulebook file changed on disk/);
     assert.ok(state.changes.total > 0);
-    await api('POST', '/api/admin/discard');
+    await api('POST', '/api/town-admin/discard');
     assert.ok((await api('GET', '/api/page')).things.some((t) => t.label === 'Randy M.'));
 
     // 5. A file caught while it is being written does not parse: nothing is said, it is looked at
     //    again. One that has lain like that is refused: nothing changes, it is said once, and the
     //    page still answers.
-    const whole = fs.readFileSync(hub, 'utf8'), quiet = (await api('GET', '/api/admin/changes')).news.id;
+    const whole = fs.readFileSync(hub, 'utf8'), quiet = (await api('GET', '/api/town-admin/changes')).news.id;
     fs.writeFileSync(hub, whole.slice(0, 5000));
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.news.id], [true, quiet], 'half written a moment ago: not a word');
     const aWhileAgo = new Date(Date.now() - 60000);
     fs.utimesSync(hub, aWhileAgo, aWhileAgo);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.news.form, state.news.bad], [true, 'ontology', true]);
     assert.match(state.news.message, /changed on disk and could not be loaded: /);
     const refused = state.news.id;
-    assert.equal((await api('GET', '/api/admin/changes')).news.id, refused, 'said once');
+    assert.equal((await api('GET', '/api/town-admin/changes')).news.id, refused, 'said once');
     assert.ok((await api('GET', '/api/page')).facts.length > 0);
     //    Written out whole, it is taken.
     fs.writeFileSync(hub, whole);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.hubChangedOnDisk, false);
 
     // 6. Both files saved from outside at once: neither is taken, and the pages say so.
@@ -438,7 +438,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     const concepts = read(conceptFile);
     concepts.Things.data.find((t) => t.ThingId === 'Stan').Label = 'Stanley';
     asAnEditorSaves(conceptFile, concepts);
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.hubChangedOnDisk, state.file.changedOnDisk, state.news.bad], [before, true, true, true]);
     assert.match(state.news.message, /Both rulebook files changed on disk/);
   } finally {
@@ -456,13 +456,13 @@ test('the first look at the concept rulebook file does not need the default engi
   try {
     assert.equal(app.engines.find((e) => e.id === 'postgres').ok, false, 'Postgres, the default engine, is not there');
     assert.equal((await fetch(`http://127.0.0.1:${port}/api/rows`)).status, 200);          // as a page starts: no engine named
-    const state = await app.api('GET', '/api/admin/changes');
+    const state = await app.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
     // Without the database there is nowhere to keep a version or the record of an edit: a change says so, is not
     // made, and no file is written.
     const before = fs.readFileSync(conceptFileOf(hub), 'utf8');
     await assert.rejects(app.api('POST', '/api/rules/disjoint/switch', { on: false }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
-    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'the change was undone with the write that failed');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'the change was undone with the write that failed');
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before);
   } finally {
     app.stop();
@@ -481,11 +481,11 @@ test('where the mapping cannot run, a concept file that differs is no notice and
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub, CONCEPTS_UNAVAILABLE: '1' } });
   try {
     for (let i = 0; i < 2; i++) {
-      const state = await app.api('GET', '/api/admin/changes');
+      const state = await app.api('GET', '/api/town-admin/changes');
       assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
     }
     await app.api('POST', '/api/rules/disjoint/switch', { on: false });
-    const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
+    const saved = await app.api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before, 'the file is left alone');
     assert.equal(saved.message.includes('concept'), false, 'and Save does not mention it');
   } finally {
@@ -506,9 +506,9 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
   const label = (page, id) => page.things.find((t) => t.thing_id === id)?.label ?? page.things.find((t) => t.label.startsWith(id)).label;
   try {
     const { api } = app;
-    let state = await api('GET', '/api/admin/changes');
+    let state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.conflict, null, 'no conflict while the file is as this app loaded it');
-    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'mine' }), /no conflict/i);
+    await assert.rejects(api('POST', '/api/town-admin/conflict', { keep: 'mine' }), /no conflict/i);
 
     // 1. Unsaved here (the chain rule off: every rule is on in version 1) and the editor saves a label: a conflict, and both choices are offered.
     await api('POST', '/api/rules/chain/switch', { on: false });
@@ -516,17 +516,17 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
     asAnEditorSaves(hub, document);
     let asSaved = fs.readFileSync(hub, 'utf8');
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.hubChangedOnDisk, true);
     assert.ok(state.conflict, 'the state names the conflict');
     assert.equal(state.conflict.unsaved, state.changes.total);
     assert.match(state.conflict.message, /changed on disk/);
     assert.ok(state.conflict.keepMine && state.conflict.keepFile, 'with the words of both choices');
-    await assert.rejects(api('POST', '/api/admin/conflict', { keep: 'both' }), /keep is mine or file/);
+    await assert.rejects(api('POST', '/api/town-admin/conflict', { keep: 'both' }), /keep is mine or file/);
 
     //    Keep this app's version: kept as version 2 in the database; the file, as the editor saved it, is version 1.
-    let r = await api('POST', '/api/admin/conflict', { keep: 'mine' });
-    state = await api('GET', '/api/admin/changes');
+    let r = await api('POST', '/api/town-admin/conflict', { keep: 'mine' });
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total, state.version], [false, null, 0, 2]);
     assert.match(r.message, /v2.*version 1 now/);
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved, 'the file is not written');
@@ -543,10 +543,10 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
     asAnEditorSaves(hub, document);
     asSaved = fs.readFileSync(hub, 'utf8');
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.ok(state.conflict);
-    r = await api('POST', '/api/admin/conflict', { keep: 'file' });
-    state = await api('GET', '/api/admin/changes');
+    r = await api('POST', '/api/town-admin/conflict', { keep: 'file' });
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total, state.version], [false, null, 0, 1]);
     page = await api('GET', '/api/page');
     assert.deepEqual([rule(page, 'disjoint'), rule(page, 'chain'), label(page, 'Sharon')], [true, true, 'Sharon M.'], 'the editor\'s file is the rows, the change made here is dropped');
@@ -573,13 +573,13 @@ test('the model rulebook saved from its editor is taken in as the next version, 
       Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'south-park'), values);
       asAnEditorSaves(modelFile, document);
     };
-    let state = await api('GET', '/api/admin/changes');
+    let state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.model.changedOnDisk, state.news], [1, false, null]);
     assert.equal(rule(await api('GET', '/api/page'), 'chain'), true);
 
     // 1. Saved from the editor: a rule switched off (every rule is on in version 1). Taken in at the next look, as version 2.
     savedWith({ ChainIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.model.changedOnDisk, state.news.bad], [2, 0, false, false]);
     assert.match(state.news.message, /^Rulebook v2: .*sdlaf-rulebook\.json was saved from outside this app .* rows were taken into the ontology\.$/);
     assert.equal(rule(await api('GET', '/api/page'), 'chain'), false, 'the explainer shows it');
@@ -588,14 +588,14 @@ test('the model rulebook saved from its editor is taken in as the next version, 
     // 2. Saved again, saying the same: nothing.
     const news = state.news.id;
     savedWith({ ChainIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.news.id], [2, news]);
 
     // 3. Saved while a change is unsaved here: it waits, and says so. (Her rules are on in the seed: the change here
     // switches one off, and the Save another; until 2026-12-11 this switched on rules already on, and changed nothing.)
     await api('POST', '/api/rules/domain/switch', { on: false });
     savedWith({ SymmetricIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.news.bad], [2, true]);
     assert.match(state.news.message, /unsaved changes here/);
     assert.equal(rule(await api('GET', '/api/page'), 'symmetric'), true);
@@ -631,24 +631,24 @@ test('the model\'s rulebook editor is made level with the town when it is opened
     assert.equal(married(), '0');
     // A change on tab 4 and the looks a page makes every few seconds: the editor's database is left alone.
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
-    for (let i = 0; i < 3; i++) { await app.api('GET', '/api/admin/changes'); await app.api('GET', '/api/frame?form=sdlaf'); await sleep(300); }
+    for (let i = 0; i < 3; i++) { await app.api('GET', '/api/town-admin/changes'); await app.api('GET', '/api/frame?form=sdlaf'); await sleep(300); }
     assert.equal(married(), '0', 'a change is not carried to the editor, and neither is a look');
-    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'not running', 'nothing has followed');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).editor.state, 'not running', 'nothing has followed');
     // The editor is opened (its page asks the app): the town is in it before the page goes there, and the link says to ask.
     const opened = await app.api('POST', '/api/editor/start?form=sdlaf');
     assert.equal(opened.state, 'running');
     assert.equal(opened.follows, true, 'a link to it goes through its page');
     assert.equal(married(), '1', 'the town is in the editor once it is opened');
-    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).editor.state, 'level');
     // The editor rebuilt from the file (its own Rebuild button) loads the file's rows, which are version 1 and not the town as it is now
     // (owner, 2026-12-13: "even rebuilding it from inside the editor does not bring in the most recent rulebook"): the next look at how
     // things stand (a page asks every few seconds) puts the town's back, once the editor says it built again.
     load();
     assert.equal(married(), '0');
-    await app.api('GET', '/api/admin/changes');
+    await app.api('GET', '/api/town-admin/changes');
     assert.equal(married(), '0', 'a look does not while the editor has not built again');
     editor.builtAt = '2026-12-13T00:00:00+00:00';
-    await app.api('GET', '/api/admin/changes');
+    await app.api('GET', '/api/town-admin/changes');
     assert.equal(married(), '1', 'the look after the editor built again does');
     // Rebuilt again, with nobody looking: the next opening does it too.
     load();
@@ -675,12 +675,12 @@ test('a model rulebook editor whose database is from an older build is asked to 
   try {
     for (let i = 0; i < 3; i++) { const r = await app.api('GET', '/api/editor?form=sdlaf'); await sleep(300); assert.equal(r.state, 'running'); }
     for (let i = 0; i < 30 && !asked.length; i++) await sleep(200);
-    assert.deepEqual(asked, ['POST /api/admin/run-build'], 'the editor is asked to rebuild, once, however many times it is opened');
-    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'rebuilding');
+    assert.deepEqual(asked, ['POST /api/town-admin/run-build'], 'the editor is asked to rebuild, once, however many times it is opened');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).editor.state, 'rebuilding');
     // The editor rebuilt (its database is the file's again): the next look puts the town in it.
     load();
     await app.api('GET', '/api/editor?form=sdlaf');
-    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).editor.state, 'level');
   } finally { app.stop(); editor.close(); }
 });
 
@@ -709,13 +709,13 @@ test('the model rulebook saved from the editor that follows the town is taken in
       asAnEditorSaves(modelFile, document);
     };
     await api('POST', '/api/rules/domain/switch', { on: false });
-    let state = await api('GET', '/api/admin/changes');
+    let state = await api('GET', '/api/town-admin/changes');
     assert.ok(state.changes.total > 0 && state.version === 1, 'a change is unsaved');
 
     // 1. The editor is opened on these rows; a rule is switched off in it (every rule is on in version 1) and saved: taken in, and nothing is lost.
     await api('POST', '/api/editor/start?form=sdlaf');
     await editorSaves(await api('GET', '/api/sdlaf/rows'), { ChainIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.version, 1, 'no version is saved for the reader: the rows here were not theirs to name');
     assert.equal(state.news?.bad, false, state.news?.message);
     assert.match(state.news.message, /was saved from the model's rulebook editor, which held the rows here, unsaved changes and all\. Rows of the ontology it changed: 1\./);
@@ -729,7 +729,7 @@ test('the model rulebook saved from the editor that follows the town is taken in
     const opened = await api('GET', '/api/sdlaf/rows');
     editor.builtAt = '2026-12-11T00:05:00+00:00';
     await editorSaves(opened, { ChainIsOn: false, TransitiveIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.news.bad, true, state.news.message);
     assert.equal(await rule('transitive'), true, 'the Save of a rebuilt editor is not taken over unsaved changes');
 
@@ -738,7 +738,7 @@ test('the model rulebook saved from the editor that follows the town is taken in
     const held = await api('GET', '/api/sdlaf/rows');
     await api('POST', '/api/rules/symmetric/switch', { on: false });
     await editorSaves(held, { ChainIsOn: false, SubclassIsOn: false });
-    state = await api('GET', '/api/admin/changes');
+    state = await api('GET', '/api/town-admin/changes');
     assert.equal(state.news.bad, true);
     assert.match(state.news.message, /unsaved changes here/);
     assert.equal(await rule('symmetric'), false, 'the change made here is kept');

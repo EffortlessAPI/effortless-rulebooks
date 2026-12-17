@@ -142,7 +142,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
     try {
       const { api } = app;
       // 1. A property the original page does not have, wired to the Symmetric rule by a row.
-      const made = await api('POST', '/api/admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
+      const made = await api('POST', '/api/town-admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
         IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: true, SortOrder: 11 });
       assert.equal(made.candidates.added, 56 + 56, 'a candidate fact for every ordered pair of the eight, and a symmetric application for each');
       let page = await api('GET', '/api/page');
@@ -157,19 +157,19 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`);
       assert.ok(cards.includes('Kenny McCormick is cousin of Stan | Worked out by the symmetric rule from “Stan is cousin of Kenny McCormick”.'), cards.join('\n'));
       // 3. Wording is a row too.
-      await api('PATCH', '/api/admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
+      await api('PATCH', '/api/town-admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
       page = await api('GET', '/api/page');
       assert.ok(page.conclusions.some((c) => c.card_text.startsWith('Worked out by the both-ways rule from')));
       // 4. Save keeps it all as the next version (in the app's database, not the file); Discard after a further edit returns to what was saved.
       const version = (await api('GET', '/api/page')).version;
-      const saved = await api('POST', '/api/admin/save', { name: 'A test' });
+      const saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
       assert.ok(saved.rows > 100);
       assert.equal(saved.version, version + 1, 'Save answers with the version it made');
       assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');
       assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isCousinOf'), false, 'the rulebook file is not written');
       await api('POST', '/api/rules/inverse/switch', { on: false });   // (on in version 1)
-      assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1);
-      await api('POST', '/api/admin/discard');
+      assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, 1);
+      await api('POST', '/api/town-admin/discard');
       page = await api('GET', '/api/page');
       assert.equal(page.unsaved, 0);
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the saved property is still there');
@@ -320,8 +320,8 @@ test('the Postgres engine mirrors a changed table that other tables point at, wi
     const { api } = app;
     await api('GET', '/api/page');
     psql('ALTER TABLE disjoint_checks ADD CONSTRAINT fk_disjoint_checks_graph FOREIGN KEY (graph) REFERENCES graphs(graph_id)');
-    const graph = (await api('GET', '/api/admin/tables/Graphs')).rows[0];
-    await api('PATCH', `/api/admin/tables/Graphs/rows/${encodeURIComponent(graph.GraphId)}`, { Label: `${graph.Label} (edited)` });
+    const graph = (await api('GET', '/api/town-admin/tables/Graphs')).rows[0];
+    await api('PATCH', `/api/town-admin/tables/Graphs/rows/${encodeURIComponent(graph.GraphId)}`, { Label: `${graph.Label} (edited)` });
     const page = await api('GET', '/api/page');
     assert.ok(page, 'the page answers');
     assert.equal(psql('SELECT label FROM graphs LIMIT 1').toString().trim(), `${graph.Label} (edited)`, 'the edited graph reached the database');
@@ -359,7 +359,7 @@ if hits != 1:
 // once; the page polls the job, exactly as runJob does here.
 async function runJob(base, kind, body) {
   const started = Date.now();
-  const answer = await fetch(`${base}/api/admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
+  const answer = await fetch(`${base}/api/town-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
   const job = await answer.json();
   assert.equal(answer.status, 200, job.error);
   assert.equal(job.running, true, `starting the ${kind} answers while it runs`);
@@ -368,7 +368,7 @@ async function runJob(base, kind, body) {
 }
 async function waitForJob(base, kind) {
   for (;;) {
-    const job = await (await fetch(`${base}/api/admin/jobs/${kind}`)).json();
+    const job = await (await fetch(`${base}/api/town-admin/jobs/${kind}`)).json();
     if (!job.running) return job;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -382,7 +382,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     const base = `http://127.0.0.1:${port}`;
     const exportJob = await (await runJob(base, 'export')).done();
     assert.equal(exportJob.ok, true, exportJob.error);
-    const exported = await fetch(`${base}/api/admin/jobs/export/download`);
+    const exported = await fetch(`${base}/api/town-admin/jobs/export/download`);
     assert.equal(exported.status, 200, 'the finished export downloads');
     const dir = tempDir('southpark-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
@@ -404,13 +404,13 @@ test('Excel round trip, in the background: the export with one cell edited impor
     // would then undo that edit, the import refuses instead.
     const racing = await runJob(base, 'import', asThePageSendsIt(edited));
     const editStarted = Date.now();
-    await app.api('PATCH', '/api/admin/tables/PageTexts/rows/admin-intro', { Text: 'Edited while the workbook was read' });
+    await app.api('PATCH', '/api/town-admin/tables/PageTexts/rows/admin-intro', { Text: 'Edited while the workbook was read' });
     assert.ok(Date.now() - editStarted < 1500, `an edit during the import waited ${Date.now() - editStarted} ms`);
     const refused = await racing.done();
     assert.equal(refused.ok, false, 'the import refuses to undo the edit');
     assert.equal(refused.error, new Workspace(file).get('PageTexts', 'admin-import-stale').Text);
-    assert.equal((await app.api('GET', '/api/admin/changes')).changes.total, 1, 'only the edit is pending');
-    await app.api('POST', '/api/admin/discard');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).changes.total, 1, 'only the edit is pending');
+    await app.api('POST', '/api/town-admin/discard');
 
     const imported = await runJob(base, 'import', asThePageSendsIt(edited));
     const job = await imported.done();
@@ -421,7 +421,7 @@ test('Excel round trip, in the background: the export with one cell edited impor
     assert.deepEqual(job.result.schemaDiffers, []);
     assert.deepEqual(job.result.summary.warnings, [], 'the workbook carried its stored results');
     // The same workbook unedited changes nothing.
-    await app.api('POST', '/api/admin/discard');
+    await app.api('POST', '/api/town-admin/discard');
     const same = await (await runJob(base, 'import', asThePageSendsIt(original))).done();
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.changes.total, 0);

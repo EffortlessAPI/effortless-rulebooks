@@ -38,7 +38,7 @@
 
   // ---------------------------------------------------------------- tables and the grid
   async function loadTables() {
-    const r = await api('GET', '/api/admin/tables');
+    const r = await api('GET', '/api/town-admin/tables');
     tables = r.tables;
     live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
@@ -94,7 +94,7 @@
     current = name;
     RA.remember('admin:@table', name);
     const computed = $('show-computed').checked || hasStatus(tables.find((t) => t.name === name)) ? '1' : '0';
-    const r = await api('GET', `/api/admin/tables/${encodeURIComponent(name)}?computed=${computed}`);
+    const r = await api('GET', `/api/town-admin/tables/${encodeURIComponent(name)}?computed=${computed}`);
     rows = r.rows;
     for (const b of document.querySelectorAll('[data-table]')) b.setAttribute('aria-pressed', String(b.dataset.table === name));
     $('table-name').textContent = name;
@@ -171,7 +171,7 @@
     const t = e.target.closest('#tables [data-table],#grid [data-delete]');
     if (!t) return;
     if (t.dataset.table) busy(() => loadTable(t.dataset.table));
-    else if (t.dataset.delete !== undefined) busy(async () => afterWrite(await api('DELETE', `/api/admin/tables/${encodeURIComponent(current)}/rows/${encodeURIComponent(t.dataset.delete)}`)));
+    else if (t.dataset.delete !== undefined) busy(async () => afterWrite(await api('DELETE', `/api/town-admin/tables/${encodeURIComponent(current)}/rows/${encodeURIComponent(t.dataset.delete)}`)));
   });
   $('grid').addEventListener('change', (e) => {
     const t = e.target;
@@ -179,7 +179,7 @@
     const value = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.key === '') return;   // the new-row line is sent as a whole by its Add button
     say('');
-    busy(async () => afterWrite(await api('PATCH', `/api/admin/tables/${encodeURIComponent(current)}/rows/${encodeURIComponent(t.dataset.key)}`, { [t.dataset.field]: value })));
+    busy(async () => afterWrite(await api('PATCH', `/api/town-admin/tables/${encodeURIComponent(current)}/rows/${encodeURIComponent(t.dataset.key)}`, { [t.dataset.field]: value })));
   });
   $('add-row').addEventListener('click', () => {
     const table = tableNow();
@@ -207,7 +207,7 @@
     $('new-row-add').addEventListener('click', () => {
       const values = {};
       for (const input of $('new-row').querySelectorAll('[data-new]')) values[input.dataset.new] = input.type === 'checkbox' ? input.checked : input.value;
-      busy(async () => afterWrite(await api('POST', `/api/admin/tables/${encodeURIComponent(current)}/rows`, values)));
+      busy(async () => afterWrite(await api('POST', `/api/town-admin/tables/${encodeURIComponent(current)}/rows`, values)));
     });
   });
   $('tables').addEventListener('change', (e) => { if (e.target.id === 'show-meta') { showMeta = e.target.checked; busy(loadTables); } });

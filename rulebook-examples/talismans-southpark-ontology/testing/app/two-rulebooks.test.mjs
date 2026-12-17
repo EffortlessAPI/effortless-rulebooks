@@ -396,7 +396,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     assert.ok(page.edges.some((e) => e.statement_id === 'Randy|isGrandparentOf|Kenny' && e.is_conclusion), 'her graph draws the grandparent the chain rule concludes');
     assert.equal(page.graph.count_of_conclusions, edited.view.tables.Reasoning.rows[0].CountOfConclusions);
     // And the ontology's own tables.
-    const statements = await app.api('GET', '/api/admin/tables/Statements');
+    const statements = await app.api('GET', '/api/town-admin/tables/Statements');
     assert.equal(statements.rows.find((r) => r.StatementId === 'Kenny|hasAge|9').IsStated, true);
 
     // The two rules this rebuild added, switched on in the town: her page has them ticked (apart from her five), and
@@ -414,12 +414,12 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'Kenny').Age, 9);
 
     // Save: one town, one version of both (in the app's database); Make v1 writes it into the two files, and they say the same.
-    const before = (await app.api('GET', '/api/admin/changes'));
+    const before = (await app.api('GET', '/api/town-admin/changes'));
     assert.ok(before.changes.total > 0 && before.model.changes > 0);
-    const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
+    const saved = await app.api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.ok(saved.rows > 0 && saved.model.rows > 0, saved.message);
     assert.equal(saved.model.version, saved.version, 'the model is the same version as the rulebook');
-    const after = await app.api('GET', '/api/admin/changes');
+    const after = await app.api('GET', '/api/town-admin/changes');
     assert.deepEqual([after.changes.total, after.model.changes], [0, 0]);
     await app.api('POST', `/api/versions/${saved.version}/make-first`);
     for (const tool of ['ontology-to-sdlaf.mjs', 'sdlaf-to-ontology.mjs']) {
@@ -510,11 +510,11 @@ if hits != 1:
     sys.exit(f'expected the text once in the workbook, found it {hits} times')
 `;
 async function job(base, kind, body) {
-  const answer = await fetch(`${base}/api/admin/jobs/${kind}`, { method: 'POST', ...(body ? { body, headers: { 'X-ERB-Backend': 'typescript' } } : { headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' } }) });
+  const answer = await fetch(`${base}/api/town-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body, headers: { 'X-ERB-Backend': 'typescript' } } : { headers: { 'content-type': 'application/json', 'X-ERB-Backend': 'typescript' } }) });
   const started = await answer.json();
   assert.equal(answer.status, 200, started.error);
   for (;;) {
-    const now = await (await fetch(`${base}/api/admin/jobs/${kind}`)).json();
+    const now = await (await fetch(`${base}/api/town-admin/jobs/${kind}`)).json();
     if (!now.running) return now;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -530,7 +530,7 @@ test('the model goes to Excel and comes back: a cell changed there is a fact cha
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'hasRole', object: 'Goalkeeper' });
     const exported = await job(base, 'model-export');
     assert.equal(exported.ok, true, exported.error);
-    const download = await fetch(`${base}/api/admin/jobs/model-export/download`);
+    const download = await fetch(`${base}/api/town-admin/jobs/model-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
     const original = path.join(dir, 'model.xlsx'), edited = path.join(dir, 'edited.xlsx');
     fs.writeFileSync(original, Buffer.from(await download.arrayBuffer()));

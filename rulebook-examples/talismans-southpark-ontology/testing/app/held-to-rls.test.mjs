@@ -40,7 +40,7 @@ test('held to row-level security, the app still computes on Postgres, records a 
     assert.notEqual(after.conclusions.length, before, 'the views answer for the changed rows');
     assert.equal((await app.api('GET', '/api/edits')).undoCount, 1, 'the change is in the record');
     // a Save: version 2 is a row of the app's database, and is read back
-    assert.equal((await app.api('POST', '/api/admin/save', { name: 'Saved while held' })).version, 2);
+    assert.equal((await app.api('POST', '/api/town-admin/save', { name: 'Saved while held' })).version, 2);
     assert.deepEqual((await app.api('GET', '/api/versions')).versions.map((v) => [v.number, v.name]).slice(1), [[2, 'Saved while held']]);
     assert.equal(psql(DB, `SET ROLE ${ROLE}; SELECT count(*) FROM rulebook_versions`), '0', 'and a connection that says nothing still sees none of it');
     await app.api('POST', '/api/edits/undo').catch(() => {});

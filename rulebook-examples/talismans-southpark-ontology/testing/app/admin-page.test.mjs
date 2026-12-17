@@ -48,7 +48,7 @@ test('Add a row: open the new line, click into it, fill it in, add it', async ()
     await page.until(`[...document.querySelectorAll('#grid tbody code')].some((c) => c.textContent === 'page-test-rule')`, 'the added row in the grid');
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad')`), false, 'no error is shown');
 
-    const rules = (await app.api('GET', '/api/admin/tables/Rules')).rows;
+    const rules = (await app.api('GET', '/api/town-admin/tables/Rules')).rows;
     const added = rules.find((r) => r.RuleId === 'page-test-rule');
     assert.ok(added, 'the server has the new row');
     assert.equal(added.Label, 'Added from the page');
@@ -82,13 +82,13 @@ test('Add a row to Statements: the one graph is chosen, the id is made from the 
     const fact = (await app.api('GET', '/api/page')).facts.find((f) => f.statement_id === 'Kyle|isFriendOf|Shelly');
     assert.ok(fact && fact.is_in_effect, 'her page lists the fact, in effect');
     // Sent with no id at all (another client of the API): the server makes the same one, and says what is missing.
-    const made = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Kyle', Property: 'hasAge', ObjectValue: '9' });
+    const made = await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Kyle', Property: 'hasAge', ObjectValue: '9' });
     assert.equal(made.row.StatementId, 'Kyle|hasAge|9');
-    await assert.rejects(app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly' }), /needs Subject, Property, ObjectThing or ObjectValue/);
+    await assert.rejects(app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly' }), /needs Subject, Property, ObjectThing or ObjectValue/);
     // A fact that has its row already, sent as a new row with its box cleared or not said: it is stated, as the next in the sequence.
-    const seq = async (id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
+    const seq = async (id) => (await app.api('GET', '/api/town-admin/tables/Statements')).rows.find((r) => r.StatementId === id);
     const before = await seq('Kyle|isFriendOf|Shelly');
-    const again = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly', Property: 'isFriendOf', ObjectThing: 'Marvin' });
+    const again = await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly', Property: 'isFriendOf', ObjectThing: 'Marvin' });
     assert.deepEqual([again.row.StatementId, again.row.IsStated, again.row.IsListed], ['Shelly|isFriendOf|Marvin', true, true], 'a candidate sent as a new row is stated, not refused');
     assert.ok(again.row.ActivationSeq > before.ActivationSeq, 'after the fact stated before it');
   } finally { await page.close(); app.stop(); }
@@ -115,7 +115,7 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
     await page.until(`document.getElementById('conflict').hidden && /kept in its database/.test(document.getElementById('message').textContent)`, 'this app\'s version, kept');
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad')`), false);
     assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [true, 'Randy M.'], 'the file is not written: it is the editor\'s, and version 1');
-    assert.equal((await app.api('GET', '/api/admin/changes')).version, 2, 'this app\'s version is version 2');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).version, 2, 'this app\'s version is version 2');
 
     // Again, and keep the file's version: the page shows the file's rows.
     await app.api('POST', '/api/rules/domain/switch', { on: false });
@@ -194,7 +194,7 @@ test('Four sides of one town: a change marks the other tabs, and her graph besid
   const port = 43279;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
   await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1: it is switched on below)
-  await app.api('POST', '/api/admin/save', { name: 'Inverse off' });
+  await app.api('POST', '/api/town-admin/save', { name: 'Inverse off' });
   const dots = `[...document.querySelectorAll('#steps .step')].filter((t) => t.querySelector('.changed')).map((t) => t.className.match(/t(\\d)/)[1]).join(',')`;
   const frame = `document.getElementById('peek-frame').contentDocument`;
   const edges = `${frame}.querySelectorAll('#graph [data-edge]').length`;
@@ -243,7 +243,7 @@ test('The table list hides the meta tables, and Statements shows only linked fac
     assert.deepEqual(shown.filter((n) => n.startsWith('ERB') || n.startsWith('__')), [], 'no meta table is listed');
 
     // Facts that hold (stated or concluded) are the default; the candidates that do not are hidden.
-    const total = (await app.api('GET', '/api/admin/tables/Statements')).rows.length;
+    const total = (await app.api('GET', '/api/town-admin/tables/Statements')).rows.length;
     const linked = await page.run(rows);
     assert.ok(linked > 0 && linked < total, `only linked facts are shown (${linked} of ${total})`);
     await pick('#status', 'all');

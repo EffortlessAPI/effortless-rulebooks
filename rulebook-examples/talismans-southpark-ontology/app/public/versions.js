@@ -88,7 +88,7 @@
     if (name && !name.value.trim()) { say(T('versions-name-required'), true); name.focus(); return; }
     button.disabled = true;
     try {
-      const r = await api('POST', '/api/admin/save', { name: name ? name.value : '' });
+      const r = await api('POST', '/api/town-admin/save', { name: name ? name.value : '' });
       await H.refresh();
       if (goBack) { location.href = goBack; return; }
       await load();
@@ -98,7 +98,7 @@
   $('list').addEventListener('click', async (e) => {
     if (e.target.closest('#save-new')) return save();
     if (e.target.closest('#discard-new')) {
-      try { await api('POST', '/api/admin/discard'); await H.refresh(); await load(); } catch (err) { say(err.message, true); }
+      try { await api('POST', '/api/town-admin/discard'); await H.refresh(); await load(); } catch (err) { say(err.message, true); }
     }
     return null;
   });

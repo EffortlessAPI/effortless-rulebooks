@@ -16,8 +16,11 @@ const hub = path.join(dir, path.basename(committedHub()));
 fs.copyFileSync(committedHub(), hub);
 fs.copyFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL}`), path.join(dir, MODEL));
 const log = fs.openSync(path.join(dir, 'copy.log'), 'a');
+// The copy outlives this process, so its database is kept here and dropped by stop-copy.mjs (the name is written beside the pid).
+const db = `erb_talismans_southpark_ontology_test_copy_${port}`;
+fs.writeFileSync(path.join(dir, 'db'), db);
 const child = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), detached: true, stdio: ['ignore', log, log],
-  env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(`erb_talismans_southpark_ontology_test_copy_${port}`), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1',
+  env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1',
     SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never', TOWN_COPY_START: '', TOWN_COPY_STOP: '' } });
 fs.writeFileSync(path.join(dir, 'pid'), String(child.pid));
 child.unref();

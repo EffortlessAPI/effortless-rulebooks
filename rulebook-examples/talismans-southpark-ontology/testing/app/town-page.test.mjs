@@ -273,7 +273,7 @@ test('the town: a property added from a card, for a person or for a school, is o
     await add('SouthParkElementary', 'students allowed', 'integer');
     await page.until(`!!${lineOf('SouthParkElementary', 'students allowed')}?.querySelector('input[data-other="studentsAllowed"]')`, 'a number property on the school\'s card');
     await noError(page);
-    const properties = (await app.api('GET', '/api/admin/tables/Properties')).rows;
+    const properties = (await app.api('GET', '/api/town-admin/tables/Properties')).rows;
     assert.equal(properties.find((p) => p.PropertyId === 'favoriteColor').DomainClass, 'Person', 'a person\'s property is about Person');
     assert.equal(properties.find((p) => p.PropertyId === 'studentsAllowed').DomainClass, 'School', 'and the school\'s about School');
     const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);

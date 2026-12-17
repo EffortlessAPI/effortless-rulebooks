@@ -43,8 +43,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "compile-rulebook -i effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2328",
-      "LastUrl": "https://effortless-compile-rulebook-v2026-12-03-2328-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.15.1409",
+      "LastUrl": "https://effortless-compile-rulebook-v2026-12-15-1409-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Bake every calculated, lookup and aggregation value into the hub's own data rows; the conformance harness reads its answer keys from them."
     },
     {

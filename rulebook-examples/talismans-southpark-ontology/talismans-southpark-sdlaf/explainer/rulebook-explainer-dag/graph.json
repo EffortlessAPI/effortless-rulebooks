@@ -213,6 +213,13 @@
         "Description": "Whether the street draws \"A student wears a graduation cap\" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."
       },
       {
+        "name": "StreetGoToSchoolIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Whether the street draws \"Children go to school\" (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says."
+      },
+      {
         "name": "StreetBigSchoolIsOn",
         "datatype": "boolean",
         "type": "raw",
@@ -654,11 +661,12 @@
         "StreetFavoriteColorIsOn": true,
         "StreetAddressIsOn": true,
         "StreetStudentCapIsOn": true,
+        "StreetGoToSchoolIsOn": true,
         "StreetBigSchoolIsOn": true,
         "StreetSchoolBusIsOn": true,
         "StreetEmptySchoolIsOn": true,
-        "StreetSpeed": 1,
-        "StreetNoteIsClosed": false
+        "StreetSpeed": 2,
+        "StreetNoteIsClosed": true
       }
     ]
   },
@@ -4568,6 +4576,22 @@
         "Relation": "reads",
         "ToPick": "isParentOf",
         "IsRequired": true
+      },
+      {
+        "PickLinkId": "isAncestorOf|needs|rule:subproperty",
+        "Name": null,
+        "FromPick": "isAncestorOf",
+        "Relation": "needs",
+        "ToPick": "rule:subproperty",
+        "IsRequired": true
+      },
+      {
+        "PickLinkId": "isAncestorOf|needs|rule:transitive",
+        "Name": null,
+        "FromPick": "isAncestorOf",
+        "Relation": "needs",
+        "ToPick": "rule:transitive",
+        "IsRequired": true
       }
     ]
   },
@@ -4690,12 +4714,21 @@
         "SwitchField": "StreetStudentCapIsOn"
       },
       {
+        "StreetFeatureId": "goToSchool",
+        "Reasoning": "south-park",
+        "Label": "Children go to school",
+        "Description": "Whoever attends a school goes there in the morning, on foot or by the big school's bus, spends the day there and comes home in the afternoon. Off, nobody goes to school: everybody stays home during the day, no bus runs, and the schools stand as the town says they are. Reads who attends which school.",
+        "StreetFeatureGroup": "schools",
+        "SortOrder": 7,
+        "SwitchField": "StreetGoToSchoolIsOn"
+      },
+      {
         "StreetFeatureId": "bigSchool",
         "Reasoning": "south-park",
         "Label": "A big school is drawn big, with the BIG sign",
         "Description": "A school the town says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.",
         "StreetFeatureGroup": "schools",
-        "SortOrder": 7,
+        "SortOrder": 8,
         "SwitchField": "StreetBigSchoolIsOn"
       },
       {
@@ -4704,7 +4737,7 @@
         "Label": "The big school's bus",
         "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.",
         "StreetFeatureGroup": "schools",
-        "SortOrder": 8,
+        "SortOrder": 9,
         "SwitchField": "StreetSchoolBusIsOn"
       },
       {
@@ -4713,7 +4746,7 @@
         "Label": "The EMPTY sign",
         "Description": "A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.",
         "StreetFeatureGroup": "schools",
-        "SortOrder": 9,
+        "SortOrder": 10,
         "SwitchField": "StreetEmptySchoolIsOn"
       }
     ]
@@ -4774,7 +4807,7 @@
       {
         "StreetFeatureGroupId": "schools",
         "Label": "Schools",
-        "Description": "How schools are drawn: big, with a bus, or empty.",
+        "Description": "Whether children go to school, and how schools are drawn: big, with a bus, or empty.",
         "SortOrder": 3
       }
     ]
@@ -7840,6 +7873,10 @@
       {
         "PageTextId": "town-also-on",
         "Text": "Also switched on: {rules} (it is what {what} needs)."
+      },
+      {
+        "PageTextId": "town-also-off",
+        "Text": "{rules} went off with {what}: nothing switched on needs it any more."
       },
       {
         "PageTextId": "town-in-templates",

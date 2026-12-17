@@ -6805,11 +6805,12 @@ talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:streetFavoriteColorIsOn true ;
     talismans-south-park-ontology-explainer:streetAddressIsOn true ;
     talismans-south-park-ontology-explainer:streetStudentCapIsOn true ;
+    talismans-south-park-ontology-explainer:streetGoToSchoolIsOn true ;
     talismans-south-park-ontology-explainer:streetBigSchoolIsOn true ;
     talismans-south-park-ontology-explainer:streetSchoolBusIsOn true ;
     talismans-south-park-ontology-explainer:streetEmptySchoolIsOn true ;
-    talismans-south-park-ontology-explainer:streetSpeed 1 ;
-    talismans-south-park-ontology-explainer:streetNoteIsClosed false .
+    talismans-south-park-ontology-explainer:streetSpeed 2 ;
+    talismans-south-park-ontology-explainer:streetNoteIsClosed true .
 
 # === Individuals: LayoutSlots ===
 
@@ -9670,7 +9671,7 @@ talismans-south-park-ontology-explainer:towns-opening-template a talismans-south
 talismans-south-park-ontology-explainer:towns-copies-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "towns-copies-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "towns-copies-hint" ;
-    talismans-south-park-ontology-explainer:text "Your designs open in a town designer of your own: it starts when you sign in and stays on while any page of this site is open, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. After thirty minutes with no page open it is switched off, and what was not saved goes with it." .
+    talismans-south-park-ontology-explainer:text "Your designs open in a town designer of your own: it starts when you sign in and stays on while you use this site, from any browser. Opening a house puts that design in it; what you have not saved yet is kept until you open that house again. Thirty minutes after the last thing you did on this site it is switched off, and what was not saved goes with it." .
 
 talismans-south-park-ontology-explainer:home-your-towns a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-your-towns" ;
@@ -9706,6 +9707,71 @@ talismans-south-park-ontology-explainer:home-join-done a talismans-south-park-on
     erb:key "home-join-done" ;
     talismans-south-park-ontology-explainer:pageTextId "home-join-done" ;
     talismans-south-park-ontology-explainer:text "You are in. Pick your name above." .
+
+talismans-south-park-ontology-explainer:landing-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-title" ;
+    talismans-south-park-ontology-explainer:text "Design a town, and watch it work out the rest" .
+
+talismans-south-park-ontology-explainer:landing-lead a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-lead" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-lead" ;
+    talismans-south-park-ontology-explainer:text "Put people in a town. Say who is married to whom, whose parent somebody is and which school each child goes to, and switch the rules on and off. The town works out everything that follows, the same on every engine, and every design you save is a house on its street that you can go back to, or mix with another." .
+
+talismans-south-park-ontology-explainer:landing-sign-in a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-sign-in" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-sign-in" ;
+    talismans-south-park-ontology-explainer:text "Sign in to design a town of your own" .
+
+talismans-south-park-ontology-explainer:landing-video-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-video-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-video-title" ;
+    talismans-south-park-ontology-explainer:text "Build the Town by Asking" .
+
+talismans-south-park-ontology-explainer:landing-video-url a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-video-url" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-video-url" ;
+    talismans-south-park-ontology-explainer:text "https://youtu.be/cT7leHvBPu0" .
+
+talismans-south-park-ontology-explainer:landing-shorts-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-shorts-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-shorts-title" ;
+    talismans-south-park-ontology-explainer:text "Shorts" .
+
+talismans-south-park-ontology-explainer:landing-short-1-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-1-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-1-title" ;
+    talismans-south-park-ontology-explainer:text "Shelly's First Day of School" .
+
+talismans-south-park-ontology-explainer:landing-short-1-url a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-1-url" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-1-url" ;
+    talismans-south-park-ontology-explainer:text "https://youtu.be/cRDlDqvWHgc" .
+
+talismans-south-park-ontology-explainer:landing-short-2-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-2-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-2-title" ;
+    talismans-south-park-ontology-explainer:text "Every Version Comes Back" .
+
+talismans-south-park-ontology-explainer:landing-short-2-url a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-2-url" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-2-url" ;
+    talismans-south-park-ontology-explainer:text "https://youtu.be/ggjto1l6zW8" .
+
+talismans-south-park-ontology-explainer:landing-short-3-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-3-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-3-title" ;
+    talismans-south-park-ontology-explainer:text "Same Coffee in Every Cup" .
+
+talismans-south-park-ontology-explainer:landing-short-3-url a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-short-3-url" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-short-3-url" ;
+    talismans-south-park-ontology-explainer:text "https://youtu.be/tMLIRYlTS0s" .
+
+talismans-south-park-ontology-explainer:landing-watch a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "landing-watch" ;
+    talismans-south-park-ontology-explainer:pageTextId "landing-watch" ;
+    talismans-south-park-ontology-explainer:text "Watch on YouTube" .
 
 talismans-south-park-ontology-explainer:home-new-town a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-new-town" ;
@@ -9822,6 +9888,16 @@ talismans-south-park-ontology-explainer:boot-stop-hint a talismans-south-park-on
     talismans-south-park-ontology-explainer:pageTextId "boot-stop-hint" ;
     talismans-south-park-ontology-explainer:text "Keeps what was saved in it and switches it off; what was not saved goes with it" .
 
+talismans-south-park-ontology-explainer:boot-off-in a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-off-in" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-off-in" ;
+    talismans-south-park-ontology-explainer:text "Switches off in {time}" .
+
+talismans-south-park-ontology-explainer:boot-off-in-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "boot-off-in-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "boot-off-in-hint" ;
+    talismans-south-park-ontology-explainer:text "Thirty minutes after the last thing you did on this site (a click, a key, a scroll), your town designer is switched off: what was saved is kept, what was not goes with it. Doing anything starts the count again; a page that is only open does not." .
+
 talismans-south-park-ontology-explainer:boot-site a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "boot-site" ;
     talismans-south-park-ontology-explainer:pageTextId "boot-site" ;
@@ -9917,6 +9993,26 @@ talismans-south-park-ontology-explainer:stop-graph-engine a talismans-south-park
     talismans-south-park-ontology-explainer:pageTextId "stop-graph-engine" ;
     talismans-south-park-ontology-explainer:text "{engine} · {ms} ms" .
 
+talismans-south-park-ontology-explainer:account-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "account-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "account-title" ;
+    talismans-south-park-ontology-explainer:text "{name}: your account" .
+
+talismans-south-park-ontology-explainer:account-sign-out a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "account-sign-out" ;
+    talismans-south-park-ontology-explainer:pageTextId "account-sign-out" ;
+    talismans-south-park-ontology-explainer:text "Sign out" .
+
+talismans-south-park-ontology-explainer:account-switch a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "account-switch" ;
+    talismans-south-park-ontology-explainer:pageTextId "account-switch" ;
+    talismans-south-park-ontology-explainer:text "Switch person" .
+
+talismans-south-park-ontology-explainer:account-setup a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "account-setup" ;
+    talismans-south-park-ontology-explainer:pageTextId "account-setup" ;
+    talismans-south-park-ontology-explainer:text "Sign-in setup" .
+
 talismans-south-park-ontology-explainer:home-drag-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "home-drag-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "home-drag-hint" ;
@@ -10011,6 +10107,26 @@ talismans-south-park-ontology-explainer:home-town-deleted a talismans-south-park
     erb:key "home-town-deleted" ;
     talismans-south-park-ontology-explainer:pageTextId "home-town-deleted" ;
     talismans-south-park-ontology-explainer:text "{label} is deleted." .
+
+talismans-south-park-ontology-explainer:home-house-delete a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-house-delete" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-house-delete" ;
+    talismans-south-park-ontology-explainer:text "Delete this house" .
+
+talismans-south-park-ontology-explainer:home-house-delete-confirm a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-house-delete-confirm" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-house-delete-confirm" ;
+    talismans-south-park-ontology-explainer:text "Delete house v{number} of {label}? This cannot be undone." .
+
+talismans-south-park-ontology-explainer:home-house-delete-last-confirm a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-house-delete-last-confirm" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-house-delete-last-confirm" ;
+    talismans-south-park-ontology-explainer:text "v{number} is the last house of {label}: deleting it deletes {label} too. This cannot be undone." .
+
+talismans-south-park-ontology-explainer:home-house-deleted a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "home-house-deleted" ;
+    talismans-south-park-ontology-explainer:pageTextId "home-house-deleted" ;
+    talismans-south-park-ontology-explainer:text "House v{number} of {label} is deleted." .
 
 # === Individuals: PortraitAliases ===
 

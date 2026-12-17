@@ -78,13 +78,13 @@ test('the front hands a copy its town; what is saved in the copy is the front\'s
     assert.equal(laid.engine, 'postgres', 'on the engine the version was saved with');
     const people = await peopleOf(PORT + 2);
     assert.ok(people.includes('Marvin') && people.includes('NorthParkHigh'), `the tests' town is in the copy (${people.join(', ')})`);
-    const state = await asFront(PORT + 2, 'GET', '/api/admin/changes');
+    const state = await asFront(PORT + 2, 'GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.unsavedTotal, state.engine], [1, 0, 'postgres'], 'version 1, nothing unsaved');
     assert.equal(state.file.changedOnDisk, false, 'and no file is held: the copy wrote its own concept file');
     assert.deepEqual((await asFront(PORT + 2, 'GET', '/api/town/saved')).saved, [], 'nothing is saved yet');
     // a change and a Save in the copy
     await asFront(PORT + 2, 'POST', '/api/facts', { subject: 'Butters', property: 'attends', object: 'South Park Elementary' });
-    assert.equal((await asFront(PORT + 2, 'POST', '/api/admin/save', { name: 'Butters enrols' })).version, 2);
+    assert.equal((await asFront(PORT + 2, 'POST', '/api/town-admin/save', { name: 'Butters enrols' })).version, 2);
     const pulled = await asFront(PORT + 2, 'GET', '/api/town/saved');
     assert.deepEqual(pulled.saved.map((v) => [v.number, v.name, v.baseNumber, v.engine]), [[2, 'Butters enrols', 1, 'postgres']]);
     assert.ok(pulled.saved[0].rulebook.Things.data.some((r) => r.ThingId === 'Butters'), 'the saved version comes as a rulebook, with its rows');
@@ -95,7 +95,7 @@ test('the front hands a copy its town; what is saved in the copy is the front\'s
     const again = await peopleOf(PORT + 2);
     assert.ok(again.includes('Butters'), `Butters is in the town handed back (${again.join(', ')})`);
     assert.deepEqual((await asFront(PORT + 2, 'GET', '/api/town/saved')).saved, []);
-    assert.equal((await asFront(PORT + 2, 'GET', '/api/admin/changes')).version, 1);
+    assert.equal((await asFront(PORT + 2, 'GET', '/api/town-admin/changes')).version, 1);
     await assert.rejects(asFront(PORT + 2, 'POST', '/api/town', {}), /No town was handed over/);
   } finally { app.stop(); }
 });
@@ -117,7 +117,7 @@ test('inside the page that shows it: the copy\'s header has no versions to go to
     const told = () => page.run(`JSON.stringify(window.told)`).then(JSON.parse);
     // a change and a Save in the copy (through the front's token): within a few seconds the page around the copy is told
     await asFront(PORT + 3, 'POST', '/api/rules/chain/switch', { on: false });
-    assert.equal((await asFront(PORT + 3, 'POST', '/api/admin/save', { name: 'No chain' })).version, 2);
+    assert.equal((await asFront(PORT + 3, 'POST', '/api/town-admin/save', { name: 'No chain' })).version, 2);
     await page.until(`window.told.some((m) => m.type === 'town-saved' && m.version === 2)`, 'the page around the copy told of the Save');
     assert.deepEqual((await told()).filter((m) => m.type === 'town-saved'), [{ type: 'town-saved', version: 2 }], 'told once');
   } finally { await page.close(); front.close(); app.stop(); }
@@ -139,9 +139,9 @@ test('a town whose questions name somebody who is not in it is still opened: tho
     assert.equal(laid.version, 1, 'the town is opened');
     const people = await peopleOf(PORT + 4);
     assert.ok(!people.includes('Marvin') && people.includes('Randy'), `Marvin is not in it (${people.join(', ')})`);
-    const kept = (await asFront(PORT + 4, 'GET', '/api/admin/tables/CompetencyQuestions')).rows.map((q) => q.CompetencyQuestionId);
+    const kept = (await asFront(PORT + 4, 'GET', '/api/town-admin/tables/CompetencyQuestions')).rows.map((q) => q.CompetencyQuestionId);
     assert.deepEqual(kept.filter((id) => asks.includes(id)), [], 'the questions about him are gone');
     assert.equal(kept.length, town.CompetencyQuestions.data.length - asks.length, 'and the others are all there');
-    assert.equal((await asFront(PORT + 4, 'GET', '/api/admin/changes')).unsavedTotal, 0);
+    assert.equal((await asFront(PORT + 4, 'GET', '/api/town-admin/changes')).unsavedTotal, 0);
   } finally { app.stop(); }
 });

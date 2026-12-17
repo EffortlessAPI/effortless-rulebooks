@@ -1285,8 +1285,8 @@
     const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return townAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
     const rs = t.closest('[data-reset]'); if (rs) return townAct(() => api('POST', `/api/town/reset/${encodeURIComponent(rs.dataset.reset)}`));
     const pl = t.closest('[data-pull]'); if (pl) { openPullChooser(Number(pl.dataset.pull)); return null; }
-    if (t.closest('#town-save')) { const name = document.getElementById('town-save-name'); return townAct(() => api('POST', '/api/admin/save', { name: name ? name.value : '' })); }
-    if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/admin/discard'));
+    if (t.closest('#town-save')) { const name = document.getElementById('town-save-name'); return townAct(() => api('POST', '/api/town-admin/save', { name: name ? name.value : '' })); }
+    if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/town-admin/discard'));
     if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
     if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
     const num = t.closest('.town-num');

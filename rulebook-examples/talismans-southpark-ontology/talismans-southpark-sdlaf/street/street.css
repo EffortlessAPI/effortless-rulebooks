@@ -178,3 +178,15 @@ html:not(.in-frame) .street-settings { right: 10px; }
 
 /* The graph steps back whoever is not the one picked or linked to them; the street does the same. */
 .person.stepback, .school.stepback, .building.stepback { opacity: 0.3; }
+
+/* Whoever nothing is known about: a list at the right side of the street, under its tools (plan.unknowns). */
+.unknowns { position: absolute; z-index: 4; top: 56px; right: 10px; width: 112px; max-height: calc(100% - 66px); overflow: auto; padding: 6px; border-radius: 12px; background: rgb(255 255 255 / 0.92); border: 1px dashed #8a96a3; box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.4); font: 12px/1.25 Figtree, system-ui, sans-serif; color: #1c2a3a; }
+.unknowns h3 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #5b6774; text-align: center; }
+.unknowns .unknown { display: flex; align-items: center; gap: 6px; width: 100%; padding: 3px 4px; border: 0; border-radius: 8px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.unknowns .unknown:hover, .unknowns .unknown:focus-visible { background: #eef2f6; }
+.unknowns .unknown img, .unknowns .unknown .face { flex: none; width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; border: 1.5px solid #8a96a3; filter: grayscale(0.6); }
+.unknowns .unknown .face { display: grid; place-items: center; background: #dde3e9; font-weight: 700; color: #5b6774; }
+html.in-frame .unknowns { right: 54px; }
+.unknowns .unknown { touch-action: none; }
+.unknown.ghost { position: fixed; z-index: 50; width: auto; display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5); font: 12px Figtree, system-ui, sans-serif; pointer-events: none; }
+.unknown.ghost img, .unknown.ghost .face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }

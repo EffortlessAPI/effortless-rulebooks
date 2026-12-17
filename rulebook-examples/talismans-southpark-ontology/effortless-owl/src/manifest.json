@@ -44,6 +44,7 @@
         "StreetFavoriteColorIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetFavoriteColorIsOn",
         "StreetAddressIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetAddressIsOn",
         "StreetStudentCapIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetStudentCapIsOn",
+        "StreetGoToSchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetGoToSchoolIsOn",
         "StreetBigSchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetBigSchoolIsOn",
         "StreetSchoolBusIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetSchoolBusIsOn",
         "StreetEmptySchoolIsOn": "https://example.org/talismans-south-park-ontology-explainer#streetEmptySchoolIsOn",

@@ -38,7 +38,7 @@
     $('data-lines').textContent = $('data-text').value ? H.T('stop-owl-lines', { count: lines($('data-text').value) }) : '';
   }
   async function file(which) {
-    const r = await fetch(`/api/admin/jobs/${EXPORT}/download?file=${which}`);
+    const r = await fetch(`/api/town-admin/jobs/${EXPORT}/download?file=${which}`);
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || `The ${which} file did not come (${r.status})`);
     return r.text();
   }

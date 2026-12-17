@@ -1,7 +1,7 @@
 {
   "seed": {
     "id": "effortless-magic-links",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "displayName": "Sign-in with Magic Links",
     "tagline": "Only the people you approve get in. Simulated users in Dev, emailed codes on every published stage, and the database enforces it.",
     "description": "Adds sign-in to a project's own server (server/magic-links). A person proves their email with a six-digit code from magiclink.effortlessapi.com; the project's server finds them in the project's own table of people (there is no sign-up) and gives them a session of this app's own, with their roles and any claims you map. Every /api call then runs as that person inside the database (auth.sign_in), and row-level security decides what they see. In Dev nobody types a code: you pick any approved person and see exactly what they will see. The seed maps onto the people and roles tables the project already has, and adds AppUsers and AppRoles only when it has none. Pure SQL and Node, no extension, no runtime dependency.",

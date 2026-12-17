@@ -21,6 +21,10 @@ test('the street\'s note about the stop is at the far right, after the houses an
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {
     await page.size(1500, 900);
+    // the note starts closed, as a question mark (owner, 2026-12-16); pressing it opens the note
+    await page.until(inFrame(`d.defaultView.street && d.defaultView.street.plan() && !d.getElementById('words-open').hidden`), 'the note starts closed: a question mark');
+    assert.equal(await page.run(inFrame(`d.querySelector('.stop-words-text')`)), null, 'no note at first');
+    await page.run(inFrame(`d.getElementById('words-open').click()`));
     await page.until(inFrame(`d.querySelector('.stop-words-text b')`), 'the note');
     const edges = await page.run(inFrame(`(() => {
       const r = (e) => e.getBoundingClientRect(), note = r(d.querySelector('.stop-words'));

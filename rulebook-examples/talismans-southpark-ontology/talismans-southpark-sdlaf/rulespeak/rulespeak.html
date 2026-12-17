@@ -562,6 +562,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Whether the street draws &quot;A student wears a graduation cap&quot; (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.</p>
     </article>
+  <article class="field tone-raw" id="en-f-reasoning-streetgotoschoolison" data-entity="Reasoning" data-field="Street Go to School is on">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Street Go to School is on</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">Whether the street draws &quot;Children go to school&quot; (the StreetFeatures row goToSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.</p>
+    </article>
   <article class="field tone-raw" id="en-f-reasoning-streetbigschoolison" data-entity="Reasoning" data-field="Street Big School is on">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
@@ -3725,6 +3734,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>Street Favorite Color is on</th>
         <th>Street Address is on</th>
         <th>Street Student Cap is on</th>
+        <th>Street Go to School is on</th>
         <th>Street Big School is on</th>
         <th>Street School Bus is on</th>
         <th>Street Empty School is on</th>
@@ -3797,8 +3807,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>true</td>
           <td>true</td>
           <td>true</td>
-          <td>1</td>
-          <td>false</td>
+          <td>true</td>
+          <td>2</td>
+          <td>true</td>
           <td>true</td>
           <td>true</td>
           <td>false</td>
@@ -19206,7 +19217,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <tr>
           <td class="sample-derived">Schools</td>
           <td>Schools</td>
-          <td>How schools are drawn: big, with a bus, or empty.</td>
+          <td>Whether children go to school, and how schools are drawn: big, with a bus, or empty.</td>
           <td>3</td>
         </tr>
       </tbody>

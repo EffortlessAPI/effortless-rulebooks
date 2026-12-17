@@ -44,7 +44,7 @@ test('the app opens on the line of stops, and her page keeps an address of its o
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
-    assert.equal(bare.headers.get('location'), '/v2/towns.html', 'the bare address is home: the town\'s saved versions, as houses (since 2026-12-14)');
+    assert.equal(bare.headers.get('location'), '/v2/', 'the tests\' one town has no home: its bare address is the town (the site\'s home is a person\'s towns: front.test.mjs)');
     for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
       const res = await fetch(BASE + hers, { redirect: 'manual' });
       assert.equal(res.status, 200, `${hers} is her page`);
@@ -90,6 +90,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
     assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
     // The stop's words stand in the row of houses as one more house (so they never cover one), and the line above the sides leaves them out.
+    // the note starts closed (owner, 2026-12-16); its ? opens it
+    await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden`), 'the note starts closed');
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
     assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 South Park' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
@@ -106,6 +110,10 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {
     await page.size(1500, 900);
+    // it starts closed (owner, 2026-12-16: "the help should be hidden right out of the gate (until someone presses the ? button)")
+    await page.until(inFrame('stop-editor', `d.defaultView.street && d.defaultView.street.plan() && !d.getElementById('words-open').hidden`), 'the note starts closed: a question mark');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text')`)), null, 'no note at first');
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note');
     assert.equal(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words-text')).backgroundColor`)), 'rgb(255, 243, 168)', 'the note is yellow');
     assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');
@@ -159,7 +167,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
 test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)
-  await app.api('POST', '/api/admin/save', { name: 'Every rule off' });
+  await app.api('POST', '/api/town-admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
     await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
@@ -240,14 +248,14 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
     await page.until(inFrame('stop-editor', `/^\\S*:Stan a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Stan is marked');
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology')`), 'the ontology as Turtle, in the text box');
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
-    const before = (await app.api('GET', '/api/admin/changes')).unsavedTotal;
+    const before = (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
 
     // A text that cannot be read: said in the stop's own editor, and nothing is taken.
     await page.run(type(`t.value + '\\nthis is not turtle'`));
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), false, 'an edit can be applied');
     await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
     await page.until(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad')`), 'the refusal is shown');
-    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, before, 'and nothing was taken');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, before, 'and nothing was taken');
     await page.run(inFrame('stop-editor', `d.getElementById('undo').click()`));
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('owl-text').value.includes('not turtle')`)), 'Undo my edits gives the text back');
 
@@ -444,7 +452,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
     // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
     assert.equal(await page.run(town(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
-    await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'attends', ObjectThing: 'SouthParkElementary', IsStated: true });
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'attends', ObjectThing: 'SouthParkElementary', IsStated: true });
     await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Stan|attends|SouthParkElementary"]')`), 'Stan attends the school');
     await page.run(town(`d.querySelector('#rules input[data-rule="DomainRangeIsOn"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Stan"][data-o="class:Student"]')`), 'Student is a node, and Stan is one by a dashed line');
@@ -486,7 +494,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:SouthParkElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/);
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
-    await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
+    await app.api('POST', '/api/town-admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Stan"] title').textContent.includes('10')`), 'Stan has an age');
     assert.equal(await page.run(town(`d.querySelector('#graph .node-values')`)), null, 'nobody is picked: no values are drawn');
     const stanNow = await page.run(centre('Stan'));
