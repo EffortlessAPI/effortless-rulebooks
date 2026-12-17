@@ -11,8 +11,8 @@ import { startApp } from '../her-app/lib.mjs';
 test('Marvin leaves town from his card, and the questions that named him go with him; Undo brings all of it back', async () => {
   const app = await startApp({ engine: 'typescript', port: 43307 });
   try {
-    const things = async () => (await app.api('GET', '/api/admin/tables/Things')).rows.map((r) => r.ThingId);
-    const questions = async () => (await app.api('GET', '/api/admin/tables/CompetencyQuestions')).rows.map((r) => r.CompetencyQuestionId);
+    const things = async () => (await app.api('GET', '/api/town-admin/tables/Things')).rows.map((r) => r.ThingId);
+    const questions = async () => (await app.api('GET', '/api/town-admin/tables/CompetencyQuestions')).rows.map((r) => r.CompetencyQuestionId);
     assert.ok((await things()).includes('Marvin'));
     assert.ok((await questions()).includes('cq-04'), 'the seed asks whether Marvin is Stan\'s grandparent');
 

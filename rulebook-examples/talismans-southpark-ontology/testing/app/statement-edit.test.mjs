@@ -11,9 +11,9 @@ import { startApp } from '../her-app/lib.mjs';
 test('Stan is friend of Kyle, changed to Shelly in the ontology editor, is a new statement; the old row is as it was', async () => {
   const app = await startApp({ engine: 'typescript', port: 43309 });
   try {
-    const row = async (id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
+    const row = async (id) => (await app.api('GET', '/api/town-admin/tables/Statements')).rows.find((r) => r.StatementId === id);
     assert.equal((await row('Stan|isFriendOf|Kyle')).IsStated, true, 'the seed states it');
-    const res = await app.api('PATCH', `/api/admin/tables/Statements/rows/${encodeURIComponent('Stan|isFriendOf|Kyle')}`, { ObjectThing: 'Shelly' });
+    const res = await app.api('PATCH', `/api/town-admin/tables/Statements/rows/${encodeURIComponent('Stan|isFriendOf|Kyle')}`, { ObjectThing: 'Shelly' });
     assert.equal(res.row.StatementId, 'Stan|isFriendOf|Shelly', 'the answer is the row of the new fact');
     const old = await row('Stan|isFriendOf|Kyle'), now = await row('Stan|isFriendOf|Shelly');
     assert.equal(old.ObjectThing, 'Kyle', 'the old row still says what its key says');

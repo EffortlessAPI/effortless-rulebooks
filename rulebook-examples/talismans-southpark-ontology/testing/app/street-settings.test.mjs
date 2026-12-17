@@ -13,7 +13,7 @@ import { openPage } from './browser.mjs';
 const PORT = 43641;
 const kept = (page) => page.run(`Object.keys(localStorage).filter((k) => k.startsWith('southpark.street'))`);
 const world = async (app) => { const v = await app.api('GET', '/api/sdlaf'); return v.tables.Reasoning.rows[0]; };
-const unsaved = async (app) => (await app.api('GET', '/api/admin/changes')).unsavedTotal;
+const unsaved = async (app) => (await app.api('GET', '/api/town-admin/changes')).unsavedTotal;
 
 test('the gear opens grouped settings; a feature switched off is not drawn and is the town\'s: an unsaved change, in a version, undone by Undo, and nothing in the browser', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
@@ -40,7 +40,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.run(`document.querySelector('#street-settings input[data-feature="juggler"]').click()`);
     await page.until(`window.street.plan().people.every((p) => !p.juggler)`, 'no juggler');
     assert.equal((await world(app)).StreetJugglerIsOn, false, 'the town says so: the feature\'s switch is a field of its world row');
-    assert.equal((await app.api('GET', '/api/admin/tables/Graphs')).rows[0].StreetJugglerIsOn, false, 'and so does the ontology the versions are made of');
+    assert.equal((await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0].StreetJugglerIsOn, false, 'and so does the ontology the versions are made of');
     assert.ok(await unsaved(app) > before, 'it is an unsaved change');
     assert.deepEqual(await kept(page), [], 'and nothing is kept in the browser');
     assert.equal(await page.run(`document.querySelector('#street-gear .gear-count').textContent`), '1', 'the gear says how many things are switched off');
@@ -63,7 +63,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.until(`window.southparkStreet.features().off.length === 1`, 'redone');
 
     // it is part of the version a Save makes: version 1 draws a juggler, the saved version does not
-    const savedAs = await app.api('POST', '/api/admin/save', { name: 'No juggler' });
+    const savedAs = await app.api('POST', '/api/town-admin/save', { name: 'No juggler' });
     assert.equal(await unsaved(app), 0, 'saved');
     await app.api('POST', '/api/versions/1/switch');
     await page.until(`window.southparkStreet.features().off.length === 0`, 'version 1 draws everything');
@@ -87,7 +87,7 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     const w = await world(app);
     assert.equal(w.StreetNoteIsClosed, true, 'version 1 has the note closed');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: w.ReasoningId, values: { StreetNoteIsClosed: false } }] });
-    assert.equal((await app.api('GET', '/api/admin/tables/Graphs')).rows[0].StreetNoteIsClosed, false, 'the note being open is carried to the ontology');
+    assert.equal((await app.api('GET', '/api/town-admin/tables/Graphs')).rows[0].StreetNoteIsClosed, false, 'the note being open is carried to the ontology');
 
     // one press turns everything back on (the street is as it was, the badge goes)
     await page.run(`window.southparkStreet.openSettings(true); true`);

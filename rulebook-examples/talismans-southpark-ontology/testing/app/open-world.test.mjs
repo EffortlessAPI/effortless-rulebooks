@@ -38,7 +38,7 @@ test('the rulebook never states that a fact about the cast is false', () => {
 for (const engine of ['typescript', 'owl', 'postgres']) {
   test(`${engine}: a fact is TRUE when stated or concluded, and otherwise not known`, async () => {
     const app = await startApp({ engine, port: 43297, env: { RULEBOOK_PATH: copyOfHub() } });
-    const statements = async () => Object.fromEntries((await app.api('GET', '/api/admin/tables/Statements?computed=1')).rows
+    const statements = async () => Object.fromEntries((await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows
       .map((r) => [r.StatementId, r]));
     try {
       await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1)

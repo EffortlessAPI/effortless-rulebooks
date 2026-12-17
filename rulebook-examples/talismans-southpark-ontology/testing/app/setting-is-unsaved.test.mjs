@@ -21,15 +21,15 @@ test('changing the big-school setting is an unsaved change, shows in the header 
   try {
     const town = await app.api('GET', '/api/sdlaf');
     const world = town.tables.Reasoning.rows[0], was = world.BigSchoolMinSize;
-    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'nothing is unsaved to begin with');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'nothing is unsaved to begin with');
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { BigSchoolMinSize: was + 1 } }] });
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, was + 1, 'the town holds the new setting');
-    const state = await app.api('GET', '/api/admin/changes');
+    const state = await app.api('GET', '/api/town-admin/changes');
     assert.ok(state.unsavedTotal > 0, `the setting is an unsaved change (the header says ${state.unsavedTotal})`);
     assert.ok(state.pending, 'the next version is pending');
-    const saved = await app.api('POST', '/api/admin/save', { name: 'a bigger school' });
+    const saved = await app.api('POST', '/api/town-admin/save', { name: 'a bigger school' });
     assert.equal(saved.version, 2, 'Save is the next version, not version 1 again');
-    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'nothing is unsaved after Save');
+    assert.equal((await app.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'nothing is unsaved after Save');
     // The version keeps it: version 1 has the setting it had, version 2 the new one.
     await app.api('POST', '/api/versions/1/switch');
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, was, 'version 1 has the setting it had');

@@ -122,7 +122,7 @@ test('the town is the model: a fact only the town file states is on her page', a
   try {
     const page = await app.api('GET', '/api/page');
     assert.ok(page.facts.some((f) => f.statement_id === 'Kyle|isFriendOf|Shelly' && f.is_in_effect), 'her page states what the town states');
-    const changes = await app.api('GET', '/api/admin/changes');
+    const changes = await app.api('GET', '/api/town-admin/changes');
     assert.equal(changes.unsavedTotal, 0, 'and it is version 1, not an unsaved change');
   } finally {
     app.stop();

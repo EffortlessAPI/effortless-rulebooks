@@ -18,15 +18,15 @@ const PORT = 43291;
 
 // A property like an existing one, added the way the ontology form adds a row.
 async function addProperty(app, id, like, changes = {}) {
-  const { rows } = await app.api('GET', '/api/admin/tables/Properties');
+  const { rows } = await app.api('GET', '/api/town-admin/tables/Properties');
   const template = rows.find((r) => r.PropertyId === like);
   const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;
-  await app.api('POST', '/api/admin/tables/Properties/rows', { ...template, PropertyId: id, Label: id, SortOrder: sortOrder, ...changes });
+  await app.api('POST', '/api/town-admin/tables/Properties/rows', { ...template, PropertyId: id, Label: id, SortOrder: sortOrder, ...changes });
 }
-const addAxiom = (app, kind, property, first, second = null) => app.api('POST', '/api/admin/tables/PropertyAxioms/rows',
+const addAxiom = (app, kind, property, first, second = null) => app.api('POST', '/api/town-admin/tables/PropertyAxioms/rows',
   { PropertyAxiomId: kind === 'inverse' || kind === 'chain' ? `${kind}:${property}` : `${kind}:${property}~${first}`, Kind: kind, Property: property, First: first, Second: second });
 const rules = async (app, ...ids) => { for (const id of ids) await app.api('POST', `/api/rules/${id}/switch`, { on: true }); };
-const statements = async (app) => Object.fromEntries((await app.api('GET', '/api/admin/tables/Statements?computed=1')).rows.map((r) => [r.StatementId, r]));
+const statements = async (app) => Object.fromEntries((await app.api('GET', '/api/town-admin/tables/Statements?computed=1')).rows.map((r) => [r.StatementId, r]));
 const graph = async (app) => (await app.api('GET', '/api/page')).graph;
 
 // The town applies its Transitive rule in rounds too, and the two always have the same number: with it the town reaches
@@ -126,12 +126,12 @@ for (const engine of ENGINES) {
       // The tests' town has every rule on (Subclass too, and Domain and range concludes that Kyle, a friend, is a Person): off first, so that
       // what is concluded below is the Subclass rule's own work.
       await everyRuleOff(app.api);
-      const { rows } = await app.api('GET', '/api/admin/tables/Things');
+      const { rows } = await app.api('GET', '/api/town-admin/tables/Things');
       assert.equal(rows.find((r) => r.ThingId === 'Student')?.SubClassOf, 'Person', 'the seed\'s Student is a kind of Person');
       const sortOrder = Math.max(...rows.map((r) => r.SortOrder)) + 1;
-      await app.api('POST', '/api/admin/tables/Things/rows', { ThingId: 'FourthGrader', Label: 'Fourth grader', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Student' });
+      await app.api('POST', '/api/town-admin/tables/Things/rows', { ThingId: 'FourthGrader', Label: 'Fourth grader', Kind: 'class', SortOrder: sortOrder, SubClassOf: 'Student' });
       // Her form offers no class to state, so the candidate fact the class brought is stated in the admin, as tab 2 does.
-      await app.api('PATCH', `/api/admin/tables/Statements/rows/${encodeURIComponent('Kyle|isA|FourthGrader')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
+      await app.api('PATCH', `/api/town-admin/tables/Statements/rows/${encodeURIComponent('Kyle|isA|FourthGrader')}`, { IsStated: true, IsListed: true, ActivationSeq: 99 });
       let s = await statements(app);
       assert.notEqual(s['Kyle|isA|Student']?.Holds, true, 'with the rule off, Kyle is a fourth grader and nothing more');
       assert.notEqual(s['Kyle|isA|Person']?.Holds, true);

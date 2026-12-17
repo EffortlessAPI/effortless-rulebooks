@@ -168,14 +168,14 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(row(r, 'School', 'Lollapalooza'), undefined, 'attending it does not make it a school any more');
 
       // 8. What the ontology cannot hold is refused in words, and nothing changes.
-      const before = (await api('GET', '/api/admin/changes')).changes.total;
+      const before = (await api('GET', '/api/town-admin/changes')).changes.total;
       await assert.rejects(() => edit({ op: 'insert', table: 'isFriendOf', values: { Subject: 'Nobody', Object: 'Stan' } }), /'Nobody', which is not in Things/);
       await assert.rejects(() => edit({ op: 'addClass', name: 'Person' }), /already is a table Person/);
       await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isParentOf', values: { InverseOf: 'isUncleOf' } }), /'isUncleOf', which is not a property/);
-      assert.equal((await api('GET', '/api/admin/changes')).changes.total, before);
+      assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, before);
 
       // 9. Save keeps the next version (no file); Make v1 writes it into the rulebook file, and the concept form of the saved rows is the same.
-      const saved = await api('POST', '/api/admin/save', { name: 'A test' });
+      const saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
       assert.ok(saved.rows > 0);
       await api('POST', `/api/versions/${saved.version}/make-first`);
       const onDisk = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -230,11 +230,11 @@ with zipfile.ZipFile(dst, 'w', zipfile.ZIP_DEFLATED) as zout:
         zout.writestr(info, data)
 `;
 async function job(base, kind, body) {
-  const answer = await fetch(`${base}/api/admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
+  const answer = await fetch(`${base}/api/town-admin/jobs/${kind}`, { method: 'POST', ...(body ? { body } : { headers: { 'content-type': 'application/json' } }) });
   const started = await answer.json();
   assert.equal(answer.status, 200, started.error);
   for (;;) {
-    const now = await (await fetch(`${base}/api/admin/jobs/${kind}`)).json();
+    const now = await (await fetch(`${base}/api/town-admin/jobs/${kind}`)).json();
     if (!now.running) return now;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -248,7 +248,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     const exported = await job(base, 'concept-export');
     assert.equal(exported.ok, true, exported.error);
     assert.equal(exported.result.file, 'talismans-southpark-ontology-concepts.xlsx');
-    const download = await fetch(`${base}/api/admin/jobs/concept-export/download`);
+    const download = await fetch(`${base}/api/town-admin/jobs/concept-export/download`);
     assert.equal(download.status, 200, 'the finished export downloads');
     const dir = tempDir('southpark-concepts-xlsx-');
     const original = path.join(dir, 'exported.xlsx'), edited = path.join(dir, 'edited.xlsx');
@@ -271,7 +271,7 @@ test('Excel, both ways, on the concept rulebook: a cell edited in the concept wo
     assert.equal(row(view, 'Student', 'Stan').hasRole, 'Fourth grader');
 
     // The same workbook unedited changes nothing.
-    await app.api('POST', '/api/admin/discard');
+    await app.api('POST', '/api/town-admin/discard');
     const same = await job(base, 'concept-import', asThePageSendsIt(original));
     assert.equal(same.ok, true, same.error);
     assert.equal(same.result.changes.total, 0);
@@ -299,7 +299,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
 
     // Save keeps the next version and writes no file; Make v1 writes the rulebook, and its concept form beside it.
     await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'Things', values: { ThingId: 'Butters', Label: 'Butters' } }]);
-    let saved = await api('POST', '/api/admin/save', { name: 'A test' });
+    let saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(saved.version, 2);
     assert.equal(fs.existsSync(conceptFile), false, 'Save writes no concept file');
     const made = await api('POST', '/api/versions/2/make-first');
@@ -314,7 +314,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     // The file edited elsewhere, as a rulebook editor leaves it, while there is an unsaved change
     // here. (With nothing unsaved the app takes the file in by itself: testing/app/editors.test.mjs.)
     await api('POST', '/api/rules/inverse/switch', { on: false });   // on in the tests' town, so off is a change
-    assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1, 'one unsaved change here');
+    assert.equal((await api('GET', '/api/town-admin/changes')).changes.total, 1, 'one unsaved change here');
     onDisk.Person.schema.push({ name: 'nickname', datatype: 'string', type: 'raw', nullable: true, Description: 'What friends call them.' });
     onDisk.Person.data = onDisk.Person.data.map((r) => ({ nickname: r.PersonId === 'Stan' ? 'Stan the Man' : null, ...r }));   // keys in another order
     onDisk.Concert = { Description: 'Concerts.', schema: [
@@ -331,7 +331,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     assert.ok(view.changes.total > 0 && !view.changes.tables.Properties, 'it waits: the unsaved change here is still the only one');
 
     // Save leaves a file it has not seen alone (it writes none).
-    saved = await api('POST', '/api/admin/save', { name: 'A test' });
+    saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(saved.version, 2);
     assert.ok(JSON.parse(fs.readFileSync(conceptFile, 'utf8')).Concert, 'the edit is still in the file');
 
@@ -350,7 +350,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     assert.ok(facts(page).includes('Stan nickname Stan the Man') && facts(page).includes('Butters is friend of Kyle'));
 
     // Saved, and made version 1, the file is written again, as the concept form of what was saved.
-    saved = await api('POST', '/api/admin/save', { name: 'A test' });
+    saved = await api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal(saved.version, 3);
     await api('POST', '/api/versions/3/make-first');
     view = await api('GET', '/api/concepts');

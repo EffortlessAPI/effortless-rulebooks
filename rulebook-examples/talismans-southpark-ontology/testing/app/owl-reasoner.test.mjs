@@ -48,11 +48,11 @@ async function walk(app, engine, seed, tally, steps) {
   const { random, pick } = seeded(seed);
   const api = app.api;
   const log = [];
-  const rows = async (table) => (await api('GET', `/api/admin/tables/${table}`)).rows;
+  const rows = async (table) => (await api('GET', `/api/town-admin/tables/${table}`)).rows;
   const check = async () => api('POST', '/api/owl/check');
   // Properties a fact can be stated with from the form: every object property, for this walk.
   for (const p of await rows('Properties')) {
-    if (p.PropertyKind === 'object' && !p.IsUserAddable) await api('PATCH', `/api/admin/tables/Properties/rows/${encodeURIComponent(p.PropertyId)}`, { IsUserAddable: true });
+    if (p.PropertyKind === 'object' && !p.IsUserAddable) await api('PATCH', `/api/town-admin/tables/Properties/rows/${encodeURIComponent(p.PropertyId)}`, { IsUserAddable: true });
   }
   let extra = 0;
   for (let step = 1; step <= steps; step++) {
@@ -82,21 +82,21 @@ async function walk(app, engine, seed, tally, steps) {
           extra++;
           const id = `isLinkedTo${extra}`;
           action = `add the property ${id}`;
-          await api('POST', '/api/admin/tables/Properties/rows', { ...p, PropertyId: id, Label: `is linked ${extra} to`, IsSymmetric: false, IsTransitive: false, DomainClass: null, RangeClass: null,
+          await api('POST', '/api/town-admin/tables/Properties/rows', { ...p, PropertyId: id, Label: `is linked ${extra} to`, IsSymmetric: false, IsTransitive: false, DomainClass: null, RangeClass: null,
             SortOrder: Math.max(...(await rows('Properties')).map((x) => x.SortOrder)) + 1, IsUserAddable: true });
         } else if (what === 'symmetric' || what === 'transitive') {
           const field = what === 'symmetric' ? 'IsSymmetric' : 'IsTransitive';
           action = `${p.PropertyId} ${p[field] ? 'no longer' : 'now'} ${what}`;
-          await api('PATCH', `/api/admin/tables/Properties/rows/${encodeURIComponent(p.PropertyId)}`, { [field]: !p[field] });
+          await api('PATCH', `/api/town-admin/tables/Properties/rows/${encodeURIComponent(p.PropertyId)}`, { [field]: !p[field] });
         } else if (what === 'inverse' && !axioms.some((a) => a.PropertyAxiomId === `inverse:${p.PropertyId}`)) {
           action = `${p.PropertyId} inverse of ${q.PropertyId}`;
-          await api('POST', '/api/admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `inverse:${p.PropertyId}`, Kind: 'inverse', Property: p.PropertyId, First: q.PropertyId, Second: null });
+          await api('POST', '/api/town-admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `inverse:${p.PropertyId}`, Kind: 'inverse', Property: p.PropertyId, First: q.PropertyId, Second: null });
         } else if (what === 'subproperty' && p.PropertyId !== q.PropertyId && !axioms.some((a) => a.PropertyAxiomId === `subproperty:${p.PropertyId}~${q.PropertyId}`)) {
           action = `${p.PropertyId} subproperty of ${q.PropertyId}`;
-          await api('POST', '/api/admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `subproperty:${p.PropertyId}~${q.PropertyId}`, Kind: 'subproperty', Property: p.PropertyId, First: q.PropertyId, Second: null });
+          await api('POST', '/api/town-admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `subproperty:${p.PropertyId}~${q.PropertyId}`, Kind: 'subproperty', Property: p.PropertyId, First: q.PropertyId, Second: null });
         } else if (what === 'chain' && !axioms.some((a) => a.PropertyAxiomId === `chain:${p.PropertyId}`)) {
           action = `${p.PropertyId} from the chain ${q.PropertyId} then ${r.PropertyId}`;
-          await api('POST', '/api/admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `chain:${p.PropertyId}`, Kind: 'chain', Property: p.PropertyId, First: q.PropertyId, Second: r.PropertyId });
+          await api('POST', '/api/town-admin/tables/PropertyAxioms/rows', { PropertyAxiomId: `chain:${p.PropertyId}`, Kind: 'chain', Property: p.PropertyId, First: q.PropertyId, Second: r.PropertyId });
         } else continue;
       }
     } catch (e) {
@@ -136,8 +136,8 @@ async function walk(app, engine, seed, tally, steps) {
         stated.push(id);
         const all = await rows('Statements');
         const seq = Math.max(...all.map((x) => x.ActivationSeq)) + 1, sort = Math.max(...all.map((x) => x.SortOrder)) + 1;
-        if (all.some((x) => x.StatementId === id)) await api('PATCH', `/api/admin/tables/Statements/rows/${encodeURIComponent(id)}`, { IsStated: true, ActivationSeq: seq });
-        else await api('POST', '/api/admin/tables/Statements/rows', { StatementId: id, Graph: all[0].Graph, Subject: s, Property: p, ObjectThing: o, ObjectValue: null, IsListed: false, IsBuiltIn: false, IsDetail: false, IsStated: true, ActivationSeq: seq, SortOrder: sort });
+        if (all.some((x) => x.StatementId === id)) await api('PATCH', `/api/town-admin/tables/Statements/rows/${encodeURIComponent(id)}`, { IsStated: true, ActivationSeq: seq });
+        else await api('POST', '/api/town-admin/tables/Statements/rows', { StatementId: id, Graph: all[0].Graph, Subject: s, Property: p, ObjectThing: o, ObjectValue: null, IsListed: false, IsBuiltIn: false, IsDetail: false, IsStated: true, ActivationSeq: seq, SortOrder: sort });
       }
       r = await check();
     }
@@ -186,7 +186,7 @@ test('a symmetric and transitive property: HermiT links each thing to itself, th
   try {
     const { api } = app;
     await herOpening(api);
-    await api('PATCH', '/api/admin/tables/Properties/rows/isFriendOf', { IsTransitive: true });
+    await api('PATCH', '/api/town-admin/tables/Properties/rows/isFriendOf', { IsTransitive: true });
     await api('POST', '/api/rules/symmetric/switch', { on: true });
     await api('POST', '/api/rules/transitive/switch', { on: true });
     const r = await api('POST', '/api/owl/check');
@@ -203,7 +203,7 @@ test('what OWL 2 DL forbids, HermiT refuses in its own words, and the page still
     const { api } = app;
     await herOpening(api);
     // isParentOf is disjoint with isSpouseOf; make isSpouseOf transitive and both rules on: a disjoint pair on a non-simple property.
-    await api('PATCH', '/api/admin/tables/Properties/rows/isSpouseOf', { IsTransitive: true });
+    await api('PATCH', '/api/town-admin/tables/Properties/rows/isSpouseOf', { IsTransitive: true });
     await api('POST', '/api/rules/transitive/switch', { on: true });
     let r = await api('POST', '/api/owl/check');
     assert.equal(r.ran, true, 'with the disjoint rule off the axiom is not in the file, and HermiT reasons');

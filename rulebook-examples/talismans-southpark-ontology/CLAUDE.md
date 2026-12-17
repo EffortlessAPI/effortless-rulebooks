@@ -658,13 +658,13 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
   `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
-- **The model's rulebook editor is made level with the town when it is opened, and again whenever it builds again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
+- **The model's rulebook editor is made level with the town when it is opened, and again whenever it builds again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/town-admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
   editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
   and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
   mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
   link opens it, before the page goes to the editor. The state of an editor that follows says `follows: true`, so the header's
   link to it goes through `editor.html` even while it runs (`editorHref`). No write and no look of the header touches the editor's
-  database (`GET /api/admin/changes` says how it stood at the last opening as `editor`). It writes no file. An editor that is not
+  database (`GET /api/town-admin/changes` says how it stood at the last opening as `editor`). It writes no file. An editor that is not
   running is no error; one rebuilt from the file loads the file's rows and the next opening puts the town's back; one built before
   the town's schema changed is asked to rebuild once. Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never
   touch a real editor's database. **An editor's launcher is given the app's own `effortless` command** (`cliEnv`, as the jobs are):
@@ -928,7 +928,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   (`needs` in `effortless-app.json`: Postgres, the CLI, curl, inotify-tools, psmisc).
   `testing/app/editors.test.mjs` holds the app's side.
 - **A file saved from outside the app is taken in by the server, in one place**: `takeFiles` in
-  `app/server.js`, which runs when a page asks how things stand (`GET /api/admin/changes`, every
+  `app/server.js`, which runs when a page asks how things stand (`GET /api/town-admin/changes`, every
   few seconds, from the header in `admin-shared.js`). The rules for what is taken and what
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
@@ -936,7 +936,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
   `server.js`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
-  `#conflict`: `POST /api/admin/conflict` with `keep: 'mine'` (the file is version 1 now, and the
+  `#conflict`: `POST /api/town-admin/conflict` with `keep: 'mine'` (the file is version 1 now, and the
   rows here are kept as the next version in the database) or `keep: 'file'` (the unsaved changes
   are dropped and the file is taken by `takeHub`, the same code as when nothing is unsaved).
   Neither writes a file. Its
@@ -956,7 +956,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
   can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
-  editor, and how things stand. The header is also the one poller (`/api/admin/changes` every few
+  editor, and how things stand. The header is also the one poller (`/api/town-admin/changes` every few
   seconds) and calls the page's `reload()`; a page calls `H.refresh()` after its own writes. A page
   keeps its content and gives the header `onEngine`, `reload` and `quiet`; it never draws an
   engine switch, a Save, an Excel button or an editor link of its own. Its words are `bar-*` and

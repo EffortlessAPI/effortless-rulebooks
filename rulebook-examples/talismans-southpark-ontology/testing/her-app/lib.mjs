@@ -103,7 +103,7 @@ export function ourApp(api) {
   const apply = (r) => { state.page = r.page; return r; };
   return {
     state,
-    async reset() { await api('POST', '/api/admin/discard'); state.page = await api('GET', '/api/page'); state.note = ''; state.formMessage = ''; },
+    async reset() { await api('POST', '/api/town-admin/discard'); state.page = await api('GET', '/api/page'); state.note = ''; state.formMessage = ''; },
     async toggleFact(i, on) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/switch`, { on })); },
     async toggleRule(i, on) { apply(await api('POST', `/api/rules/${encodeURIComponent(state.page.rules[i].rule_id)}/switch`, { on })); },
     async remove(i) { state.note = ''; apply(await api('POST', `/api/facts/${encodeURIComponent(state.page.facts[i].statement_id)}/remove`)); },

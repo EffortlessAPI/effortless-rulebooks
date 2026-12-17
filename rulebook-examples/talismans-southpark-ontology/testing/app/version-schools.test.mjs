@@ -38,12 +38,12 @@ test('every version says how many students make a school big (its rules) and how
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'attends', object: 'South Park Elementary' });
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(says(v.pending), [2, [SCHOOL, 2]], 'the unsaved row: the same rule, two students');
-    await app.api('POST', '/api/admin/save', { name: 'Kyle goes to school' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Kyle goes to school' });
     // A bigger big school is a rule: v3 keeps it.
     await setBigAt(app, 3);
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(says(v.pending), [3, [SCHOOL, 2]], 'the unsaved row: the new rule, the same students');
-    await app.api('POST', '/api/admin/save', { name: 'three make a big school' });
+    await app.api('POST', '/api/town-admin/save', { name: 'three make a big school' });
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(byNumber(v), { 1: [2, [SCHOOL, 1]], 2: [2, [SCHOOL, 2]], 3: [3, [SCHOOL, 2]] }, 'each version says its own, whichever is current');
 
@@ -60,7 +60,7 @@ test('the versions page shows each version\'s rules and data under an icon each,
   const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   try {
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'attends', object: 'South Park Elementary' });
-    await app.api('POST', '/api/admin/save', { name: 'Kyle goes to school' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Kyle goes to school' });
     await setBigAt(app, 3);
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3`, 'two versions and the unsaved row');

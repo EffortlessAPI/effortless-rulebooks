@@ -31,9 +31,9 @@ test('switching versions moves no row of the versions page: every row holds the 
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
-    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Kyle' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Kyle' });
     await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'isFriendOf', object: 'Marvin' });
-    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Marvin as well' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Marvin as well' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
     await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
@@ -56,7 +56,7 @@ test('switching to a version in the line of stops goes back to the street, on th
   try {
     await page.size(1300, 900);
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
-    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Kyle' });
+    await app.api('POST', '/api/town-admin/save', { name: 'Shelly is a friend of Kyle' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
     await page.run(`document.querySelector('[data-switch="1"]').click()`);

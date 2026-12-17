@@ -58,7 +58,7 @@ test('Save writes none of the three rulebook files: the version is a row of the 
   try {
     const before = look(a.files);
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    const saved = await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    const saved = await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
     assert.equal(saved.version, 2);
     assert.deepEqual(look(a.files), before, 'the rulebook file, the model file and the concept file are as they were, text and time');
     assert.deepEqual(kept(a), ['2|Kenny moves in|f'], 'version 2 is a row of the database');
@@ -66,7 +66,7 @@ test('Save writes none of the three rulebook files: the version is a row of the 
     assert.equal(a.sql('SELECT base_number FROM vw_rulebook_versions'), '1', 'saved from version 1');
     assert.ok(JSON.parse(a.sql('SELECT rows_json FROM vw_rulebook_versions')).Statements.some((s) => s.Subject === 'Kenny'), 'and its stored rows');
     assert.equal(fs.existsSync(path.join(a.dir, '.rulebook-versions')), false, 'nothing is kept on disk');
-    const state = await a.api('GET', '/api/admin/changes');
+    const state = await a.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.version, state.unsavedTotal, state.hubChangedOnDisk, state.conflict], [2, 0, false, null], 'and nothing is left to save');
   } finally {
     a.stop();
@@ -85,10 +85,10 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
 
     // Version 2: Kenny moves in, named.
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
     // Version 3: the Inverse rule off, from the model's page (a version is always named).
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: false } }] });
-    await a.api('POST', '/api/admin/save', { name: 'A test' });
+    await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, V1_NAME], [2, 'Kenny moves in'], [3, 'A test']]);
     assert.equal(v.current, 3);
@@ -100,10 +100,10 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
 
     // Switching is refused over unsaved changes, and changes nothing.
     await a.api('POST', '/api/rules/chain/switch', { on: false });
-    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal > 0, true, 'the rule switched off is unsaved');
+    assert.equal((await a.api('GET', '/api/town-admin/changes')).unsavedTotal > 0, true, 'the rule switched off is unsaved');
     await assert.rejects(() => a.api('POST', '/api/versions/1/switch'), /not saved yet/);
-    await a.api('POST', '/api/admin/discard');
-    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'discard goes back to version 3');
+    await a.api('POST', '/api/town-admin/discard');
+    assert.equal((await a.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'discard goes back to version 3');
     assert.deepEqual(await listed(a), third.facts);
 
     // Back to version 1: the town's own facts, in every view.
@@ -116,15 +116,15 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     v = await a.api('POST', '/api/versions/3/switch');
     assert.deepEqual([v.current, v.hash, await town(a)], [3, third.hash, third.town]);
     assert.deepEqual(await listed(a), third.facts);
-    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'a version switched to has nothing to save');
+    assert.equal((await a.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'a version switched to has nothing to save');
 
     // A town that says what version 1 says has version 1's hash, whatever its number.
     await a.api('POST', '/api/versions/1/switch');
     await a.api('POST', '/api/rules/transitive/switch', { on: false });
-    await a.api('POST', '/api/admin/save', { name: 'A test' });
+    await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     assert.equal((await a.api('GET', '/api/versions')).current, 4, 'a rule switched off is a town not seen before: version 4');
     await a.api('POST', '/api/rules/transitive/switch', { on: true });
-    await a.api('POST', '/api/admin/save', { name: 'A test' });
+    await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.hash, v.versions.map((x) => x.number)], [1, original.hash, [1, 2, 3, 4]], 'saying what version 1 says is version 1 again');
 
@@ -132,7 +132,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/versions/3/switch');
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: nothing else works until it is saved or discarded
     await assert.rejects(a.api('POST', '/api/versions/reset'), /not saved yet/);
-    await a.api('POST', '/api/admin/discard');
+    await a.api('POST', '/api/town-admin/discard');
     v = await a.api('POST', '/api/versions/reset');
     assert.deepEqual([v.current, v.unsaved, v.versions.map((x) => x.number)], [1, 0, [1]]);
     assert.deepEqual(kept(a), []);
@@ -142,7 +142,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
 
     // And the next Save is version 2 again.
     await a.api('POST', '/api/rules/symmetric/switch', { on: false });
-    await a.api('POST', '/api/admin/save', { name: 'again' });
+    await a.api('POST', '/api/town-admin/save', { name: 'again' });
     assert.deepEqual((await a.api('GET', '/api/versions')).versions.map((x) => [x.number, x.name]), [[1, V1_NAME], [2, 'again']]);
     assert.deepEqual(look(a.files), files, 'saving, discarding, switching and resetting wrote no file');
   } finally {
@@ -159,7 +159,7 @@ test('an app started again on its database keeps the versions; a database loaded
   let databaseUrl = a.databaseUrl;
   try {
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
     const kenny = await listed(a);
     a.stop();
 
@@ -187,9 +187,9 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
   const a = await app();
   try {
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
+    await a.api('POST', '/api/town-admin/save', { name: 'Kenny moves in' });
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: false } }] });
-    await a.api('POST', '/api/admin/save', { name: 'A test' });
+    await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     let v = await a.api('GET', '/api/versions');
     assert.equal(v.current, 3);
     const stable = await listed(a), stableTown = await town(a), stableHash = v.hash;
@@ -210,13 +210,13 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     assert.equal(JSON.parse(fs.readFileSync(model, 'utf8')).Reasoning.data[0].InverseIsOn, false, 'in the model file too');
     assert.ok(JSON.parse(fs.readFileSync(model, 'utf8')).Individuals.data.some((r) => r.IndividualId === 'Kenny'), 'the model file too');
     assert.ok(JSON.parse(fs.readFileSync(concepts, 'utf8')).Things.data.some((r) => r.ThingId === 'Kenny'), 'and the concept file');
-    const state = await a.api('GET', '/api/admin/changes');
+    const state = await a.api('GET', '/api/town-admin/changes');
     assert.deepEqual([state.unsavedTotal, state.hubChangedOnDisk, state.conflict, state.file.changedOnDisk, state.model.changedOnDisk], [0, false, null, false, false], 'the app wrote them: no conflict, nothing to take in');
 
     // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
     const files = look(a.files);
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', { name: 'A test' });
+    await a.api('POST', '/api/town-admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
     v = await a.api('POST', '/api/versions/reset');
@@ -263,7 +263,7 @@ test('her page as it opens is her Reset button away from version 1: Marvin is Ra
 // number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
 test('a version is its hash: going back to what a version says is that version again, with its number and its name', async () => {
   const a = await app();
-  const save = async (name) => { await a.api('POST', '/api/admin/save', { name: name || 'A test' }); return a.api('GET', '/api/versions'); };
+  const save = async (name) => { await a.api('POST', '/api/town-admin/save', { name: name || 'A test' }); return a.api('GET', '/api/versions'); };
   const at = (v) => [v.current, v.hash];
   const marvin = encodeURIComponent('Marvin|isParentOf|Randy');
   try {
@@ -315,12 +315,12 @@ test('a version is its hash: going back to what a version says is that version a
 // is never part of the hash, so putting a cell back is the version that said so, with nothing new kept.
 test('a cell changed a to b to c and back to a is version 1 again; the next change is version 4', async () => {
   const a = await app();
-  const edit = (text) => a.api('PATCH', '/api/admin/tables/PageTexts/rows/' + encodeURIComponent(key), { Text: text });
-  const save = async () => { await a.api('POST', '/api/admin/save', { name: 'A test' }); return a.api('GET', '/api/versions'); };
+  const edit = (text) => a.api('PATCH', '/api/town-admin/tables/PageTexts/rows/' + encodeURIComponent(key), { Text: text });
+  const save = async () => { await a.api('POST', '/api/town-admin/save', { name: 'A test' }); return a.api('GET', '/api/versions'); };
   let key;
   try {
     const v1 = await a.api('GET', '/api/versions');
-    const row = (await a.api('GET', '/api/admin/tables/PageTexts')).rows[0];
+    const row = (await a.api('GET', '/api/town-admin/tables/PageTexts')).rows[0];
     key = row.PageTextId;
     const original = row.Text;
     await edit(`${original} (b)`);
@@ -359,7 +359,7 @@ test('the file the app finds is version 1, whatever number it carries; reset as 
     let v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
     assert.equal((await a.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'chain').is_enabled, false, 'version 1 is what the file says');
-    assert.equal((await a.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'and nothing is unsaved');
+    assert.equal((await a.api('GET', '/api/town-admin/changes')).unsavedTotal, 0, 'and nothing is unsaved');
     v = await a.api('POST', '/api/versions/reset');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);
     assert.deepEqual(kept(a), []);

@@ -54,7 +54,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const before = await app.api('GET', '/api/admin/changes');
+    const before = await app.api('GET', '/api/town-admin/changes');
     const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Kyle has a little brother, Ike. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
     assert.match(r.reply, /Ike is Kyle's child/);
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_person', false], ['state_fact', false], ['switch_rule', false], ['set_setting', false], ['add_property', false], ['state_fact', false], ['state_fact', true]],
@@ -72,7 +72,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
     assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Ike'), 'the town has Ike');
     assert.equal(town.tables.Reasoning.rows[0].BigSchoolMinSize, 5, 'and the setting');
     assert.ok(town.tables.OtherProperties.rows.some((p) => p.OtherPropertyId === 'schoolMascot'), 'and the property');
-    const after = await app.api('GET', '/api/admin/changes');
+    const after = await app.api('GET', '/api/town-admin/changes');
     assert.ok(after.unsaved > before.unsaved || (after.changes ?? 0) > (before.changes ?? 0) || JSON.stringify(after) !== JSON.stringify(before), 'the changes are unsaved changes, the reader\'s to save');
     // Undo goes change by change, like any change.
     await app.api('POST', '/api/edits/undo');
@@ -95,7 +95,7 @@ test('a link the conversation adds can be symmetric: the symmetric rule conclude
     const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Stan and Shelly are cousins, and cousins are symmetric.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
     const page = await app.api('GET', '/api/page');
-    const prop = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
+    const prop = (await app.api('GET', '/api/town-admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
     assert.ok(prop && prop.IsSymmetric === true, 'the property is symmetric: ' + JSON.stringify(prop));
     assert.ok(page.facts.some((f) => f.statement_id === 'Stan|isCousinOf|Shelly' && f.is_in_effect), 'the stated link');
     assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Shelly|isCousinOf|Stan'), 'and the symmetric rule concludes the other direction');

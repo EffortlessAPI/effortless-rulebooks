@@ -232,7 +232,7 @@ window.RulebookAdmin = (function () {
       const buttons = [...box.querySelectorAll('button')];
       for (const x of buttons) x.disabled = true;
       try {
-        const r = await api('POST', '/api/admin/conflict', { keep: b.dataset.keep });
+        const r = await api('POST', '/api/town-admin/conflict', { keep: b.dataset.keep });
         await done();
         say(r.message);
       } catch (err) {
@@ -332,7 +332,7 @@ window.RulebookAdmin = (function () {
     }
     // announce: this page started (or saw running) the job, so it reports how it ended.
     async function watch(kind, announce) {
-      const job = await api('GET', `/api/admin/jobs/${kind}`);
+      const job = await api('GET', `/api/town-admin/jobs/${kind}`);
       render(kind, job);
       if (job.running) { setTimeout(() => watch(kind, true).catch((e) => say(e.message, true)), 1000); return; }
       if (announce && job.finishedAt) job.ok ? await kinds[kind].done(job) : say(kinds[kind].failed(job), true);
@@ -342,7 +342,7 @@ window.RulebookAdmin = (function () {
       const kind = asked.split('?')[0];
       say('');
       try {
-        await api('POST', `/api/admin/jobs/${asked}`, null, body);
+        await api('POST', `/api/town-admin/jobs/${asked}`, null, body);
         if (kinds[kind].started) kinds[kind].started();
         await watch(kind, true);
       } catch (e) { console.error(e); say(e.message, true); }
@@ -624,7 +624,7 @@ window.RulebookAdmin = (function () {
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
     }
-    async function refresh() { show(await api('GET', '/api/admin/changes')); }
+    async function refresh() { show(await api('GET', '/api/town-admin/changes')); }
     // The page and the bar, loaded again.
     async function again() { await reload(); await refresh(); }
     const act = async (fn) => {
@@ -713,7 +713,7 @@ window.RulebookAdmin = (function () {
       if (!twin && !name.value.trim()) { say(T('versions-name-required'), true); name.focus(); return; }
       saving = true; show(state);
       try {
-        const r = await api('POST', '/api/admin/save', { name: twin ? '' : name.value });
+        const r = await api('POST', '/api/town-admin/save', { name: twin ? '' : name.value });
         name.value = '';
         saving = false;
         saveOpen(false);
@@ -762,7 +762,7 @@ window.RulebookAdmin = (function () {
       say(T('bar-blank-done'));
     }));
     $('discard').addEventListener('click', () => act(async () => {
-      const r = await api('POST', '/api/admin/discard');
+      const r = await api('POST', '/api/town-admin/discard');
       saveOpen(false);
       await again();
       say(r.message);
@@ -802,7 +802,7 @@ window.RulebookAdmin = (function () {
       [linkmlExportKind]: {
         ...linkmlButton('schema'), running: 'linkml-export-running',
         render(job) { for (const which of ['schema', 'data']) { $(`linkml-${which}`).disabled = job.running; if (which !== linkmlWanted || !job.running) $(`linkml-${which}`).textContent = T(`linkml-${which}`); } },
-        async done(job) { say(T('linkml-exported', { file: job.result.files[linkmlWanted] })); location.href = `/api/admin/jobs/${linkmlExportKind}/download?file=${linkmlWanted}`; },
+        async done(job) { say(T('linkml-exported', { file: job.result.files[linkmlWanted] })); location.href = `/api/town-admin/jobs/${linkmlExportKind}/download?file=${linkmlWanted}`; },
         failed: (job) => job.error,
       },
       [linkmlImportKind]: {
@@ -812,7 +812,7 @@ window.RulebookAdmin = (function () {
       },
       [exportKind]: {
         control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
-        async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = `/api/admin/jobs/${exportKind}/download`; },
+        async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = `/api/town-admin/jobs/${exportKind}/download`; },
         failed: (job) => job.error,
       },
       [importKind]: {
@@ -965,7 +965,7 @@ window.RulebookAdmin = (function () {
     async function look() {
       if (!state) return;
       try {
-        const now = await api('GET', '/api/admin/changes');
+        const now = await api('GET', '/api/town-admin/changes');
         if (copy && window === ROOT && now.version !== savedVersion && !now.unsavedTotal) {
           savedVersion = now.version;
           if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));

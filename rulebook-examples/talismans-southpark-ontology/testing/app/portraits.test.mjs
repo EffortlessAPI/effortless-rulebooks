@@ -81,7 +81,7 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       assert.equal(await image('Kyle'), mine, 'the town says so');
       assert.equal(await image('Marvin'), marvin, 'and nobody else changed');
       // Her ontology has it: the same facts in both.
-      const rows = async (t) => (await app.api('GET', `/api/admin/tables/${t}`)).rows;
+      const rows = async (t) => (await app.api('GET', `/api/town-admin/tables/${t}`)).rows;
       const portrait = (await rows('Things')).find((r) => r.ThingId === 'Kyle').Portrait;
       assert.ok(portrait, 'Kyle has a portrait in the ontology');
       assert.equal((await rows('Portraits')).find((r) => r.PortraitId === portrait).Image, mine, 'a row of its Portraits, whose image is the one given');

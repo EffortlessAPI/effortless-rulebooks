@@ -142,9 +142,9 @@ function followTownEditor() {
     if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
     if (outdated && !editorRebuildAsked) {
       editorRebuildAsked = true;
-      fetch(`${SDLAF_EDITOR_API}/api/admin/run-build`, { method: 'POST' })
+      fetch(`${SDLAF_EDITOR_API}/api/town-admin/run-build`, { method: 'POST' })
         .then((r) => { if (!r.ok) throw new Error(`answered ${r.status}`); })
-        .catch((err) => { editorRebuildAsked = false; console.error(`The model's rulebook editor is out of date and could not be asked to rebuild (${SDLAF_EDITOR_API}/api/admin/run-build ${err.message})`); });
+        .catch((err) => { editorRebuildAsked = false; console.error(`The model's rulebook editor is out of date and could not be asked to rebuild (${SDLAF_EDITOR_API}/api/town-admin/run-build ${err.message})`); });
     }
     Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
   });
@@ -532,9 +532,9 @@ const fileState = () => {
 const modelFileName = path.relative(PROJECT, SDLAF_FILE);
 const modelFileState = () => ({ file: modelFileName, changes: town.level().changes().total, version: model.rulebookVersion(), changedOnDisk: model.hubChangedOnDisk() });
 
-app.get('/api/admin/tables', route(async (req) => { await takeFiles(engineOf(req)); return { tables: Object.values(ws.tables).map(tableInfo), ...fileState() }; }));
+app.get('/api/town-admin/tables', route(async (req) => { await takeFiles(engineOf(req)); return { tables: Object.values(ws.tables).map(tableInfo), ...fileState() }; }));
 
-app.get('/api/admin/tables/:table', route(async (req) => {
+app.get('/api/town-admin/tables/:table', route(async (req) => {
   const t = ws.table(req.params.table);
   const stored = ws.rows(t.name);
   if (req.query.computed !== '1' || !t.computed.length) return { table: tableInfo(t), rows: stored, computed: false };
@@ -551,7 +551,7 @@ const adminWrite = (fn) => route((req) => write(async () => {
   return { ...result, candidates: candidates && { added: candidates.added, removed: candidates.removed }, changes: ws.changes() };
 }));
 // Many rows of one table in one write: [{ key, values }] patches, [{ values }] inserts.
-app.post('/api/admin/tables/:table/bulk', adminWrite((req, table) => {
+app.post('/api/town-admin/tables/:table/bulk', adminWrite((req, table) => {
   if (!Array.isArray(req.body)) throw new Error('Send an array of { key, values }');
   for (const item of req.body) item.key === undefined ? ws.insert(table, item.values) : ws.patch(table, item.key, item.values);
   return { rows: req.body.length };
@@ -561,7 +561,7 @@ app.post('/api/admin/tables/:table/bulk', adminWrite((req, table) => {
 // row, as it was, is taken back if it was stated. Until 2026-12-11 the row was patched in place and came to say a fact its key
 // did not (Stan|attends|SouthParkElementary naming South Park High).
 const FACT_PARTS = ['Subject', 'Property', 'ObjectThing', 'ObjectValue'];
-app.patch('/api/admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => {
+app.patch('/api/town-admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => {
   const was = table === 'Statements' ? ws.get(table, req.params.key) : null;
   const moved = was && FACT_PARTS.some((f) => f in req.body && (req.body[f] ?? null) !== (was[f] ?? null));
   if (!moved) return { row: ws.patch(table, req.params.key, req.body) };
@@ -578,7 +578,7 @@ app.patch('/api/admin/tables/:table/rows/:key', adminWrite(async (req, table, ne
 // A new row of a table whose key is made from its parts may come without it: the key is made here.
 // A fact (a row of Statements) that is to be stated is stated the way the Add fact form states one
 // (explainer.stateFact): every candidate fact has a row already, so "adding" one is listing it and switching it on.
-app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) => {
+app.post('/api/town-admin/tables/:table/rows', adminWrite(async (req, table, next) => {
   const key = ws.table(table).key, values = { ...req.body };
   if (KEY_PARTS[table] && (values[key] == null || values[key] === '')) {
     values[key] = keyFor(table, values);
@@ -595,10 +595,10 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
   }
   return { row: ws.insert(table, values) };
 }));
-app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
+app.delete('/api/town-admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
+app.get('/api/town-admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -619,7 +619,7 @@ function nameVersion(name) {
   if (text) row ? ws.patch('__meta__', NAME_KEY, { StringValue: text }) : ws.insert('__meta__', { MetaKey: NAME_KEY, ValueType: 'string', StringValue: text, JsonValue: null });
   else if (row) ws.remove('__meta__', NAME_KEY);
 }
-app.post('/api/admin/save', route((req) => write(() => saveAll(req))));
+app.post('/api/town-admin/save', route((req) => write(() => saveAll(req))));
 // Undo and Redo: the change last made is taken back, or the one taken back is done again, as one. The state says
 // what each would do, in rows (the page words it), and how many changes there are to go back through.
 const describe = (change) => {
@@ -667,7 +667,7 @@ async function saveAll(req, { force = false } = {}) {
   return { rows, version: number, file: hubName, message: fill(explainer.text('admin-saved'), { rows: mine, number, file: hubName }),
     model: { rows: modelRows, version: number, file: modelFileName, error: null } };
 }
-app.post('/api/admin/discard', route(() => write(async () => {
+app.post('/api/town-admin/discard', route(() => write(async () => {
   ws.discard();
   model.discard();
   town.forget();
@@ -677,7 +677,7 @@ app.post('/api/admin/discard', route(() => write(async () => {
 
 // ------------------------------------------------------------------ jobs: the long admin actions, in the background
 // Rebuild, and each form's export and import (Excel, LinkML), take seconds to minutes. Each is a job: its POST
-// starts it and answers at once, GET /api/admin/jobs/<kind> says how it is going, and the
+// starts it and answers at once, GET /api/town-admin/jobs/<kind> says how it is going, and the
 // page polls that, so the page (and every other request) stays usable while it runs. One
 // job of each kind at a time; the last one's outcome stays readable until the next starts.
 const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'model-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
@@ -696,7 +696,7 @@ function jobView(job) {
   const until = job.finishedAt ? Date.parse(job.finishedAt) : Date.now();
   return { ...shown, seconds: Math.round((until - Date.parse(job.startedAt)) / 1000) };
 }
-app.get('/api/admin/jobs/:kind', route(async (req) => {
+app.get('/api/town-admin/jobs/:kind', route(async (req) => {
   const kind = req.params.kind;
   if (!JOB_KINDS.has(kind)) throw new Error(`There is no job ${kind}; there are ${[...JOB_KINDS].join(', ')}`);
   const view = jobs[kind] ? jobView(jobs[kind]) : { kind, running: false, startedAt: null, finishedAt: null, ok: null, error: null, result: null, seconds: 0 };
@@ -743,7 +743,7 @@ const liveRulebookText = () => JSON.stringify(rulebookWithRows(ws.hub, ws.data),
 
 // ------------------------------------------------------------------ rebuild: effortless build, then the database
 const BUILD_LOG = path.join(RUN_DIR, 'build.log');
-app.post('/api/admin/jobs/rebuild', route(async () => {
+app.post('/api/town-admin/jobs/rebuild', route(async () => {
   if (ws.changes().total) throw new Error('There are unsaved changes: save them to the rulebook (or discard them) before rebuilding from it');
   fs.mkdirSync(RUN_DIR, { recursive: true });
   return startJob('rebuild', async () => {
@@ -1031,7 +1031,7 @@ function conflict() {
     keepMine: fill(explainer.text('conflict-keep-mine'), { number: ws.rulebookVersion() }),
     keepFile: explainer.text(unsaved ? 'conflict-keep-file-drop' : 'conflict-keep-file') };
 }
-app.post('/api/admin/conflict', route((req) => write(async () => {
+app.post('/api/town-admin/conflict', route((req) => write(async () => {
   const keep = req.body?.keep;
   if (keep !== 'mine' && keep !== 'file') throw new Error(`keep is mine or file, not ${JSON.stringify(keep ?? null)}`);
   if (!ws.hubChangedOnDisk()) throw new Error(fill(explainer.text('conflict-none'), { file: hubName }));
@@ -1359,7 +1359,7 @@ for (const form of Object.values(FORMS)) {
   const kind = (name) => `${form.jobs}${name}`;
 
   // Excel out: the live rows through rulebook-to-xlsx; when the job is done the page downloads the workbook.
-  app.post(`/api/admin/jobs/${kind('export')}`, route(async (req) => {
+  app.post(`/api/town-admin/jobs/${kind('export')}`, route(async (req) => {
     const rulebook = await form.rulebook(form.engine(req));
     return startJob(kind('export'), async (job) => {
       const dir = freshDir(kind('xlsx-export'));
@@ -1375,7 +1375,7 @@ for (const form of Object.values(FORMS)) {
   // Excel in: the catalog's xlsx-to-rulebook syncs a workbook INTO a rulebook, so it is handed the workbook and a
   // copy of the live rulebook. The body is the workbook whatever its content-type, or none: a browser sends an
   // ArrayBuffer with NO content-type, and express.raw's '*/*' matches only a request that has one.
-  app.post(`/api/admin/jobs/${kind('import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
+  app.post(`/api/town-admin/jobs/${kind('import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
     if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
     const engine = form.engine(req);
     const version = ws.version;     // before the rows are read: a change that lands meanwhile makes the import stale
@@ -1397,7 +1397,7 @@ for (const form of Object.values(FORMS)) {
 
   // LinkML out: the form's rulebook as a LinkML schema (a class per table, each formula carried as it is written),
   // and its rows as LinkML data of that schema. The page downloads whichever of the two it asked for.
-  app.post(`/api/admin/jobs/${kind('linkml-export')}`, route(async (req) => {
+  app.post(`/api/town-admin/jobs/${kind('linkml-export')}`, route(async (req) => {
     const rulebook = await form.rulebook(form.engine(req));
     return startJob(kind('linkml-export'), async (job) => {
       const dir = freshDir(kind('linkml-export'));
@@ -1414,7 +1414,7 @@ for (const form of Object.values(FORMS)) {
   }));
   // LinkML data in: linkml-to-rulebook lays LinkML data INTO a rulebook in place of its rows, so it is handed the
   // data (JSON, or YAML when ?name= says so) and a copy of the live rulebook. The data file is the whole data.
-  app.post(`/api/admin/jobs/${kind('linkml-import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
+  app.post(`/api/town-admin/jobs/${kind('linkml-import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
     if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the LinkML data as the request body');
     const upload = /\.ya?ml$/i.test(String(req.query.name ?? '')) ? 'upload.data.yaml' : 'upload.data.json';
     const engine = form.engine(req);
@@ -1431,10 +1431,10 @@ for (const form of Object.values(FORMS)) {
   }));
 }
 // A finished export's file: the workbook, or (?file=schema | data) one of the two LinkML files.
-app.get('/api/admin/jobs/:kind/download', (req, res) => {
+app.get('/api/town-admin/jobs/:kind/download', (req, res) => {
   const kind = req.params.kind, job = jobs[kind];
   const file = job && !job.running && job.ok ? job.downloads?.[String(req.query.file ?? 'workbook')] : null;
-  if (!file) return res.status(400).json({ error: job?.running ? 'The export is still running' : `There is no finished export of that file: start one with POST /api/admin/jobs/${kind}` });
+  if (!file) return res.status(400).json({ error: job?.running ? 'The export is still running' : `There is no finished export of that file: start one with POST /api/town-admin/jobs/${kind}` });
   res.download(file.path, file.name);
 });
 
