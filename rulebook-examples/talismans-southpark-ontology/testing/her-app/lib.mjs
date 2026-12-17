@@ -158,7 +158,17 @@ function ensureBuildDatabase(db, dir) {
 // test database, which takes a quarter of a second). Each app a test starts runs on one of its own:
 // the app keeps its versions there (the RulebookVersions table), so two apps on one database would
 // number each other's Saves. Returns its address.
-export function freshDatabase(name) {
+// Each such database is dropped when the test's process ends (test-databases.test.mjs: 170 were left on 2026-12-17), unless the
+// test says `keep` (a copy of the site that outlives the process that started it: copy-as-process/stop-copy.mjs drops it).
+const testDatabases = new Set();
+process.on('exit', () => {
+  for (const db of testDatabases) {
+    try { psql('postgres', `DROP DATABASE IF EXISTS ${db} WITH (FORCE)`); } catch (e) { console.error(`The test database ${db} could not be dropped: ${e.message}`); }
+  }
+});
+const made = (name, keep) => { if (!keep) testDatabases.add(name); return name; };
+export function freshDatabase(name, { keep = false } = {}) {
+  made(name, keep);
   ensureTestDatabase();
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', ['-T', TEST_DB, name]);
@@ -175,7 +185,7 @@ const SDLAF_DIR = path.join(PROJECT, 'talismans-southpark-sdlaf');
 const MODEL_BUILD_DB = 'erb_talismans_southpark_sdlaf_test_build';
 export function freshModelDatabase(port) {
   if (!Number.isInteger(port)) throw new Error(`A test's model database is named for its app's port, and ${port} is no port`);
-  const name = `erb_talismans_southpark_sdlaf_test_${port}`;
+  const name = made(`erb_talismans_southpark_sdlaf_test_${port}`, false);
   ensureBuildDatabase(MODEL_BUILD_DB, SDLAF_DIR);
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', ['-T', MODEL_BUILD_DB, name]);
@@ -185,6 +195,7 @@ export function freshModelDatabase(port) {
 // reset_db): dropped, created and loaded by the build's reset script. Its tables are new tables (a copy of
 // the test database keeps the test database's table ids, which is how the Postgres engine tells a reload).
 export function loadDatabase(name) {
+  made(name, false);
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', [name]);
   const url = `postgresql://postgres@localhost:5432/${name}`;
