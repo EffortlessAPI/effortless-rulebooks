@@ -367,14 +367,35 @@ test('an engine counts down from the last thing its person did, and a page that 
   } finally { app.stop(); }
 });
 
-test('without the two commands the site is its own one town: no sign-in, no people, no copies', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT + 4 });
+// There is one site for people (owner, 2026-12-17: "Why are there two modes? Why are we keeping the old mode?"): without the two commands (./start.sh on this
+// machine) the site is still the front, with the door, people, their towns and the drop of one house on another; every town runs in the site itself, a
+// member's too. The one town with no door is only the tests' (RUN_AS=engine).
+test('without the two commands the site is still the front: the door, people and their towns, and a member\'s house opens in the site itself', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 4, env: { RUN_AS: '' } });
   try {
-    assert.equal((await app.api('GET', '/api/health')).front, false);
-    assert.ok((await app.api('GET', '/api/versions')).versions.length >= 1, 'its versions answer anybody');
-    // the rulebook file it shows is the one it runs on (this app runs on the tests' town, which has Marvin; the project's own file has not)
-    assert.match(await (await fetch(`http://localhost:${PORT + 4}/rulebook/effortless-rulebook.json`)).text(), /"ThingId": "Marvin"/);
-    await assert.rejects(app.api('POST', '/api/houses/open', { facts: 1 }), /starts no copies/);
+    assert.equal((await app.api('GET', '/api/health')).front, true);
+    const stranger = visitor(`http://localhost:${PORT + 4}`);
+    assert.deepEqual([(await stranger.ask('GET', '/')).status, (await stranger.ask('GET', '/')).location], [302, '/v2/towns.html'], 'the bare address is home');
+    assert.equal((await stranger.ask('GET', '/api/versions')).status, 401, 'nobody is answered before they sign in');
+    const home = await (await fetch(`http://localhost:${PORT + 4}/v2/towns.html`)).text();
+    assert.match(home, /src="\/v2\/home\.js"/, 'home is a person\'s towns');
+    assert.doesNotMatch(home, /towns\.js/, 'and there is no other home: the old one town\'s list is gone');
+    assert.equal((await stranger.ask('GET', '/v2/towns.js')).status, 404);
+    // a member (not an admin): their towns, and a house opens in the site itself, with every page and route theirs
+    const stan = await signedIn(PORT + 4, 'stan@southpark.test');
+    const mine = await stan.ok('GET', '/api/home');
+    assert.deepEqual([mine.who.admin, mine.engine.site, mine.engine.state], [false, true, 'ready']);
+    const made = await stan.ok('POST', '/api/houses/open', { facts: mine.towns[0].houses[0].key });
+    assert.deepEqual(made, { copy: 'site', url: '/v2/', site: true });
+    assert.equal((await stan.ask('GET', '/v2/?stop=southpark')).status, 200);
+    assert.ok((await people(stan)).includes('Stan'));
+    assert.equal((await stan.ask('POST', '/api/versions/mix', { rules: 1 })).status, 404, 'the rules/facts mix is gone');
+    // the tests' one town: no door, no home
+    const engine = await startApp({ engine: 'typescript', port: PORT + 6 });
+    try {
+      assert.equal((await engine.api('GET', '/api/health')).front, false);
+      assert.equal((await fetch(`http://localhost:${PORT + 6}/`, { redirect: 'manual' })).headers.get('location'), '/v2/');
+    } finally { engine.stop(); }
     await assert.rejects(startApp({ engine: 'typescript', port: PORT + 5, env: { TOWN_COPY_START: '/bin/true' } }), /TOWN_COPY_START and TOWN_COPY_STOP go together/);
   } finally { app.stop(); }
 });

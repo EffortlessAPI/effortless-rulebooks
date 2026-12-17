@@ -235,7 +235,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   if (!env.SDLAF_RULEBOOK_PATH && !fs.existsSync(besideHub)) fs.copyFileSync(fullTown().sdlaf, besideHub);
   // The model's database is never the project's own (see SDLAF_NEVER): the one the test names, one of this app's own when its requests go to Postgres, or one that is not there.
   const modelDatabaseUrl = env.SDLAF_DATABASE_URL || (engine === 'postgres' ? freshModelDatabase(port) : SDLAF_NEVER);
-  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...env, DATABASE_URL: databaseUrl, SDLAF_DATABASE_URL: modelDatabaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const server = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), env: { ...process.env, PORT: String(port), SDLAF_EDITOR_PG_PORT: '1', SDLAF_EDITOR_API_PORT: '1', ...rulebook, ...(env.RUN_AS === undefined && !env.TOWN_COPY_START ? { RUN_AS: 'engine' } : {}), ...env, DATABASE_URL: databaseUrl, SDLAF_DATABASE_URL: modelDatabaseUrl }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = '';
   server.stdout.on('data', (d) => { log += d; });
   server.stderr.on('data', (d) => { log += d; });

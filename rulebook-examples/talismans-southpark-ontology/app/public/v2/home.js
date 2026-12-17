@@ -4,7 +4,7 @@
 // is "pick who you are", on a published site an emailed code; somebody new types their email and is given a town.
 //
 // The page decides nothing about a town or about who may see it: GET /api/home is the signed-in person's towns, houses and the templates, with
-// what each house says; the houses are drawn by houses.js, the same as the site's own list of versions (towns.js).
+// what each house says; the houses are drawn by houses.js.
 (async function () {
   const $ = (id) => document.getElementById(id);
   const { esc } = window.RulebookAdmin;

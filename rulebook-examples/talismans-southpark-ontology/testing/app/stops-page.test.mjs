@@ -44,7 +44,7 @@ test('the app opens on the line of stops, and her page keeps an address of its o
   try {
     const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
     assert.equal(bare.status, 302);
-    assert.equal(bare.headers.get('location'), '/v2/towns.html', 'the bare address is home: the town\'s saved versions, as houses (since 2026-12-14)');
+    assert.equal(bare.headers.get('location'), '/v2/', 'the tests\' one town has no home: its bare address is the town (the site\'s home is a person\'s towns: front.test.mjs)');
     for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
       const res = await fetch(BASE + hers, { redirect: 'manual' });
       assert.equal(res.status, 200, `${hers} is her page`);

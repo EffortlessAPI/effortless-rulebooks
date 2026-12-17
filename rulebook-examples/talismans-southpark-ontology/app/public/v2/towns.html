@@ -68,7 +68,7 @@
 <aside id="mix" class="mix-bar" hidden aria-live="polite"></aside>
 <script src="/admin-shared.js"></script>
 <script src="/v2/houses.js"></script>
-<!-- The site as it is run decides which: its own one town's versions (towns.js), or, when it keeps towns for the people who sign in, theirs (home.js). -->
-<script>fetch('/api/health').then((r) => r.json()).then((h) => { const s = document.createElement('script'); s.src = h.front ? '/v2/home.js' : '/v2/towns.js'; document.body.append(s); });</script>
+<!-- Home: a person's towns, each a street of its saved versions (home.js). There is no other home (2026-12-17). -->
+<script src="/v2/home.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# ./start.sh            the explainer app (foreground; Ctrl-C stops it)
-# ./start.sh --front    the same app as the front (SAAS-PLAN.md): a house opened at home runs in a copy of the site of its own, a container
+# ./start.sh            the site (foreground; Ctrl-C stops it): sign in, your towns, each a street of its versions; every town runs in the site itself
+# ./start.sh --front    the same site, with a member's house run in a designer of its own, a container
 #                       on this machine (town-copy/). Build the copy's image first: docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .
 # ./start.sh --editor   the generated rulebook editor, in its own container
 # ./start.sh --concept-editor   the same editor on the concept rulebook, in a second container

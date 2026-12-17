@@ -386,7 +386,7 @@ runtime - so that we can reclaim that whole top computed by section".
   opens it; a card dragged onto another opens a list of what the dropped house brings: its people and places and each kind of its facts (ticked) and its
   settings (NOT ticked: the rules are the house dropped on's unless asked). `POST /api/houses/open {into, from, take: {people, kinds, settings}}`
   (`factsTaken` in `server.js`): the town is the house dropped on, the dropped house's facts laid over it unsaved, so a Save is the next house of the town
-  dropped on. Words `home-drop-*`. `testing/app/front.test.mjs` holds both sides. The site's own list of versions (`towns.js`) still has the old mix bar.
+  dropped on. Words `home-drop-*`. `testing/app/front.test.mjs` holds both sides.
 - **The engine is the running app's, and a version remembers its own.** `runningEngine()` in `server.js` answers every request that names no engine;
   `POST /api/engine {id}` changes it (a house's switch, or More); a Save records it (`RulebookVersions.Engine`), and a version is opened on the engine it was
   saved with unless the request names another. Nothing about the engine is kept in the browser (`erb.backend` is gone). The header's band has no Computed by
@@ -394,6 +394,13 @@ runtime - so that we can reclaim that whole top computed by section".
 - `node --test testing/app/towns-page.test.mjs` holds all of it.
 
 ## One build, run two ways: the front and a town (2026-12-14)
+
+**There is one site for people: the front (2026-12-17).** Owner: "Why are there two modes? Why are we keeping the old mode?" Until this date a site
+started without the two copy commands (plain `./start.sh`) was the one-town app, whose home was the old list of one town's versions with the rules/facts
+mix bar (`towns.js`), and it looked as if days of work were gone. Now the site is always the front: sign in, your towns, each a street of its versions,
+drag one house onto another. Without the copy commands every town runs in the site itself (`SITE`, as an admin's always does: one shared town in
+memory on this machine); with them a member's runs in a copy. `RUN_AS=town` is a copy; `RUN_AS=engine` is the same one town with no door and no home,
+ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns.js`, its test and `POST /api/versions/mix` are deleted.
 
 `SAAS-PLAN.md` is the design. What is built:
 
@@ -436,7 +443,7 @@ runtime - so that we can reclaim that whole top computed by section".
   through the seed's `asSystem`, and WHO MAY SEE WHAT is its WHERE clauses and `houseFor` / `myCopy` in `server.js` (a person's own towns; a template is
   everybody's to read, its owner's to open). `GET /api/home` is a person's towns, houses, the templates and their engine; `POST /api/towns {from, label}`
   starts a town from a template (`file` is the rulebook file's version 1). What the front answers anybody but an admin is `FRONT_API`:
-  add a route there or it answers 403. Home is `app/public/v2/home.js`; a house is drawn by `v2/houses.js`, shared with the site's own list (`towns.js`).
+  add a route there or it answers 403. Home is `app/public/v2/home.js`; a house is drawn by `v2/houses.js`.
 - **Every statement the app makes on its own database says it is the system** (`app/lib/dbpool.mjs`, used by `dbtable.mjs` and the Postgres engine): the
   sign-in rules hold every table to row-level security on a published stage, where a bare connection sees no rows. Never open a `pg.Pool` on
   `DATABASE_URL` yourself. `testing/app/held-to-rls.test.mjs` fails without it (`new row violates row-level security policy`).
