@@ -61,14 +61,15 @@ per day; every original is on `backup/main-before-daily-squash-2026-12-16`, so t
 
 # South Park is a repository of its own, and a sub-repo here (2026-12-17)
 
-`rulebook-examples/talismans-southpark-ontology` is no longer files of this repository: it is `EffortlessAPI/talismans-towns`
+`rulebook-examples/talismans-towns` is no longer files of this repository: it is `EffortlessAPI/talismans-towns`
 (private; main's history of the folder went with it), held here as a git sub-repo (`.gitmodules`). Its Loops branch, its pull
 request and "a publish squashes it" (above) are that repository's now; this one has no Loops branch any more. After a clone:
 `git submodule update --init` (it needs access to the private repository; without it the folder is empty and everything that
 reads the project, the ontology form's tests among them, fails by name). Work on the project is committed and pushed inside the
 folder, which is that repository; this repository records one commit of it and does not show it as changed (`ignore = all`):
-to move the pointer, `git add rulebook-examples/talismans-southpark-ontology && git commit`. The plan this is the first step of,
+to move the pointer, `git add rulebook-examples/talismans-towns && git commit`. The plan this is the first step of,
 towns as files and South Park out of every name and out of this repository's history, is the project's `TOWNS-PLAN.md`.
+**The folder is `rulebook-examples/talismans-towns` (2026-12-17).** It was `talismans-southpark-ontology`; the folder, its sub-repo path and the Claude sessions of the folder (`~/.claude/projects/...-rulebook-examples-talismans-towns`) moved, and the root rulebook's ids and paths for it follow (`domain-talismans-towns`). Still under the old name until the project's own rename: its database `erb_talismans_southpark_ontology` (so `scripts/tests/test_build_resets_project_database.py` names it), its `effortless.json` database parameter, the sign-in tenant, the `town-copy` image and the effortlessapi.com project.
 
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
@@ -151,7 +152,7 @@ file, byte for byte, and the tool refuses to write a schema that would not give 
 
 ## The ontology form: any rulebook in the South Park model, and back (2026-11-26)
 
-`oss-rulebook-to-ontology-rulebook` writes any rulebook in the ontology form of `rulebook-examples/talismans-southpark-ontology`
+`oss-rulebook-to-ontology-rulebook` writes any rulebook in the ontology form of `rulebook-examples/talismans-towns`
 (tables are classes in `Things`, records individuals, fields `Properties`, cells `Statements`); `oss-ontology-rulebook-to-rulebook`
 gives it back. Both call `orchestration/ontology_form.py`, the one mapping. The form's definition is the South Park rulebook itself,
 read at run time: a change to its model tables is a change to the form, so run `python3 scripts/tests/test_ontology_form.py`

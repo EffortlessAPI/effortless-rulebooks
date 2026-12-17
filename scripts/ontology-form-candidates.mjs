@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // The candidate rows an ontology-form rulebook should hold, from the ONE generator
-// (rulebook-examples/talismans-southpark-ontology/app/lib/candidates.mjs), printed as
+// (rulebook-examples/talismans-towns/app/lib/candidates.mjs), printed as
 // JSON id lists: {"Statements": [...], "Firings": [...], "DisjointChecks": [...]}.
 // Used by scripts/tests/test_ontology_form.py; reads the rulebook path given.
 import { readFileSync } from 'node:fs';
-import { expectedCandidates } from '../rulebook-examples/talismans-southpark-ontology/app/lib/candidates.mjs';
+import { expectedCandidates } from '../rulebook-examples/talismans-towns/app/lib/candidates.mjs';
 
 const path = process.argv[2];
 if (!path) throw new Error('usage: ontology-form-candidates.mjs <ontology-rulebook.json>');

@@ -2,7 +2,7 @@
 """A build step for a project whose rulebook is in the ontology form: write its
 concept rulebook beside the step.
 
-The hub of such a project (rulebook-examples/talismans-southpark-ontology) holds
+The hub of such a project (rulebook-examples/talismans-towns) holds
 things, properties and statements as rows. Its concept rulebook is the same
 ontology as ordinary tables (a table of individuals, a table per class, a table
 or a column per property, ERBTables and ERBFields): the file the generated

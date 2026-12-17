@@ -477,7 +477,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         d = self.changed({"op": "removeTable", "table": "isAncestorOf"})
         self.assertEqual(d["PropertyAxioms"], {"-": ["subproperty:isParentOf~isAncestorOf"]})
         # isAncestorOf has no outside link to take away: RELATIONSHIP's ancestorOf is not linked (2026-12-03, its
-        # vocabulary words its family terms from opposite sides; rulebook-examples/talismans-southpark-ontology).
+        # vocabulary words its family terms from opposite sides; rulebook-examples/talismans-towns).
         self.assertNotIn("VocabularyLinks", d)
         with self.assertRaisesRegex(of.OntologyFormError, "'isCousinOf', which is not a property"):
             self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isCousinOf"}})
@@ -556,12 +556,12 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
 
 class TheConceptRulebookFileOfSouthPark(unittest.TestCase):
-    """rulebook-examples/talismans-southpark-ontology/concept-rulebook/ holds her ontology's
+    """rulebook-examples/talismans-towns/concept-rulebook/ holds her ontology's
     concept rulebook as a file: what the generated rulebook editor opens there
     (./start.sh --concept-editor). The build's concept-rulebook step writes it
     (scripts/extract-concept-rulebook.py) and so does the app's Save."""
 
-    PROJECT = REPO / "rulebook-examples" / "talismans-southpark-ontology"
+    PROJECT = REPO / "rulebook-examples" / "talismans-towns"
     FILE = PROJECT / "concept-rulebook" / "talismans-southpark-ontology-concepts.json"
 
     def test_the_committed_file_is_the_hubs_concept_form(self):

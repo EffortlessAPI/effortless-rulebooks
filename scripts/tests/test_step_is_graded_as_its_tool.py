@@ -272,7 +272,7 @@ class TheCorpus(unittest.TestCase):
         self.assertNotIn("xlsx", graded)
 
     def test_the_project_with_three_typescript_steps_is_graded_on_its_own_one(self):
-        graded = self.substrates("rulebook-examples", "talismans-southpark-ontology")
+        graded = self.substrates("rulebook-examples", "talismans-towns")
         self.assertEqual(graded.get("effortless-typescript"), "effortless-typescript")
         self.assertEqual(sorted(graded), ["effortless-owl", "effortless-postgres", "effortless-python", "effortless-typescript", "effortless-xlsx"])
 

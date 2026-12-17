@@ -186,7 +186,7 @@ is Jack Pines' work under its own [PolyForm Noncommercial 1.0.0](toy-rulebooks/j
 
 The licence covers what is in this repository. The hosted tools a build calls by a bare name (`rulebook-to-postgres`,
 `rulebook-to-xlsx`...) are the commercial catalog and are not part of it. Jessica Talisman's article and her explainer's
-text and images are hers and are not copied here: [talismans-southpark-ontology](rulebook-examples/talismans-southpark-ontology/)
+text and images are hers and are not copied here: [talismans-towns](rulebook-examples/talismans-towns/)
 is a rebuild that links to them.
 
 ---

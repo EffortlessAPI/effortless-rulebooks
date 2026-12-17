@@ -32,7 +32,7 @@ import rulebook_layout  # noqa: E402
 import ontology_form  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "rulebook-layout"
-SOUTH_PARK = REPO / "rulebook-examples" / "talismans-southpark-ontology"
+SOUTH_PARK = REPO / "rulebook-examples" / "talismans-towns"
 SOUTH_PARK_FILES = [
     SOUTH_PARK / "effortless-rulebook" / "effortless-rulebook.json",
     SOUTH_PARK / "concept-rulebook" / "talismans-southpark-ontology-concepts.json",
