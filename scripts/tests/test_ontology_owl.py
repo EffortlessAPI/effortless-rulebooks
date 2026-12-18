@@ -8,7 +8,7 @@ call it: oss-ontology-rulebook-to-owl and oss-owl-to-ontology-rulebook.
 
 What holds here:
 
-* The export of the South Park rulebook is RDF, and holds EVERY statement of the Turtle
+* The export of the town rulebook is RDF, and holds EVERY statement of the Turtle
   model her own page offers for download, with the rebuild's one swap made in it (the
   domain of attends, hasGradeLevel and hasRole is Student, not Person: her_turtle_as_rebuilt).
   Her page is downloaded each run (her file is not copied into the repo), so a change to
@@ -47,7 +47,7 @@ import rdflib.compare  # noqa: E402
 from rdflib import Literal, URIRef  # noqa: E402
 from rdflib.namespace import OWL, RDF, RDFS, XSD  # noqa: E402
 
-HER_PAGE = "https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/"
+HER_PAGE = "https://jessicatalisman.substack.com/p/what-is-an-ontology"
 
 
 def south_park() -> dict:
@@ -79,7 +79,7 @@ def her_turtle() -> str:
     return json.loads(found.group(1))
 
 
-# The one place the South Park rebuild says something her model does not (owner, 2026-12-04: "on OUR end we want to
+# The one place the town rebuild says something her model does not (owner, 2026-12-04: "on OUR end we want to
 # just BASICALLY search/replace person<->student - since that just tells the story better"). Her model gives attends,
 # hasGradeLevel and hasRole the domain Person; the rebuild gives them the domain Student, a class of its own (its own
 # namespace, never hers) that is a kind of her Person, and Person is only ever stated. Her page's tab-1 footer in the
@@ -96,9 +96,9 @@ def her_turtle_as_rebuilt() -> str:
     if text.count(HER_PERSON_DOMAIN) != 3:
         raise AssertionError(f"Her page changed: its model no longer says {HER_PERSON_DOMAIN!r} of exactly three properties")
     namespace = {r["MetaKey"]: r.get("StringValue") for r in south_park()["__meta__"]["data"]}["model_namespace"]
-    return (f"@prefix southpark: <{namespace}> .\n"
-            + text.replace(HER_PERSON_DOMAIN, "rdfs:domain southpark:Student ;")
-            + '\nsouthpark:Student a owl:Class ;\n    rdfs:label "Student" ;\n    rdfs:subClassOf :Person .\n')
+    return (f"@prefix towns: <{namespace}> .\n"
+            + text.replace(HER_PERSON_DOMAIN, "rdfs:domain towns:Student ;")
+            + '\ntowns:Student a owl:Class ;\n    rdfs:label "Student" ;\n    rdfs:subClassOf :Person .\n')
 
 
 def stored(table: dict) -> dict:
@@ -126,16 +126,16 @@ class HerOwnModelIsInOurs(unittest.TestCase):
         self.assertIn((mine.isParentOf, OWL.inverseOf, mine.isChildOf), g)
         self.assertIn((mine.isAncestorOf, RDF.type, OWL.TransitiveProperty), g)
         self.assertIn((mine.isParentOf, RDFS.subPropertyOf, mine.isAncestorOf), g)
-        self.assertIn((hers.Stan, RDF.type, hers.Person), g)
+        self.assertIn((hers.Donny, RDF.type, hers.Person), g)
         # A term her model defines is written with her IRI and no other.
-        self.assertEqual(list(g.triples((mine.Person, None, None))) + list(g.triples((mine.Stan, None, None))), [])
+        self.assertEqual(list(g.triples((mine.Person, None, None))) + list(g.triples((mine.Donny, None, None))), [])
         # Every outside term a link names is declared, so the file stays OWL 2 DL.
         for s, p, x in g.triples((None, RDFS.subPropertyOf, None)):
             if isinstance(x, URIRef):
                 self.assertTrue({OWL.ObjectProperty, OWL.DatatypeProperty} & set(g.objects(x, RDF.type)), x)
 
 
-class SouthParkComesBack(unittest.TestCase):
+class TownsComesBack(unittest.TestCase):
     def setUp(self):
         self.book = south_park()
         self.turtle = oo.to_owl(self.book)
@@ -152,13 +152,13 @@ class SouthParkComesBack(unittest.TestCase):
         p = meta["model_prefix"]
         graphs = self.book["Graphs"]["data"][0]
         # The rulebook file is version 1, whatever town was last made the starting point (until 2026-12-14 this edited
-        # Marvin's line, and Marvin left town). So the new fact is stated of the first individual the file names, whoever
+        # Otto's line, and Otto left town). So the new fact is stated of the first individual the file names, whoever
         # that is, in a statement of its own before that individual's block.
         subject = next(line.split(" ")[0] for line in self.turtle.split("\n") if " a owl:NamedIndividual" in line)
         parent = subject.split(":")[1]
         edited = self.turtle.replace(
             f'{subject} a owl:NamedIndividual', f'{subject} {p}:isParentOf {p}:Jimbo .\n\n{subject} a owl:NamedIndividual', 1) + f"""
-{p}:Jimbo a owl:NamedIndividual ; rdfs:label "Jimbo" ; {p}:isRelatedTo {p}:Randy .
+{p}:Jimbo a owl:NamedIndividual ; rdfs:label "Jimbo" ; {p}:isRelatedTo {p}:Martin .
 {p}:isRelatedTo a owl:ObjectProperty, owl:TransitiveProperty, owl:SymmetricProperty ; rdfs:label "is related to" .
 {p}:isChildOf rdfs:subPropertyOf {p}:isRelatedTo .
 """
@@ -169,7 +169,7 @@ class SouthParkComesBack(unittest.TestCase):
             "Things": {"added": ["Jimbo"], "removed": [], "changed": []},
             "Properties": {"added": ["isRelatedTo"], "removed": [], "changed": []},
             "PropertyAxioms": {"added": ["subproperty:isChildOf~isRelatedTo"], "removed": [], "changed": []},
-            "Statements": {"added": sorted(["Jimbo|isRelatedTo|Randy", f"{parent}|isParentOf|Jimbo"]), "removed": [], "changed": []}})
+            "Statements": {"added": sorted(["Jimbo|isRelatedTo|Martin", f"{parent}|isParentOf|Jimbo"]), "removed": [], "changed": []}})
         related = stored(back["Properties"])["isRelatedTo"]
         self.assertEqual((related["PropertyKind"], related["Label"], related["IsTransitive"], related["IsSymmetric"],
                           related["HasOneCurrentValue"]), ("object", "is related to", True, True, False))
@@ -178,11 +178,11 @@ class SouthParkComesBack(unittest.TestCase):
         self.assertEqual((fact["IsStated"], fact["IsListed"]), (True, True))
         self.assertIn(fact["ActivationSeq"], (graphs["NextActivationSeq"], graphs["NextActivationSeq"] + 1))
         # A fact the file no longer states is switched off and stays in the page's list.
-        gone = self.turtle.replace(f"    {p}:isSpouseOf {p}:Sharon .", "    rdfs:comment \"\" .")
+        gone = self.turtle.replace(f"    {p}:isSpouseOf {p}:Clara .", "    rdfs:comment \"\" .")
         self.assertNotEqual(gone, self.turtle)
         back, report = oo.from_owl(gone, self.book)
-        self.assertEqual(report["changes"], {"Statements": {"added": [], "removed": [], "changed": ["Randy|isSpouseOf|Sharon"]}})
-        self.assertIs(stored(back["Statements"])["Randy|isSpouseOf|Sharon"]["IsStated"], False)
+        self.assertEqual(report["changes"], {"Statements": {"added": [], "removed": [], "changed": ["Martin|isSpouseOf|Clara"]}})
+        self.assertIs(stored(back["Statements"])["Martin|isSpouseOf|Clara"]["IsStated"], False)
         self.assertEqual(len(report["ignored"]), 1)
 
     def test_the_command_line_writes_and_reads_the_file(self):

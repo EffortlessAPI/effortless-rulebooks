@@ -20,7 +20,7 @@
       {"name": "Score", "datatype": "number", "type": "calculated", "formula": "={{Weight}} * 2"}
     ],
     "data": [
-      {"ThingId": "stan", "Score": 2.5, "Tags": ["x", 1, true, null], "Note": "line\nbreak \"quoted\" ✓"},
+      {"ThingId": "donny", "Score": 2.5, "Tags": ["x", 1, true, null], "Note": "line\nbreak \"quoted\" ✓"},
       {"ThingId": "kyle", "Score": -3, "Tags": [], "Note": null}
     ]
   },

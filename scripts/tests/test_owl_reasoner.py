@@ -60,7 +60,7 @@ class Reason(unittest.TestCase):
     def test_a_member_of_a_class_is_a_member_of_the_broader_class(self):
         # ROBOT asserts only the DIRECT types unless told otherwise, so a Student who is a Person because Student is a
         # kind of Person came back as a Student only, and the comparison called "is a Person" a fact HermiT does not
-        # hold (2026-12-06: South Park with the Subclass rule on, "Only here: Kyle is a Person; Shelly is a Person").
+        # hold (2026-12-06: Bremen with the Subclass rule on, "Only here: Dax is a Person; Tessa is a Person").
         r = owl_reasoner.reason(HEAD + """
 :Person a owl:Class . :Student a owl:Class ; rdfs:subClassOf :Person .
 :attends a owl:ObjectProperty ; rdfs:domain :Student .
@@ -93,7 +93,7 @@ class Reason(unittest.TestCase):
 
     def test_a_chain_that_feeds_itself_through_an_inverse_is_not_answered(self):
         """Outside OWL 2 DL (the property hierarchy is not regular), and HermiT does not say so: it reasons anyway and
-        leaves out what the chain entails. Found 2026-12-03 by the South Park walk: ancestor is a subproperty of the
+        leaves out what the chain entails. Found 2026-12-03 by the town walk: ancestor is a subproperty of the
         inverse of child, which is parent, and ancestor is parent then ancestor; HermiT entailed a parent of b and b a
         parent of c, and not that a is grandparent of c. ROBOT's OWL 2 DL profile check names the cycle."""
         r = owl_reasoner.reason(HEAD + """
@@ -132,15 +132,15 @@ class Compare(unittest.TestCase):
                 row["IsEnabled"] = True
         r = owl_reasoner.compare(self.rulebook, "a rulebook that misses its inverse conclusions")
         self.assertFalse(r["agree"])
-        self.assertIn("Randy is child of Marvin", r["onlyReasoner"])
+        self.assertIn("Martin is child of Otto", r["onlyReasoner"])
         self.assertEqual(r["onlyHere"], [])
 
     def test_a_fact_the_rulebook_holds_and_hermit_does_not_is_a_difference(self):
-        row = next(s for s in self.rulebook["Statements"]["data"] if s["StatementId"] == "Marvin|isParentOf|Sharon")
+        row = next(s for s in self.rulebook["Statements"]["data"] if s["StatementId"] == "Otto|isParentOf|Clara")
         row["Holds"] = True
         r = owl_reasoner.compare(self.rulebook, "a rulebook that holds a fact nothing states")
         self.assertFalse(r["agree"])
-        self.assertEqual(r["onlyHere"], ["Marvin is parent of Sharon"])
+        self.assertEqual(r["onlyHere"], ["Otto is parent of Clara"])
 
     def test_a_fact_the_rulebook_marks_pending_is_not_a_difference(self):
         for row in self.rulebook["Rules"]["data"]:
@@ -154,7 +154,7 @@ class Compare(unittest.TestCase):
         r = owl_reasoner.compare(self.rulebook, "a rulebook that says what it has not reached")
         self.assertTrue(r["agree"])
         self.assertFalse(r["exact"])
-        self.assertEqual(sorted(r["pending"]), ["Randy is child of Marvin", "Shelly is child of Randy", "Stan is child of Randy"])
+        self.assertEqual(sorted(r["pending"]), ["Martin is child of Otto", "Tessa is child of Martin", "Donny is child of Martin"])
 
     def test_values_the_rulebook_does_not_carry_are_asked_for(self):
         for s in self.rulebook["Statements"]["data"]:
@@ -192,8 +192,8 @@ class Ask(unittest.TestCase):
 
     def test_hermit_answers_every_question_as_an_ontologist_expects(self):
         self.switch_on()
-        self.engine_holds("Stan|isChildOf|Randy", "Sharon|isSpouseOf|Randy", "Kyle|isFriendOf|Stan", "Marvin|isGrandparentOf|Stan",
-                          "SouthParkElementary|isA|School")
+        self.engine_holds("Donny|isChildOf|Martin", "Clara|isSpouseOf|Martin", "Dax|isFriendOf|Donny", "Otto|isGrandparentOf|Donny",
+                          "BremenElementary|isA|School")
         r = owl_reasoner.ask(self.rulebook, "her seed, her five rules on")
         self.assertTrue(r["ran"], r)
         self.assertEqual(r["asked"], 8)
@@ -207,9 +207,9 @@ class Ask(unittest.TestCase):
 
     def test_an_engine_that_concludes_what_does_not_hold_disagrees(self):
         self.switch_on()
-        self.engine_holds("Stan|isChildOf|Randy", "Sharon|isSpouseOf|Randy", "Kyle|isFriendOf|Stan", "Marvin|isGrandparentOf|Stan",
-                          "SouthParkElementary|isA|School", "Randy|isSpouseOf|Stan")
-        r = owl_reasoner.ask(self.rulebook, "an engine that says Randy is Stan's spouse")
+        self.engine_holds("Donny|isChildOf|Martin", "Clara|isSpouseOf|Martin", "Dax|isFriendOf|Donny", "Otto|isGrandparentOf|Donny",
+                          "BremenElementary|isA|School", "Martin|isSpouseOf|Donny")
+        r = owl_reasoner.ask(self.rulebook, "an engine that says Martin is Donny's spouse")
         self.assertFalse(r["agree"])
         self.assertEqual([q["id"] for q in r["questions"] if q["asked"] and not q["engineAgrees"]], ["cq-06"])
 

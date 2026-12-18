@@ -2,7 +2,7 @@
 """The concept form and the ontology form are one rulebook, both ways.
 
 orchestration/ontology_form.py maps any rulebook into the ontology form of
-Jessica Talisman's South Park explainer (rulebook-examples/talismans-southpark-
+Jessica Talisman's Bremen explainer (rulebook-examples/talismans-towns-
 ontology: classes and individuals in Things, fields in Properties, cells in
 Statements) and back. The two tools in effortless-tools/ call it:
 oss-rulebook-to-ontology-rulebook and oss-ontology-rulebook-to-rulebook.
@@ -15,7 +15,7 @@ What holds here:
 * The ontology form holds the rulebook as rows, not as a copy: its tables, fields,
   records and links are classes, properties, individuals and statements, and a
   changed statement changes the rulebook that comes back.
-* South Park itself, an ontology that was never a concept rulebook, extracts to
+* Bremen itself, an ontology that was never a concept rulebook, extracts to
   its concept rulebook: Things, a table per class, a table or a column per
   property, and ERBTables and ERBFields for what the structure cannot say. Nothing
   rides in a blob. Laid back over her ontology unchanged, it gives her file back,
@@ -178,14 +178,14 @@ class EdgeCases(unittest.TestCase):
             of.inject(self.rulebook([{"Count": 1}]), TEMPLATE)
 
 
-class SouthParkItself(unittest.TestCase):
+class TownsItself(unittest.TestCase):
     def setUp(self):
         self.concepts = through_file(of.extract(TEMPLATE))
         self.back = through_file(of.inject(self.concepts, TEMPLATE))
 
     def test_her_ontology_becomes_concept_tables(self):
         c = self.concepts
-        # The rulebook file is version 1, whatever town was last made the starting point (2026-12-14: a town of six, Marvin
+        # The rulebook file is version 1, whatever town was last made the starting point (2026-12-14: a town of six, Otto
         # gone, hasAge out of the ontology; it will change again). So who and what the concept tables hold is read off the
         # ontology's own rows, the facts in effect in the page's order, and never a list of names kept here.
         facts = sorted((s for s in TEMPLATE["Statements"]["data"] if s["IsInEffect"]), key=lambda s: s["SortOrder"])
@@ -364,42 +364,42 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
     def test_a_new_person_with_a_friend(self):
         d = self.changed(
-            {"op": "insert", "table": "Things", "values": {"ThingId": "Butters", "Label": "Butters"}},
-            {"op": "insert", "table": "Person", "values": {"Thing": "Butters"}},
-            {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Butters", "Object": "Stan"}})
+            {"op": "insert", "table": "Things", "values": {"ThingId": "Liam", "Label": "Liam"}},
+            {"op": "insert", "table": "Person", "values": {"Thing": "Liam"}},
+            {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Liam", "Object": "Donny"}})
         self.assertEqual(sorted(d), ["Statements", "Things"])
-        self.assertEqual(d["Things"], {"+": ["Butters"]})
-        self.assertEqual(d["Statements"], {"+": ["Butters|isA|Person", "Butters|isFriendOf|Stan"]})
+        self.assertEqual(d["Things"], {"+": ["Liam"]})
+        self.assertEqual(d["Statements"], {"+": ["Liam|isA|Person", "Liam|isFriendOf|Donny"]})
         after = self.after(
-            {"op": "insert", "table": "Things", "values": {"ThingId": "Butters", "Label": "Butters"}},
-            {"op": "insert", "table": "Person", "values": {"Thing": "Butters"}},
-            {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Butters", "Object": "Stan"}})
-        butters = stored(after["Things"])["Butters"]
-        self.assertEqual((butters["Kind"], butters["SortOrder"]), ("individual", 11))   # after the 10 there
-        friend = stored(after["Statements"])["Butters|isFriendOf|Stan"]
+            {"op": "insert", "table": "Things", "values": {"ThingId": "Liam", "Label": "Liam"}},
+            {"op": "insert", "table": "Person", "values": {"Thing": "Liam"}},
+            {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Liam", "Object": "Donny"}})
+        liam = stored(after["Things"])["Liam"]
+        self.assertEqual((liam["Kind"], liam["SortOrder"]), ("individual", 11))   # after the 10 there
+        friend = stored(after["Statements"])["Liam|isFriendOf|Donny"]
         self.assertEqual((friend["Subject"], friend["Property"], friend["ObjectThing"], friend["ObjectValue"]),
-                         ("Butters", "isFriendOf", "Stan", None))
+                         ("Liam", "isFriendOf", "Donny", None))
         # Stated by the reader, at the base's own next numbers (the membership took the first).
         self.assertEqual((friend["IsStated"], friend["IsListed"], friend["IsBuiltIn"]), (True, True, False))
         self.assertEqual((friend["ActivationSeq"], friend["SortOrder"]), (self.seq + 1, self.listed + 1))
 
     def test_a_fact_removed_is_switched_off_and_stays_in_the_pages_list(self):
-        d = self.changed({"op": "remove", "table": "isParentOf", "key": "Randy|isParentOf|Stan"})
-        self.assertEqual(d, {"Statements": {"~": {"Randy|isParentOf|Stan": {"IsStated": (True, False)}}}})
+        d = self.changed({"op": "remove", "table": "isParentOf", "key": "Martin|isParentOf|Donny"})
+        self.assertEqual(d, {"Statements": {"~": {"Martin|isParentOf|Donny": {"IsStated": (True, False)}}}})
 
     def test_a_fact_that_was_a_candidate_is_switched_on_and_listed(self):
-        d = self.changed({"op": "insert", "table": "isParentOf", "values": {"Subject": "Sharon", "Object": "Stan"}})
-        row = d["Statements"]["~"]["Sharon|isParentOf|Stan"]
-        self.assertEqual(d, {"Statements": {"~": {"Sharon|isParentOf|Stan": row}}})
+        d = self.changed({"op": "insert", "table": "isParentOf", "values": {"Subject": "Clara", "Object": "Donny"}})
+        row = d["Statements"]["~"]["Clara|isParentOf|Donny"]
+        self.assertEqual(d, {"Statements": {"~": {"Clara|isParentOf|Donny": row}}})
         self.assertEqual((row["IsStated"], row["IsListed"], row["ActivationSeq"]),
                          ((False, True), (False, True), (0, self.seq)))
         self.assertEqual(row["SortOrder"][1], self.listed)
 
     def test_a_cell_changed_replaces_the_one_current_value(self):
-        d = self.changed({"op": "patch", "table": "Student", "key": "Stan", "values": {"hasGradeLevel": 5}})
-        self.assertEqual(sorted(d["Statements"]["~"]), ["Stan|hasGradeLevel|4", "Stan|hasGradeLevel|5"])
-        self.assertEqual(d["Statements"]["~"]["Stan|hasGradeLevel|4"], {"IsStated": (True, False)})
-        self.assertEqual(d["Statements"]["~"]["Stan|hasGradeLevel|5"]["IsStated"], (False, True))
+        d = self.changed({"op": "patch", "table": "Student", "key": "Donny", "values": {"hasGradeLevel": 5}})
+        self.assertEqual(sorted(d["Statements"]["~"]), ["Donny|hasGradeLevel|4", "Donny|hasGradeLevel|5"])
+        self.assertEqual(d["Statements"]["~"]["Donny|hasGradeLevel|4"], {"IsStated": (True, False)})
+        self.assertEqual(d["Statements"]["~"]["Donny|hasGradeLevel|5"]["IsStated"], (False, True))
         self.assertEqual(list(d), ["Statements"])
 
     def test_a_new_class_and_a_relationship_to_it(self):
@@ -407,7 +407,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
             {"op": "addClass", "name": "Concert", "label": "Concert"},
             {"op": "addProperty", "name": "performsAt", "label": "performs at", "object": "Concert"},
             {"op": "insert", "table": "Things", "values": {"ThingId": "Lollapalooza"}},
-            {"op": "insert", "table": "performsAt", "values": {"Subject": "Kyle", "Object": "Lollapalooza"}})
+            {"op": "insert", "table": "performsAt", "values": {"Subject": "Dax", "Object": "Lollapalooza"}})
         d = difference(TEMPLATE, after)
         self.assertEqual(sorted(d), ["Properties", "Statements", "Things"])
         self.assertEqual(d["Things"], {"+": ["Concert", "Lollapalooza"]})
@@ -420,7 +420,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                          ("object", "performs at", False, None, "Concert", True, False,
                           max(p["SortOrder"] for p in TEMPLATE["Properties"]["data"]) + 1))
         self.assertIs(prop["IsTransitive"], False)
-        self.assertEqual(d["Statements"], {"+": ["Kyle|performsAt|Lollapalooza"]})
+        self.assertEqual(d["Statements"], {"+": ["Dax|performsAt|Lollapalooza"]})
         # And the concept rulebook of that ontology reads the same again (the facts aside:
         # which are in effect is the next build's to compute).
         again = of.describe(of.edit_concepts(self.concepts, [
@@ -489,13 +489,13 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
     def test_a_new_column_is_a_property_with_one_current_value(self):
         after = self.after(
             {"op": "addColumn", "table": "Person", "name": "favoriteFood", "label": "favorite food", "datatype": "string"},
-            {"op": "patch", "table": "Person", "key": "Stan", "values": {"favoriteFood": "Cheesy Poofs"}})
+            {"op": "patch", "table": "Person", "key": "Donny", "values": {"favoriteFood": "Cheesy Poofs"}})
         d = difference(TEMPLATE, after)
         self.assertEqual(d["Properties"], {"+": ["favoriteFood"]})
         prop = stored(after["Properties"])["favoriteFood"]
         self.assertEqual((prop["PropertyKind"], prop["Datatype"], prop["HasOneCurrentValue"], prop["DomainClass"],
                           prop["Label"]), ("datatype", "xsd:string", True, "Person", "favorite food"))
-        self.assertEqual(d["Statements"], {"+": ["Stan|favoriteFood|Cheesy Poofs"]})
+        self.assertEqual(d["Statements"], {"+": ["Donny|favoriteFood|Cheesy Poofs"]})
         self.assertEqual(sorted(d), ["Properties", "Statements"])
 
     def test_a_property_removed_takes_its_axioms_and_facts_and_no_others(self):
@@ -509,10 +509,10 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual(sorted(d), ["Properties", "PropertyAxioms", "Statements", "VocabularyLinks"])
 
     def test_an_individual_removed_takes_what_was_said_of_it(self):
-        d = self.changed({"op": "remove", "table": "Things", "key": "Kyle"})
-        self.assertEqual(d["Things"], {"-": ["Kyle"]})
-        self.assertIn("Stan|isFriendOf|Kyle", d["Statements"]["-"])
-        self.assertTrue(all("Kyle" in sid.split("|")[0::2] for sid in d["Statements"]["-"]))
+        d = self.changed({"op": "remove", "table": "Things", "key": "Dax"})
+        self.assertEqual(d["Things"], {"-": ["Dax"]})
+        self.assertIn("Donny|isFriendOf|Dax", d["Statements"]["-"])
+        self.assertTrue(all("Dax" in sid.split("|")[0::2] for sid in d["Statements"]["-"]))
         self.assertEqual(sorted(d), ["Statements", "Things"])
 
     def test_a_class_removed_leaves_its_links_pointing_at_any_thing(self):
@@ -530,7 +530,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
         broken(lambda c: c.update(Notes={"schema": [{"name": "NoteId", "type": "raw", "datatype": "string"}], "data": []}),
                "neither a class nor a property")
-        broken(lambda c: c["isParentOf"]["data"].append({"isParentOfId": "x", "Subject": "Nobody", "Object": "Stan"}),
+        broken(lambda c: c["isParentOf"]["data"].append({"isParentOfId": "x", "Subject": "Nobody", "Object": "Donny"}),
                "'Nobody', which is not in Things")
         broken(lambda c: c["Student"]["schema"].append({"name": "Twice", "type": "calculated", "datatype": "integer",
                                                         "formula": "={{hasGradeLevel}} * 2"}),
@@ -544,7 +544,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
             of.inject(self.concepts, {**TEMPLATE, "Statements": {**TEMPLATE["Statements"], "data": [
                 {k: v for k, v in row.items() if k != "IsInEffect"} for row in TEMPLATE["Statements"]["data"]]}})
         with self.assertRaisesRegex(of.OntologyFormError, "cannot be changed"):
-            of.edit_concepts(self.concepts, [{"op": "patch", "table": "Things", "key": "Stan",
+            of.edit_concepts(self.concepts, [{"op": "patch", "table": "Things", "key": "Donny",
                                               "values": {"ThingId": "Stanley"}}], TEMPLATE)
         # A copy of what the structure says is not where to change it.
         with self.assertRaisesRegex(of.OntologyFormError, "follows the table or field"):
@@ -555,14 +555,14 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                                               "values": {"IsTenantScoped": True}}], TEMPLATE)
 
 
-class TheConceptRulebookFileOfSouthPark(unittest.TestCase):
+class TheConceptRulebookFileOfTowns(unittest.TestCase):
     """rulebook-examples/talismans-towns/concept-rulebook/ holds her ontology's
     concept rulebook as a file: what the generated rulebook editor opens there
     (./start.sh --concept-editor). The build's concept-rulebook step writes it
     (scripts/extract-concept-rulebook.py) and so does the app's Save."""
 
     PROJECT = REPO / "rulebook-examples" / "talismans-towns"
-    FILE = PROJECT / "concept-rulebook" / "talismans-southpark-ontology-concepts.json"
+    FILE = PROJECT / "concept-rulebook" / "talismans-towns-concepts.json"
 
     def test_the_committed_file_is_the_hubs_concept_form(self):
         self.assertTrue(self.FILE.is_file(), f"{self.FILE} is missing")

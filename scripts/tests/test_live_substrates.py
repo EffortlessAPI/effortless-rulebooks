@@ -52,7 +52,7 @@ class LiveSubstrates(unittest.TestCase):
         return sorted(r["Name"] for r in tables["Statements"] if r["IsConclusion"] in (True, "true"))
 
     def test_live_rows_are_what_is_computed(self):
-        expected = ["Randy is child of Marvin", "Shelly is child of Randy", "Stan is child of Randy"]
+        expected = ["Martin is child of Otto", "Tessa is child of Martin", "Donny is child of Martin"]
         for substrate, tables in self.answers.items():
             self.assertEqual(self.conclusions(tables), expected, substrate)
         seed = live.evaluate(PROJECT, "effortless-typescript", self.seed)["tables"]
@@ -66,11 +66,11 @@ class LiveSubstrates(unittest.TestCase):
 
     def test_a_wrong_answer_is_named(self):
         wrong = copy.deepcopy(self.answers)
-        row = next(r for r in wrong["effortless-owl"]["Statements"] if r["StatementId"] == "Randy|isChildOf|Marvin")
+        row = next(r for r in wrong["effortless-owl"]["Statements"] if r["StatementId"] == "Martin|isChildOf|Otto")
         row["Holds"] = False
         result = live.compare(PROJECT, wrong)
         self.assertEqual([(d["table"], d["key"], d["field"]) for d in result["differing"]],
-                         [("Statements", "Randy|isChildOf|Marvin", "Holds")])
+                         [("Statements", "Martin|isChildOf|Otto", "Holds")])
 
     def test_rows_must_match_the_rulebook(self):
         extra = dict(self.seed, Ghosts=[])
@@ -114,8 +114,8 @@ class AClosureOnLiveRows(unittest.TestCase):
 
     def test_owl_counts_the_closure(self):
         counts = {r["IndividualId"]: (int(r["RecordedDescendantCount"]), int(r["RecordedAncestorCount"])) for r in self.answers["effortless-owl"]["Individuals"]}
-        self.assertEqual(counts["Marvin"], (3, 0))
-        self.assertEqual(counts["Stan"], (0, 2))
+        self.assertEqual(counts["Otto"], (3, 0))
+        self.assertEqual(counts["Donny"], (0, 2))
 
     def test_owl_agrees_with_typescript_on_every_cell(self):
         result = live.compare(NESTED, self.answers)

@@ -13,7 +13,7 @@ scripts/rulebook_layout.py is the one implementation. What holds here:
 * Every writer in the repo that writes a rulebook file in this layout goes
   through it: orchestration/ontology_form.py's write_rulebook and
   effortless-math's scripts/format-rulebook.py.
-* The South Park project's two rulebook files (its hub and its concept
+* The town project's two rulebook files (its hub and its concept
   rulebook) are in the layout as committed.
 
     python3 scripts/tests/test_rulebook_layout.py        (or pytest)
@@ -32,10 +32,10 @@ import rulebook_layout  # noqa: E402
 import ontology_form  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "rulebook-layout"
-SOUTH_PARK = REPO / "rulebook-examples" / "talismans-towns"
-SOUTH_PARK_FILES = [
-    SOUTH_PARK / "effortless-rulebook" / "effortless-rulebook.json",
-    SOUTH_PARK / "concept-rulebook" / "talismans-southpark-ontology-concepts.json",
+TOWNS = REPO / "rulebook-examples" / "talismans-towns"
+TOWNS_FILES = [
+    TOWNS / "effortless-rulebook" / "effortless-rulebook.json",
+    TOWNS / "concept-rulebook" / "talismans-towns-concepts.json",
 ]
 
 
@@ -48,7 +48,7 @@ class Layout(unittest.TestCase):
     def test_one_field_or_one_row_per_line(self):
         text = (FIXTURES / "as-the-editor-writes-it.json").read_text(encoding="utf-8")
         lines = text.splitlines()
-        self.assertIn('      {"ThingId": "stan", "Score": 2.5, "Tags": ["x", 1, true, null], '
+        self.assertIn('      {"ThingId": "donny", "Score": 2.5, "Tags": ["x", 1, true, null], '
                       '"Note": "line\\nbreak \\"quoted\\" ✓"},', lines)
         self.assertIn('      {"name": "ThingId", "datatype": "string", "type": "raw", "nullable": false},', lines)
 
@@ -100,9 +100,9 @@ class EveryWriterUsesIt(unittest.TestCase):
                              (FIXTURES / "as-the-editor-writes-it.json").read_text(encoding="utf-8"))
 
 
-class SouthParkFiles(unittest.TestCase):
+class TownsFiles(unittest.TestCase):
     def test_both_rulebook_files_are_in_the_layout(self):
-        for path in SOUTH_PARK_FILES:
+        for path in TOWNS_FILES:
             text = path.read_text(encoding="utf-8")
             self.assertEqual(rulebook_layout.format_text(text), text,
                              f"{path.relative_to(REPO)} is not in the layout: python3 scripts/rulebook_layout.py {path.relative_to(REPO)}")
