@@ -3,31 +3,37 @@
 Effortless-XLSX Substrate Test Runner
 ==================================================
 
-Workbook: rulebook-examples/talismans-southpark-ontology/effortless-xlsx/talisman-s-south-park-ontology-explainer.xlsx
+Workbook: rulebook-examples/talismans-towns/effortless-xlsx/effortless-towns.xlsx
   Formula values recalculated by LibreOffice
-Sheets: ['Graphs', 'Rules', 'FiringKinds', 'Things', 'Portraits', 'PortraitAliases', 'Properties', 'PropertyAxioms', 'Statements', 'Firings', 'DisjointChecks', 'Vocabularies', 'VocabularyLinks', 'CompetencyQuestions', 'Scenarios', 'ScenarioFactChanges', 'ScenarioRuleSettings', 'NodeLayouts', 'LayoutSlots', 'PageTexts', 'Engines', 'RulebookTools', 'RulebookVersions', 'ERBTables', 'ERBFields', 'ERBRoles', 'ERBUsers', 'ERBRoleTablePermissions', 'ERBRoleFieldPermissions', 'ERBContextVariables', 'ERBPackages', 'ERBEpics', 'ERBFeatures', 'ERBEffortClasses', 'ERBDeliveryDisciplines', 'ERBBuildPhases', 'ERBUserStories', 'ERBAcceptanceCriteria', 'ERBProposalSections', 'ERBStatusSnapshots', 'ERBStoryDependencies', 'ERBProposalLines', 'ERBDiscountTiers', '_original_json']
+Sheets: ['Graphs', 'Rules', 'FiringKinds', 'Things', 'Portraits', 'PortraitAliases', 'Properties', 'PropertyAxioms', 'Statements', 'Firings', 'DisjointChecks', 'Vocabularies', 'VocabularyLinks', 'CompetencyQuestions', 'Scenarios', 'ScenarioFactChanges', 'ScenarioRuleSettings', 'ScenarioPicks', 'ScenarioDepartures', 'NodeLayouts', 'LayoutSlots', 'PageTexts', 'Engines', 'RulebookTools', 'Stops', 'TownTemplates', 'RulebookVersions', 'RulebookEdits', 'ERBTables', 'ERBFields', 'ERBRoles', 'ERBUsers', 'ERBRoleTablePermissions', 'ERBRoleFieldPermissions', 'ERBContextVariables', 'ERBPackages', 'ERBEpics', 'ERBFeatures', 'ERBEffortClasses', 'ERBDeliveryDisciplines', 'ERBBuildPhases', 'ERBUserStories', 'ERBAcceptanceCriteria', 'ERBProposalSections', 'ERBStatusSnapshots', 'ERBStoryDependencies', 'ERBProposalLines', 'ERBDiscountTiers', 'AppUsers', 'AppRoles', 'ERBCustomizations', 'Towns', '_original_json']
 
-  -> disjoint_checks: 42 records
+  -> app_roles: 2 records
+  -> app_users: 3 records
+  -> disjoint_checks: 90 records
   -> engines: 3 records
   -> firing_kinds: 9 records
-  -> firings: 717 records
+  -> firings: 2278 records
   -> graphs: 1 records
   -> layout_slots: 8 records
-  -> node_layouts: 26 records
-  -> page_texts: 320 records
-  -> portrait_aliases: 32 records
-  -> portraits: 13 records
-  -> properties: 11 records
+  -> node_layouts: 28 records
+  -> page_texts: 673 records
+  -> portrait_aliases: 37 records
+  -> portraits: 18 records
+  -> properties: 18 records
   -> property_axioms: 5 records
-  -> rulebook_tools: 25 records
+  -> rulebook_tools: 28 records
   -> rules: 8 records
+  -> scenario_departures: 1 records
   -> scenario_fact_changes: 6 records
-  -> scenario_rule_settings: 16 records
-  -> scenarios: 7 records
-  -> statements: 312 records
-  -> things: 9 records
-  -> vocabularies: 4 records
-  -> vocabulary_links: 17 records
+  -> scenario_picks: 14 records
+  -> scenario_rule_settings: 24 records
+  -> scenarios: 11 records
+  -> statements: 798 records
+  -> stops: 10 records
+  -> things: 15 records
+  -> town_templates: 5 records
+  -> vocabularies: 3 records
+  -> vocabulary_links: 10 records
 
-effortless-xlsx: Processed 21 entities, 1591 total records
+effortless-xlsx: Processed 27 entities, 4106 total records
 

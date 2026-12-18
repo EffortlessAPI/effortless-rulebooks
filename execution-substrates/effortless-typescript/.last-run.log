@@ -1,31 +1,37 @@
 === Effortless TypeScript Substrate Test Run ===
 
 effortless-typescript: Starting test...
-  Program: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-typescript
+  Program: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-typescript
 effortless-typescript: Installing the compiler...
 effortless-typescript: Compiling...
 effortless-typescript: Running...
 TypeScript substrate: dataset settled after 1 passes
-  -> disjoint_checks: 42 records
+  -> app_roles: 2 records
+  -> app_users: 3 records
+  -> disjoint_checks: 90 records
   -> engines: 3 records
   -> firing_kinds: 9 records
-  -> firings: 717 records
+  -> firings: 2278 records
   -> graphs: 1 records
   -> layout_slots: 8 records
-  -> node_layouts: 26 records
-  -> page_texts: 320 records
-  -> portrait_aliases: 32 records
-  -> portraits: 13 records
-  -> properties: 11 records
+  -> node_layouts: 28 records
+  -> page_texts: 673 records
+  -> portrait_aliases: 37 records
+  -> portraits: 18 records
+  -> properties: 18 records
   -> property_axioms: 5 records
-  -> rulebook_tools: 25 records
+  -> rulebook_tools: 28 records
   -> rules: 8 records
+  -> scenario_departures: 1 records
   -> scenario_fact_changes: 6 records
-  -> scenario_rule_settings: 16 records
-  -> scenarios: 7 records
-  -> statements: 312 records
-  -> things: 9 records
-  -> vocabularies: 4 records
-  -> vocabulary_links: 17 records
-TypeScript substrate: wrote 1591 records across 21 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/testing/effortless-typescript/test-answers
+  -> scenario_picks: 14 records
+  -> scenario_rule_settings: 24 records
+  -> scenarios: 11 records
+  -> statements: 798 records
+  -> stops: 10 records
+  -> things: 15 records
+  -> town_templates: 5 records
+  -> vocabularies: 3 records
+  -> vocabulary_links: 10 records
+TypeScript substrate: wrote 4106 records across 27 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-typescript/test-answers
 

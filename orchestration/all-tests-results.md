@@ -2,30 +2,30 @@
 
 ## Configuration
 
-- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-rulebook/effortless-rulebook.json`
+- **Rulebook:** `/Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-rulebook/effortless-rulebook.json`
 - **Substrates Tested:** 5
-- **Computed Columns Tested:** 150
+- **Computed Columns Tested:** 128
 
 ## Summary by Substrate
 
 | Substrate | Passed | Failed | Total | Score | Duration | Status |
 |-----------|--------|--------|-------|-------|----------|--------|
-| effortless-typescript | 56431 | 0 | 56431 | 100.0% | 3s | PASS |
-| effortless-python | 56431 | 0 | 56431 | 100.0% | 3s | PASS |
-| effortless-xlsx | 56431 | 0 | 56431 | 100.0% | 18s | PASS |
-| effortless-owl | 56431 | 0 | 56431 | 100.0% | 24s | PASS |
-| effortless-postgres | 56431 | 0 | 56431 | 100.0% | 3m 42s | PASS |
+| effortless-typescript | 139907 | 0 | 139907 | 100.0% | 5s | PASS |
+| effortless-python | 139907 | 0 | 139907 | 100.0% | 13s | PASS |
+| effortless-postgres | 139907 | 0 | 139907 | 100.0% | 13s | PASS |
+| effortless-owl | 139907 | 0 | 139907 | 100.0% | 51s | PASS |
+| effortless-xlsx | 139907 | 0 | 139907 | 100.0% | 55s | PASS |
 
 ## Overall Statistics
 
 | Metric | Value |
 |--------|-------|
 | Total Substrates | 5 |
-| Total Fields Tested | 282155 |
-| Total Passed | 282155 |
+| Total Fields Tested | 699535 |
+| Total Passed | 699535 |
 | Total Failed | 0 |
 | Overall Score | 100.0% |
-| Total Duration | 4m 30s |
+| Total Duration | 2m 18s |
 
 ---
 

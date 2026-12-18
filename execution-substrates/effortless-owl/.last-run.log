@@ -5,48 +5,55 @@ OWL Execution Substrate (effortless-owl) - SHACL Reasoning Test
 ======================================================================
 
 Loading rulebook...
-Tables with computed columns: Graphs, Rules, FiringKinds, Things, Portraits, PortraitAliases, Properties, PropertyAxioms, Statements, Firings, DisjointChecks, Vocabularies, VocabularyLinks, Scenarios, ScenarioFactChanges, ScenarioRuleSettings, NodeLayouts, LayoutSlots, PageTexts, Engines, RulebookTools, RulebookVersions
+Tables with computed columns: Graphs, Rules, FiringKinds, Things, Portraits, PortraitAliases, Properties, PropertyAxioms, Statements, Firings, DisjointChecks, Vocabularies, VocabularyLinks, Scenarios, ScenarioFactChanges, ScenarioRuleSettings, ScenarioPicks, ScenarioDepartures, NodeLayouts, LayoutSlots, PageTexts, Engines, RulebookTools, Stops, TownTemplates, RulebookVersions, RulebookEdits, AppUsers, AppRoles, Towns
 
 Loading ontology and data...
-   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/ontology.owl
-   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/individuals.ttl
-   Total triples: 18349
+   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/ontology.owl
+   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/individuals.ttl
+   Total triples: 38183
 
 Loading SHACL rules...
-   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/rules.shacl.ttl (180 rules)
+   Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/rules.shacl.ttl (166 rules)
 
 Executing SHACL-AF rules in sh:order...
-   Completed 180 rules across 36 sh:order levels
-   Final triple count: 68308
+   Completed 166 rules across 23 sh:order levels
+   Final triple count: 163205
 
 Extracting computed values...
    Graphs: 1 records (17 computed fields)
-   Rules: 8 records (2 computed fields)
+   Rules: 8 records (1 computed fields)
    FiringKinds: 9 records (2 computed fields)
-   Things: 9 records (16 computed fields)
-   Portraits: 13 records (1 computed fields)
-   PortraitAliases: 32 records (1 computed fields)
-   Properties: 11 records (1 computed fields)
+   Things: 15 records (13 computed fields)
+   Portraits: 18 records (1 computed fields)
+   PortraitAliases: 37 records (1 computed fields)
+   Properties: 18 records (1 computed fields)
    PropertyAxioms: 5 records (1 computed fields)
-   Statements: 312 records (60 computed fields)
-   Firings: 717 records (51 computed fields)
-   DisjointChecks: 42 records (8 computed fields)
-   Vocabularies: 4 records (2 computed fields)
-   VocabularyLinks: 17 records (7 computed fields)
-   Scenarios: 7 records (3 computed fields)
+   Statements: 798 records (53 computed fields)
+   Firings: 2278 records (42 computed fields)
+   DisjointChecks: 90 records (8 computed fields)
+   Vocabularies: 3 records (1 computed fields)
+   VocabularyLinks: 10 records (6 computed fields)
+   Scenarios: 11 records (3 computed fields)
    ScenarioFactChanges: 6 records (1 computed fields)
-   ScenarioRuleSettings: 16 records (1 computed fields)
-   NodeLayouts: 26 records (1 computed fields)
+   ScenarioRuleSettings: 24 records (1 computed fields)
+   ScenarioPicks: 14 records (1 computed fields)
+   ScenarioDepartures: 1 records (1 computed fields)
+   NodeLayouts: 28 records (1 computed fields)
    LayoutSlots: 8 records (1 computed fields)
-   PageTexts: 320 records (1 computed fields)
+   PageTexts: 673 records (1 computed fields)
    Engines: 3 records (1 computed fields)
-   RulebookTools: 25 records (1 computed fields)
+   RulebookTools: 28 records (1 computed fields)
+   Stops: 10 records (1 computed fields)
+   TownTemplates: 5 records (1 computed fields)
+   AppUsers: 3 records (1 computed fields)
+   AppRoles: 2 records (1 computed fields)
 
-Total: 1591 records extracted
-Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/testing/effortless-owl/test-answers/
+Total: 4106 records extracted
+Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-owl/test-answers/
 
 Description-logic check (ROBOT + HermiT)...
-   OWL 2 DL, consistent, every class can have a member
+   OWL 2 DL: yes
+   HermiT NOT RUN: reason ran out of memory (ROBOT_JAVA_ARGS=-Xmx<n>G gives HermiT more heap, up to what the machine has)
 
 ======================================================================
 SHACL reasoning complete!
