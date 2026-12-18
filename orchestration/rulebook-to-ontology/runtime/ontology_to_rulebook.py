@@ -20,7 +20,14 @@ The input is either one of rulebook-to-ontology's own forms, or any OWL / RDF / 
     annotations the model has no place for) is kept as it is, as ``ERBOntologyAxioms`` rows: a plain triple as
     Subject, Predicate, Object, and anything with a blank node as the Turtle of that axiom. Nothing is dropped.
 
-Usage: python3 ontology_to_rulebook.py <ontology.ttl | ontology.json> <out.json>
+With ``--reasoning`` the tables also get the fields that conclude what the axioms state (reasoning.py): each inverse,
+symmetric, subproperty, chain, transitive, domain, range and subclass axiom becomes formulas of the rulebook, so its
+own engines reach what a reasoner reaches. An ontology-form rulebook is then read as those tables, with its rule
+switches set on them. ``--no-self-links``: no rule concludes that a thing is linked to itself.
+``--property-switches``: a switch for each property too (a property switched off holds no fact and concludes none).
+
+Usage: python3 ontology_to_rulebook.py <ontology.ttl | ontology.json> <out.json> [--reasoning] [--no-self-links]
+           [--property-switches]
 """
 from __future__ import annotations
 
@@ -386,8 +393,8 @@ def from_turtle(turtle: str) -> dict:
         erb_tables.append(spec)
         done.add(p)
 
-    # ---- Links from this ontology's terms to outside terms.
-    for s, pred, o in g:
+    # ---- Links from this ontology's terms to outside terms (in one order every time: a graph has none of its own).
+    for s, pred, o in sorted(g, key=lambda t: (str(t[0]), str(t[1]), str(t[2]))):
         if (s, pred, o) in consumed or s not in ids or not isinstance(o, URIRef) or o in ids:
             continue
         if pred in link_predicates and outside(o):
@@ -558,8 +565,26 @@ def _value(literal, datatype):
     return text
 
 
-def to_rulebook(path: Path) -> dict:
+def to_rulebook(path: Path, reasoning: bool = False, self_links: bool = True, property_switches: bool = False) -> dict:
+    """``reasoning``: the tables, with the fields that conclude what the axioms state (reasoning.add). An ontology-form
+    rulebook is then read as those tables too (through its own OWL), never as its concept form, and the switches it
+    holds as rows (which rules are on, which properties are part of the ontology) are set on the tables' one row."""
     text = path.read_text(encoding="utf-8")
+    if reasoning:
+        import reasoning as rules
+        ontology = None
+        if path.suffix == ".json":
+            rulebook = json.loads(text)
+            if of._form_marker(rulebook) is not None:
+                raise OntologyFormError("A concept rulebook extracted from an ontology is laid over its base ontology: "
+                                        "give the ontology it came from, and its tables are written with their reasoning")
+            if all(of.is_table(rulebook.get(n)) for n in ("Things", "Properties", "Statements")):
+                import rulebook_to_ontology as rto
+                ontology, text = rulebook, rto.forms(rulebook, path.stem)[f"{path.stem}.ttl"]
+            else:      # a domain model already: its own tables
+                return rules.add(rulebook, self_links=self_links, property_switches=property_switches)
+        model = rules.add(from_turtle(text), self_links=self_links, property_switches=property_switches)
+        return rules.carry(ontology, model) if ontology is not None else model
     if path.suffix == ".json":
         rulebook = json.loads(text)
         if all(of.is_table(rulebook.get(n)) for n in ("Things", "Properties", "Statements")) and of._form_marker(rulebook) is None:
@@ -575,9 +600,12 @@ def to_rulebook(path: Path) -> dict:
 
 
 def main(argv: list) -> int:
-    if len(argv) != 2:
+    flags = [a for a in argv if a.startswith("--")]
+    argv = [a for a in argv if not a.startswith("--")]
+    if len(argv) != 2 or set(flags) - {"--reasoning", "--no-self-links", "--property-switches"}:
         raise SystemExit(__doc__)
-    rulebook = to_rulebook(Path(argv[0]))
+    rulebook = to_rulebook(Path(argv[0]), reasoning="--reasoning" in flags, self_links="--no-self-links" not in flags,
+                           property_switches="--property-switches" in flags)
     Path(argv[1]).write_text(rulebook_layout.format_document(rulebook), encoding="utf-8")
     print(f"wrote {argv[1]}")
     return 0

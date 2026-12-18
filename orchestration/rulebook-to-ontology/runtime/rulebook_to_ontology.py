@@ -69,12 +69,12 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
         raise OntologyFormError(
             f"This is a concept rulebook extracted from an ontology ({of.FORM_META_KEY} = {marker!r}): "
             f"it is laid over its base ontology, not read on its own. Give the ontology it came from.")
-    extra = []
+    extra, declared = [], False
     if is_ontology_form(rulebook):
         ontology, concepts, stated = rulebook, of.extract(rulebook), False
     elif domain_ontology.has_declarations(rulebook):
         # A domain model: its ERBTables and ERBFields say what its tables and fields are in the ontology.
-        (ontology, extra), concepts, stated = domain_ontology.build(rulebook), rulebook, True
+        (ontology, extra), concepts, stated, declared = domain_ontology.build(rulebook), rulebook, True, True
     else:
         ontology, concepts, stated = of.inject(rulebook), rulebook, True
         if of.extract(ontology) != rulebook:
@@ -88,6 +88,10 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
     extra = [e for e in extra if e[0] != "#formulas"]
     if handed:
         names, derived = handed[0][1]["names"], handed[0][1]["derived"]
+    elif declared:
+        # A domain model that hands no derived field has none in the ontology (each is left out by its row, as the
+        # fields reasoning.add writes are): it is never read as an ordinary rulebook, whose every table is a class.
+        names, derived = None, []
     elif not is_ontology_form(rulebook):
         names, derived = _names_of_an_ordinary_rulebook(rulebook)
     else:

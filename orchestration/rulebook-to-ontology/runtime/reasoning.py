@@ -1,0 +1,1216 @@
+"""The rules an ontology's axioms state, written as the formulas of the rulebook that holds it.
+
+``ontology-to-rulebook`` writes an ontology as ordinary tables (``Individuals``, a relationship table per object
+property) and says each axiom in a row of ``ERBTables`` / ``ERBFields``. Every field it writes is stored: the tables
+hold what was stated and conclude nothing. ``add`` gives the same rulebook the fields that conclude, one axiom at a
+time, so that the rulebook's own engines (Postgres views, TypeScript, Python, a workbook) reach what a reasoner
+reaches from the same axioms. Nothing is said twice: an axiom is its row, and a formula here is what that row means.
+
+What an axiom becomes
+---------------------
+
+**Every fact of a property is one row of the property's own table, with one yes/no field that says it holds**
+(``<Property>Holds``; an inverse is the same row read backwards, ``<Inverse>HoldsReversed``). ``ERBFactSources`` names
+that table and field for each property and class, so whoever lists the facts that hold (a page, a test against a
+reasoner) reads those rows and names no table of its own.
+
+One-premise rules are worked out here, from the axioms alone, before any data is read. From a fact ``P(a, b)``:
+
+  inverse      ``Q(b, a)`` for the inverse ``Q`` of ``P``                       switch ``InverseIsOn``
+  symmetric    ``P(b, a)``                                                   switch ``SymmetricIsOn``
+  subproperty  ``M(a, b)`` for each ``M`` that ``P`` is a subproperty of        switch ``SubpropertyIsOn``
+
+These compose (the inverse of a subproperty's fact, read backwards by a symmetric one), and what composes is a finite
+walk over the properties, so every property a stated row makes true is known when the rulebook is written: the row
+carries a field for each, whose formula is the row's own stated flags and the switches on the way. A property's own
+table then gathers them: it has a row for each pair of ends that a row of another table names (written with the data;
+formulas decide which hold), and its ``Holds`` is "stated here, or made true by a row elsewhere", a count per source.
+
+  chain        ``P`` from ``Q`` then ``R``: a table ``<P>Paths`` of every pair of rows that meet (a ``Q`` fact ending where
+               an ``R`` fact begins); a path holds when both rows do, and ``P``'s table gathers the paths.
+               Switch ``ChainIsOn``.
+  transitive   ``P`` over any number of links: the property's table holds a row for every pair of individuals, its
+               direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
+               depth. Switch ``TransitiveIsOn``.
+  domain, range  whoever a fact of the property is said of (or links to) is of the class: a count on ``Individuals``.
+               Switch ``DomainRangeIsOn``.
+  subclass     a member of a class is a member of each class it is a kind of. Switch ``SubclassIsOn``.
+
+  a defined class  ``owl:equivalentClass`` of named classes and at most one restriction (a value, some value of a
+               class, a least number of a class): ``Is<Class>ByDefinition``, read from the Turtle the definition is kept
+               as. A count is written only when the individuals are declared distinct: OWL does not assume two names
+               are two things.
+
+A fact that holds and that nobody stated is a conclusion (``<Property>IsConcluded``, ``Is<Class>Concluded``). What must
+not hold is a check, and ``ERBCheckSources`` says where each is reported: two disjoint properties between the same two
+individuals, or two disjoint classes of one (switch ``DisjointIsOn``); an irreflexive property of a thing and itself;
+an asymmetric one both ways. The one row of ``Reasoning`` holds the switches, all TRUE as written (a rule switched off
+concludes nothing, and what it was concluding is seen by switching it), and the totals: ``CountOfStatedFacts``,
+``CountOfConclusions``, ``CountOfContradictions``, ``CountOfViolations``, ``IsConsistent``. Every row has a ``Name``
+in words.
+
+What is refused, and what is listed
+-----------------------------------
+
+A recursion other than a transitive property's own (a chain that feeds one of its own links, classes defined through
+each other) is refused by name: the fields of a rulebook form a DAG, and only ``closure`` reaches a fixpoint. What the ontology says that no formula here
+reads (a restriction kept as Turtle, a functional property's sameness) is listed in ``ERBReasoningGaps``, one row
+each: never dropped in silence, never claimed.
+
+``self_links=False`` is the rule of the explainer this began with: no rule concludes that a thing is linked to itself.
+OWL does conclude such links; the default follows OWL. ``property_switches=True`` gives the one Reasoning row a
+switch for each property as well (``<Property>IsIn``): switched off, the property's facts are not in effect, nothing
+concludes it and nothing follows from it, which is what a reasoner concludes from the ontology without that property.
+"""
+from __future__ import annotations
+
+import copy
+import re
+from collections import defaultdict
+
+WORLD, WORLD_KEY, WORLD_ID = "Reasoning", "ReasoningId", "world"
+INDIVIDUALS, INDIVIDUAL_KEY = "Individuals", "IndividualId"
+SOURCES, CHECKS, GAPS = "ERBFactSources", "ERBCheckSources", "ERBReasoningGaps"
+SWITCHES = {
+    "inverse": ("InverseIsOn", "Inverse: a fact of a property is the fact of its inverse read the other way."),
+    "symmetric": ("SymmetricIsOn", "Symmetric: a fact of a symmetric property holds both ways."),
+    "subproperty": ("SubpropertyIsOn", "Subproperty: a fact of a property is a fact of each property it is a subproperty of."),
+    "chain": ("ChainIsOn", "Property chain: a property follows from one link then another."),
+    "transitive": ("TransitiveIsOn", "Transitive: a transitive property holds over any number of its links."),
+    "domain": ("DomainRangeIsOn", "Domain and range: what a property is said of, and what it links to, is of the property's classes."),
+    "subclass": ("SubclassIsOn", "Subclass: a member of a class is a member of each class it is a kind of."),
+    "disjoint": ("DisjointIsOn", "Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction."),
+}
+RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
+RDFS = "http://www.w3.org/2000/01/rdf-schema#"
+OWL = "http://www.w3.org/2002/07/owl#"
+# Kept axioms that say nothing a rule could conclude from: notes about a term.
+NOTES = ("http://www.w3.org/2000/01/rdf-schema#comment", "http://www.w3.org/2000/01/rdf-schema#label",
+         "http://www.w3.org/2000/01/rdf-schema#seeAlso", "http://www.w3.org/2000/01/rdf-schema#isDefinedBy",
+         "http://purl.org/dc/", "http://www.w3.org/2004/02/skos/core#", "http://www.w3.org/ns/prov#",
+         "http://www.w3.org/2002/07/owl#versionInfo", "https://effortlessapi.com/ns/erb#")
+
+
+class ReasoningError(ValueError):
+    """The axioms ask for something a rulebook's fields cannot compute: said by name, nothing written."""
+
+
+def has_reasoning(rulebook: dict) -> bool:
+    return SOURCES in rulebook
+
+
+def _cap(name: str) -> str:
+    return name[:1].upper() + name[1:]
+
+
+def _snake(name: str) -> str:
+    """The substrates' rule for a table's or a field's name in a view (orchestration/shared.py to_snake_case)."""
+    s1 = re.sub("([^_])([A-Z][a-z]+)", r"\1_\2", name)
+    return re.sub("([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
+
+
+def closure_view(table: str, edge_filter: str) -> str:
+    """The name every substrate gives a filtered closure (orchestration/shared.py closure_view_name)."""
+    return f"vw_{_snake(table)}_closure_where_{_snake(edge_filter)}"
+
+
+def _words(name: str) -> str:
+    """isParentOf -> is parent of (domain_ontology's own rule for a term's words)."""
+    from domain_ontology import _words as words
+    return words(name)
+
+
+def _yes(value) -> bool:
+    return value is True or str(value).strip().lower() == "true"
+
+
+def _list(value) -> list:
+    return [x.strip() for x in str(value).split(",") if x.strip()] if value else []
+
+
+def _field(name, datatype, typ, description, **more):
+    return {"name": name, "datatype": datatype, "type": typ, "nullable": True, "Description": description, **more}
+
+
+def _or(terms: list) -> str:
+    return terms[0] if len(terms) == 1 else f"OR({', '.join(terms)})"
+
+
+def _and(terms: list) -> str:
+    return terms[0] if len(terms) == 1 else f"AND({', '.join(terms)})"
+
+
+class _Table:
+    """One table of the rulebook while fields are added to it: its schema, its rows, and for each row the two ends
+    its facts have (known from stored values, so the rows that meet can be written)."""
+
+    def __init__(self, name, body, key, frm, to):
+        self.name, self.body, self.key, self.frm, self.to = name, body, key, frm, to
+        self.names = {f["name"] for f in body["schema"]}
+        self.transitive = None          # the transitive property whose table this is
+        self.upper = self.lower = None  # a paths table: the two sources its rows pair
+        self.ends = {}                  # row id -> (from individual, to individual)
+
+    def add(self, field: dict) -> str:
+        if field["name"] in self.names:
+            raise ReasoningError(f"{self.name} already has a field named {field['name']}: the reasoning would overwrite it")
+        self.names.add(field["name"])
+        self.body["schema"].append(field)
+        return field["name"]
+
+    def has(self, name: str) -> bool:
+        return name in self.names
+
+
+class _Atom:
+    """Rows of a table whose yes/no field ``flag`` says a fact of ``prop`` from ``frm`` to ``to``."""
+
+    def __init__(self, table, flag, reversed_, prop, kind):
+        self.table, self.flag, self.reversed, self.prop, self.kind = table, flag, reversed_, prop, kind
+
+
+class _Source:
+    """A place facts of one property hold: rows of ``table`` where ``holds`` is TRUE, from ``frm`` to ``to``."""
+
+    def __init__(self, table, reversed_, holds):
+        self.table, self.reversed, self.holds = table, reversed_, holds
+        self.frm, self.to = (table.to, table.frm) if reversed_ else (table.frm, table.to)
+
+    @property
+    def pair_key(self) -> str:
+        return "ReversePairKey" if self.reversed else "PairKey"
+
+
+class _Reasoning:
+    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False):
+        self.rb, self.self_links, self.property_switches = rulebook, self_links, property_switches
+        self.tables, self.atoms, self.gaps, self.generated = {}, [], [], []     # generated: (table, field) added here
+        self.columns = {}               # (table, property, reversed, direct) -> the field that says it
+        self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
+        self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
+        self.chains, self.transitive = {}, set()
+        self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
+        self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
+        self.value_domains = defaultdict(list)                            # class -> (table, field) of a value whose domain it is
+        self.disjoint, self.disjoint_classes = [], []                     # pairs of properties; pairs of classes
+        self.irreflexive, self.asymmetric = set(), set()
+        self.words, self.values, self.records = {}, [], []                # property -> its words; value columns; records tables
+        self.rules_of = {}                                                # (table, field) -> the rules that can make it TRUE
+        self.turtle, self.defined = [], {}                                # kept Turtle rows; class -> its definition
+        self.value_props = {}                                             # a value's property -> (table, subject field, value field)
+        self._reach, self.final = {}, {}                                  # property -> where its facts are, and the field that says so
+
+    # ------------------------------------------------------------------ reading the declarations
+    def read(self):
+        rb = self.rb
+        if INDIVIDUALS not in rb or not any(f["name"] == INDIVIDUAL_KEY for f in rb[INDIVIDUALS]["schema"]):
+            raise ReasoningError(f"The rulebook has no {INDIVIDUALS} table keyed by {INDIVIDUAL_KEY}: reasoning is written for "
+                                 "the model ontology-to-rulebook writes")
+        if WORLD in rb or SOURCES in rb:
+            raise ReasoningError(f"The rulebook already has {WORLD if WORLD in rb else SOURCES}: reasoning is added once, to the "
+                                 "rulebook as ontology-to-rulebook wrote it")
+        self.people = _Table(INDIVIDUALS, rb[INDIVIDUALS], INDIVIDUAL_KEY, None, None)
+        self.tables[INDIVIDUALS] = self.people
+        declared = {}
+        for row in rb.get("ERBTables", {}).get("data", []):
+            role, name = row.get("OntologyRole"), row.get("TableName")
+            if role in ("relationship", "property"):
+                if name not in rb:
+                    raise ReasoningError(f"ERBTables names the table {name}, which the rulebook does not have")
+                p = row.get("OntologyLabel")
+                for needed in ("SubjectField", "ObjectField", "StatedField"):
+                    if not row.get(needed):
+                        raise ReasoningError(f"ERBTables {name}: a relationship's reasoning needs its {needed}")
+                table = _Table(name, rb[name], rb[name]["schema"][0]["name"], row["SubjectField"], row["ObjectField"])
+                for r in rb[name]["data"]:
+                    table.ends[r[table.key]] = (r[table.frm], r[table.to])
+                self.tables[name] = table
+                declared[p] = row
+                self.owner[p] = table
+                self.props[p] = {"table": table, "stated": row["StatedField"], "inverse_of": None}
+                if row.get("InverseLabel"):
+                    q = row["InverseLabel"]
+                    if not row.get("InverseStatedField"):
+                        raise ReasoningError(f"ERBTables {name}: the inverse {q} needs its InverseStatedField")
+                    self.props[q] = {"table": table, "stated": row["InverseStatedField"], "inverse_of": p}
+                    self.rules[p].append((q, True, "inverse"))
+                    self.rules[q].append((p, True, "inverse"))
+                if _yes(row.get("IsFunctional")):
+                    self.gap(f"{p} is functional", "Two values of a functional property are the same individual (owl:sameAs); "
+                             "the rows of Individuals are distinct, and no formula concludes that two are one.")
+                if _yes(row.get("IsIrreflexive")):
+                    self.irreflexive.add(p)
+                if _yes(row.get("IsAsymmetric")):
+                    self.asymmetric.add(p)
+                self.words[p] = row.get("RdfsLabel") or _words(p)
+                if row.get("InverseLabel"):
+                    self.words[row["InverseLabel"]] = row.get("InverseRdfsLabel") or _words(row["InverseLabel"])
+            elif role == "records":
+                self.records.append(name)
+                self.value_props[row.get("OntologyLabel")] = (name, row.get("SubjectField"), row.get("ValueField"))
+                if row.get("DomainClass"):
+                    self.value_domains[row["DomainClass"]].append((name, row.get("SubjectField")))
+        for p, row in declared.items():
+            if _yes(row.get("IsSymmetric")):
+                self.rules[p].append((p, True, "symmetric"))
+            if _yes(row.get("IsTransitive")):
+                self.transitive.add(p)
+            for m in _list(row.get("SubPropertyOf")):
+                self.subproperty(p, m)
+            if row.get("ChainOf"):
+                steps = _list(row["ChainOf"])
+                if len(steps) != 2:
+                    raise ReasoningError(f"{p} is a chain of {len(steps)} links ({row['ChainOf']}): a chain is two")
+                for s in steps:
+                    self.known(s, f"the chain of {p}")
+                self.chains[p] = tuple(steps)
+            if row.get("DomainClass"):
+                self.domain[row["DomainClass"]].append(p)
+            if row.get("RangeClass"):
+                self.range[row["RangeClass"]].append(p)
+            for q in _list(row.get("DisjointWith")):
+                self.known(q, f"{p} as disjoint")
+                self.disjoint.append((p, q))
+        for row in rb.get("ERBFields", {}).get("data", []):
+            if row.get("ERBTable") != INDIVIDUALS:
+                continue
+            if row.get("OntologyRole") == "type":
+                field = next(f for f in rb[INDIVIDUALS]["schema"] if f["name"] == row["FieldName"])
+                self.classes[row["TypeOf"]] = {"field": row["FieldName"], "defined": field["type"] != "raw", "row": row}
+                for broader in _list(row.get("SubClassOf")):
+                    self.kinds[row["TypeOf"]].add(broader)
+                for other in _list(row.get("DisjointClasses")):
+                    self.disjoint_classes.append((row["TypeOf"], other))
+            elif row.get("OntologyRole") == "property":
+                self.values.append(row["FieldName"])
+                self.value_props[row.get("OntologyLabel") or row["FieldName"]] = (INDIVIDUALS, INDIVIDUAL_KEY, row["FieldName"])
+                if row.get("DomainClass"):
+                    self.value_domains[row["DomainClass"]].append((INDIVIDUALS, row["FieldName"]))
+        self.kept()
+        self.definitions()
+        for c in list(self.domain) + list(self.range) + list(self.value_domains) + [b for k in self.kinds.values() for b in k] \
+                + [c for pair in self.disjoint_classes for c in pair]:
+            if c not in self.classes:
+                raise ReasoningError(f"The class {c} is named by an axiom and has no type field on {INDIVIDUALS}")
+
+    def known(self, prop, where):
+        if prop not in self.props:
+            raise ReasoningError(f"{where} names the property {prop}, which no relationship table states")
+
+    def subproperty(self, p, m):
+        self.known(m, f"{p} as a subproperty")
+        self.rules[p].append((m, False, "subproperty"))
+
+    def gap(self, axiom, why):
+        self.gaps.append({"ERBReasoningGapId": f"gap-{len(self.gaps) + 1}", "Axiom": axiom, "Why": why})
+
+    def kept(self):
+        """The axioms ontology-to-rulebook kept as they are: the ones a rule reads are read, the rest are listed."""
+        name = lambda text: text[1:-1] if text and text.startswith("{") and text.endswith("}") else None  # noqa: E731
+        for row in self.rb.get("ERBOntologyAxioms", {}).get("data", []):
+            if row.get("Turtle"):
+                self.turtle.append(row)       # read for the classes it defines (definitions), the rest listed there
+                continue
+            s, pred, o = name(row.get("Subject")), (row.get("Predicate") or "")[1:-1], row.get("Object")
+            if pred.startswith(NOTES) or _yes(row.get("ObjectIsLiteral")):
+                continue
+            target = name(o)
+            if pred == RDFS + "subClassOf" and s in self.classes and target in self.classes:
+                self.kinds[s].add(target)
+            elif pred == OWL + "equivalentClass" and s in self.classes and target in self.classes:
+                self.kinds[s].add(target)
+                self.kinds[target].add(s)
+            elif pred == RDFS + "subPropertyOf" and s in self.props and target in self.props:
+                self.subproperty(s, target)
+            elif pred == OWL + "equivalentProperty" and s in self.props and target in self.props:
+                self.subproperty(s, target)
+                self.subproperty(target, s)
+            elif pred == RDFS + "domain" and s in self.props and target in self.classes:
+                self.domain[target].append(s)
+            elif pred == RDFS + "range" and s in self.props and target in self.classes:
+                self.range[target].append(s)
+            elif "<" + pred + ">" == RDF_TYPE and s in self.props and o == f"<{OWL}SymmetricProperty>":
+                self.rules[s].append((s, True, "symmetric"))
+            elif "<" + pred + ">" == RDF_TYPE and s in self.props and o == f"<{OWL}TransitiveProperty>":
+                self.transitive.add(self.props[s]["inverse_of"] or s)      # the inverse of a transitive property is transitive
+            elif "<" + pred + ">" == RDF_TYPE and s in self.props and o == f"<{OWL}IrreflexiveProperty>":
+                self.irreflexive.add(s)
+            elif "<" + pred + ">" == RDF_TYPE and s in self.props and o == f"<{OWL}AsymmetricProperty>":
+                self.asymmetric.add(s)
+            elif pred == OWL + "propertyDisjointWith" and s in self.props and target in self.props:
+                self.disjoint.append((s, target))
+            elif pred == OWL + "disjointWith" and s in self.classes and target in self.classes:
+                self.disjoint_classes.append((s, target))
+            else:
+                self.gap(f"{row.get('Subject')} <{pred}> {o}", "Kept as it is; no formula reads it.")
+
+
+    # ------------------------------------------------------------------ defined classes
+    def definitions(self):
+        """The classes the ontology DEFINES (owl:equivalentClass of named classes and at most one restriction: a value,
+        some value of a class, or a least number), read from the Turtle ontology-to-rulebook kept. The Turtle stays as
+        it is, so the ontology is written back unchanged; what of it no formula reads is listed."""
+        if not self.turtle:
+            return
+        from rdflib import Graph, OWL as owl, URIRef
+        import ontology_to_rulebook as reader
+        meta = {r.get("MetaKey"): r.get("StringValue") for r in self.rb.get("__meta__", {}).get("data", [])}
+        namespace = meta.get("model_namespace") or ""
+        vocabularies = {v["VocabularyId"]: v["Namespace"] for v in self.rb.get("Vocabularies", {}).get("data", [])}
+        elsewhere = {(l.get("Thing") or l.get("Property")): vocabularies[l["Vocabulary"]] + l["LocalName"]
+                     for l in self.rb.get("VocabularyLinks", {}).get("data", []) if l.get("Relation") == "is"}
+        node = lambda term: URIRef(elsewhere.get(term) or namespace + term)   # noqa: E731
+        classes = {node(c): c for c in self.classes}
+        properties = {node(p): p for p in list(self.props) + list(self.value_props)}
+        individuals = {node(r[INDIVIDUAL_KEY]): r[INDIVIDUAL_KEY] for r in self.rb[INDIVIDUALS]["data"]}
+        ids = {**individuals, **classes, **properties}
+        distinct = meta.get("unique_names") == "true"
+        for row in self.turtle:
+            g = Graph().parse(data=row["Turtle"], format="nt")
+            read = set()
+            for c in sorted(set(g.subjects(owl.equivalentClass, None)), key=str):
+                name = classes.get(c)
+                found = reader._definition(g, c, ids, list(classes), list(properties)) if name else None
+                if found is None:
+                    continue
+                said, cells = found
+                why = self.definable(name, said, distinct)
+                if why:
+                    self.gap(f"{name} is defined (owl:equivalentClass)", why)
+                    continue
+                self.defined[name] = said
+                read |= set(cells)
+            left = len(set(g) - read)
+            if left:
+                self.gap(f"An axiom with a class expression or a list (ERBOntologyAxioms {row['ERBOntologyAxiomId']}: {left} triples)",
+                         "Kept as Turtle; the tables have no place for it, so no formula reads it.")
+
+    def definable(self, name: str, said: dict, distinct: bool):
+        """Why no formula can compute the definition; None when one can."""
+        if self.classes[name]["defined"]:
+            return "its field already carries a formula from the rulebook it was written from"
+        on = said.get("OnProperty")
+        if on is None:
+            return None
+        if on in self.value_props:
+            if said.get("HasValue") is None or said.get("OnInverse"):
+                return f"a count or a class of the values of {on}, which holds values: only a value itself can be asked of it"
+            return None
+        if said.get("MinCount") is not None and int(said["MinCount"]) > 1:
+            fillers = self.classes.get(said.get("OnClass") or "", {}).get("row", {})
+            if not distinct and not _yes(fillers.get("RowsAreDistinct")):
+                return (f"at least {said['MinCount']} of them: counting needs the individuals declared distinct (owl:AllDifferent); "
+                        "OWL does not assume two names are two things, so a reasoner concludes nothing here either")
+        return None
+
+    def definition(self, name: str) -> tuple:
+        """(the terms that must all be TRUE for an individual to be of the defined class, the classes they read)."""
+        said, people = self.defined[name], self.people
+        parts = _list(said.get("IntersectionOf"))
+        terms, reads = [f"{{{{{self.final_class[c]}}}}}" for c in parts], set(parts)
+        on = said.get("OnProperty")
+        if on is None:
+            return terms, reads
+        if on in self.value_props:
+            table, subject, value = self.value_props[on]
+            wanted = said["HasValue"]
+            if table == INDIVIDUALS:
+                field = next(f for f in people.body["schema"] if f["name"] == value)
+                literal = (("TRUE()" if str(wanted).lower() == "true" else "FALSE()") if field["datatype"] == "boolean"
+                           else str(wanted) if field["datatype"] in ("integer", "number", "decimal", "float") else f'"{wanted}"')
+                terms.append(f"{{{{{value}}}}} = {literal}")
+            else:
+                count = self.new(people, _field(f"{_cap(name)}ValueCount", "integer", "aggregation",
+                                                f"How many rows of {table} give this individual the value {wanted}.",
+                                                formula=f'=COUNTIFS({table}!{{{{{subject}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {table}!{{{{{value}}}}}, "{wanted}")'))
+                terms.append(f"{{{{{count}}}}} > 0")
+            return terms, reads
+        src = self.final[on]
+        mine, theirs = (src.to, src.frm) if said.get("OnInverse") else (src.frm, src.to)
+        table = src.table
+        criteria = [f"{table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}", f"{table.name}!{{{{{src.holds}}}}}, TRUE()"]
+        filler = said.get("SomeValuesFrom") or said.get("OnClass")
+        if filler:
+            is_filler = f"{theirs}Is{_cap(filler)}"
+            if not table.has(is_filler):
+                self.new(table, _field(is_filler, "boolean", "lookup", f"Whether the individual at {theirs} is a {filler}.",
+                                       formula=f"=INDEX({INDIVIDUALS}!{{{{{self.final_class[filler]}}}}}, MATCH({{{{{theirs}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+            criteria.append(f"{table.name}!{{{{{is_filler}}}}}, TRUE()")
+            reads.add(filler)
+        if said.get("HasValue") is not None:
+            criteria.append(f'{table.name}!{{{{{theirs}}}}}, "{said["HasValue"]}"')
+        least = int(said["MinCount"]) if said.get("MinCount") is not None else 1
+        what = f"{on} facts" + (" to it" if said.get("OnInverse") else " of it") + (f" whose other end is a {filler}" if filler else "") \
+            + (f" whose other end is {said['HasValue']}" if said.get("HasValue") is not None else "")
+        count = self.new(people, _field(f"{_cap(name)}Count", "integer", "aggregation", f"How many {what} hold: what {name} is defined by.",
+                                        formula=f"=COUNTIFS({', '.join(criteria)})"))
+        terms.append(f"{{{{{count}}}}} >= {least}" if least > 1 else f"{{{{{count}}}}} > 0")
+        return terms, reads
+
+    # ------------------------------------------------------------------ the one-premise rules, worked out from the axioms
+    def reach(self, prop) -> dict:
+        """From a fact prop(a, b): {(property, read backwards?): [the switches each way of getting there needs]}."""
+        if prop not in self._reach:
+            # With a switch for each property, a fact of a property that is switched out is not in effect, and a walk
+            # that passes through one stops there: "in:<property>" stands for the property's switch.
+            start = frozenset({f"in:{prop}"}) if self.property_switches else frozenset()
+            best, queue = {(prop, False): [start]}, [(prop, False, start)]
+            while queue:
+                n, backwards, used = queue.pop()
+                for m, flips, switch in self.rules[n]:
+                    state, cost = (m, backwards ^ flips), used | {switch} | ({f"in:{m}"} if self.property_switches else set())
+                    ways = best.setdefault(state, [])
+                    if any(w <= cost for w in ways):
+                        continue
+                    ways[:] = [w for w in ways if not cost <= w] + [cost]
+                    queue.append((m, backwards ^ flips, cost))
+            self._reach[prop] = best
+        return self._reach[prop]
+
+    def components(self) -> list:
+        """The properties in the order their facts can be known: a group is the properties that make each other true."""
+        graph = defaultdict(set)
+        for n, rules in self.rules.items():
+            for m, _, _ in rules:
+                if m != n:
+                    graph[n].add(m)
+        for head, (q, r) in self.chains.items():
+            graph[q].add(head)
+            graph[r].add(head)
+        order, index, low, on, stack, counter = [], {}, {}, set(), [], [0]
+
+        def visit(v):
+            index[v] = low[v] = counter[0]
+            counter[0] += 1
+            stack.append(v)
+            on.add(v)
+            for w in sorted(graph[v]):
+                if w not in index:
+                    visit(w)
+                    low[v] = min(low[v], low[w])
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+            if low[v] == index[v]:
+                group = set()
+                while True:
+                    w = stack.pop()
+                    on.discard(w)
+                    group.add(w)
+                    if w == v:
+                        break
+                order.append(group)
+
+        for v in sorted(self.props):
+            if v not in index:
+                visit(v)
+        return list(reversed(order))      # Tarjan gives a group after everything it leads to: the reverse is the order to build in
+
+    # ------------------------------------------------------------------ fields
+    def world(self):
+        fields = [_field(WORLD_KEY, "string", "raw", "The one row: the rules that are switched on.")]
+        fields += [_field(name, "boolean", "raw", words) for name, words in SWITCHES.values()]
+        row = {WORLD_KEY: WORLD_ID, **{name: True for name, _ in SWITCHES.values()}}
+        if self.property_switches:
+            for prop in sorted(self.props):
+                fields.append(_field(f"{_cap(prop)}IsIn", "boolean", "raw",
+                                     f"Whether {prop} is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."))
+                row[f"{_cap(prop)}IsIn"] = True
+        self.rb[WORLD] = {"Description": "Which rules are switched on. One row; every table reads its switches from it.",
+                          "schema": fields, "data": [row]}
+
+    def prepare(self, table: _Table, description_of_key=None):
+        """A table that will read switches: its link to the one row of Reasoning."""
+        if not table.has(WORLD):
+            self.new(table, _field(WORLD, "string", "relationship", "The row of Reasoning this row reads its switches from.",
+                                   RelatedTo=WORLD))
+            for row in table.body["data"]:
+                row[WORLD] = WORLD_ID
+
+    def new(self, table: _Table, field: dict) -> str:
+        self.generated.append((table.name, field["name"]))
+        return table.add(field)
+
+    def switch(self, table: _Table, kind: str) -> str:
+        name, words = SWITCHES[kind]
+        if not table.has(name):
+            self.prepare(table)
+            self.new(table, _field(name, "boolean", "lookup", f"Whether the rule is switched on. {words}",
+                                   formula=f"=INDEX({WORLD}!{{{{{name}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
+        return name
+
+    def is_in(self, table: _Table, prop: str) -> str:
+        name = f"{_cap(prop)}IsIn"
+        if not table.has(name):
+            self.prepare(table)
+            self.new(table, _field(name, "boolean", "lookup", f"Whether {prop} is part of the ontology.",
+                                   formula=f"=INDEX({WORLD}!{{{{{name}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
+        return name
+
+    def pair_keys(self, table: _Table):
+        if not table.has("PairKey"):
+            self.new(table, _field("PairKey", "string", "calculated", "The row's two ends, as one value other rows are matched on.",
+                                   formula=f'=CONCAT({{{{{table.frm}}}}}, "|", {{{{{table.to}}}}})'))
+            self.new(table, _field("ReversePairKey", "string", "calculated", "The row's two ends the other way round.",
+                                   formula=f'=CONCAT({{{{{table.to}}}}}, "|", {{{{{table.frm}}}}})'))
+
+    def home(self, prop: str) -> tuple:
+        """(the table whose rows are the property's facts, whether a row is read backwards for it)."""
+        info = self.props[prop]
+        return info["table"], bool(info["inverse_of"])
+
+    def direct(self, prop: str) -> list:
+        """Every place a row makes the property true by the one-premise rules: the rows that state it, the rows that
+        state another property it follows from, the paths of a chain, and what a transitive property of an earlier
+        group concluded. Each comes with the field that says so (made here when it is new). A transitive property
+        never reads the closure of its own group: its direct links are what the closure runs over."""
+        table, backwards = self.home(prop)
+        found = {}
+        for atom in self.atoms:
+            if atom.kind == "final" and prop in self.transitive and self.same_group(prop, atom.prop):
+                continue
+            ways_of = self.reach(atom.prop)
+            for read_backwards in (False, True):
+                ways = ways_of.get((prop, read_backwards))
+                if ways:
+                    found.setdefault((atom.table.name, atom.reversed ^ read_backwards), []).append((atom, ways))
+        at_home = lambda key: key == (table.name, backwards)   # noqa: E731
+        gathers = prop in self.transitive or any(not at_home(key) for key in found)
+        out = []
+        for key, terms in sorted(found.items()):
+            where = self.tables[key[0]]
+            out.append(_Source(where, key[1], self.column(where, prop, key[1], gathers and at_home(key), terms)))
+        return out
+
+    def same_group(self, a, b) -> bool:
+        return any(a in g and b in g for g in self.groups)
+
+    def column(self, table: _Table, prop: str, reversed_: bool, direct: bool, terms: list) -> str:
+        key = (table.name, prop, reversed_, direct)
+        if key in self.columns:
+            return self.columns[key]
+        if len(terms) == 1 and terms[0][0].kind != "stated" and terms[0][1] == [frozenset()]:
+            self.columns[key] = terms[0][0].flag          # a path's or a closure's own field already says exactly this
+            return terms[0][0].flag
+        name = f"{_cap(prop)}{'StatedHere' if direct else 'Holds'}{'Reversed' if reversed_ else ''}"
+        parts, rules = [], set()
+        for atom, ways in terms:
+            for way in sorted(ways, key=lambda w: (len(w), sorted(w))):
+                kinds = {t for t in way if not t.startswith("in:")}
+                cells = [f"{{{{{atom.flag}}}}}"] + [f"{{{{{self.is_in(table, t[3:]) if t.startswith('in:') else self.switch(table, t)}}}}}"
+                                                    for t in sorted(way, key=lambda t: (not t.startswith("in:"), t))]
+                if kinds and not self.self_links:
+                    cells.append(f"{{{{{table.frm}}}}} <> {{{{{table.to}}}}}")
+                rules |= kinds
+                parts.append(_and(cells))
+        ends = f"{table.to} to {table.frm}" if reversed_ else f"{table.frm} to {table.to}"
+        by = f" by the rules {', '.join(sorted(rules))}" if rules else ""
+        words = (f"TRUE when this row makes {prop} true from {ends}: stated, or concluded{by}." if rules
+                 else f"TRUE when this row states {prop} from {ends}.")
+        self.new(table, _field(name, "boolean", "calculated", words, formula=f"=IF({_or(parts)}, TRUE())"))
+        self.columns[key] = name
+        self.rules_of[(table.name, name)] = set(rules) | {r for atom, _ in terms for r in self.rules_of.get((table.name, atom.flag), set())}
+        return name
+
+    # ------------------------------------------------------------------ chains
+    def chain(self, head: str, group: set):
+        q, r = self.chains[head]
+        if q in group or r in group:
+            raise ReasoningError(f"The chain of {head} ({q}, {r}) reads a property that {head} itself makes true: a recursion "
+                                 "other than a transitive property's own, which the fields of a rulebook cannot compute")
+        upper, lower = self.final[q], self.final[r]
+        name = f"{_cap(head)}Paths"
+        if name in self.rb:
+            raise ReasoningError(f"The rulebook already has a table named {name}")
+        key = f"{name}Id"
+        look = lambda field, via, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{via}}}}}, "   # noqa: E731
+                                        f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
+        schema = [
+            _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, then a row that makes {r} true."),
+            _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
+            _field("Lower", "string", "relationship", f"The row that makes {r} true.", RelatedTo=lower.table.name),
+            _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
+            _field("Middle", "string", "lookup", f"Where the {q} fact ends.", formula=look(upper.to, "Upper", upper)),
+            _field("LowerStart", "string", "lookup", f"Where the {r} fact begins.", formula=look(lower.frm, "Lower", lower)),
+            _field("PathEnd", "string", "lookup", f"Where the path ends: what the {r} fact links to.", formula=look(lower.to, "Lower", lower)),
+            _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
+            _field("LowerHolds", "boolean", "lookup", f"Whether the {r} fact holds.", formula=look(lower.holds, "Lower", lower)),
+        ]
+        body = {"Description": f"{head}: every pair of rows that meet, a {q} fact then a {r} fact. A path holds when both do.",
+                "schema": schema, "data": []}
+        self.rb[name] = body
+        table = _Table(name, body, key, "PathStart", "PathEnd")
+        table.upper, table.lower = upper, lower
+        self.tables[name] = table
+        self.generated += [(name, f["name"]) for f in schema]
+        self.prepare(table)
+        meets = "{{Middle}} = {{LowerStart}}" if self.self_links else "AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"
+        self.new(table, _field("Meets", "boolean", "calculated", "Whether the first fact ends where the second begins"
+                               + ("." if self.self_links else ", and the path does not come back to where it began."),
+                               formula=f"={meets}"))
+        on = self.switch(table, "chain")
+        self.new(table, _field("Holds", "boolean", "calculated", f"TRUE when this path makes {head} true from PathStart to PathEnd: "
+                               "both facts hold and the Property chain rule is on.",
+                               formula=f"=IF(AND({{{{Meets}}}}, {{{{{on}}}}}, {{{{UpperHolds}}}}, {{{{LowerHolds}}}}), TRUE())"))
+        starts = defaultdict(list)
+        for low_id, (a, b) in self.ends_of(lower).items():
+            starts[a].append((low_id, b))
+        for up_id, (a, middle) in sorted(self.ends_of(upper).items()):
+            for low_id, b in sorted(starts.get(middle, [])):
+                if a == b and not self.self_links:
+                    continue
+                row_id = f"{up_id}~{low_id}"
+                body["data"].append({key: row_id, "Upper": up_id, "Lower": low_id, WORLD: WORLD_ID})
+                table.ends[row_id] = (a, b)
+        self.rules_of[(name, "Holds")] = {"chain"}
+        self.atoms.append(_Atom(table, "Holds", False, head, "path"))
+
+    def ends_of(self, source: _Source) -> dict:
+        return {k: ((b, a) if source.reversed else (a, b)) for k, (a, b) in source.table.ends.items()}
+
+    # ------------------------------------------------------------------ one table for each property's facts
+    def gather(self, prop: str):
+        """Every fact of a property is a row of the property's own table, with one field that says it holds. A fact
+        another table makes true (a subproperty's row, a chain's path) needs a row here to be true of: the rows are
+        written with the data, one for each pair of ends some row elsewhere names, and the formula decides which hold.
+        A transitive property has a row for every pair, and its closure over the direct links."""
+        table, backwards = self.home(prop)
+        sources = self.direct(prop)
+        own = [s for s in sources if s.table is table and s.reversed == backwards]
+        foreign = [s for s in sources if not (s.table is table and s.reversed == backwards)]
+        transitive = prop in self.transitive
+        rules = {r for s in sources for r in self.rules_of.get((s.table.name, s.holds), ())}
+        if not foreign and not transitive:
+            self.final[prop] = own[0]
+            return
+        self.prepare(table)
+        self.pair_keys(table)
+        stated = [f["name"] for f in table.body["schema"] if f["type"] == "raw" and f["datatype"] == "boolean"]
+        have = set(table.ends.values())
+        if transitive:
+            ids = [r[INDIVIDUAL_KEY] for r in self.rb[INDIVIDUALS]["data"]]
+            wanted = [(a, b) for a in ids for b in ids]
+        else:
+            wanted = sorted({(pair[1], pair[0]) if backwards else pair for s in foreign for pair in self.ends_of(s).values()})
+        owner = next(p for p, t in self.owner.items() if t is table)
+        for a, b in wanted:
+            if (a == b and not self.self_links) or (a, b) in have:
+                continue
+            row_id = f"{a}|{owner}|{b}"
+            table.body["data"].append({table.key: row_id, table.frm: a, table.to: b, **{f: False for f in stated}, WORLD: WORLD_ID})
+            table.ends[row_id] = (a, b)
+            have.add((a, b))
+        mine = "ReversePairKey" if backwards else "PairKey"
+        suffix = "Reversed" if backwards else ""
+        terms = [f"{{{{{s.holds}}}}}" for s in own]
+        for src in foreign:
+            self.pair_keys(src.table)
+            count = self.new(table, _field(f"{_cap(prop)}From{src.table.name}{'Reversed' if src.reversed else ''}Count", "integer", "aggregation",
+                                           f"How many rows of {src.table.name} make {prop} true between this row's two ends.",
+                                           formula=f"=COUNTIFS({src.table.name}!{{{{{src.pair_key}}}}}, {{{{{mine}}}}}, "
+                                                   f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())"))
+            terms.append(f"{{{{{count}}}}} > 0")
+        if not transitive:
+            ends = f"{table.to} to {table.frm}" if backwards else f"{table.frm} to {table.to}"
+            final = self.new(table, _field(f"{_cap(prop)}Holds{suffix}", "boolean", "calculated",
+                                           f"TRUE when {prop} holds from {ends}: stated here, or made true by a row of another table.",
+                                           formula=f"=IF({_or(terms)}, TRUE())"))
+            self.rules_of[(table.name, final)] = rules
+            self.final[prop] = _Source(table, backwards, final)
+            return
+        directly = self.new(table, _field("HoldsDirectly", "boolean", "calculated",
+                                          f"TRUE when {prop} holds between this row's two ends without the Transitive rule: "
+                                          "stated, or concluded by the other rules. These are the links the closure runs over.",
+                                          formula=f"=IF({_or(terms or ['FALSE()'])}, TRUE())"))
+        self.new(table, _field(f"{_cap(prop)}Closure", "string", "closure",
+                               f"The transitive closure of {prop}: every pair joined by one or more direct links.",
+                               EdgeTable=table.name, FromColumn=table.frm, ToColumn=table.to, EdgeFilterColumn=directly))
+        view = closure_view(table.name, directly)
+        if len(view) > 63:
+            raise ReasoningError(f"The closure of {prop} would be the view {view}, {len(view)} characters: Postgres keeps 63 of an "
+                                 "identifier and would cut it. Give the property a shorter name.")
+        reached = self.new(table, _field(f"{_cap(prop)}ReachCount", "integer", "aggregation",
+                                         f"1 when the closure of {prop} joins this row's two ends, by any number of links.",
+                                         formula=f"=COUNTIFS({view}!{{{{FromId}}}}, {{{{{table.frm}}}}}, {view}!{{{{ToId}}}}, {{{{{table.to}}}}})"))
+        on = self.switch(table, "transitive")
+        final = self.new(table, _field(f"{_cap(prop)}Holds", "boolean", "calculated",
+                                       f"TRUE when {prop} holds between this row's two ends: directly, or over any number of links "
+                                       "when the Transitive rule is on.",
+                                       formula=f"=IF(OR({{{{{directly}}}}}, AND({{{{{on}}}}}, {{{{{reached}}}}} > 0)), TRUE())"))
+        table.transitive = prop
+        self.rules_of[(table.name, final)] = rules | {"transitive"}
+        self.final[prop] = _Source(table, False, final)
+        self.atoms.append(_Atom(table, final, False, prop, "final"))
+
+    # ------------------------------------------------------------------ classes
+    def class_fields(self):
+        people = self.people
+        self.prepare(people)
+        # A stated class is the stored field; the class itself is what is stated or concluded.
+        renamed = {}
+        for c, info in self.classes.items():
+            if info["defined"]:
+                continue
+            old, new = info["field"], f"IsStated{_cap(c)}"
+            if people.has(new):
+                raise ReasoningError(f"{INDIVIDUALS} already has a field named {new}")
+            for f in people.body["schema"]:
+                if f["name"] == old:
+                    f["name"], f["Description"] = new, f"Stated to be a {c} (rdf:type)."
+            for row in people.body["data"]:
+                if old in row:
+                    row[new] = row.pop(old)
+            people.names.discard(old)
+            people.names.add(new)
+            info["row"]["FieldName"], info["row"]["ERBFieldId"] = new, f"{INDIVIDUALS}.{new}"
+            renamed[c] = new
+        # What a definition says in passing: a member of a defined class is a member of each class it is the
+        # intersection of. Those classes read the defined class WITHOUT its definition (which reads them).
+        parts = {c: set(_list(said.get("IntersectionOf"))) for c, said in self.defined.items()}
+        narrower = defaultdict(set)
+        for n, broader in self.kinds.items():
+            for b in broader:
+                if b != n:
+                    narrower[b].add(n)
+        for c, into in parts.items():
+            for b in into:
+                narrower[b].add(c)
+        groups = self.class_order(narrower)
+        group_of = {c: g for g in groups for c in g}
+        for c in self.defined:
+            if len(group_of[c]) > 1:
+                raise ReasoningError(f"{c} is defined and is also a kind of a class that is a kind of it ({', '.join(sorted(group_of[c] - {c}))}): "
+                                     "a class defined through itself, which the fields of a rulebook cannot compute")
+        final, pre, self.concluded_class = {}, {}, {}
+        for c, info in self.classes.items():
+            if info["defined"]:
+                final[c] = pre[c] = info["field"]
+        self.final_class = final
+
+        def own(c) -> list:
+            """What says the individual is of the class without any other class: stated, or by a domain or range."""
+            evidence = []
+            for role, props in (("subject", self.domain.get(c, [])), ("object", self.range.get(c, []))):
+                for p in sorted(set(props)):
+                    src = self.final[p]
+                    end = src.frm if role == "subject" else src.to
+                    count = f"{_cap(p)}As{_cap(role)}Count"
+                    if not people.has(count):
+                        self.new(people, _field(count, "integer", "aggregation",
+                                                f"How many {p} facts hold with this individual as their {role}.",
+                                                formula=f"=COUNTIFS({src.table.name}!{{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, "
+                                                        f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())"))
+                    evidence.append(f"{{{{{count}}}}} > 0")
+            for table, field in sorted(self.value_domains.get(c, [])):
+                if table == INDIVIDUALS:
+                    evidence.append(f'{{{{{field}}}}} <> ""')
+                else:
+                    count = f"{table}Count"
+                    if not people.has(count):
+                        self.new(people, _field(count, "integer", "aggregation", f"How many rows of {table} are about this individual.",
+                                                formula=f"=COUNTIFS({table}!{{{{{field}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}})"))
+                    evidence.append(f"{{{{{count}}}}} > 0")
+            terms = [f"{{{{{renamed[c]}}}}}"]
+            if evidence:
+                on = self.switch(people, "domain")
+                by = self.new(people, _field(f"Is{_cap(c)}ByDomain", "boolean", "calculated",
+                                             f"TRUE when a property whose domain or range is {c} is said of, or links to, this "
+                                             "individual, and the Domain and range rule is on.",
+                                             formula=f"=AND({{{{{on}}}}}, {_or(evidence)})"))
+                terms.append(f"{{{{{by}}}}}")
+            return terms
+
+        building = []
+
+        def before_definition(c) -> str:
+            """The class without its own definition: stated, by a domain or range, or by a narrower class (for classes
+            that are kinds of each other, by any of them)."""
+            if c in pre:
+                return pre[c]
+            group = group_of[c]
+            if any(("pre", member) in building for member in group):
+                raise ReasoningError(f"The classes {', '.join(sorted({x for _, x in building}))} are defined through each other: "
+                                     "a recursion the fields of a rulebook cannot compute")
+            building.extend(("pre", member) for member in sorted(group))
+            mine = {}
+            for member in sorted(group):
+                terms = own(member)
+                mine[member] = terms if len(group) == 1 else [f"{{{{" + self.new(people, _field(
+                    f"Is{_cap(member)}Itself", "boolean", "calculated", f"TRUE when this individual is a {member} without the Subclass rule.",
+                    formula=f"=IF({_or(terms)}, TRUE())")) + "}}"]
+            # Classes that are kinds of each other are one class: what is a kind of any of them is a kind of each.
+            inputs = []
+            for n in sorted({n for member in group for n in narrower[member]} - group):
+                # A class this one is part of the definition of is read without that definition.
+                inputs.append(f"{{{{{before_definition(n) if parts.get(n, set()) & group else whole(n)}}}}}")
+            for member in sorted(group):
+                others = [t for o in sorted(group) if o != member for t in mine[o]]
+                terms = list(mine[member])
+                if inputs or others:
+                    on = self.switch(people, "subclass")
+                    by = self.new(people, _field(f"Is{_cap(member)}BySubclass", "boolean", "calculated",
+                                                 f"TRUE when this individual is of a class that is a kind of {member}, and the Subclass rule is on.",
+                                                 formula=f"=AND({{{{{on}}}}}, {_or(others + inputs)})"))
+                    terms.append(f"{{{{{by}}}}}")
+                defined = member in self.defined
+                name = f"Is{_cap(member)}Itself" if defined else f"Is{_cap(member)}"
+                words = (f"TRUE when this individual is a {member} without its definition: stated, or concluded by the other rules."
+                         if defined else f"TRUE when this individual is a {member}: stated, or concluded.")
+                pre[member] = self.new(people, _field(name, "boolean", "calculated", words, formula=f"=IF({_or(terms)}, TRUE())"))
+                self.rules_of[(INDIVIDUALS, name)] = ({"domain"} if any(people.has(f"Is{_cap(o)}ByDomain") for o in group) else set()) \
+                    | ({"subclass"} if inputs or others else set())
+                if not defined:
+                    final[member] = pre[member]
+            del building[-len(group):]
+            return pre[c]
+
+        def whole(c) -> str:
+            """The class: what it is without its definition, or what its definition says."""
+            if c in final:
+                return final[c]
+            before = before_definition(c)
+            if c in final:
+                return final[c]
+            if ("whole", c) in building:
+                raise ReasoningError(f"The classes {', '.join(sorted({x for _, x in building}))} are defined through each other: "
+                                     "a recursion the fields of a rulebook cannot compute")
+            building.append(("whole", c))
+            for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass")) if x}):
+                whole(read)
+            terms, _ = self.definition(c)
+            by = self.new(people, _field(f"Is{_cap(c)}ByDefinition", "boolean", "calculated",
+                                         f"TRUE when this individual is what {c} is defined as.", formula=f"=AND({', '.join(terms)})" if len(terms) > 1 else f"={terms[0]}"))
+            name = f"Is{_cap(c)}"
+            final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is a {c}: stated, concluded, or by its definition.",
+                                               formula=f"=IF(OR({{{{{before}}}}}, {{{{{by}}}}}), TRUE())"))
+            self.rules_of[(INDIVIDUALS, name)] = self.rules_of.get((INDIVIDUALS, before), set()) | {"definition"}
+            building.pop()
+            return final[c]
+
+        for c in sorted(self.classes):
+            whole(c)
+        for c in sorted(renamed):
+            self.concluded_class[c] = self.new(people, _field(
+                f"Is{_cap(c)}Concluded", "boolean", "calculated", f"TRUE when this individual is a {c} and nobody stated it: a conclusion.",
+                formula=f"=IF(AND({{{{{final[c]}}}}}, NOT({{{{{renamed[c]}}}}})), TRUE())"))
+        self.stated_class = renamed
+
+    def class_order(self, narrower: dict) -> list:
+        """The classes in groups: a group is the classes that are kinds of each other."""
+        graph = {c: set() for c in self.classes}
+        for broader, kinds in narrower.items():
+            for n in kinds:
+                graph[n].add(broader)
+        order, index, low, on, stack, counter = [], {}, {}, set(), [], [0]
+
+        def visit(v):
+            index[v] = low[v] = counter[0]
+            counter[0] += 1
+            stack.append(v)
+            on.add(v)
+            for w in sorted(graph[v]):
+                if w not in index:
+                    visit(w)
+                    low[v] = min(low[v], low[w])
+                elif w in on:
+                    low[v] = min(low[v], index[w])
+            if low[v] == index[v]:
+                group = set()
+                while True:
+                    w = stack.pop()
+                    on.discard(w)
+                    group.add(w)
+                    if w == v:
+                        break
+                order.append(group)
+
+        for v in sorted(graph):
+            if v not in index:
+                visit(v)
+        return list(reversed(order))      # the narrowest classes first: a broader class reads them
+
+
+    # ------------------------------------------------------------------ which facts are conclusions
+    def conclusion(self, prop: str) -> str:
+        """The field that is TRUE on a row whose fact holds and nobody stated. A fact is one row of its property's own
+        table, so a conclusion is counted once."""
+        src, flag = self.final[prop], self.props[prop]["stated"]
+        name = self.new(src.table, _field(f"{_cap(prop)}IsConcluded{'Reversed' if src.reversed else ''}", "boolean", "calculated",
+                                          f"TRUE when {prop} holds on this row and nobody stated it: a conclusion.",
+                                          formula=f"=IF(AND({{{{{src.holds}}}}}, NOT({{{{{flag}}}}})), TRUE())"))
+        self.tally[src.table.name]["ConclusionCount"].append(name)
+        return name
+
+    # ------------------------------------------------------------------ the checks: what must not hold
+    def checks(self) -> list:
+        rows = []
+
+        def between(prop, src, key_field, label):
+            """A term that is TRUE when ``prop`` holds between the ends ``key_field`` of ``src``'s row names."""
+            other = self.final[prop]
+            if other.table is src.table and (other.reversed == src.reversed) == (key_field == src.pair_key):
+                return f"{{{{{other.holds}}}}}"
+            self.pair_keys(src.table)
+            self.pair_keys(other.table)
+            count = self.new(src.table, _field(f"{label}Count", "integer", "aggregation",
+                                               f"How many rows of {other.table.name} make {prop} true between the ends this check reads.",
+                                               formula=f"=COUNTIFS({other.table.name}!{{{{{other.pair_key}}}}}, {{{{{key_field}}}}}, "
+                                                       f"{other.table.name}!{{{{{other.holds}}}}}, TRUE())"))
+            return f"{{{{{count}}}}} > 0"
+
+        done = set()
+        for p, q in self.disjoint:
+            if p == q or frozenset((p, q)) in done:
+                continue
+            done.add(frozenset((p, q)))
+            src = self.final[p]
+            table, suffix = src.table, "Reversed" if src.reversed else ""
+            both = between(q, src, src.pair_key, f"{_cap(p)}Meets{_cap(q)}{suffix}")
+            flag = self.new(table, _field(f"{_cap(p)}Clashes{_cap(q)}{suffix}", "boolean", "calculated",
+                                          f"TRUE when {p} and {q}, which are disjoint, both hold between this row's two ends, and the Disjoint rule is on: a contradiction.",
+                                          formula=f"=IF(AND({{{{{self.switch(table, 'disjoint')}}}}}, {{{{{src.holds}}}}}, {both}), TRUE())"))
+            self.tally[table.name]["ContradictionCount"].append(flag)
+            rows.append({"Kind": "disjoint", "Terms": f"{p}, {q}", "TableName": table.name, "SubjectField": src.frm, "ObjectField": src.to, "FlagField": flag})
+        done = set()
+        for c, d in self.disjoint_classes:
+            if c == d or frozenset((c, d)) in done:
+                continue
+            done.add(frozenset((c, d)))
+            flag = self.new(self.people, _field(f"Is{_cap(c)}And{_cap(d)}", "boolean", "calculated",
+                                                f"TRUE when this individual is a {c} and a {d}, which are disjoint, and the Disjoint rule is on: a contradiction.",
+                                                formula=f"=IF(AND({{{{{self.switch(self.people, 'disjoint')}}}}}, {{{{{self.final_class[c]}}}}}, {{{{{self.final_class[d]}}}}}), TRUE())"))
+            self.tally[INDIVIDUALS]["ContradictionCount"].append(flag)
+            rows.append({"Kind": "disjoint-classes", "Terms": f"{c}, {d}", "TableName": INDIVIDUALS, "SubjectField": INDIVIDUAL_KEY, "ObjectField": None, "FlagField": flag})
+        for p in sorted(self.irreflexive):
+            src = self.final[p]
+            flag = self.new(src.table, _field(f"{_cap(p)}IsSelfLink{'Reversed' if src.reversed else ''}", "boolean", "calculated",
+                                              f"TRUE when {p}, which nothing has to itself, holds of a thing and itself.",
+                                              formula=f"=IF(AND({{{{{src.holds}}}}}, {{{{{src.frm}}}}} = {{{{{src.to}}}}}), TRUE())"))
+            self.tally[src.table.name]["ViolationCount"].append(flag)
+            rows.append({"Kind": "irreflexive", "Terms": p, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to, "FlagField": flag})
+        for p in sorted(self.asymmetric):
+            src = self.final[p]
+            suffix = "Reversed" if src.reversed else ""
+            back = between(p, src, "PairKey" if src.reversed else "ReversePairKey", f"{_cap(p)}Back{suffix}")
+            flag = self.new(src.table, _field(f"{_cap(p)}IsBothWays{suffix}", "boolean", "calculated",
+                                              f"TRUE when {p}, which never holds both ways, holds from this row's first end to its second and back.",
+                                              formula=f"=IF(AND({{{{{src.holds}}}}}, {{{{{src.frm}}}}} <> {{{{{src.to}}}}}, {back}), TRUE())"))
+            self.tally[src.table.name]["ViolationCount"].append(flag)
+            rows.append({"Kind": "asymmetric", "Terms": p, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to, "FlagField": flag})
+        return rows
+
+    # ------------------------------------------------------------------ a name on every row, and the totals
+    def names(self):
+        people = self.people
+        people.body["schema"].insert(1, _field("Name", "string", "calculated", "The individual's label, or its id when it has none.",
+                                               formula=f'=IF({{{{Label}}}} = "", {{{{{INDIVIDUAL_KEY}}}}}, {{{{Label}}}})'))
+        people.names.add("Name")
+        self.generated.append((INDIVIDUALS, "Name"))
+        for table in list(self.tables.values()):
+            if table is people:
+                continue
+            frm, to = f"{table.frm}Label", f"{table.to}Label"
+            if table.upper is None:
+                look = lambda end: f"=INDEX({INDIVIDUALS}!{{{{Name}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"  # noqa: E731
+                self.new(table, _field(frm, "string", "lookup", "The name of the individual the row begins at.", formula=look(table.frm)))
+                self.new(table, _field(to, "string", "lookup", "The name of the individual the row ends at.", formula=look(table.to)))
+                prop = next(p for p, t in self.owner.items() if t is table)
+                name = f'=CONCAT({{{{{frm}}}}}, " {self.words[prop]} ", {{{{{to}}}}})'
+            else:
+                via = lambda field, link, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{link}}}}}, "   # noqa: E731
+                                                f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
+                self.new(table, _field(frm, "string", "lookup", "The name of the individual the path begins at.",
+                                       formula=via(f"{table.upper.frm}Label", "Upper", table.upper)))
+                self.new(table, _field("MiddleLabel", "string", "lookup", "The name of the individual the path passes through.",
+                                       formula=via(f"{table.upper.to}Label", "Upper", table.upper)))
+                self.new(table, _field(to, "string", "lookup", "The name of the individual the path ends at.",
+                                       formula=via(f"{table.lower.to}Label", "Lower", table.lower)))
+                head = next(a.prop for a in self.atoms if a.table is table)
+                name = f'=CONCAT({{{{{frm}}}}}, " {self.words[head]} ", {{{{{to}}}}}, " through ", {{{{MiddleLabel}}}})'
+            table.body["schema"].insert(1, _field("Name", "string", "calculated", "The row in words.", formula=name))
+            table.names.add("Name")
+            self.generated.append((table.name, "Name"))
+
+    def totals(self):
+        """The counts of the one Reasoning row: what is stated, what is concluded, what must not hold."""
+        world = self.rb[WORLD]["schema"]
+        people = self.people
+        # What a row states: its stated flags; an individual's stated classes and values.
+        for prop, info in sorted(self.props.items()):
+            if self.property_switches:      # a fact of a property that is switched out is not in effect: not counted
+                counted = self.new(info["table"], _field(
+                    f"{_cap(prop)}IsStatedAndIn", "boolean", "calculated", f"TRUE when this row states {prop} and {prop} is part of the ontology.",
+                    formula=f"=AND({{{{{info['stated']}}}}}, {{{{{self.is_in(info['table'], prop)}}}}})"))
+                self.tally[info["table"].name]["StatedCount"].append(counted)
+            else:
+                self.tally[info["table"].name]["StatedCount"].append(info["stated"])
+        for c in sorted(self.stated_class):
+            self.tally[INDIVIDUALS]["StatedCount"].append(self.stated_class[c])
+        for c in sorted(self.concluded_class):
+            self.tally[INDIVIDUALS]["ConclusionCount"].append(self.concluded_class[c])
+        values = [f'IF({{{{{v}}}}} <> "", 1, 0)' for v in sorted(self.values)
+                  if next(f for f in people.body["schema"] if f["name"] == v)["type"] == "raw"]
+        sums = {"StatedCount": [], "ConclusionCount": [], "ContradictionCount": [], "ViolationCount": []}
+        words = {"StatedCount": "How many facts this row states.", "ConclusionCount": "How many conclusions are counted on this row.",
+                 "ContradictionCount": "How many contradictions this row shows.", "ViolationCount": "How many checks this row fails."}
+        for name in sorted(self.tally):
+            table = self.tables[name]
+            for kind, flags in sorted(self.tally[name].items()):
+                parts = [f"IF({{{{{f}}}}}, 1, 0)" for f in flags] + (values if name == INDIVIDUALS and kind == "StatedCount" else [])
+                if not parts:
+                    continue
+                self.prepare(table)
+                self.new(table, _field(kind, "integer", "calculated", words[kind], formula="=" + " + ".join(parts)))
+                total = f"{name}{kind}"
+                world.append(_field(total, "integer", "aggregation", f"{words[kind][:-1]}, over every row of {name}.",
+                                    formula=f"=SUMIFS({name}!{{{{{kind}}}}}, {name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
+                sums[kind].append(f"{{{{{total}}}}}")
+        for name in sorted(self.records):
+            body = self.rb[name]
+            body["schema"].append(_field(WORLD, "string", "relationship", "The row of Reasoning this row is counted on.", RelatedTo=WORLD))
+            for row in body["data"]:
+                row[WORLD] = WORLD_ID
+            self.generated.append((name, WORLD))
+            world.append(_field(f"{name}StatedCount", "integer", "aggregation", f"How many values {name} states.",
+                                formula=f"=COUNTIFS({name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
+            sums["StatedCount"].append(f"{{{{{name}StatedCount}}}}")
+        total = lambda parts: "=" + (" + ".join(parts) if parts else "0")   # noqa: E731
+        world.append(_field("CountOfStatedFacts", "integer", "calculated", "How many facts are stated.", formula=total(sums["StatedCount"])))
+        world.append(_field("CountOfConclusions", "integer", "calculated", "How many facts hold that nobody stated, each counted once.",
+                            formula=total(sums["ConclusionCount"])))
+        world.append(_field("CountOfContradictions", "integer", "calculated", "How many times two disjoint properties, or two disjoint classes, both hold.",
+                            formula=total(sums["ContradictionCount"])))
+        world.append(_field("CountOfViolations", "integer", "calculated", "How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways.",
+                            formula=total(sums["ViolationCount"])))
+        world.append(_field("IsConsistent", "boolean", "calculated", "TRUE when nothing that must not hold does.",
+                            formula="=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"))
+
+    # ------------------------------------------------------------------ the whole
+    def build(self):
+        self.read()
+        self.world()
+        for p, info in self.props.items():
+            table = info["table"]
+            self.atoms.append(_Atom(table, info["stated"], bool(info["inverse_of"]), p, "stated"))
+        self.groups = self.components()
+        for group in self.groups:
+            for head in sorted(h for h in group if h in self.chains):
+                self.chain(head, group)
+            # The transitive properties of a group first: the others may follow from what their closures conclude.
+            for prop in sorted(group, key=lambda n: (n not in self.transitive, n)):
+                self.gather(prop)
+        self.class_fields()
+        self.tally = defaultdict(lambda: defaultdict(list))
+        rows = []
+        for prop in sorted(self.props):
+            src, info = self.final[prop], self.props[prop]
+            concluded = self.conclusion(prop)
+            rows.append({"Kind": "link", "Term": prop, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to,
+                         "HoldsField": src.holds, "StatedField": info["stated"], "ConcludedField": concluded,
+                         "Rules": ", ".join(sorted(self.rules_of.get((src.table.name, src.holds), ()))) or None})
+        for c in sorted(self.classes):
+            rows.append({"Kind": "class", "Term": c, "TableName": INDIVIDUALS, "SubjectField": INDIVIDUAL_KEY, "ObjectField": None,
+                         "HoldsField": self.final_class[c], "StatedField": self.stated_class.get(c),
+                         "ConcludedField": self.concluded_class.get(c),
+                         "Rules": ", ".join(sorted(self.rules_of.get((INDIVIDUALS, self.final_class[c]), ()))) or None})
+        checks = self.checks()
+        self.names()
+        self.totals()
+        columns = ["ERBFactSourceId", "Kind", "Term", "TableName", "SubjectField", "ObjectField", "HoldsField", "StatedField",
+                   "ConcludedField", "Rules"]
+        words = {"ERBFactSourceId": "Where one kind of fact holds.", "Kind": "link (a property's fact) or class (a membership).",
+                 "Term": "The property or the class.", "TableName": "The table whose rows are its facts: one row for each.",
+                 "SubjectField": "The field holding who the fact is said of.", "ObjectField": "The field holding what it links to; none for a class.",
+                 "HoldsField": "The yes/no field that is TRUE on a row that makes the fact true.",
+                 "StatedField": "The stored yes/no field that is TRUE when the row states the fact itself; none when the row can only conclude it.",
+                 "ConcludedField": "The yes/no field that is TRUE when the row makes the fact true and nobody stated it.",
+                 "Rules": "The kinds of rule that can make the fact true here; none when the row can only state it."}
+        self.rb[SOURCES] = {"Description": "Where each kind of fact holds, one row for each property and class: the contract for whoever lists the facts.",
+                            "schema": [_field(c, "string", "raw", words[c]) for c in columns],
+                            "data": [{"ERBFactSourceId": f"{r['Kind']}:{r['Term']}", **{c: r.get(c) for c in columns[1:]}} for r in rows]}
+        columns = ["ERBCheckSourceId", "Kind", "Terms", "TableName", "SubjectField", "ObjectField", "FlagField"]
+        words = {"ERBCheckSourceId": "One place a check can fail.", "Kind": "disjoint, disjoint-classes, irreflexive or asymmetric.",
+                 "Terms": "The property, the two properties or the two classes the check is about.", "TableName": "The table whose rows can fail it.",
+                 "SubjectField": "The field holding the first individual.", "ObjectField": "The field holding the second; none for classes.",
+                 "FlagField": "The yes/no field that is TRUE on a row where the check fails."}
+        self.rb[CHECKS] = {"Description": "Where each thing that must not hold is reported: the contract for whoever lists them.",
+                           "schema": [_field(c, "string", "raw", words[c]) for c in columns],
+                           "data": [{"ERBCheckSourceId": f"{r['Kind']}:{r['Terms']}:{r['TableName']}:{r['FlagField']}", **{c: r.get(c) for c in columns[1:]}}
+                                    for r in checks]}
+        self.rb[GAPS] = {"Description": "What the ontology says that no formula here reads: listed, never dropped, never claimed.",
+                         "schema": [_field("ERBReasoningGapId", "string", "raw", "One thing the ontology says."),
+                                    _field("Axiom", "string", "raw", "What it says."),
+                                    _field("Why", "string", "raw", "Why no formula reads it.")],
+                         "data": self.gaps}
+        self.declare()
+        return self.rb
+
+    def declare(self):
+        """What was added is machinery to the ontology: rulebook-to-ontology writes the same ontology back."""
+        tables = self.rb["ERBTables"]
+        known = {r.get("TableName") for r in tables["data"]}
+        columns = [f["name"] for f in tables["schema"]]
+        for name in self.rb:
+            body = self.rb[name]
+            if isinstance(body, dict) and "schema" in body and name not in known and not name.startswith("ERB") and name != "__meta__" \
+                    and (name == WORLD or name in self.tables):
+                tables["data"].append({**{c: None for c in columns}, "TableName": name, "OntologyRole": "none"})
+        fields = self.rb["ERBFields"]
+        columns = [f["name"] for f in fields["schema"]]
+        said = {(r.get("ERBTable"), r.get("FieldName")) for r in fields["data"]}
+        roles = {r.get("TableName"): r.get("OntologyRole") for r in tables["data"]}
+        for table, field in self.generated:
+            if (table, field) not in said and roles.get(table) != "none":
+                fields["data"].append({**{c: None for c in columns}, "ERBFieldId": f"{table}.{field}", "ERBTable": table,
+                                       "FieldName": field, "OntologyRole": "none"})
+
+
+def add(rulebook: dict, self_links: bool = True, property_switches: bool = False) -> dict:
+    """The rulebook ontology-to-rulebook wrote, with the fields that conclude what its axioms state.
+    ``property_switches``: the one Reasoning row also has a switch for each property (``<Property>IsIn``, TRUE as
+    written): switched off, the property's facts are not in effect and nothing concludes it or follows from it."""
+    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches).build()
+
+
+def carry(ontology: dict, model: dict) -> dict:
+    """The switches an ontology-form rulebook holds as rows, set on the one Reasoning row of the tables written from
+    it: which rules are on (``Rules.IsEnabled``) and, when the tables have a switch for each property, which
+    properties are part of the ontology (``Properties.IsOutOfOntology``). The OWL between the two says neither."""
+    world = model[WORLD]["data"][0]
+    for rule in ontology.get("Rules", {}).get("data", []):
+        if rule.get("RuleId") in SWITCHES:
+            world[SWITCHES[rule["RuleId"]][0]] = rule.get("IsEnabled") is True
+    for prop in ontology.get("Properties", {}).get("data", []):
+        name = f"{_cap(str(prop.get('PropertyId')))}IsIn"
+        if name in world:
+            world[name] = prop.get("IsOutOfOntology") is not True
+    return model
+
+
+def facts(rulebook: dict, rows: dict = None) -> dict:
+    """What a rulebook with reasoning says, from its computed values: {"links": {(property, subject, object)},
+    "classes": {(class, individual)}} that hold; "concluded": the same two, of the facts nobody stated; "counted": how
+    many rows count a conclusion (each conclusion once); "checks": {(kind, terms, subject, object)} that fail; and
+    "totals": the counts of the one Reasoning row. ``rows``: every table's computed rows by table name; the rulebook's
+    own rows when they already carry their computed values (compile-rulebook's output)."""
+    if SOURCES not in rulebook:
+        raise ReasoningError(f"The rulebook has no {SOURCES}: reasoning was not added to it")
+    rows = rows or {name: body["data"] for name, body in rulebook.items() if isinstance(body, dict) and "data" in body}
+    out = {"links": set(), "classes": set(), "concluded": {"links": set(), "classes": set()}, "counted": 0, "checks": set()}
+    for source in rulebook[SOURCES]["data"]:
+        for row in rows[source["TableName"]]:
+            fact = (source["Term"], row[source["SubjectField"]]) if source["Kind"] == "class" \
+                else (source["Term"], row[source["SubjectField"]], row[source["ObjectField"]])
+            kind = "classes" if source["Kind"] == "class" else "links"
+            if row.get(source["HoldsField"]) is True:
+                out[kind].add(fact)
+            if source.get("ConcludedField") and row.get(source["ConcludedField"]) is True:
+                out["concluded"][kind].add(fact)
+                out["counted"] += 1
+    for check in rulebook.get(CHECKS, {}).get("data", []):
+        for row in rows[check["TableName"]]:
+            if row.get(check["FlagField"]) is True:
+                out["checks"].add((check["Kind"], check["Terms"], row[check["SubjectField"]],
+                                   row[check["ObjectField"]] if check["ObjectField"] else None))
+    world = rows[WORLD][0]
+    out["totals"] = {k: world.get(k) for k in ("CountOfStatedFacts", "CountOfConclusions", "CountOfContradictions", "CountOfViolations", "IsConsistent")}
+    return out

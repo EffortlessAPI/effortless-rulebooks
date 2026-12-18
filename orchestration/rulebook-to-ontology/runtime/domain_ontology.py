@@ -640,6 +640,9 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     state(subject, label, None, text)
             else:
                 add_property(label, "object", source, IsUserAddable=False)
+                if get_t("InverseLabel"):
+                    # A property nobody states still has the inverse its row names (a chain's head read backwards).
+                    add_property(get_t("InverseLabel"), "object", source)
                 holds["unreadable"][name] = "its rows are derived, never stated"
             axioms_of(label, get_t, source)
             for field in schema:
