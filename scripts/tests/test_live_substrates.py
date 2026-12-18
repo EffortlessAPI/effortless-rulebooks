@@ -81,14 +81,14 @@ class LiveSubstrates(unittest.TestCase):
             live.evaluate(PROJECT, "effortless-typescript", fewer)
 
 
-NESTED = PROJECT / "talismans-southpark-sdlaf"
+NESTED = PROJECT / "town-model"
 
 
 class AProjectInsideAProject(unittest.TestCase):
     """Found 2026-11-27: compare told the harness its project by folder name alone, and the
-    harness looked for that name directly under rulebook-examples/ and toy-rulebooks/. South
-    Park's talismans-southpark-sdlaf/ (a project inside a project) could be evaluated but never
-    compared: "Domain 'talismans-southpark-sdlaf' not found". It is now told the folder."""
+    harness looked for that name directly under rulebook-examples/ and toy-rulebooks/. the towns
+    project's town-model/ (a project inside a project) could be evaluated but never
+    compared: "Domain 'town-model' not found". It is now told the folder."""
 
     def test_its_substrates_can_be_compared(self):
         rows = stored_rows(live.load_rulebook(NESTED))

@@ -97,12 +97,12 @@ class FindingTheProject(unittest.TestCase):
         d = REPO / "toy-rulebooks" / "star-trek"
         self.assertEqual(self.mod.project_dir(d / "postgres-bootstrap"), d)
 
-    # Found 2026-11-27: a project inside a project (South Park's talismans-southpark-sdlaf/, with its
+    # Found 2026-11-27: a project inside a project (the towns project's town-model/, with its
     # own effortless.json) ran its database step, and the step walked past its own effortless.json
     # to the folder under rulebook-examples/: it recreated erb_talismans_southpark_ontology, the
     # enclosing project's database, and never made its own.
     def test_a_project_inside_a_project_is_that_project(self):
-        d = REPO / "rulebook-examples" / "talismans-towns" / "talismans-southpark-sdlaf"
+        d = REPO / "rulebook-examples" / "talismans-towns" / "town-model"
         self.assertEqual(self.mod.project_dir(d / "postgres-bootstrap"), d)
 
     def test_a_folder_with_no_build_of_its_own_belongs_to_the_project_around_it(self):

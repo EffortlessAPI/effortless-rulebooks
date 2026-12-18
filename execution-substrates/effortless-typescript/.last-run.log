@@ -8,6 +8,7 @@ effortless-typescript: Running...
 TypeScript substrate: dataset settled after 1 passes
   -> app_roles: 2 records
   -> app_users: 3 records
+  -> class_definitions: 3 records
   -> disjoint_checks: 90 records
   -> engines: 3 records
   -> firing_kinds: 9 records
@@ -33,5 +34,5 @@ TypeScript substrate: dataset settled after 1 passes
   -> town_templates: 5 records
   -> vocabularies: 3 records
   -> vocabulary_links: 10 records
-TypeScript substrate: wrote 4106 records across 27 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-typescript/test-answers
+TypeScript substrate: wrote 4109 records across 28 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-typescript/test-answers
 

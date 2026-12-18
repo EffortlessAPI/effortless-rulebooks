@@ -53,7 +53,7 @@ def _get_active_domain():
 
 def _find_domain_dir(domain):
     # ERB_DOMAIN_DIR names the project's folder when the caller knows it (a project
-    # inside a project, such as South Park's talismans-southpark-sdlaf/, is not
+    # inside a project, such as the towns project's town-model/, is not
     # directly under an area); its folder name must be the domain.
     explicit = os.environ.get("ERB_DOMAIN_DIR", "").strip()
     if explicit:

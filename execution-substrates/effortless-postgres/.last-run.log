@@ -4,9 +4,10 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 51 views
+PostgreSQL Substrate: Found 52 views
   -> app_roles: 2 records
   -> app_users: 3 records
+  -> class_definitions: 3 records
   -> competency_questions: 7 records
   -> disjoint_checks: 90 records
   -> engines: 3 records
@@ -56,5 +57,5 @@ PostgreSQL Substrate: Found 51 views
   -> towns: 0 records
   -> vocabularies: 3 records
   -> vocabulary_links: 10 records
-PostgreSQL Substrate: Processed 51 views, 4254 total records
+PostgreSQL Substrate: Processed 52 views, 4257 total records
 
