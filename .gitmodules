@@ -1,4 +1,4 @@
-[submodule "rulebook-examples/talismans-southpark-ontology"]
+[submodule "rulebook-examples/talismans-towns"]
 	path = rulebook-examples/talismans-towns
 	url = https://github.com/EffortlessAPI/talismans-towns.git
 	branch = main

@@ -69,6 +69,10 @@ reads the project, the ontology form's tests among them, fails by name). Work on
 folder, which is that repository; this repository records one commit of it and does not show it as changed (`ignore = all`):
 to move the pointer, `git add rulebook-examples/talismans-towns && git commit`. The plan this is the first step of,
 towns as files and South Park out of every name and out of this repository's history, is the project's `TOWNS-PLAN.md`.
+**Its entry in `.gitmodules` is named for its path too** (`rulebook-examples/talismans-towns`; it kept the old folder's name until a reader
+pointed at it, 2026-12-17). A checkout made before that holds the old name in its own `.git`: move `.git/modules/rulebook-examples/<old name>` to
+`.git/modules/rulebook-examples/talismans-towns`, write `gitdir: ../../.git/modules/rulebook-examples/talismans-towns` into the folder's `.git` file,
+and `git config --rename-section` the `submodule.` section the same way. It stays a sub-repo: never copy the project's files back in here.
 **The folder is `rulebook-examples/talismans-towns` (2026-12-17).** It was `talismans-southpark-ontology`; the folder, its sub-repo path and the Claude sessions of the folder (`~/.claude/projects/...-rulebook-examples-talismans-towns`) moved, and the root rulebook's ids and paths for it follow (`domain-talismans-towns`). Still under the old name until the project's own rename: its database `erb_talismans_southpark_ontology` (so `scripts/tests/test_build_resets_project_database.py` names it), its `effortless.json` database parameter, the sign-in tenant, the `town-copy` image and the effortlessapi.com project.
 
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
@@ -449,6 +453,14 @@ and says before it grades which engines that reaches:
   be pinned reads the clock as the generated SQL does (`erb.now` first). The run names such rows.
 A rulebook that reads the clock and records no instant: the run names the fields, once. Never set `erb.now` on a
 project's own database, and never hand-write the row: run the refresh. Test: `scripts/tests/test_answer_key_clock.py`.
+
+**The README states results only from the rulebook's rows (2026-12-17).** A reader found its results table with 16 rows under "17 of 17
+substrates conformant", the headline resting on six values of one toy, and Postgres-only projects read as agreement between engines. The section
+"What has been checked" is written by `python3 scripts/readme-results.py --write` from `ConformanceRuns`, `ConformanceResults` and
+`RulebookDomains`: each project's most recent recorded run with how many values it compared, the projects graded on Postgres alone named as "the
+build runs, and nothing more is claimed" (the answer key is Postgres's own), the breadth toy engine by engine, and every project and engine whose
+most recent result was not 100. Run it after a conformance or corpus run is recorded; never type a score, a count of engines or a count of projects
+into the README. Test: `scripts/tests/test_readme_results.py`.
 
 `orchestration/corpus-runs/<run-id>/status.json` is the live artifact, rewritten
 atomically after every phase transition; the explorer's `/corpus` page launches
