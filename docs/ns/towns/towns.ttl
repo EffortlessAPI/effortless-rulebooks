@@ -1,0 +1,206 @@
+# Effortless Towns, with a rulebook underneath
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix towns: <https://effortlessapi.github.io/effortless-rulebooks/ns/towns#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://effortlessapi.github.io/effortless-rulebooks/ns/towns> a owl:Ontology ;
+    rdfs:label "Effortless Towns, with a rulebook underneath" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "Effortless Towns, with a rulebook underneath" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/towns/version/29b7e150c8bd143c> ;
+    owl:versionInfo "29b7e150c8bd143c" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+# Classes
+
+towns:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf schema:Person, foaf:Person .
+
+towns:School a owl:Class ;
+    rdfs:label "School" ;
+    rdfs:subClassOf schema:School .
+
+towns:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf towns:Person .
+
+towns:Teacher a owl:Class ;
+    rdfs:label "Teacher" .
+
+towns:Bandstand a owl:Class ;
+    rdfs:label "Bandstand" .
+
+# Properties
+
+towns:isParentOf a owl:ObjectProperty ;
+    rdfs:label "is parent of" ;
+    owl:inverseOf towns:isChildOf ;
+    rdfs:subPropertyOf towns:isAncestorOf, schema:children ;
+    owl:propertyDisjointWith towns:isSpouseOf .
+
+towns:isChildOf a owl:ObjectProperty ;
+    rdfs:label "is child of" ;
+    owl:inverseOf towns:isParentOf ;
+    rdfs:subPropertyOf schema:parent .
+
+towns:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is spouse of" ;
+    rdfs:subPropertyOf schema:spouse, rel:spouseOf .
+
+towns:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is friend of" ;
+    rdfs:subPropertyOf foaf:knows, rel:friendOf .
+
+towns:attends a owl:ObjectProperty ;
+    rdfs:label "attends" ;
+    rdfs:domain towns:Student ;
+    rdfs:range towns:School .
+
+towns:hasAge a owl:DatatypeProperty ;
+    rdfs:label "has age" ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf foaf:age .
+
+towns:hasGradeLevel a owl:DatatypeProperty ;
+    rdfs:label "has grade level" ;
+    rdfs:domain towns:Student ;
+    rdfs:range xsd:integer .
+
+towns:hasRole a owl:DatatypeProperty ;
+    rdfs:label "has role" ;
+    rdfs:domain towns:Student ;
+    rdfs:range xsd:string .
+
+towns:isGrandparentOf a owl:ObjectProperty ;
+    rdfs:label "is grandparent of" ;
+    owl:propertyChainAxiom ( towns:isParentOf towns:isParentOf ) .
+
+towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "is ancestor of" .
+
+towns:hasFavoriteColor a owl:DatatypeProperty ;
+    rdfs:label "has favorite color" ;
+    rdfs:domain towns:Person ;
+    rdfs:range xsd:string .
+
+towns:hasAddress a owl:DatatypeProperty ;
+    rdfs:label "has address" ;
+    rdfs:domain towns:Person ;
+    rdfs:range xsd:string .
+
+towns:isJuggler a owl:DatatypeProperty ;
+    rdfs:label "is juggler" ;
+    rdfs:domain towns:Person ;
+    rdfs:range xsd:boolean .
+
+towns:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is sibling of" ;
+    rdfs:domain towns:Person .
+
+towns:teaches a owl:ObjectProperty ;
+    rdfs:label "teaches" .
+
+towns:isClassmateOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is classmate of" .
+
+towns:playsAt a owl:ObjectProperty ;
+    rdfs:label "plays at" .
+
+# Terms of other vocabularies that the links above name
+
+foaf:Person a owl:Class .
+schema:Person a owl:Class .
+schema:School a owl:Class .
+foaf:age a owl:DatatypeProperty .
+rel:friendOf a owl:ObjectProperty .
+rel:spouseOf a owl:ObjectProperty .
+foaf:knows a owl:ObjectProperty .
+schema:children a owl:ObjectProperty .
+schema:parent a owl:ObjectProperty .
+schema:spouse a owl:ObjectProperty .
+
+# Individuals, and the facts stated about each
+
+towns:Otto a owl:NamedIndividual ;
+    rdfs:label "Otto" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:isParentOf towns:Martin ;
+    towns:hasAddress "14 Old Mill Rd"^^xsd:string .
+
+towns:Martin a owl:NamedIndividual ;
+    rdfs:label "Martin" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:isParentOf towns:Donny ;
+    towns:isSpouseOf towns:Clara ;
+    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+
+towns:Clara a owl:NamedIndividual ;
+    rdfs:label "Clara" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+
+towns:Donny a owl:NamedIndividual ;
+    rdfs:label "Donny" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:isFriendOf towns:Dax, towns:Cleo ;
+    towns:attends towns:BremenElementary ;
+    towns:hasGradeLevel "3"^^xsd:integer ;
+    towns:hasRole "Band leader"^^xsd:string ;
+    towns:hasFavoriteColor "slategray"^^xsd:string ;
+    towns:hasAddress "12 Old Mill Rd"^^xsd:string .
+
+towns:Dax a owl:NamedIndividual ;
+    rdfs:label "Dax" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:attends towns:BremenElementary ;
+    towns:hasGradeLevel "3"^^xsd:integer ;
+    towns:hasFavoriteColor "peru"^^xsd:string ;
+    towns:hasAddress "16 Old Mill Rd"^^xsd:string .
+
+towns:Cleo a owl:NamedIndividual ;
+    rdfs:label "Cleo" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:isFriendOf towns:Rory ;
+    towns:attends towns:BremenElementary ;
+    towns:hasGradeLevel "3"^^xsd:integer ;
+    towns:isSiblingOf towns:Rory ;
+    towns:hasFavoriteColor "orange"^^xsd:string ;
+    towns:hasAddress "3 Market Sq"^^xsd:string .
+
+towns:Rory a owl:NamedIndividual ;
+    rdfs:label "Rory" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:attends towns:BremenElementary ;
+    towns:hasGradeLevel "3"^^xsd:integer ;
+    towns:isJuggler "true"^^xsd:boolean ;
+    towns:hasFavoriteColor "crimson"^^xsd:string ;
+    towns:hasAddress "3 Market Sq"^^xsd:string .
+
+towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;
+    rdfs:label "Ms. Carter" ;
+    rdfs:seeAlso <town:bremen-musician-town> ;
+    towns:isParentOf towns:Cleo, towns:Rory ;
+    towns:hasAddress "3 Market Sq"^^xsd:string .
+
+towns:BremenElementary a owl:NamedIndividual ;
+    rdfs:label "Bremen Elementary" ;
+    rdfs:seeAlso <town:bremen-musician-town> .
+
+towns:TownBandstand a owl:NamedIndividual, towns:Bandstand ;
+    rdfs:label "Town Square Bandstand" ;
+    rdfs:seeAlso <town:bremen-musician-town> .
