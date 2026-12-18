@@ -60,8 +60,11 @@ class LiveSubstrateError(RuntimeError):
     pass
 
 
-def load_rulebook(project_dir: Path) -> dict:
-    path = erb_project.rulebook_path(project_dir.name, project_dir)
+def load_rulebook(project_dir: Path, rulebook: Path | None = None) -> dict:
+    """The project's rulebook: the file its folder holds by the platform's convention, or the one named
+    (--rulebook: a folder whose rulebook a build step writes under a name of its own, such as the tables
+    rulebook-to-ontology writes from an ontology)."""
+    path = rulebook if rulebook is not None else erb_project.rulebook_path(project_dir.name, project_dir)
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
@@ -314,8 +317,8 @@ def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
 # evaluate / compare
 # ----------------------------------------------------------------------------
 
-def evaluate(project_dir: Path, substrate: str, rows: dict) -> dict:
-    rulebook = load_rulebook(project_dir)
+def evaluate(project_dir: Path, substrate: str, rows: dict, rulebook_file: Path | None = None) -> dict:
+    rulebook = load_rulebook(project_dir, rulebook_file)
     check_rows(rulebook, rows)
     started = time.time()
     if substrate == "effortless-owl":
@@ -342,15 +345,17 @@ def _compare_values(project_dir: Path):
     return module.compare_values
 
 
-def compare(project_dir: Path, answers: dict) -> dict:
+def compare(project_dir: Path, answers: dict, rulebook_file: Path | None = None, settings_dir: Path | None = None) -> dict:
     """answers: {substrate: {"Table": [rows]}}. Every computed cell is compared
     across every pair of substrates that computed its table, in both directions
     (compare_values is an expected-versus-actual test, and no substrate here is
     the expected one)."""
     if len(answers) < 2:
         raise LiveSubstrateError("compare needs the answers of at least two substrates")
-    rulebook = load_rulebook(project_dir)
-    same = _compare_values(project_dir)
+    rulebook = load_rulebook(project_dir, rulebook_file)
+    # The build parameters values are compared under are the project's (its effortless.json). A folder of substrates
+    # generated from a rulebook that a project's build writes has none of its own: it is that project's (--settings).
+    same = _compare_values(settings_dir if settings_dir is not None else project_dir)
     names = list(answers)
     cells = 0
     differing, missing_rows = [], []
@@ -391,8 +396,11 @@ def main() -> None:
     ev.add_argument("--substrate", required=True)
     ev.add_argument("--rows", required=True, type=Path)
     ev.add_argument("--out", type=Path)
+    ev.add_argument("--rulebook", type=Path, help="the rulebook file, when it is not where the platform's convention puts it")
     cp = sub.add_parser("compare")
     cp.add_argument("--project-dir", required=True, type=Path)
+    cp.add_argument("--rulebook", type=Path, help="the rulebook file, when it is not where the platform's convention puts it")
+    cp.add_argument("--settings", type=Path, help="the project whose effortless.json holds the build parameters, when the folder has none of its own")
     cp.add_argument("--answers", required=True, nargs="+", metavar="NAME=FILE")
     cp.add_argument("--out", type=Path)
     args = parser.parse_args()
@@ -401,7 +409,7 @@ def main() -> None:
     try:
         if args.command == "evaluate":
             rows = json.loads(args.rows.read_text(encoding="utf-8"))
-            result = evaluate(project_dir, args.substrate, rows)
+            result = evaluate(project_dir, args.substrate, rows, args.rulebook)
         else:
             answers = {}
             for item in args.answers:
@@ -410,7 +418,7 @@ def main() -> None:
                     raise LiveSubstrateError(f"--answers takes NAME=FILE, got {item!r}")
                 loaded = json.loads(Path(file).read_text(encoding="utf-8"))
                 answers[name] = loaded["tables"] if "tables" in loaded else loaded
-            result = compare(project_dir, answers)
+            result = compare(project_dir, answers, args.rulebook, args.settings.resolve(strict=True) if args.settings else None)
     except LiveSubstrateError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         raise SystemExit(1)

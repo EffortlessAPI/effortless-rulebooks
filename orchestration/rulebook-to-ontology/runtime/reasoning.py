@@ -130,6 +130,19 @@ def _list(value) -> list:
     return [x.strip() for x in str(value).split(",") if x.strip()] if value else []
 
 
+
+def _said(table, field: str) -> str:
+    """The test that a value column says something on a row. A blank is tested for by comparing with the empty text,
+    which every substrate reads the same way for a text or a number; a yes/no value is no text, and compared with one
+    the OWL rules answer that nothing is said (found 2026-12-18: a town's `is juggler: true` was counted by Postgres
+    and TypeScript and not by the rules). So a yes/no value is written as text first: yes and no are each some text,
+    and a blank is none. (Comparing it with TRUE and with FALSE will not do: a blank reads as FALSE in a predicate.)"""
+    datatype = next(f for f in table.body["schema"] if f["name"] == field).get("datatype")
+    if datatype == "boolean":
+        return f'CONCAT({{{{{field}}}}}, "") <> ""'
+    return f'{{{{{field}}}}} <> ""'
+
+
 def _field(name, datatype, typ, description, **more):
     return {"name": name, "datatype": datatype, "type": typ, "nullable": True, "Description": description, **more}
 
@@ -936,7 +949,7 @@ class _Reasoning:
                     evidence.append(f"{{{{{count}}}}} > 0")
             for table, field in sorted(self.value_domains.get(c, [])):
                 if table == INDIVIDUALS:
-                    evidence.append(f'{{{{{field}}}}} <> ""')
+                    evidence.append(_said(people, field))
                 else:
                     count = f"{table}Count"
                     if not people.has(count):
@@ -1201,7 +1214,7 @@ class _Reasoning:
             self.tally[INDIVIDUALS]["StatedCount"].append(self.stated_class[c])
         for c in sorted(self.concluded_class):
             self.tally[INDIVIDUALS]["ConclusionCount"].append(self.concluded_class[c])
-        values = [f'IF({{{{{v}}}}} <> "", 1, 0)' for v in sorted(self.values)
+        values = [f'IF({_said(people, v)}, 1, 0)' for v in sorted(self.values)
                   if next(f for f in people.body["schema"] if f["name"] == v)["type"] == "raw"]
         sums = {"StatedCount": [], "ConclusionCount": [], "ContradictionCount": [], "ViolationCount": []}
         words = {"StatedCount": "How many facts this row states.", "ConclusionCount": "How many conclusions are counted on this row.",
@@ -1315,7 +1328,8 @@ class _Reasoning:
             body = self.rb[name]
             if isinstance(body, dict) and "schema" in body and name not in known and not name.startswith("ERB") and name != "__meta__" \
                     and (name == WORLD or name in self.tables):
-                tables["data"].append({**{c: None for c in columns}, "TableName": name, "OntologyRole": "none"})
+                tables["data"].append({**{c: None for c in columns}, **({"ERBTableId": name} if "ERBTableId" in columns else {}),
+                                       "TableName": name, "OntologyRole": "none"})
         fields = self.rb["ERBFields"]
         columns = [f["name"] for f in fields["schema"]]
         said = {(r.get("ERBTable"), r.get("FieldName")) for r in fields["data"]}

@@ -444,13 +444,15 @@ def from_turtle(turtle: str) -> dict:
     rulebook["Individuals"] = {"Description": "Every individual of the ontology.", "schema": schema,
                                "data": [{f["name"]: rows[i].get(f["name"]) for f in schema} for i in individuals]}
     rulebook.update(tables)
-    tcols = ["TableName", "OntologyRole", "OntologyLabel", "RdfsLabel", "SubjectField", "ObjectField", "ValueField",
+    # (ERBTableId: the row's key, as the platform's Schema module keeps it; it is the table's name. Every table a
+    # rulebook holds keys its rows by an ...Id field: a substrate takes no other for a key.)
+    tcols = ["ERBTableId", "TableName", "OntologyRole", "OntologyLabel", "RdfsLabel", "SubjectField", "ObjectField", "ValueField",
              "StatedField", "InverseLabel", "InverseRdfsLabel", "InverseStatedField", "IsSymmetric", "IsTransitive",
              "IsFunctional", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass",
              "RangeClass"]
     rulebook["ERBTables"] = {"schema": [_field(c, _column_datatype(c)) for c in tcols],
-                             "data": [{"TableName": "Individuals", "OntologyRole": "individuals"}]
-                             + [{c: spec.get(c) for c in tcols} for spec in erb_tables]}
+                             "data": [{"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"}]
+                             + [{**{c: spec.get(c) for c in tcols}, "ERBTableId": spec.get("TableName")} for spec in erb_tables]}
     fcols = ["ERBFieldId", "ERBTable", "FieldName", "OntologyRole", "OntologyLabel", "TypeOf", "RdfsLabel", "DisjointClasses",
              "RowsAreDistinct", "IsFunctional",
              "IsSymmetric", "IsTransitive", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "DomainClass",
