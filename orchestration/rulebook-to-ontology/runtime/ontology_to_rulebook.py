@@ -583,7 +583,9 @@ def to_rulebook(path: Path, reasoning: bool = False, self_links: bool = True, pr
                 ontology, text = rulebook, rto.forms(rulebook, path.stem)[f"{path.stem}.ttl"]
             else:      # a domain model already: its own tables
                 return rules.add(rulebook, self_links=self_links, property_switches=property_switches)
-        model = rules.add(from_turtle(text), self_links=self_links, property_switches=property_switches)
+        definitions, settings = rules.given_by(ontology) if ontology is not None else ([], {})
+        model = rules.add(from_turtle(text), self_links=self_links, property_switches=property_switches,
+                          definitions=definitions, settings=settings)
         return rules.carry(ontology, model) if ontology is not None else model
     if path.suffix == ".json":
         rulebook = json.loads(text)

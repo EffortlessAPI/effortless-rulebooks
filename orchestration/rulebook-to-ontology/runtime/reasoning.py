@@ -52,7 +52,9 @@ in words.
 What is refused, and what is listed
 -----------------------------------
 
-A recursion other than a transitive property's own (a chain that feeds one of its own links, classes defined through
+A chain whose head is one of its own two links (located in, then part of, gives located in) is a closure too: a table
+``<P>Steps`` of the direct links of ``P`` and the links of the other property, and the rulebook's ``closure`` over it.
+Any other recursion (a chain through a second chain, a symmetric head that extends itself, classes defined through
 each other) is refused by name: the fields of a rulebook form a DAG, and only ``closure`` reaches a fixpoint. What the ontology says that no formula here
 reads (a restriction kept as Turtle, a functional property's sameness) is listed in ``ERBReasoningGaps``, one row
 each: never dropped in silence, never claimed.
@@ -149,6 +151,7 @@ class _Table:
         self.names = {f["name"] for f in body["schema"]}
         self.transitive = None          # the transitive property whose table this is
         self.upper = self.lower = None  # a paths table: the two sources its rows pair
+        self.steps = False              # a steps table: the links a chain that feeds itself runs over
         self.ends = {}                  # row id -> (from individual, to individual)
 
     def add(self, field: dict) -> str:
@@ -182,13 +185,15 @@ class _Source:
 
 
 class _Reasoning:
-    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False):
+    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False, definitions=None, settings=None):
         self.rb, self.self_links, self.property_switches = rulebook, self_links, property_switches
+        self.given_definitions, self.settings = list(definitions or []), dict(settings or {})
         self.tables, self.atoms, self.gaps, self.generated = {}, [], [], []     # generated: (table, field) added here
         self.columns = {}               # (table, property, reversed, direct) -> the field that says it
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
         self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
         self.chains, self.transitive = {}, set()
+        self.linear = {}                 # a chain's head that is one of its own links -> (which link it is, the other link)
         self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
         self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
         self.value_domains = defaultdict(list)                            # class -> (table, field) of a value whose domain it is
@@ -288,6 +293,7 @@ class _Reasoning:
                     self.value_domains[row["DomainClass"]].append((INDIVIDUALS, row["FieldName"]))
         self.kept()
         self.definitions()
+        self.given()
         for c in list(self.domain) + list(self.range) + list(self.value_domains) + [b for k in self.kinds.values() for b in k] \
                 + [c for pair in self.disjoint_classes for c in pair]:
             if c not in self.classes:
@@ -385,6 +391,39 @@ class _Reasoning:
                 self.gap(f"An axiom with a class expression or a list (ERBOntologyAxioms {row['ERBOntologyAxiomId']}: {left} triples)",
                          "Kept as Turtle; the tables have no place for it, so no formula reads it.")
 
+    def given(self):
+        """The definitions handed in as rows (an ontology-form rulebook's ClassDefinitions): the same columns as a
+        definition read from OWL, and two that OWL cannot say. ``MinCountFrom`` names a setting, a field of the one
+        Reasoning row, so the number is data and changing it changes no formula. ``MaxCount`` with ``IsClosedWorld``
+        is a count over the facts in hand ("a school nobody attends"): absence concludes nothing in an open world, so
+        it is said to be closed-world, and it is never written as OWL. A class defined this way needs no field of its
+        own on Individuals: nobody is stated to be one."""
+        for said in self.given_definitions:
+            name = said.get("Class")
+            if not name:
+                raise ReasoningError(f"A definition names no Class: {said}")
+            if name in self.defined:
+                raise ReasoningError(f"{name} is defined twice: by the ontology and by a definition handed in")
+            for column in ("SomeValuesFrom", "OnClass"):
+                if said.get(column) and said[column] not in self.classes and said[column] not in {d.get("Class") for d in self.given_definitions}:
+                    raise ReasoningError(f"The definition of {name} names the class {said[column]} ({column}), which the ontology does not have")
+            for part in _list(said.get("IntersectionOf")):
+                if part not in self.classes and part not in {d.get("Class") for d in self.given_definitions}:
+                    raise ReasoningError(f"The definition of {name} names the class {part} (IntersectionOf), which the ontology does not have")
+            on = said.get("OnProperty")
+            if on and on not in self.props and on not in self.value_props:
+                raise ReasoningError(f"The definition of {name} names the property {on}, which the ontology does not have")
+            if said.get("MaxCount") is not None and not _yes(said.get("IsClosedWorld")):
+                raise ReasoningError(f"The definition of {name} says at most {said['MaxCount']}: in an open world a count that is low concludes "
+                                     "nothing (more may be true than is said). Say IsClosedWorld, or leave it out")
+            if said.get("MinCountFrom") and said["MinCountFrom"] not in self.settings:
+                raise ReasoningError(f"The definition of {name} takes its number from the setting {said['MinCountFrom']}, which was not handed in")
+            if on in self.value_props and (said.get("HasValue") is None or _yes(said.get("OnInverse"))):
+                raise ReasoningError(f"The definition of {name} asks a count or a class of the values of {on}, which holds values: only a value itself can be asked of it")
+            if name not in self.classes:
+                self.classes[name] = {"field": None, "defined": False, "row": None, "virtual": True}
+            self.defined[name] = {**said, "OnInverse": True if _yes(said.get("OnInverse")) else None, "Given": True}
+
     def definable(self, name: str, said: dict, distinct: bool):
         """Why no formula can compute the definition; None when one can."""
         if self.classes[name]["defined"]:
@@ -440,11 +479,25 @@ class _Reasoning:
         if said.get("HasValue") is not None:
             criteria.append(f'{table.name}!{{{{{theirs}}}}}, "{said["HasValue"]}"')
         least = int(said["MinCount"]) if said.get("MinCount") is not None else 1
+        setting = said.get("MinCountFrom")
+        if setting:
+            if not any(f["name"] == setting for f in self.rb[WORLD]["schema"]):
+                self.rb[WORLD]["schema"].append(_field(setting, "integer", "raw", f"A setting: the least number that makes a {name}."))
+                self.rb[WORLD]["data"][0][setting] = self.settings[setting]
+            if not people.has(setting):
+                self.new(people, _field(setting, "integer", "lookup", f"The setting {setting}, from the one row of {WORLD}.",
+                                        formula=f"=INDEX({WORLD}!{{{{{setting}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
         what = f"{on} facts" + (" to it" if said.get("OnInverse") else " of it") + (f" whose other end is a {filler}" if filler else "") \
             + (f" whose other end is {said['HasValue']}" if said.get("HasValue") is not None else "")
         count = self.new(people, _field(f"{_cap(name)}Count", "integer", "aggregation", f"How many {what} hold: what {name} is defined by.",
                                         formula=f"=COUNTIFS({', '.join(criteria)})"))
-        terms.append(f"{{{{{count}}}}} >= {least}" if least > 1 else f"{{{{{count}}}}} > 0")
+        if said.get("MaxCount") is not None:      # closed world: counted over the facts in hand
+            most = int(said["MaxCount"])
+            terms.append(f"{{{{{count}}}}} = 0" if most == 0 else f"{{{{{count}}}}} <= {most}")
+        elif setting:
+            terms.append(f"{{{{{count}}}}} >= {{{{{setting}}}}}")
+        else:
+            terms.append(f"{{{{{count}}}}} >= {least}" if least > 1 else f"{{{{{count}}}}} > 0")
         return terms, reads
 
     # ------------------------------------------------------------------ the one-premise rules, worked out from the axioms
@@ -566,7 +619,7 @@ class _Reasoning:
         table, backwards = self.home(prop)
         found = {}
         for atom in self.atoms:
-            if atom.kind == "final" and prop in self.transitive and self.same_group(prop, atom.prop):
+            if atom.kind == "final" and (prop in self.transitive or prop in self.linear) and self.same_group(prop, atom.prop):
                 continue
             ways_of = self.reach(atom.prop)
             for read_backwards in (False, True):
@@ -574,7 +627,7 @@ class _Reasoning:
                 if ways:
                     found.setdefault((atom.table.name, atom.reversed ^ read_backwards), []).append((atom, ways))
         at_home = lambda key: key == (table.name, backwards)   # noqa: E731
-        gathers = prop in self.transitive or any(not at_home(key) for key in found)
+        gathers = prop in self.transitive or prop in self.linear or any(not at_home(key) for key in found)
         out = []
         for key, terms in sorted(found.items()):
             where = self.tables[key[0]]
@@ -614,9 +667,6 @@ class _Reasoning:
     # ------------------------------------------------------------------ chains
     def chain(self, head: str, group: set):
         q, r = self.chains[head]
-        if q in group or r in group:
-            raise ReasoningError(f"The chain of {head} ({q}, {r}) reads a property that {head} itself makes true: a recursion "
-                                 "other than a transitive property's own, which the fields of a rulebook cannot compute")
         upper, lower = self.final[q], self.final[r]
         name = f"{_cap(head)}Paths"
         if name in self.rb:
@@ -664,6 +714,26 @@ class _Reasoning:
         self.rules_of[(name, "Holds")] = {"chain"}
         self.atoms.append(_Atom(table, "Holds", False, head, "path"))
 
+    def recursion(self, head: str, group: set):
+        """None for a chain of two properties known before its head. For a chain whose head is one of its own two links
+        (located in, then part of, gives located in), which link the head is and the other one: a closure computes it.
+        Any other chain that reads what its head makes true is refused by name."""
+        q, r = self.chains[head]
+        if q not in group and r not in group:
+            return None
+        refused = ReasoningError(f"The chain of {head} ({q}, {r}) reads a property that {head} itself makes true: a recursion "
+                                 "other than a transitive property's own or a chain that extends its own head by one link, "
+                                 "which the fields of a rulebook cannot compute")
+        if (q in group) == (r in group) or head not in (q, r) or head in self.transitive or self.props[head]["inverse_of"]:
+            raise refused
+        if any(p != head and (p in self.transitive or p in self.chains) for p in group):
+            raise refused
+        # Within the group only an inverse may make one property true from another: anything else (a symmetric head, two
+        # properties that are subproperties of each other) feeds the chain's conclusions back in a way one closure does not follow.
+        if any(m in group and kind != "inverse" for n in group for m, _, kind in self.rules[n]):
+            raise refused
+        return ("first", r) if q == head else ("second", q)
+
     def ends_of(self, source: _Source) -> dict:
         return {k: ((b, a) if source.reversed else (a, b)) for k, (a, b) in source.table.ends.items()}
 
@@ -677,16 +747,16 @@ class _Reasoning:
         sources = self.direct(prop)
         own = [s for s in sources if s.table is table and s.reversed == backwards]
         foreign = [s for s in sources if not (s.table is table and s.reversed == backwards)]
-        transitive = prop in self.transitive
+        transitive, linear = prop in self.transitive, prop in self.linear
         rules = {r for s in sources for r in self.rules_of.get((s.table.name, s.holds), ())}
-        if not foreign and not transitive:
+        if not foreign and not transitive and not linear:
             self.final[prop] = own[0]
             return
         self.prepare(table)
         self.pair_keys(table)
         stated = [f["name"] for f in table.body["schema"] if f["type"] == "raw" and f["datatype"] == "boolean"]
         have = set(table.ends.values())
-        if transitive:
+        if transitive or linear:
             ids = [r[INDIVIDUAL_KEY] for r in self.rb[INDIVIDUALS]["data"]]
             wanted = [(a, b) for a in ids for b in ids]
         else:
@@ -709,6 +779,8 @@ class _Reasoning:
                                            formula=f"=COUNTIFS({src.table.name}!{{{{{src.pair_key}}}}}, {{{{{mine}}}}}, "
                                                    f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())"))
             terms.append(f"{{{{{count}}}}} > 0")
+        if linear:
+            return self.extend(prop, table, terms, rules)
         if not transitive:
             ends = f"{table.to} to {table.frm}" if backwards else f"{table.frm} to {table.to}"
             final = self.new(table, _field(f"{_cap(prop)}Holds{suffix}", "boolean", "calculated",
@@ -741,6 +813,68 @@ class _Reasoning:
         self.final[prop] = _Source(table, False, final)
         self.atoms.append(_Atom(table, final, False, prop, "final"))
 
+    def extend(self, prop: str, table: _Table, terms: list, rules: set):
+        """A chain whose head is one of its own links: P from P then R (or from Q then P). What it concludes is a direct
+        link of P followed by any number of R links, which is a closure over one table of steps: each direct link of P
+        as a step out of a starting point of its own ("from:<individual>"), and each R link as a step between
+        individuals. Which rows are steps is structure, written with the data; the formula of a step says whether it
+        holds, and the closure does the rest, to any depth."""
+        which, other = self.linear[prop]
+        link = self.final[other]
+        directly = self.new(table, _field("HoldsDirectly", "boolean", "calculated",
+                                          f"TRUE when {prop} holds between this row's two ends without its chain: stated, or "
+                                          "concluded by the other rules. These are the links the chain extends.",
+                                          formula=f"=IF({_or(terms or ['FALSE()'])}, TRUE())"))
+        name, mark = f"{_cap(prop)}Steps", ("from:" if which == "first" else "to:")
+        if name in self.rb:
+            raise ReasoningError(f"The rulebook already has a table named {name}")
+        key = f"{name}Id"
+        look = lambda field, via, t: f"=INDEX({t.name}!{{{{{field}}}}}, MATCH({{{{{via}}}}}, {t.name}!{{{{{t.key}}}}}, 0))"   # noqa: E731
+        schema = [
+            _field(key, "string", "raw", f"One step the chain of {prop} can take."),
+            _field("OwnLink", "string", "relationship", f"The {prop} link this step is, when it is one.", RelatedTo=table.name),
+            _field("OtherLink", "string", "relationship", f"The {other} link this step is, when it is one.", RelatedTo=link.table.name),
+            _field("StepFrom", "string", "raw", f"Where the step begins: an individual, or for a {prop} link its own starting point ({mark}<individual>)."
+                   if which == "first" else "Where the step begins: an individual."),
+            _field("StepTo", "string", "raw", "Where the step ends: an individual." if which == "first"
+                   else f"Where the step ends: an individual, or for a {prop} link its own end point ({mark}<individual>)."),
+            _field("OwnHolds", "boolean", "lookup", f"Whether the {prop} link holds without the chain.", formula=look(directly, "OwnLink", table)),
+            _field("OtherHolds", "boolean", "lookup", f"Whether the {other} link holds.", formula=look(link.holds, "OtherLink", link.table)),
+            _field("Holds", "boolean", "calculated", "TRUE when the link this step is holds.", formula="=IF(OR({{OwnHolds}}, {{OtherHolds}}), TRUE())"),
+        ]
+        body = {"Description": f"The steps the chain of {prop} runs over: each direct {prop} link, and each {other} link.", "schema": schema, "data": []}
+        self.rb[name] = body
+        steps = _Table(name, body, key, "StepFrom", "StepTo")
+        steps.steps = True
+        self.tables[name] = steps
+        self.generated += [(name, f["name"]) for f in schema]
+        self.prepare(steps)
+        self.new(steps, _field(f"{name}Closure", "string", "closure", f"Every place the chain of {prop} reaches, by any number of steps.",
+                               EdgeTable=name, FromColumn="StepFrom", ToColumn="StepTo", EdgeFilterColumn="Holds"))
+        for row_id, (a, b) in sorted(table.ends.items()):
+            body["data"].append({key: f"own~{row_id}", "OwnLink": row_id, "OtherLink": None, WORLD: WORLD_ID,
+                                 "StepFrom": mark + a if which == "first" else a, "StepTo": b if which == "first" else mark + b})
+        for row_id, (a, b) in sorted(self.ends_of(link).items()):
+            body["data"].append({key: f"other~{row_id}", "OwnLink": None, "OtherLink": row_id, WORLD: WORLD_ID, "StepFrom": a, "StepTo": b})
+        view = closure_view(name, "Holds")
+        if len(view) > 63:
+            raise ReasoningError(f"The chain of {prop} would be the view {view}, {len(view)} characters: Postgres keeps 63 of an "
+                                 "identifier and would cut it. Give the property a shorter name.")
+        marked = self.new(table, _field("ChainKey", "string", "calculated", "This row's end as the chain's steps name it.",
+                                        formula=f'=CONCAT("{mark}", {{{{{table.frm if which == "first" else table.to}}}}})'))
+        frm, to = (marked, table.to) if which == "first" else (table.frm, marked)
+        reached = self.new(table, _field(f"{_cap(prop)}ReachCount", "integer", "aggregation",
+                                         f"1 when the chain of {prop} joins this row's two ends, by any number of {other} links.",
+                                         formula=f"=COUNTIFS({view}!{{{{FromId}}}}, {{{{{frm}}}}}, {view}!{{{{ToId}}}}, {{{{{to}}}}})"))
+        on = self.switch(table, "chain")
+        final = self.new(table, _field(f"{_cap(prop)}Holds", "boolean", "calculated",
+                                       f"TRUE when {prop} holds between this row's two ends: directly, or over any number of {other} "
+                                       "links when the Property chain rule is on.",
+                                       formula=f"=IF(OR({{{{{directly}}}}}, AND({{{{{on}}}}}, {{{{{reached}}}}} > 0)), TRUE())"))
+        self.rules_of[(table.name, final)] = rules | {"chain"}
+        self.final[prop] = _Source(table, False, final)
+        self.atoms.append(_Atom(table, final, False, prop, "final"))
+
     # ------------------------------------------------------------------ classes
     def class_fields(self):
         people = self.people
@@ -748,7 +882,7 @@ class _Reasoning:
         # A stated class is the stored field; the class itself is what is stated or concluded.
         renamed = {}
         for c, info in self.classes.items():
-            if info["defined"]:
+            if info["defined"] or info.get("virtual"):
                 continue
             old, new = info["field"], f"IsStated{_cap(c)}"
             if people.has(new):
@@ -809,7 +943,7 @@ class _Reasoning:
                         self.new(people, _field(count, "integer", "aggregation", f"How many rows of {table} are about this individual.",
                                                 formula=f"=COUNTIFS({table}!{{{{{field}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}})"))
                     evidence.append(f"{{{{{count}}}}} > 0")
-            terms = [f"{{{{{renamed[c]}}}}}"]
+            terms = [f"{{{{{renamed[c]}}}}}"] if c in renamed else []
             if evidence:
                 on = self.switch(people, "domain")
                 by = self.new(people, _field(f"Is{_cap(c)}ByDomain", "boolean", "calculated",
@@ -841,7 +975,9 @@ class _Reasoning:
             inputs = []
             for n in sorted({n for member in group for n in narrower[member]} - group):
                 # A class this one is part of the definition of is read without that definition.
-                inputs.append(f"{{{{{before_definition(n) if parts.get(n, set()) & group else whole(n)}}}}}")
+                read = before_definition(n) if parts.get(n, set()) & group else whole(n)
+                if read is not None:            # a class that is only its definition says nothing without it
+                    inputs.append(f"{{{{{read}}}}}")
             for member in sorted(group):
                 others = [t for o in sorted(group) if o != member for t in mine[o]]
                 terms = list(mine[member])
@@ -852,6 +988,9 @@ class _Reasoning:
                                                  formula=f"=AND({{{{{on}}}}}, {_or(others + inputs)})"))
                     terms.append(f"{{{{{by}}}}}")
                 defined = member in self.defined
+                if not terms:                   # a class nobody states and nothing else concludes: its definition is all it is
+                    pre[member] = None
+                    continue
                 name = f"Is{_cap(member)}Itself" if defined else f"Is{_cap(member)}"
                 words = (f"TRUE when this individual is a {member} without its definition: stated, or concluded by the other rules."
                          if defined else f"TRUE when this individual is a {member}: stated, or concluded.")
@@ -877,12 +1016,18 @@ class _Reasoning:
             for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass")) if x}):
                 whole(read)
             terms, _ = self.definition(c)
-            by = self.new(people, _field(f"Is{_cap(c)}ByDefinition", "boolean", "calculated",
-                                         f"TRUE when this individual is what {c} is defined as.", formula=f"=AND({', '.join(terms)})" if len(terms) > 1 else f"={terms[0]}"))
+            closed = " (closed world: counted over the facts in hand)" if self.defined[c].get("MaxCount") is not None else ""
             name = f"Is{_cap(c)}"
-            final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is a {c}: stated, concluded, or by its definition.",
-                                               formula=f"=IF(OR({{{{{before}}}}}, {{{{{by}}}}}), TRUE())"))
-            self.rules_of[(INDIVIDUALS, name)] = self.rules_of.get((INDIVIDUALS, before), set()) | {"definition"}
+            if before is None:
+                final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is what {c} is defined as{closed}.",
+                                                   formula=f"=IF({_and(terms)}, TRUE())"))
+                self.rules_of[(INDIVIDUALS, name)] = {"definition"}
+            else:
+                by = self.new(people, _field(f"Is{_cap(c)}ByDefinition", "boolean", "calculated",
+                                             f"TRUE when this individual is what {c} is defined as{closed}.", formula=f"={_and(terms)}"))
+                final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is a {c}: stated, concluded, or by its definition.",
+                                                   formula=f"=IF(OR({{{{{before}}}}}, {{{{{by}}}}}), TRUE())"))
+                self.rules_of[(INDIVIDUALS, name)] = self.rules_of.get((INDIVIDUALS, before), set()) | {"definition"}
             building.pop()
             return final[c]
 
@@ -892,6 +1037,9 @@ class _Reasoning:
             self.concluded_class[c] = self.new(people, _field(
                 f"Is{_cap(c)}Concluded", "boolean", "calculated", f"TRUE when this individual is a {c} and nobody stated it: a conclusion.",
                 formula=f"=IF(AND({{{{{final[c]}}}}}, NOT({{{{{renamed[c]}}}}})), TRUE())"))
+        for c, info in sorted(self.classes.items()):
+            if info.get("virtual"):
+                self.concluded_class[c] = final[c]      # nobody is stated to be one: every member is a conclusion
         self.stated_class = renamed
 
     def class_order(self, narrower: dict) -> list:
@@ -1008,6 +1156,12 @@ class _Reasoning:
         for table in list(self.tables.values()):
             if table is people:
                 continue
+            if table.steps:
+                table.body["schema"].insert(1, _field("Name", "string", "calculated", "The step in words.",
+                                                      formula='=CONCAT({{StepFrom}}, " to ", {{StepTo}})'))
+                table.names.add("Name")
+                self.generated.append((table.name, "Name"))
+                continue
             frm, to = f"{table.frm}Label", f"{table.to}Label"
             if table.upper is None:
                 look = lambda end: f"=INDEX({INDIVIDUALS}!{{{{Name}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"  # noqa: E731
@@ -1094,9 +1248,13 @@ class _Reasoning:
         self.groups = self.components()
         for group in self.groups:
             for head in sorted(h for h in group if h in self.chains):
-                self.chain(head, group)
-            # The transitive properties of a group first: the others may follow from what their closures conclude.
-            for prop in sorted(group, key=lambda n: (n not in self.transitive, n)):
+                extends = self.recursion(head, group)
+                if extends is None:
+                    self.chain(head, group)
+                else:
+                    self.linear[head] = extends
+            # The properties a closure concludes first: the others of the group may follow from what it concludes.
+            for prop in sorted(group, key=lambda n: (n not in self.transitive and n not in self.linear, n)):
                 self.gather(prop)
         self.class_fields()
         self.tally = defaultdict(lambda: defaultdict(list))
@@ -1164,11 +1322,42 @@ class _Reasoning:
                                        "FieldName": field, "OntologyRole": "none"})
 
 
-def add(rulebook: dict, self_links: bool = True, property_switches: bool = False) -> dict:
+def add(rulebook: dict, self_links: bool = True, property_switches: bool = False, definitions=None, settings=None) -> dict:
     """The rulebook ontology-to-rulebook wrote, with the fields that conclude what its axioms state.
     ``property_switches``: the one Reasoning row also has a switch for each property (``<Property>IsIn``, TRUE as
-    written): switched off, the property's facts are not in effect and nothing concludes it or follows from it."""
-    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches).build()
+    written): switched off, the property's facts are not in effect and nothing concludes it or follows from it.
+    ``definitions``: classes defined by rows (``_Reasoning.given``), each a dict of Class, IntersectionOf, OnProperty,
+    OnInverse, HasValue, SomeValuesFrom, MinCount, MinCountFrom, OnClass, MaxCount, IsClosedWorld; ``settings``: the
+    value of each setting a MinCountFrom names."""
+    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings).build()
+
+
+DEFINITIONS = "ClassDefinitions"
+
+
+def given_by(ontology: dict) -> tuple:
+    """(definitions, settings) an ontology-form rulebook hands in: the rows of its ClassDefinitions table, when it has
+    one. A row's MinCountFrom is "Table.Field", the field of a one-row table that holds the number (the town's
+    "a big school has at least N students"): the tables get a setting of the same name, with that value."""
+    table = ontology.get(DEFINITIONS)
+    if not isinstance(table, dict) or "data" not in table:
+        return [], {}
+    definitions, settings = [], {}
+    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld")
+    for row in table["data"]:
+        said = {"Class": row.get("ClassDefinitionId"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
+        source = row.get("MinCountFrom")
+        if source:
+            if "." not in str(source):
+                raise ReasoningError(f"{DEFINITIONS} {said['Class']}: MinCountFrom is Table.Field, the field of a one-row table that holds the number; it says {source!r}")
+            where, field = str(source).split(".", 1)
+            rows = (ontology.get(where) or {}).get("data") or []
+            if len(rows) != 1 or rows[0].get(field) in (None, ""):
+                raise ReasoningError(f"{DEFINITIONS} {said['Class']}: MinCountFrom names {source}, and {where} holds {len(rows)} rows"
+                                     + ("" if len(rows) != 1 else f", whose {field} is blank") + ": the number is the field of a one-row table")
+            said["MinCountFrom"], settings[field] = field, int(rows[0][field])
+        definitions.append(said)
+    return definitions, settings
 
 
 def carry(ontology: dict, model: dict) -> dict:
