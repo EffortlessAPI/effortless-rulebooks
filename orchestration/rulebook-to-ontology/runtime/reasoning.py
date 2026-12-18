@@ -1262,21 +1262,25 @@ class _Reasoning:
         for prop in sorted(self.props):
             src, info = self.final[prop], self.props[prop]
             concluded = self.conclusion(prop)
-            rows.append({"Kind": "link", "Term": prop, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to,
+            rows.append({"Kind": "link", "Term": prop, "Words": self.words.get(prop) or _words(prop),
+                         "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to,
                          "HoldsField": src.holds, "StatedField": info["stated"], "ConcludedField": concluded,
                          "Rules": ", ".join(sorted(self.rules_of.get((src.table.name, src.holds), ()))) or None})
         for c in sorted(self.classes):
-            rows.append({"Kind": "class", "Term": c, "TableName": INDIVIDUALS, "SubjectField": INDIVIDUAL_KEY, "ObjectField": None,
+            said = (self.classes[c].get("row") or {}).get("RdfsLabel") or self.defined.get(c, {}).get("Label")
+            rows.append({"Kind": "class", "Term": c, "Words": said or _words(c),
+                         "TableName": INDIVIDUALS, "SubjectField": INDIVIDUAL_KEY, "ObjectField": None,
                          "HoldsField": self.final_class[c], "StatedField": self.stated_class.get(c),
                          "ConcludedField": self.concluded_class.get(c),
                          "Rules": ", ".join(sorted(self.rules_of.get((INDIVIDUALS, self.final_class[c]), ()))) or None})
         checks = self.checks()
         self.names()
         self.totals()
-        columns = ["ERBFactSourceId", "Kind", "Term", "TableName", "SubjectField", "ObjectField", "HoldsField", "StatedField",
+        columns = ["ERBFactSourceId", "Kind", "Term", "Words", "TableName", "SubjectField", "ObjectField", "HoldsField", "StatedField",
                    "ConcludedField", "Rules"]
         words = {"ERBFactSourceId": "Where one kind of fact holds.", "Kind": "link (a property's fact) or class (a membership).",
-                 "Term": "The property or the class.", "TableName": "The table whose rows are its facts: one row for each.",
+                 "Term": "The property or the class.", "Words": "The term in words: its label where the ontology gives one.",
+                 "TableName": "The table whose rows are its facts: one row for each.",
                  "SubjectField": "The field holding who the fact is said of.", "ObjectField": "The field holding what it links to; none for a class.",
                  "HoldsField": "The yes/no field that is TRUE on a row that makes the fact true.",
                  "StatedField": "The stored yes/no field that is TRUE when the row states the fact itself; none when the row can only conclude it.",
@@ -1332,6 +1336,22 @@ def add(rulebook: dict, self_links: bool = True, property_switches: bool = False
     return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings).build()
 
 
+def said(model: dict) -> dict:
+    """What the one Reasoning row of a rulebook with reasoning says, in the terms of the ontology-form rulebook it may
+    have been written from: {"rules": {rule: on?}, "properties": {property: part of the ontology?}, "settings":
+    {setting: value}}. The way back of ``carry`` and of a definition's setting: the OWL the tables give back says none
+    of the three, so whoever takes tables back into an ontology-form rulebook reads them here."""
+    if WORLD not in model or SOURCES not in model:
+        raise ReasoningError(f"The rulebook has no {WORLD} and {SOURCES}: reasoning was not added to it")
+    world, fields = model[WORLD]["data"][0], {f["name"]: f for f in model[WORLD]["schema"]}
+    rules = {kind: world.get(name) is True for kind, (name, _) in SWITCHES.items() if name in fields}
+    properties = {src["Term"]: world.get(f"{_cap(src['Term'])}IsIn") is True
+                  for src in model[SOURCES]["data"] if src["Kind"] == "link" and f"{_cap(src['Term'])}IsIn" in fields}
+    known = {name for name, _ in SWITCHES.values()} | {f"{_cap(p)}IsIn" for p in properties} | {WORLD_KEY}
+    settings = {name: world.get(name) for name, field in fields.items() if field["type"] == "raw" and name not in known}
+    return {"rules": rules, "properties": properties, "settings": settings}
+
+
 DEFINITIONS = "ClassDefinitions"
 
 
@@ -1345,7 +1365,7 @@ def given_by(ontology: dict) -> tuple:
     definitions, settings = [], {}
     columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld")
     for row in table["data"]:
-        said = {"Class": row.get("ClassDefinitionId"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
+        said = {"Class": row.get("ClassDefinitionId"), "Label": row.get("Label"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
         source = row.get("MinCountFrom")
         if source:
             if "." not in str(source):
@@ -1403,3 +1423,23 @@ def facts(rulebook: dict, rows: dict = None) -> dict:
     world = rows[WORLD][0]
     out["totals"] = {k: world.get(k) for k in ("CountOfStatedFacts", "CountOfConclusions", "CountOfContradictions", "CountOfViolations", "IsConsistent")}
     return out
+
+
+def main(argv: list) -> int:
+    """python3 reasoning.py said <tables.json>: what the tables' one Reasoning row says, as JSON."""
+    import json
+    import sys
+    from pathlib import Path
+    if len(argv) != 2 or argv[0] != "said":
+        raise SystemExit(main.__doc__)
+    try:
+        print(json.dumps(said(json.loads(Path(argv[1]).read_text(encoding="utf-8")))))
+    except ReasoningError as error:
+        print(f"reasoning: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))
