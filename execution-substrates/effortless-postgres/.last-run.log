@@ -36,13 +36,13 @@ PostgreSQL Substrate: Found 52 views
   -> graphs: 1 records
   -> layout_slots: 8 records
   -> node_layouts: 28 records
-  -> page_texts: 673 records
+  -> page_texts: 674 records
   -> portrait_aliases: 37 records
   -> portraits: 18 records
   -> properties: 18 records
   -> property_axioms: 5 records
   -> rulebook_edits: 0 records
-  -> rulebook_tools: 28 records
+  -> rulebook_tools: 31 records
   -> rulebook_versions: 0 records
   -> rules: 8 records
   -> scenario_departures: 1 records
@@ -57,5 +57,5 @@ PostgreSQL Substrate: Found 52 views
   -> towns: 0 records
   -> vocabularies: 3 records
   -> vocabulary_links: 10 records
-PostgreSQL Substrate: Processed 52 views, 4257 total records
+PostgreSQL Substrate: Processed 52 views, 4261 total records
 

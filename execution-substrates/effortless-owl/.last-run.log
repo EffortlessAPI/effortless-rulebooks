@@ -10,14 +10,14 @@ Tables with computed columns: Graphs, Rules, FiringKinds, Things, Portraits, Por
 Loading ontology and data...
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/ontology.owl
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/individuals.ttl
-   Total triples: 38291
+   Total triples: 38324
 
 Loading SHACL rules...
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/effortless-owl/src/rules.shacl.ttl (167 rules)
 
 Executing SHACL-AF rules in sh:order...
    Completed 167 rules across 23 sh:order levels
-   Final triple count: 163316
+   Final triple count: 163353
 
 Extracting computed values...
    Graphs: 1 records (17 computed fields)
@@ -41,15 +41,15 @@ Extracting computed values...
    ScenarioDepartures: 1 records (1 computed fields)
    NodeLayouts: 28 records (1 computed fields)
    LayoutSlots: 8 records (1 computed fields)
-   PageTexts: 673 records (1 computed fields)
+   PageTexts: 674 records (1 computed fields)
    Engines: 3 records (1 computed fields)
-   RulebookTools: 28 records (1 computed fields)
+   RulebookTools: 31 records (1 computed fields)
    Stops: 10 records (1 computed fields)
    TownTemplates: 5 records (1 computed fields)
    AppUsers: 3 records (1 computed fields)
    AppRoles: 2 records (1 computed fields)
 
-Total: 4109 records extracted
+Total: 4113 records extracted
 Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-owl/test-answers/
 
 Description-logic check (ROBOT + HermiT)...

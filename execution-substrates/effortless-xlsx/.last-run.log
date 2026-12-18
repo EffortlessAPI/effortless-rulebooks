@@ -17,12 +17,12 @@ Sheets: ['Graphs', 'Rules', 'FiringKinds', 'Things', 'Portraits', 'PortraitAlias
   -> graphs: 1 records
   -> layout_slots: 8 records
   -> node_layouts: 28 records
-  -> page_texts: 673 records
+  -> page_texts: 674 records
   -> portrait_aliases: 37 records
   -> portraits: 18 records
   -> properties: 18 records
   -> property_axioms: 5 records
-  -> rulebook_tools: 28 records
+  -> rulebook_tools: 31 records
   -> rules: 8 records
   -> scenario_departures: 1 records
   -> scenario_fact_changes: 6 records
@@ -36,5 +36,5 @@ Sheets: ['Graphs', 'Rules', 'FiringKinds', 'Things', 'Portraits', 'PortraitAlias
   -> vocabularies: 3 records
   -> vocabulary_links: 10 records
 
-effortless-xlsx: Processed 28 entities, 4109 total records
+effortless-xlsx: Processed 28 entities, 4113 total records
 

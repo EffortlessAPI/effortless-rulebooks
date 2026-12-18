@@ -27,7 +27,7 @@ Each engine listed computed every value of the project and was compared with the
 | Project | Values compared | Engines at 100% | Not at 100% | Run |
 |---|---:|---|---|---|
 | [procedural-knowledge-ontology](rulebook-examples/procedural-knowledge-ontology/) | 276,656 | `effortless-entity-framework`, `effortless-golang`, `effortless-owl`, `effortless-postgres`, `effortless-python`, `effortless-typescript`, `effortless-xlsx` |  | 2026-12-04 |
-| [talismans-towns](rulebook-examples/talismans-towns/) | 139,910 | `effortless-owl`, `effortless-postgres`, `effortless-python`, `effortless-typescript`, `effortless-xlsx` |  | 2026-12-18 |
+| [talismans-towns](rulebook-examples/talismans-towns/) | 139,914 | `effortless-owl`, `effortless-postgres`, `effortless-python`, `effortless-typescript`, `effortless-xlsx` |  | 2026-12-18 |
 | [traffic-ticket-contest](rulebook-examples/traffic-ticket-contest/) | 23,685 | `effortless-postgres`, `effortless-python` |  | 2026-12-04 |
 | [causal-autoimmune-architecture](rulebook-examples/causal-autoimmune-architecture/) | 4,731 | `effortless-owl`, `effortless-postgres`, `effortless-xlsx` |  | 2026-12-04 |
 | [star-trek](toy-rulebooks/star-trek/) | 3,961 | `effortless-postgres`, `xlsx` |  | 2026-12-04 |
