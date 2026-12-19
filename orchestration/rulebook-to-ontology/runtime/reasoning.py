@@ -29,9 +29,11 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
   chain        ``P`` from ``Q`` then ``R``: a table ``<P>Paths`` of every pair of rows that meet (a ``Q`` fact ending where
                an ``R`` fact begins); a path holds when both rows do, and ``P``'s table gathers the paths.
                Switch ``ChainIsOn``.
-  transitive   ``P`` over any number of links: the property's table holds a row for every pair of individuals, its
+  transitive   ``P`` over any number of links: the property's table holds a row for every pair a path can join (the
+               closure of every link that could hold directly: stated here, or named by a row of another table), its
                direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
-               depth. Switch ``TransitiveIsOn``.
+               depth. Switch ``TransitiveIsOn``. A pair no path can join never holds, whatever is switched on, so it
+               has no row: the rows grow with what can hold, not with the square of the world.
   domain, range  whoever a fact of the property is said of (or links to) is of the class: a count on ``Individuals``.
                Switch ``DomainRangeIsOn``.
   subclass     a member of a class is a member of each class it is a kind of. Switch ``SubclassIsOn``.
@@ -114,6 +116,24 @@ def _snake(name: str) -> str:
 def closure_view(table: str, edge_filter: str) -> str:
     """The name every substrate gives a filtered closure (orchestration/shared.py closure_view_name)."""
     return f"vw_{_snake(table)}_closure_where_{_snake(edge_filter)}"
+
+
+def _reachable(edges: set) -> set:
+    """Every (a, c) joined by one or more of the edges: the transitive closure, by a walk from each start."""
+    nexts = defaultdict(set)
+    for a, b in edges:
+        nexts[a].add(b)
+    closed = set()
+    for start in list(nexts):
+        seen, todo = set(), list(nexts[start])
+        while todo:
+            b = todo.pop()
+            if b in seen:
+                continue
+            seen.add(b)
+            todo.extend(nexts.get(b, ()))
+        closed.update((start, b) for b in seen)
+    return closed
 
 
 def _words(name: str) -> str:
@@ -755,7 +775,7 @@ class _Reasoning:
         """Every fact of a property is a row of the property's own table, with one field that says it holds. A fact
         another table makes true (a subproperty's row, a chain's path) needs a row here to be true of: the rows are
         written with the data, one for each pair of ends some row elsewhere names, and the formula decides which hold.
-        A transitive property has a row for every pair, and its closure over the direct links."""
+        A transitive property has a row for every pair a path of direct links can join, and its closure over them."""
         table, backwards = self.home(prop)
         sources = self.direct(prop)
         own = [s for s in sources if s.table is table and s.reversed == backwards]
@@ -769,9 +789,15 @@ class _Reasoning:
         self.pair_keys(table)
         stated = [f["name"] for f in table.body["schema"] if f["type"] == "raw" and f["datatype"] == "boolean"]
         have = set(table.ends.values())
-        if transitive or linear:
+        if linear:
             ids = [r[INDIVIDUAL_KEY] for r in self.rb[INDIVIDUALS]["data"]]
             wanted = [(a, b) for a in ids for b in ids]
+        elif transitive:
+            # Every link that could hold directly (a row here, or a pair some row of another table makes true), closed over: switches
+            # only take links away, so a pair this does not reach can never hold. Until 2026-12-19 every pair of individuals was a row
+            # (a world of 257: 65,792 rows, 94 percent of them never true, and Postgres closed over the whole world again for each).
+            direct = set(have) | {(pair[1], pair[0]) if backwards else pair for s in foreign for pair in self.ends_of(s).values()}
+            wanted = sorted(_reachable(direct))
         else:
             wanted = sorted({(pair[1], pair[0]) if backwards else pair for s in foreign for pair in self.ends_of(s).values()})
         owner = next(p for p, t in self.owner.items() if t is table)
