@@ -1474,9 +1474,14 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
                     raise OntologyFormError(f"{pid}: SubPropertyOf names {pid} itself; a broader "
                                             f"property is another property")
                 axiom(f"{kind}:{pid}~{other}", kind, pid, other, None)
+    # An axiom row is what the concepts say of it, over what the base's own row holds besides: a stored column the
+    # mapping does not model (whose axiom it is, say) stays with its axiom, and an axiom that is new has it blank.
+    # (Rebuilt from the five modelled columns alone, every axiom of a base with one more column came back changed.)
     base_axioms = [a["PropertyAxiomId"] for a in base["PropertyAxioms"]["data"]]
-    axiom_rows = [axioms[a] for a in [*(a for a in base_axioms if a in axioms),
-                                      *(a for a in axioms if a not in base_axioms)]]
+    base_axiom = {a["PropertyAxiomId"]: _stored_row(base["PropertyAxioms"], a) for a in base["PropertyAxioms"]["data"]}
+    blank_axiom = _stored_row(base["PropertyAxioms"], {})
+    axiom_rows = [{**base_axiom.get(a, blank_axiom), **axioms[a]}
+                  for a in [*(a for a in base_axioms if a in axioms), *(a for a in axioms if a not in base_axioms)]]
 
     # ---- The facts the concept tables state.
     world = {}

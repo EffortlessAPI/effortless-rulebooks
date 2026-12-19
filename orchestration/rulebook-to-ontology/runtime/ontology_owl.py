@@ -54,9 +54,12 @@ Every other term is written in the ontology's own namespace (``__meta__``
 ``VocabularyLinks`` are optional: a rulebook without them has no outside links.
 
 ``to_owl(rulebook, switched=True)`` writes only the axioms of the rules that are
-switched on (``Rules.IsEnabled``, through ``FiringKinds``): the ontology a reasoner
-is compared with for one state of the switches. Declarations, labels, vocabulary
-links and facts are always written.
+switched on (``Rules.IsEnabled``, through ``FiringKinds``) and only the properties
+that are in the ontology (``Properties.IsOutOfOntology`` not true: a property that
+is out goes with its facts, every axiom that names it and its links, see
+``without_properties_out``): the ontology a reasoner is compared with for one state
+of the switches. The other declarations, labels, vocabulary links and facts are
+always written.
 
 Which facts are in effect is the rulebook's own computed ``Statements.IsInEffect``.
 Nothing here computes a rule; a rulebook that has not been built is refused.
@@ -526,10 +529,36 @@ def defined_by_rows(rulebook: dict) -> tuple:
     return doc, extra, [left_out[name] for name in sorted(left_out)]
 
 
+def without_properties_out(rulebook: dict) -> dict:
+    """The rulebook without the properties that are switched out of its ontology (``Properties.IsOutOfOntology``): each
+    such property, the facts stated with it, every axiom that names it and its links to other vocabularies. A property
+    that is out holds no fact and no rule concludes one (``Firings.Applies``), so the ontology a reasoner is asked to
+    hold the rules against is the ontology without it: its axioms left in, an ancestor link nobody states was concluded
+    by the reasoner and by nothing here. The rulebook handed in is not changed."""
+    properties = rulebook.get("Properties")
+    if not of.is_table(properties):
+        return rulebook
+    out = {p["PropertyId"] for p in properties["data"] if p.get("IsOutOfOntology") is True}
+    if not out:
+        return rulebook
+    kept = dict(rulebook)
+
+    def keep(table: str, names) -> None:
+        if of.is_table(rulebook.get(table)):
+            kept[table] = {**rulebook[table], "data": [r for r in rulebook[table]["data"] if not names(r) & out]}
+
+    keep("Properties", lambda r: {r["PropertyId"]})
+    keep("PropertyAxioms", lambda r: {r.get("Property"), r.get("First"), r.get("Second")})
+    keep("Statements", lambda r: {r.get("Property")})
+    keep("VocabularyLinks", lambda r: {r.get("Property")})
+    return kept
+
+
 def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None, stated: bool = False,
            extra: list | None = None, functional: bool = False, definitions: bool | None = None) -> str:
     """An ontology-form rulebook as OWL 2 in Turtle. With ``switched``, only the axioms of
-    the rules that are switched on. ``namespace`` is the IRI every term starts with when the
+    the rules that are switched on, and only the properties that are in the ontology
+    (``without_properties_out``). ``namespace`` is the IRI every term starts with when the
     rulebook's __meta__ names none; ``stated`` writes the stated facts of an ontology nothing has built.
     ``extra`` is further triples the ontology form has no table for (domain_ontology.build gives them): each
     (subject, predicate, object) in Turtle terms, ``{Name}`` standing for a class or property of this ontology,
@@ -544,6 +573,8 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
     is asked to hold the RULES against, and a definition is no rule with a switch)."""
     if definitions is None:
         definitions = not switched
+    if switched:
+        rulebook = without_properties_out(rulebook)
     if definitions:
         rulebook, more, _ = defined_by_rows(rulebook)
         extra = list(extra or []) + more
@@ -664,7 +695,8 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
     out = [f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}\n"
            f"# Generated from the rulebook by rulebook-to-ontology.\n"
            f"# Change the rulebook, not this file."
-           + ("\n# Only the axioms of the rules that are switched on are written." if switched else "") + "\n"]
+           + ("\n# Only the axioms of the rules that are switched on are written, and only the properties that are in the ontology."
+              if switched else "") + "\n"]
     out.append("".join(f"@prefix {prefix}: <{namespace}> .\n" for prefix, namespace in o.prefixes))
 
     # ---- the ontology itself

@@ -269,6 +269,7 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
     rules_on = {r["RuleId"] for r in rulebook["Rules"]["data"] if r.get("IsEnabled") is True}
     known_rules = {r["RuleId"] for r in rulebook["Rules"]["data"]}
     holds = {(s["Subject"], s["Property"], s.get("ObjectThing")): s.get("Holds") is True for s in statements}
+    out_of_ontology = {p["PropertyId"]: p.get("Label") or p["PropertyId"] for p in onto.properties if p.get("IsOutOfOntology") is True}
     turtle = ontology_owl.to_owl(rulebook, switched=True)
     base = reason(turtle)
     result = {"ran": base["ran"], "reasoner": base.get("reasoner"), "rulesOn": sorted(rules_on), "questions": []}
@@ -297,6 +298,11 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
         off = [r for r in needs if r not in rules_on]
         if off:
             result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off)})
+            continue
+        # A kind of fact switched out of the ontology is not in the file HermiT reads (to_owl, switched): nothing is
+        # known of it there or here, so the question is not one this state of the ontology can be asked.
+        if prop in out_of_ontology:
+            result["questions"].append({**q, "asked": False, "reason": f"needs {out_of_ontology[prop]} in the ontology: it is switched out"})
             continue
         s_iri, o_iri = onto.thing_iri[subject], onto.thing_iri[obj]
         p_iri = RDF_TYPE if prop == onto.type_pid else onto.property_iri[prop]

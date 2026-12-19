@@ -186,6 +186,13 @@ class Ask(unittest.TestCase):
         for row in self.rulebook["Rules"]["data"]:
             row["IsEnabled"] = row["RuleId"] in rules
 
+    def every_kind_in(self):
+        """The questions were written for her seed, where every kind of fact is in the ontology; a built-in town starts
+        with some switched out (grandparent among them, 2026-12-19)."""
+        for p in self.rulebook["Properties"]["data"]:
+            if p.get("IsCarried") is not True:
+                p["IsOutOfOntology"] = False
+
     def engine_holds(self, *ids):
         """Stand in for an engine's values: these facts hold (the app's test asks each real engine)."""
         for st in self.rulebook["Statements"]["data"]:
@@ -207,8 +214,23 @@ class Ask(unittest.TestCase):
         self.assertGreaterEqual(len(self.questions()), 5)
         self.assertEqual(r["questions"][-1]["reason"], "needs these rules on: inverse, symmetric, chain, domain, disjoint")
 
+    def test_a_question_about_a_kind_that_is_out_of_the_ontology_is_not_asked(self):
+        # The file HermiT reads says nothing of a kind of fact that is switched out, and no engine concludes it: the
+        # question is left unasked, in words, and the others are answered as before.
+        self.switch_on()
+        self.every_kind_in()
+        next(p for p in self.rulebook["Properties"]["data"] if p["PropertyId"] == "isGrandparentOf")["IsOutOfOntology"] = True
+        self.engine_holds("Donny|isChildOf|Martin", "Clara|isSpouseOf|Martin", "Dax|isFriendOf|Donny", "BremenElementary|isA|School")
+        r = owl_reasoner.ask(self.rulebook, "her seed, grandparent switched out")
+        self.assertTrue(r["ran"], r)
+        unasked = [q for q in r["questions"] if not q["asked"]]
+        self.assertEqual([(q["id"], q["reason"]) for q in unasked], [("cq-04", "needs is grandparent of in the ontology: it is switched out")])
+        self.assertEqual((r["asked"], r["skipped"]), (len(self.questions()) - 1, 1))
+        self.assertTrue(r["agree"], [q for q in r["questions"] if q["asked"] and not (q["hermitAgrees"] and q["engineAgrees"])])
+
     def test_hermit_answers_every_question_as_an_ontologist_expects(self):
         self.switch_on()
+        self.every_kind_in()
         self.engine_holds("Donny|isChildOf|Martin", "Clara|isSpouseOf|Martin", "Dax|isFriendOf|Donny", "Otto|isGrandparentOf|Donny",
                           "BremenElementary|isA|School")
         r = owl_reasoner.ask(self.rulebook, "her seed, her five rules on")
@@ -226,6 +248,7 @@ class Ask(unittest.TestCase):
 
     def test_an_engine_that_concludes_what_does_not_hold_disagrees(self):
         self.switch_on()
+        self.every_kind_in()
         self.engine_holds("Donny|isChildOf|Martin", "Clara|isSpouseOf|Martin", "Dax|isFriendOf|Donny", "Otto|isGrandparentOf|Donny",
                           "BremenElementary|isA|School", "Martin|isSpouseOf|Donny")
         r = owl_reasoner.ask(self.rulebook, "an engine that says Martin is Donny's spouse")

@@ -178,6 +178,23 @@ class EdgeCases(unittest.TestCase):
             of.inject(self.rulebook([{"Count": 1}]), TEMPLATE)
 
 
+def with_a_many_valued_value(template: dict) -> dict:
+    """The town with one property more: a value a thing may have several of (two nicknames for one person). The town
+    itself has had none since has age left it (2026-12-19), and such a property is a table of its own in the concept
+    form, which this test holds; the rows are made the way the town's own are (a copy of an address and of its fact)."""
+    town = json.loads(json.dumps(template))
+    address = next(p for p in town["Properties"]["data"] if p["PropertyId"] == "hasAddress")
+    town["Properties"]["data"].append({**address, "PropertyId": "hasNickname", "Label": "has nickname", "Name": "has nickname",
+                                       "HasOneCurrentValue": False, "DomainClass": None,
+                                       "SortOrder": max(p["SortOrder"] for p in town["Properties"]["data"]) + 1})
+    said = next(s for s in town["Statements"]["data"] if s["Property"] == "hasAddress" and s["IsInEffect"])
+    last = max(s["SortOrder"] for s in town["Statements"]["data"] if type(s.get("SortOrder")) is int)
+    for i, nickname in enumerate(("Bud", "Chief"), start=1):
+        town["Statements"]["data"].append({**said, "StatementId": f"{said['Subject']}|hasNickname|{nickname}", "Property": "hasNickname",
+                                           "ObjectValue": nickname, "SortOrder": last + i, "ActivationSeq": last + i})
+    return town
+
+
 class TownsItself(unittest.TestCase):
     def setUp(self):
         self.concepts = through_file(of.extract(TEMPLATE))
@@ -186,7 +203,7 @@ class TownsItself(unittest.TestCase):
     def test_her_ontology_becomes_concept_tables(self):
         c = self.concepts
         # The rulebook file is version 1, whatever town was last made the starting point (2026-12-14: a town of six, Otto
-        # gone, hasAge out of the ontology; it will change again). So who and what the concept tables hold is read off the
+        # gone; it will change again). So who and what the concept tables hold is read off the
         # ontology's own rows, the facts in effect in the page's order, and never a list of names kept here.
         facts = sorted((s for s in TEMPLATE["Statements"]["data"] if s["IsInEffect"]), key=lambda s: s["SortOrder"])
         self.assertTrue(facts, "the ontology states nothing: there is nothing to hold the concept tables to")
@@ -214,8 +231,10 @@ class TownsItself(unittest.TestCase):
         for prop in ("isParentOf", "isSpouseOf", "isFriendOf", "attends"):
             self.assertEqual([(r["Subject"], r["Object"]) for r in c[prop]["data"]],
                              [(s["Subject"], s["ObjectThing"]) for s in facts if s["Property"] == prop], prop)
-        self.assertEqual([(r["Subject"], r["Value"]) for r in c["hasAge"]["data"]],
-                         [(s["Subject"], int(s["ObjectValue"])) for s in facts if s["Property"] == "hasAge"])
+        # A value a thing may have several of is a table of its own: a row for each value said.
+        more = with_a_many_valued_value(TEMPLATE)
+        self.assertEqual([(r["Subject"], r["Value"]) for r in through_file(of.extract(more))["hasNickname"]["data"]],
+                         [(s["Subject"], s["ObjectValue"]) for s in more["Statements"]["data"] if s["Property"] == "hasNickname"])
         # The concept rulebook holds concepts: none of the model's or the page's tables.
         tables = [k for k, v in c.items() if of.is_table(v)]
         # (Which classes and properties there are is the town's own: read from its rows, never typed in here.)
@@ -226,7 +245,7 @@ class TownsItself(unittest.TestCase):
         self.assertEqual(tables[-3:], ["Portraits", "ERBTables", "ERBFields"])
         between = tables[2 + len(classes):-3]
         self.assertTrue(between and set(between) <= properties, between)        # then a table per many-valued property
-        for prop in ("isParentOf", "isChildOf", "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf", "isAncestorOf"):
+        for prop in ("isParentOf", "isChildOf", "isSpouseOf", "isFriendOf", "attends", "isGrandparentOf", "isAncestorOf"):
             self.assertIn(prop, between)
         self.assertFalse({"Statements", "Firings", "Rules", "Graphs", "PageTexts", "Properties", "PropertyAxioms"} & set(tables))
         # Her ontology's links to outside vocabularies are not concepts.
@@ -239,12 +258,14 @@ class TownsItself(unittest.TestCase):
         self.assertEqual((attends["Subject"], attends["Object"]), ("Student", "School"))   # domain, range
         parent = {f["name"]: f.get("RelatedTo") for f in c["isParentOf"]["schema"]}
         self.assertEqual((parent["Subject"], parent["Object"]), ("Things", "Things"))     # neither
-        value = next(f for f in c["hasAge"]["schema"] if f["name"] == "Value")
-        self.assertEqual((value["type"], value["datatype"]), ("raw", "integer"))          # a datatype property
+        more = with_a_many_valued_value(TEMPLATE)
+        many = through_file(of.extract(more))
+        value = next(f for f in many["hasNickname"]["schema"] if f["name"] == "Value")
+        self.assertEqual((value["type"], value["datatype"]), ("raw", "string"))           # a datatype property
+        self.assertEqual({t["name"]: t["role"] for t in of.describe(many, more)["tables"]}["hasNickname"], "values")
         described = of.describe(c, TEMPLATE)
         roles = {t["name"]: t["role"] for t in described["tables"]}
-        self.assertEqual((roles["Person"], roles["isParentOf"], roles["hasAge"], roles["Things"]),
-                         ("class", "relationship", "values", "individuals"))
+        self.assertEqual((roles["Person"], roles["isParentOf"], roles["Things"]), ("class", "relationship", "individuals"))
         grade = next(p for p in described["properties"] if p["id"] == "hasGradeLevel")
         self.assertEqual((grade["home"], grade["table"], grade["single"], grade["domain"], grade["datatype"]),
                          ("column", "Student", True, "Student", "integer"))
@@ -566,8 +587,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                                               "values": {"ThingId": "Stanley"}}], TEMPLATE)
         # A copy of what the structure says is not where to change it.
         with self.assertRaisesRegex(of.OntologyFormError, "follows the table or field"):
-            of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBFields", "key": "hasAge.Value",
-                                              "values": {"Datatype": "string"}}], TEMPLATE)
+            of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBFields", "key": "Person.hasAddress",
+                                              "values": {"Datatype": "integer"}}], TEMPLATE)
         with self.assertRaisesRegex(of.OntologyFormError, "no place for it"):
             of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBTables", "key": "Person",
                                               "values": {"IsTenantScoped": True}}], TEMPLATE)
