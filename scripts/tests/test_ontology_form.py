@@ -218,9 +218,17 @@ class TownsItself(unittest.TestCase):
                          [(s["Subject"], int(s["ObjectValue"])) for s in facts if s["Property"] == "hasAge"])
         # The concept rulebook holds concepts: none of the model's or the page's tables.
         tables = [k for k, v in c.items() if of.is_table(v)]
-        self.assertEqual(tables, ["__meta__", "Things", "Person", "School", "Student", "isParentOf", "isChildOf",
-                                  "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf",
-                                  "isAncestorOf", "isSiblingOf", "Portraits", "ERBTables", "ERBFields"])
+        # (Which classes and properties there are is the town's own: read from its rows, never typed in here.)
+        classes = [t["ThingId"] for t in TEMPLATE["Things"]["data"] if t["Kind"] == "class"]
+        properties = {p["PropertyId"] for p in TEMPLATE["Properties"]["data"]}
+        self.assertEqual(tables[:2], ["__meta__", "Things"])
+        self.assertEqual(tables[2:2 + len(classes)], classes)                    # a table per class, in the classes' order
+        self.assertEqual(tables[-3:], ["Portraits", "ERBTables", "ERBFields"])
+        between = tables[2 + len(classes):-3]
+        self.assertTrue(between and set(between) <= properties, between)        # then a table per many-valued property
+        for prop in ("isParentOf", "isChildOf", "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf", "isAncestorOf"):
+            self.assertIn(prop, between)
+        self.assertFalse({"Statements", "Firings", "Rules", "Graphs", "PageTexts", "Properties", "PropertyAxioms"} & set(tables))
         # Her ontology's links to outside vocabularies are not concepts.
         self.assertIn("VocabularyLinks", TEMPLATE)
         self.assertFalse({"Vocabularies", "VocabularyLinks"} & set(tables))
@@ -375,7 +383,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
             {"op": "insert", "table": "Person", "values": {"Thing": "Liam"}},
             {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Liam", "Object": "Donny"}})
         liam = stored(after["Things"])["Liam"]
-        self.assertEqual((liam["Kind"], liam["SortOrder"]), ("individual", 11))   # after the 10 there
+        last = max(t["SortOrder"] for t in TEMPLATE["Things"]["data"])
+        self.assertEqual((liam["Kind"], liam["SortOrder"]), ("individual", last + 1))   # after everything there
         friend = stored(after["Statements"])["Liam|isFriendOf|Donny"]
         self.assertEqual((friend["Subject"], friend["Property"], friend["ObjectThing"], friend["ObjectValue"]),
                          ("Liam", "isFriendOf", "Donny", None))
@@ -396,10 +405,17 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual(row["SortOrder"][1], self.listed)
 
     def test_a_cell_changed_replaces_the_one_current_value(self):
-        d = self.changed({"op": "patch", "table": "Student", "key": "Donny", "values": {"hasGradeLevel": 5}})
-        self.assertEqual(sorted(d["Statements"]["~"]), ["Donny|hasGradeLevel|4", "Donny|hasGradeLevel|5"])
-        self.assertEqual(d["Statements"]["~"]["Donny|hasGradeLevel|4"], {"IsStated": (True, False)})
-        self.assertEqual(d["Statements"]["~"]["Donny|hasGradeLevel|5"]["IsStated"], (False, True))
+        grades = {s["ObjectValue"]: s for s in TEMPLATE["Statements"]["data"] if s["Subject"] == "Donny" and s["Property"] == "hasGradeLevel"}
+        now = next(v for v, s in grades.items() if s["IsStated"])               # the grade the town says he is in
+        new = str(int(now) + 2)
+        d = self.changed({"op": "patch", "table": "Student", "key": "Donny", "values": {"hasGradeLevel": int(new)}})
+        self.assertEqual(d["Statements"]["~"][f"Donny|hasGradeLevel|{now}"], {"IsStated": (True, False)})
+        if new in grades:                                                       # a row that was there, switched on
+            self.assertEqual(sorted(d["Statements"]["~"]), sorted([f"Donny|hasGradeLevel|{now}", f"Donny|hasGradeLevel|{new}"]))
+            self.assertEqual(d["Statements"]["~"][f"Donny|hasGradeLevel|{new}"]["IsStated"], (False, True))
+        else:                                                                   # a value nobody had said: a new row
+            self.assertEqual(sorted(d["Statements"]["~"]), [f"Donny|hasGradeLevel|{now}"])
+            self.assertEqual(d["Statements"]["+"], [f"Donny|hasGradeLevel|{new}"])
         self.assertEqual(list(d), ["Statements"])
 
     def test_a_new_class_and_a_relationship_to_it(self):
@@ -452,15 +468,15 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
     def test_transitive_and_broader_properties_are_cells_of_erbtables(self):
         d = self.changed(
-            {"op": "addProperty", "name": "isClassmateOf", "label": "is classmate of"},   # (isSiblingOf is the ontology's own since 2026-12-13)
+            {"op": "addProperty", "name": "isPenPalOf", "label": "is pen pal of"},   # (a property no town of the project has)
             {"op": "addProperty", "name": "isRelatedTo", "label": "is related to"},
             {"op": "patch", "table": "ERBTables", "key": "isRelatedTo", "values": {"IsTransitive": True, "IsSymmetric": True}},
-            {"op": "patch", "table": "ERBTables", "key": "isClassmateOf", "values": {"SubPropertyOf": "isRelatedTo"}},
+            {"op": "patch", "table": "ERBTables", "key": "isPenPalOf", "values": {"SubPropertyOf": "isRelatedTo"}},
             {"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isAncestorOf, isRelatedTo"}},
             {"op": "patch", "table": "ERBTables", "key": "isAncestorOf", "values": {"IsTransitive": False}})
-        self.assertEqual(d["Properties"]["+"], ["isClassmateOf", "isRelatedTo"])
+        self.assertEqual(d["Properties"]["+"], ["isPenPalOf", "isRelatedTo"])
         self.assertEqual(d["Properties"]["~"], {"isAncestorOf": {"IsTransitive": (True, False)}})
-        self.assertEqual(d["PropertyAxioms"], {"+": ["subproperty:isClassmateOf~isRelatedTo", "subproperty:isParentOf~isRelatedTo"]})
+        self.assertEqual(d["PropertyAxioms"], {"+": ["subproperty:isParentOf~isRelatedTo", "subproperty:isPenPalOf~isRelatedTo"]})
         self.assertEqual(sorted(d), ["Properties", "PropertyAxioms"])
         after = self.after(
             {"op": "addProperty", "name": "isRelatedTo"},
@@ -519,7 +535,9 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         d = self.changed({"op": "removeTable", "table": "School"})
         self.assertEqual(d["Things"], {"-": ["School"]})
         self.assertEqual(d["Properties"], {"~": {"attends": {"RangeClass": ("School", None)}}})
-        self.assertEqual(d["VocabularyLinks"], {"-": ["School~explainer:School", "School~schema:School"]})
+        links = sorted(v["VocabularyLinkId"] for v in TEMPLATE["VocabularyLinks"]["data"] if v["Thing"] == "School")
+        self.assertTrue(links)
+        self.assertEqual(d["VocabularyLinks"], {"-": links})
 
     def test_what_the_ontology_cannot_hold_is_refused_in_words(self):
         def broken(change, message):

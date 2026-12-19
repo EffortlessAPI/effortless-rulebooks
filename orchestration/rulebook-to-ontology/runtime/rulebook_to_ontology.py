@@ -101,7 +101,10 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
     out = {
         f"{stem}.concepts.json": rulebook_layout.format_document(concepts),
         f"{stem}.ontology.json": rulebook_layout.format_document(ontology),
-        f"{stem}.ttl": oo.to_owl(ontology, namespace=namespace, stated=stated, extra=extra, functional=stated),
+        # (definitions=False: a rulebook of tables says its defined classes through `extra`; the classes an ontology-form
+        # rulebook holds as rows are its own export's to write, ontology_owl.to_owl, and the tables written from one do
+        # not say them back yet)
+        f"{stem}.ttl": oo.to_owl(ontology, namespace=namespace, stated=stated, extra=extra, functional=stated, definitions=False),
         f"{stem}.shapes.ttl": shapes.to_shacl(ontology, namespace=namespace, stated=stated, additions=reading.shapes),
     }
     if profile == "exact-source":

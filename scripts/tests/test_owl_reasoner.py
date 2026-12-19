@@ -125,11 +125,21 @@ class Compare(unittest.TestCase):
         self.assertEqual(r["facts"], r["here"]["facts"])
         self.assertEqual((r["onlyHere"], r["onlyReasoner"], r["selfLinks"], r["pending"]), ([], [], [], []))
 
-    def test_a_conclusion_the_rulebook_lacks_is_a_difference(self):
-        # Hand the comparison rows that say the inverse rule is on while holding none of its conclusions.
+    def lose_the_inverse_conclusions(self):
+        """The rows say the inverse rule is on and hold none of its conclusions (whatever town version 1 is today, and
+        whichever of its rules are on: until 2026-12-18 these tests counted on a version 1 with every rule off)."""
         for row in self.rulebook["Rules"]["data"]:
             if row["RuleId"] == "inverse":
                 row["IsEnabled"] = True
+        lost = [s for s in self.rulebook["Statements"]["data"] if s["Property"] == "isChildOf" and s.get("IsStated") is not True and s.get("Holds") is True]
+        for s in lost:
+            s["Holds"] = None
+        label = {t["ThingId"]: t["Label"] for t in self.rulebook["Things"]["data"]}
+        return sorted(f"{label[s['Subject']]} is child of {label[s['ObjectThing']]}" for s in lost)
+
+    def test_a_conclusion_the_rulebook_lacks_is_a_difference(self):
+        # Hand the comparison rows that say the inverse rule is on while holding none of its conclusions.
+        self.assertIn("Martin is child of Otto", self.lose_the_inverse_conclusions())
         r = owl_reasoner.compare(self.rulebook, "a rulebook that misses its inverse conclusions")
         self.assertFalse(r["agree"])
         self.assertIn("Martin is child of Otto", r["onlyReasoner"])
@@ -143,9 +153,7 @@ class Compare(unittest.TestCase):
         self.assertEqual(r["onlyHere"], ["Otto is parent of Clara"])
 
     def test_a_fact_the_rulebook_marks_pending_is_not_a_difference(self):
-        for row in self.rulebook["Rules"]["data"]:
-            if row["RuleId"] == "inverse":
-                row["IsEnabled"] = True
+        lost = self.lose_the_inverse_conclusions()
         for s in self.rulebook["Statements"]["data"]:
             if s["Property"] == "isChildOf":
                 s["PendingUnit"] = 1
@@ -154,7 +162,8 @@ class Compare(unittest.TestCase):
         r = owl_reasoner.compare(self.rulebook, "a rulebook that says what it has not reached")
         self.assertTrue(r["agree"])
         self.assertFalse(r["exact"])
-        self.assertEqual(sorted(r["pending"]), ["Martin is child of Otto", "Tessa is child of Martin", "Donny is child of Martin"])
+        self.assertGreaterEqual(len(lost), 2)
+        self.assertEqual(sorted(r["pending"]), lost)
 
     def test_values_the_rulebook_does_not_carry_are_asked_for(self):
         for s in self.rulebook["Statements"]["data"]:
@@ -183,12 +192,20 @@ class Ask(unittest.TestCase):
             if st["StatementId"] in ids:
                 st["Holds"] = True
 
+    def questions(self):
+        return self.rulebook["CompetencyQuestions"]["data"]
+
     def test_a_question_is_asked_only_with_its_rules_on(self):
-        r = owl_reasoner.ask(self.rulebook, "her seed, every rule off")
+        # Each question says which rules it needs; with every rule off none is asked, and each says why.
+        # (Set here: the town that is version 1 today asks its questions whatever is switched on.)
+        for q in self.questions():
+            q["RulesOn"] = ",".join(HERS)
+        self.switch_on(())
+        r = owl_reasoner.ask(self.rulebook, "the town, every rule off")
         self.assertTrue(r["ran"], r)
-        self.assertEqual((r["asked"], r["skipped"]), (0, 8))
-        self.assertEqual(next(q for q in r["questions"] if q["id"] == "cq-08")["reason"],
-                         "needs these rules on: inverse, symmetric, chain, domain, disjoint")
+        self.assertEqual((r["asked"], r["skipped"]), (0, len(self.questions())))
+        self.assertGreaterEqual(len(self.questions()), 5)
+        self.assertEqual(r["questions"][-1]["reason"], "needs these rules on: inverse, symmetric, chain, domain, disjoint")
 
     def test_hermit_answers_every_question_as_an_ontologist_expects(self):
         self.switch_on()
@@ -196,10 +213,12 @@ class Ask(unittest.TestCase):
                           "BremenElementary|isA|School")
         r = owl_reasoner.ask(self.rulebook, "her seed, her five rules on")
         self.assertTrue(r["ran"], r)
-        self.assertEqual(r["asked"], 8)
+        self.assertEqual(r["asked"], len(self.questions()))
         answers = {q["id"]: (q["hermit"], q["engine"]) for q in r["questions"]}
+        expected = {q["CompetencyQuestionId"]: q["Expected"] for q in self.questions()}
+        self.assertEqual((expected["cq-06"], expected["cq-07"]), ("does-not-hold", "not-known"), "the two questions this test reads")
         self.assertEqual(answers["cq-06"], ("does-not-hold", "not-known"), "the open-world rulebook never says FALSE")
-        self.assertEqual(answers["cq-08"], ("not-known", "not-known"))
+        self.assertEqual(answers["cq-07"], ("not-known", "not-known"))
         self.assertTrue(r["agree"], [q for q in r["questions"] if not (q["hermitAgrees"] and q["engineAgrees"])])
         school = next(q for q in r["questions"] if q["id"] == "cq-05")
         self.assertEqual((school["closedWorld"], school["afterRL"]), ("absent", "present"),

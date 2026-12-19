@@ -8,11 +8,13 @@ call it: oss-ontology-rulebook-to-owl and oss-owl-to-ontology-rulebook.
 
 What holds here:
 
-* The export of the town rulebook is RDF, and holds EVERY statement of the Turtle
-  model her own page offers for download, with the rebuild's one swap made in it (the
-  domain of attends, hasGradeLevel and hasRole is Student, not Person: her_turtle_as_rebuilt).
-  Her page is downloaded each run (her file is not copied into the repo), so a change to
-  her page fails here and says what changed.
+* The export of the town rulebook is RDF, an ontology in its own namespace: every class,
+  property and individual it declares is its own, or a term of a vocabulary it links to.
+  (Until 2026-12-17 five terms were written under the IRIs of the page the project began
+  from, and this test downloaded that page at every run to hold the export to its Turtle
+  model. Every term is the project's own since, and nothing downloads that page.)
+* The classes the rulebook defines as rows (ClassDefinitions) are in the export as the
+  equivalences they are, and come back as the same rows.
 * The export laid back over the rulebook gives the rulebook back: its things, properties,
   axioms, vocabulary links and stated facts unchanged.
 * Each kind of row is the OWL it should be (a small hand-made ontology shows each line of
@@ -25,7 +27,7 @@ What holds here:
 
     python3 scripts/tests/test_ontology_owl.py        (or pytest)
 
-Needs rdflib (pip install rdflib) and, for the first test, curl and the network.
+Needs rdflib (pip install rdflib).
 """
 import json
 import os
@@ -47,9 +49,6 @@ import rdflib.compare  # noqa: E402
 from rdflib import Literal, URIRef  # noqa: E402
 from rdflib.namespace import OWL, RDF, RDFS, XSD  # noqa: E402
 
-HER_PAGE = "https://jessicatalisman.substack.com/p/what-is-an-ontology"
-
-
 def south_park() -> dict:
     return of.load_template()
 
@@ -60,79 +59,51 @@ def graph(turtle: str) -> rdflib.Graph:
     return g
 
 
-def her_turtle() -> str:
-    """The Turtle model her page offers for download, read out of the page as it is now."""
-    if not shutil.which("curl"):
-        raise AssertionError("curl is needed to download her page")
-    done = subprocess.run(["curl", "-sS", "--fail", "--location", "--max-time", "120", HER_PAGE], capture_output=True)
-    if done.returncode != 0:
-        raise AssertionError(f"Could not download her page ({HER_PAGE}): {done.stderr.decode('utf-8', 'replace').strip()}")
-    html = done.stdout.decode("utf-8")
-    scripts = re.findall(r"<script(?![^>]*src=)[^>]*>([\s\S]*?)</script>", html)
-    script = next((s for s in scripts if "function reason()" in s), None)
-    if script is None:
-        raise AssertionError("Her page changed: no inline script defines reason()")
-    found = re.search(r'var MODEL_TURTLE = ("(?:[^"\\]|\\.)*");', script)
-    if found is None:
-        raise AssertionError("Her page changed: its script no longer holds the Turtle model it offers "
-                             "for download (var MODEL_TURTLE)")
-    return json.loads(found.group(1))
-
-
-# The one place the town rebuild says something her model does not (owner, 2026-12-04: "on OUR end we want to
-# just BASICALLY search/replace person<->student - since that just tells the story better"). Her model gives attends,
-# hasGradeLevel and hasRole the domain Person; the rebuild gives them the domain Student, a class of its own (its own
-# namespace, never hers) that is a kind of her Person, and Person is only ever stated. Her page's tab-1 footer in the
-# rebuild says so (PageTexts footer-swap); testing/her-app/lib.mjs withStudentDomain makes the same swap in her
-# page's script. A swap that no longer finds its text fails: her model changed.
-HER_PERSON_DOMAIN = "rdfs:domain :Person ;"
-
-
-def her_turtle_as_rebuilt() -> str:
-    """Her page's Turtle model with the rebuild's one swap made in it: the domain of attends, hasGradeLevel and
-    hasRole is Student (in the rebuild's namespace, __meta__ model_namespace), and Student is a class, a kind of
-    her Person."""
-    text = her_turtle()
-    if text.count(HER_PERSON_DOMAIN) != 3:
-        raise AssertionError(f"Her page changed: its model no longer says {HER_PERSON_DOMAIN!r} of exactly three properties")
-    namespace = {r["MetaKey"]: r.get("StringValue") for r in south_park()["__meta__"]["data"]}["model_namespace"]
-    return (f"@prefix towns: <{namespace}> .\n"
-            + text.replace(HER_PERSON_DOMAIN, "rdfs:domain towns:Student ;")
-            + '\ntowns:Student a owl:Class ;\n    rdfs:label "Student" ;\n    rdfs:subClassOf :Person .\n')
-
-
 def stored(table: dict) -> dict:
     key = table["schema"][0]["name"]
     return {row[key]: of._stored_row(table, row) for row in table["data"]}
 
 
-class HerOwnModelIsInOurs(unittest.TestCase):
-    def test_the_export_holds_every_statement_of_the_model_her_page_offers(self):
-        ours = graph(oo.to_owl(south_park()))
-        hers = graph(her_turtle_as_rebuilt())      # with the rebuild's one swap: Student is the domain (above)
-        self.assertGreater(len(hers), 10, "her Turtle model is nearly empty: her page changed")
-        missing = sorted(" ".join(hers.namespace_manager.normalizeUri(x) if isinstance(x, URIRef) else x.n3()
-                                  for x in t) for t in hers if t not in ours)
-        self.assertEqual(missing, [], "Her page's own Turtle model says these, and the rulebook's OWL does not. "
-                                      "Either her page changed or the rulebook did:\n  " + "\n  ".join(missing))
-
-    def test_the_export_is_an_ontology_in_its_own_namespace_with_her_terms_under_her_iris(self):
+class TheExportIsAnOntologyOfItsOwn(unittest.TestCase):
+    def test_every_term_is_in_its_own_namespace_or_a_vocabulary_it_links_to(self):
         book = south_park()
         meta = {r["MetaKey"]: r["StringValue"] for r in book["__meta__"]["data"]}
         g = graph(oo.to_owl(book))
         ontology = URIRef(meta["model_iri"])
         self.assertIn((ontology, RDF.type, OWL.Ontology), g)
-        mine, hers = rdflib.Namespace(meta["model_namespace"]), rdflib.Namespace(HER_PAGE + "model#")
+        mine = rdflib.Namespace(meta["model_namespace"])
         self.assertIn((mine.isParentOf, OWL.inverseOf, mine.isChildOf), g)
         self.assertIn((mine.isAncestorOf, RDF.type, OWL.TransitiveProperty), g)
         self.assertIn((mine.isParentOf, RDFS.subPropertyOf, mine.isAncestorOf), g)
-        self.assertIn((hers.Donny, RDF.type, hers.Person), g)
-        # A term her model defines is written with her IRI and no other.
-        self.assertEqual(list(g.triples((mine.Person, None, None))) + list(g.triples((mine.Donny, None, None))), [])
+        declared = {s for s, x in g.subject_objects(RDF.type) if isinstance(s, URIRef) and s != ontology
+                    and x in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.NamedIndividual)}
+        self.assertGreater(len(declared), 20)
+        outside = [v["Namespace"] for v in book["Vocabularies"]["data"]]
+        strays = sorted(str(s) for s in declared if not str(s).startswith((meta["model_namespace"], *outside)))
+        self.assertEqual(strays, [], "terms that are neither this ontology's nor a linked vocabulary's")
+        # The individuals and the facts are this ontology's own, every one.
+        for s in g.subjects(RDF.type, OWL.NamedIndividual):
+            self.assertTrue(str(s).startswith(meta["model_namespace"]), s)
         # Every outside term a link names is declared, so the file stays OWL 2 DL.
         for s, p, x in g.triples((None, RDFS.subPropertyOf, None)):
             if isinstance(x, URIRef):
                 self.assertTrue({OWL.ObjectProperty, OWL.DatatypeProperty} & set(g.objects(x, RDF.type)), x)
+
+    def test_the_classes_the_rulebook_defines_are_in_the_export_and_come_back_as_their_rows(self):
+        book = south_park()
+        rows = book["ClassDefinitions"]["data"]
+        self.assertTrue(rows, "the town rulebook defines no class: this test proves nothing")
+        g = graph(oo.to_owl(book))
+        mine = rdflib.Namespace({r["MetaKey"]: r["StringValue"] for r in book["__meta__"]["data"]}["model_namespace"])
+        closed = {r["ClassDefinitionId"] for r in rows if r.get("IsClosedWorld") is True}
+        for row in rows:
+            said = (mine[row["ClassDefinitionId"]], OWL.equivalentClass, None) in g
+            self.assertEqual(said, row["ClassDefinitionId"] not in closed,
+                             f"{row['ClassDefinitionId']}: a definition OWL can say is in the file, a closed-world count is not")
+        self.assertNotIn("equivalentClass", oo.to_owl(book, switched=True), "the file a reasoner holds the rules against says no definition")
+        back, report = oo.from_owl(oo.to_owl(book), book)
+        self.assertEqual(report, {"refused": [], "ignored": [], "changes": {}})
+        self.assertEqual(stored(back["ClassDefinitions"]), stored(book["ClassDefinitions"]))
 
 
 class TownsComesBack(unittest.TestCase):
@@ -178,7 +149,8 @@ class TownsComesBack(unittest.TestCase):
         self.assertEqual((fact["IsStated"], fact["IsListed"]), (True, True))
         self.assertIn(fact["ActivationSeq"], (graphs["NextActivationSeq"], graphs["NextActivationSeq"] + 1))
         # A fact the file no longer states is switched off and stays in the page's list.
-        gone = self.turtle.replace(f"    {p}:isSpouseOf {p}:Clara .", "    rdfs:comment \"\" .")
+        # (the line of that fact, wherever it stands in Martin's block: it ends in ; or in .)
+        gone = re.sub(rf"^    {p}:isSpouseOf {p}:Clara ([;.])$", r'    rdfs:comment "" \1', self.turtle, count=1, flags=re.M)
         self.assertNotEqual(gone, self.turtle)
         back, report = oo.from_owl(gone, self.book)
         self.assertEqual(report["changes"], {"Statements": {"added": [], "removed": [], "changed": ["Martin|isSpouseOf|Clara"]}})

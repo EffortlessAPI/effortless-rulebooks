@@ -18,8 +18,9 @@
     dcterms:title "Effortless Towns, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/towns/version/29b7e150c8bd143c> ;
-    owl:versionInfo "29b7e150c8bd143c" .
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of towns:BigSchool (a minimum cardinality); the definition of towns:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/towns/version/bb6f0bcf730d7a8e> ;
+    owl:versionInfo "bb6f0bcf730d7a8e" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -44,6 +45,12 @@ towns:Teacher a owl:Class ;
 
 towns:Bandstand a owl:Class ;
     rdfs:label "Bandstand" .
+
+towns:BigSchool a owl:Class ;
+    rdfs:label "Big school" .
+
+towns:BigSchoolStudent a owl:Class ;
+    rdfs:label "At a big school" .
 
 # Properties
 
@@ -120,6 +127,15 @@ towns:isClassmateOf a owl:ObjectProperty, owl:SymmetricProperty ;
 
 towns:playsAt a owl:ObjectProperty ;
     rdfs:label "plays at" .
+
+# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
+
+towns:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( towns:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf towns:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass towns:Student ] ) ] .
+towns:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Graphs.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
+towns:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:attends ; owl:someValuesFrom towns:BigSchool ] .
+towns:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( towns:BremenElementary towns:Clara towns:Cleo towns:Dax towns:Donny towns:Martin towns:MsCarter towns:Otto towns:Rory towns:TownBandstand ) .
 
 # Terms of other vocabularies that the links above name
 
