@@ -14,12 +14,14 @@ Python substrate: dataset settled after 6 passes
   -> graphs: 1 records
   -> layout_slots: 8 records
   -> node_layouts: 28 records
-  -> page_texts: 674 records
+  -> page_texts: 672 records
+  -> pick_groups: 4 records
+  -> pick_links: 13 records
   -> portrait_aliases: 37 records
   -> portraits: 18 records
   -> properties: 18 records
   -> property_axioms: 5 records
-  -> rulebook_tools: 31 records
+  -> rulebook_tools: 28 records
   -> rules: 8 records
   -> scenario_departures: 1 records
   -> scenario_fact_changes: 6 records
@@ -28,9 +30,12 @@ Python substrate: dataset settled after 6 passes
   -> scenarios: 11 records
   -> statements: 798 records
   -> stops: 10 records
+  -> street_feature_groups: 3 records
+  -> street_features: 10 records
   -> things: 15 records
   -> town_templates: 5 records
+  -> town_texts: 365 records
   -> vocabularies: 3 records
   -> vocabulary_links: 10 records
-Python substrate: wrote 4113 records across 28 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-python/test-answers
+Python substrate: wrote 4503 records across 33 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-python/test-answers
 
