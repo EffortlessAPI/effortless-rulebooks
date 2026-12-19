@@ -1316,8 +1316,43 @@ class _Reasoning:
                                     _field("Axiom", "string", "raw", "What it says."),
                                     _field("Why", "string", "raw", "Why no formula reads it.")],
                          "data": self.gaps}
+        self.keep_definitions()
         self.declare()
         return self.rb
+
+    def keep_definitions(self):
+        """The definitions handed in as rows stay rows of the tables (``ClassDefinitions``, the columns they came with):
+        the formulas above compute them, and the rows are what says them. rulebook-to-ontology writes the tables back
+        as OWL from those rows, exactly as it writes the rulebook they came from (``ontology_owl.defined_by_rows``), so
+        the ontology comes back with its definitions. A number taken from a setting is now the field of the one
+        Reasoning row that holds it."""
+        if not self.given_definitions:
+            return
+        if DEFINITIONS in self.rb:
+            raise ReasoningError(f"The rulebook already has a table named {DEFINITIONS}")
+        words = {"ClassDefinitionId": "The class that is defined.", "Label": "The class in words.",
+                 "IntersectionOf": "The classes a member is of, all of them (comma-separated).",
+                 "OnProperty": "The property the definition asks about.", "OnInverse": "TRUE when the property is read backwards.",
+                 "HasValue": "The value, or the individual, the property must have.",
+                 "SomeValuesFrom": "The class at least one of the property's values must be of.",
+                 "MinCount": "The least number of the property's values.",
+                 "MinCountFrom": f"Table.Field: the field of a one-row table that holds the least number (a setting of {WORLD}).",
+                 "OnClass": "The class the counted values must be of.",
+                 "MaxCount": "The greatest number of the property's values (closed world only).",
+                 "IsClosedWorld": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it."}
+        kinds = {"OnInverse": "boolean", "IsClosedWorld": "boolean", "MinCount": "integer", "MaxCount": "integer"}
+        rows = []
+        for said in self.given_definitions:
+            row = {c: said.get(c) for c in words}
+            row["ClassDefinitionId"] = said["Class"]
+            row["OnInverse"] = True if _yes(said.get("OnInverse")) else None
+            row["IsClosedWorld"] = True if _yes(said.get("IsClosedWorld")) else None
+            row["MinCountFrom"] = f"{WORLD}.{said['MinCountFrom']}" if said.get("MinCountFrom") else None
+            rows.append(row)
+        self.rb[DEFINITIONS] = {
+            "Description": "The classes this rulebook defines, each as the row that says it: what a member is exactly. The fields that "
+                           "compute them are written from these rows, and the ontology is written back from them.",
+            "schema": [_field(c, kinds.get(c, "string"), "raw", words[c]) for c in words], "data": rows}
 
     def declare(self):
         """What was added is machinery to the ontology: rulebook-to-ontology writes the same ontology back."""
@@ -1327,7 +1362,7 @@ class _Reasoning:
         for name in self.rb:
             body = self.rb[name]
             if isinstance(body, dict) and "schema" in body and name not in known and not name.startswith("ERB") and name != "__meta__" \
-                    and (name == WORLD or name in self.tables):
+                    and (name == WORLD or name in self.tables or (name == DEFINITIONS and self.given_definitions)):
                 tables["data"].append({**{c: None for c in columns}, **({"ERBTableId": name} if "ERBTableId" in columns else {}),
                                        "TableName": name, "OntologyRole": "none"})
         fields = self.rb["ERBFields"]

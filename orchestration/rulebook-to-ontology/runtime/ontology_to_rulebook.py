@@ -582,7 +582,8 @@ def to_rulebook(path: Path, reasoning: bool = False, self_links: bool = True, pr
                                         "give the ontology it came from, and its tables are written with their reasoning")
             if all(of.is_table(rulebook.get(n)) for n in ("Things", "Properties", "Statements")):
                 import rulebook_to_ontology as rto
-                ontology, text = rulebook, rto.forms(rulebook, path.stem)[f"{path.stem}.ttl"]
+                # (definitions=False: the definitions it holds as rows are handed to the tables as rows, below, never as OWL to be read again)
+                ontology, text = rulebook, rto.forms(rulebook, path.stem, definitions=False)[f"{path.stem}.ttl"]
             else:      # a domain model already: its own tables
                 return rules.add(rulebook, self_links=self_links, property_switches=property_switches)
         definitions, settings = rules.given_by(ontology) if ontology is not None else ([], {})
