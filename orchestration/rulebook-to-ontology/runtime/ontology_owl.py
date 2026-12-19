@@ -457,8 +457,78 @@ def _string(text) -> str:
     return f'"{out}"'
 
 
+def defined_by_rows(rulebook: dict) -> tuple:
+    """(the rulebook with a class for each definition, the further axioms that say the definitions, what was left out).
+
+    An ontology-form rulebook may DEFINE classes as rows (its ClassDefinitions table: the columns of an
+    owl:equivalentClass, and two OWL cannot say). Each definition OWL can say is written as the equivalence it is; a
+    number taken from a setting (MinCountFrom) is pinned at the setting's value, because OWL has no settings: a change
+    to it is a new ontology. A definition that counts over the facts in hand (MaxCount with IsClosedWorld: "a school
+    nobody attends") is left out, and so is one that reads a class left out: absence concludes nothing in an open
+    world. Where a definition counts (a least number above one), the individuals are declared distinct
+    (owl:AllDifferent): OWL does not assume two names are two things, and the rulebook's own count does.
+
+    The reader (from_owl) does not read a definition back into rows: this is the ontology for a reasoner to hold the
+    definitions against, asked for (to_owl ``definitions``), never what an export writes unasked."""
+    import reasoning
+    definitions, settings = reasoning.given_by(rulebook)
+    if not definitions:
+        return rulebook, [], []
+    things = _rows(rulebook, "Things")
+    have = {t["ThingId"]: t for t in things}
+    properties = {r["PropertyId"]: r for r in _rows(rulebook, "Properties")}
+    pinned_from = {r.get("ClassDefinitionId"): r.get("MinCountFrom") for r in rulebook[reasoning.DEFINITIONS]["data"]}
+    left_out, written, extra, added, counts = {}, [], [], [], False
+    for said in definitions:
+        name = said["Class"]
+        if said.get("MaxCount") is not None:
+            left_out[name] = f"{name}: at most {said['MaxCount']} of the facts in hand, a closed-world count OWL cannot conclude"
+    for said in definitions:        # (a definition that reads a class left out goes with it)
+        name = said["Class"]
+        reads = [c for c in reasoning._list(said.get("IntersectionOf")) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]
+        gone = [c for c in reads if c in left_out]
+        if name not in left_out and gone:
+            left_out[name] = f"{name}: it reads {gone[0]}, which is left out"
+    for said in definitions:
+        name = said["Class"]
+        if name in left_out:
+            continue
+        if name in have and have[name]["Kind"] != "class":
+            raise OntologyFormError(f"{reasoning.DEFINITIONS} {name}: {name} is an individual of the ontology, and a definition defines a class")
+        if name not in have:
+            added.append({"ThingId": name, "Label": said.get("Label") or name, "Kind": "class"})
+        on = said.get("OnProperty")
+        spec = {"where": f"{reasoning.DEFINITIONS} {name}", "class": name, "intersection": reasoning._list(said.get("IntersectionOf")),
+                "on": on, "inverse": reasoning._yes(said.get("OnInverse"))}
+        if on is not None:
+            if on not in properties:
+                raise OntologyFormError(f"{spec['where']} names the property {on!r}, which is not in Properties")
+            if said.get("HasValue") is not None:
+                if properties[on].get("PropertyKind") == "object":
+                    spec["individual"] = said["HasValue"]
+                else:
+                    spec["value"] = ("literal", str(said["HasValue"]), properties[on].get("Datatype") or "xsd:string")
+            elif said.get("SomeValuesFrom"):
+                spec["some"] = said["SomeValuesFrom"]
+            else:
+                number = settings[said["MinCountFrom"]] if said.get("MinCountFrom") else said.get("MinCount")
+                if number is None:
+                    raise OntologyFormError(f"{spec['where']} names the property {on} and says nothing of it: a value, a class of its values, or a least number")
+                spec["min"], spec["on_class"] = int(number), said.get("OnClass")
+                if said.get("MinCountFrom"):
+                    spec["pinned"] = pinned_from.get(name)
+                counts = counts or int(number) > 1
+        written.append(name)
+        extra.append(("#defined", spec, None))
+    individuals = [t["ThingId"] for t in things if t["Kind"] == "individual"]
+    if counts and len(individuals) > 1:
+        extra.append(("#alldifferent", individuals, reasoning.DEFINITIONS))
+    doc = {**rulebook, "Things": {**rulebook["Things"], "data": things + added}}
+    return doc, extra, [left_out[name] for name in sorted(left_out)]
+
+
 def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None, stated: bool = False,
-           extra: list | None = None, functional: bool = False) -> str:
+           extra: list | None = None, functional: bool = False, definitions: bool = False) -> str:
     """An ontology-form rulebook as OWL 2 in Turtle. With ``switched``, only the axioms of
     the rules that are switched on. ``namespace`` is the IRI every term starts with when the
     rulebook's __meta__ names none; ``stated`` writes the stated facts of an ontology nothing has built.
@@ -468,9 +538,13 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
     ("provenance", ERBTables | ERBFields | table | field, its key), written as an IRI minted for that row.
     The ontology's owl:versionIRI and owl:versionInfo are the hash of the rest (``graph_version``).
     ``functional`` writes a property with one current value and no record kind as owl:FunctionalProperty: true for
-    a rulebook read through its cells (one cell, one value), false for an ontology-form rulebook of its own (South
-    Park's), whose one current value is the page's policy over its record of facts and which its engines do not
-    reason over as an axiom."""
+    a rulebook read through its cells (one cell, one value), false for an ontology-form rulebook of its own (a
+    town's), whose one current value is the page's policy over its record of facts and which its engines do not
+    reason over as an axiom. ``definitions`` also writes the classes the rulebook defines as rows (``defined_by_rows``:
+    its ClassDefinitions), for a reasoner to hold them against; ``from_owl`` does not read those back."""
+    if definitions:
+        rulebook, more, _ = defined_by_rows(rulebook)
+        extra = list(extra or []) + more
     o = _Ontology(rulebook, "The rulebook", namespace=namespace, stated=stated)
     by_length = sorted(o.prefixes, key=lambda p: -len(p[1]))
 
@@ -1780,11 +1854,12 @@ def main(argv: list) -> int:
 def _main(argv: list) -> int:
     flags = {a for a in argv if a.startswith("--")}
     args = [a for a in argv if not a.startswith("--")]
-    unknown = flags - {"--switched", "--partial"}
+    unknown = flags - {"--switched", "--partial", "--definitions"}
     if unknown:
         raise OntologyFormError(f"Unknown option {', '.join(sorted(unknown))}")
     if len(args) == 3 and args[0] == "export":
-        Path(args[2]).write_text(to_owl(of.read_rulebook(Path(args[1])), switched="--switched" in flags), encoding="utf-8")
+        Path(args[2]).write_text(to_owl(of.read_rulebook(Path(args[1])), switched="--switched" in flags,
+                                        definitions="--definitions" in flags), encoding="utf-8")
         return 0
     if len(args) == 4 and args[0] == "import":
         document, report = from_owl(Path(args[1]).read_text(encoding="utf-8"), of.read_rulebook(Path(args[2])),
