@@ -19,8 +19,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of admin:BigSchool (a minimum cardinality); the definition of admin:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/administration/version/6d9ad0d29d8a8104> ;
-    owl:versionInfo "6d9ad0d29d8a8104" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/administration/version/28b901b73752acc7> ;
+    owl:versionInfo "28b901b73752acc7" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -68,6 +68,7 @@ admin:BigSchoolStudent a owl:Class ;
 
 admin:isParentOf a owl:ObjectProperty ;
     rdfs:label "is parent of" ;
+    rdfs:domain admin:Person ;
     owl:inverseOf admin:isChildOf ;
     rdfs:subPropertyOf admin:isAncestorOf, schema:children ;
     owl:propertyDisjointWith admin:isSpouseOf .
@@ -79,6 +80,7 @@ admin:isChildOf a owl:ObjectProperty ;
 
 admin:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
     rdfs:label "is spouse of" ;
+    rdfs:domain admin:Person ;
     rdfs:subPropertyOf schema:spouse, rel:spouseOf .
 
 admin:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
@@ -191,6 +193,11 @@ admin:supportsTerm a owl:DatatypeProperty ;
     rdfs:domain admin:Widget ;
     rdfs:range xsd:string .
 
+admin:binds a owl:DatatypeProperty ;
+    rdfs:label "binds" ;
+    rdfs:domain admin:Widget ;
+    rdfs:range xsd:string .
+
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 admin:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( admin:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf admin:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass admin:Student ] ) ] .
@@ -247,18 +254,21 @@ admin:Dwelling a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Dwelling" ;
     rdfs:seeAlso <town:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Person"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSpouseOf"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParentOf"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSpouseOf"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isParentOf"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"^^xsd:string ;
+    admin:binds "person=Person"^^xsd:string, "student=Student"^^xsd:string, "partner=isSpouseOf"^^xsd:string, "parent=isParentOf"^^xsd:string, "address=hasAddress"^^xsd:string .
 
 admin:Place a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Place" ;
     rdfs:seeAlso <town:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Building"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#School"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#School"^^xsd:string ;
+    admin:binds "building=Building"^^xsd:string, "school=School"^^xsd:string .
 
 admin:Lane a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Lane" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasAddress"^^xsd:string ;
+    admin:binds "address=hasAddress"^^xsd:string .
 
 admin:LinksOnHover a owl:NamedIndividual, admin:Widget ;
     rdfs:label "LinksOnHover" ;
@@ -272,42 +282,50 @@ admin:DailyTrip a owl:NamedIndividual, admin:Widget ;
     rdfs:label "DailyTrip" ;
     rdfs:seeAlso <town:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#attends"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#teaches"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#teaches"^^xsd:string ;
+    admin:binds "goesTo=attends"^^xsd:string, "teachesAt=teaches"^^xsd:string .
 
 admin:Ride a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Ride" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"^^xsd:string ;
+    admin:binds "bigStudent=BigSchoolStudent"^^xsd:string .
 
 admin:Gathering a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Gathering" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isFriendOf"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isFriendOf"^^xsd:string ;
+    admin:binds "friend=isFriendOf"^^xsd:string .
 
 admin:Quarrel a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Quarrel" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isSiblingOf"^^xsd:string ;
+    admin:binds "sibling=isSiblingOf"^^xsd:string .
 
 admin:Sign a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Sign" ;
     rdfs:seeAlso <town:administration> ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchool"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#EmptyBuilding"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchool"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#EmptyBuilding"^^xsd:string ;
+    admin:binds "big=BigSchool"^^xsd:string, "empty=EmptyBuilding"^^xsd:string .
 
 admin:Badge a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Badge" ;
     rdfs:seeAlso <town:administration> ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#Student"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#BigSchoolStudent"^^xsd:string, "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasGradeLevel"^^xsd:string ;
+    admin:binds "student=Student"^^xsd:string, "bigStudent=BigSchoolStudent"^^xsd:string, "grade=hasGradeLevel"^^xsd:string .
 
 admin:Ring a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Ring" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasFavoriteColor"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#hasFavoriteColor"^^xsd:string ;
+    admin:binds "color=hasFavoriteColor"^^xsd:string .
 
 admin:Act a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Act" ;
     rdfs:seeAlso <town:administration> ;
-    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isJuggler"^^xsd:string .
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-rulebooks/ns/towns#isJuggler"^^xsd:string ;
+    admin:binds "juggler=isJuggler"^^xsd:string .
 
 admin:BoxesAndArrows a owl:NamedIndividual, admin:Widget ;
     rdfs:label "BoxesAndArrows" ;
