@@ -43,8 +43,12 @@ spec.loader.exec_module(fix)
 
 
 def postgres_steps(manifest: dict) -> list[dict]:
+    """The steps that build the project's OWN database: rulebook-to-postgres reading the project's own rulebook (its effortless-rulebook/ hub). A
+    project may run the tool on a rulebook it generates too (talismans-towns' town-tables step, whose SQL the app loads into a schema of its own
+    database): that step's database is not the one the build resets, and needs no erb_<slug>."""
     return [t for t in manifest["ProjectTranspilers"]
-            if t.get("CommandLine", "").startswith("rulebook-to-postgres") and not t.get("IsDisabled")]
+            if t.get("CommandLine", "").startswith("rulebook-to-postgres") and not t.get("IsDisabled")
+            and "effortless-rulebook/" in t.get("CommandLine", "")]
 
 
 def runs_reset_script(manifest: dict) -> bool:
@@ -100,10 +104,18 @@ class FindingTheProject(unittest.TestCase):
     # Found 2026-11-27: a project inside a project (the towns project's town-model/, with its
     # own effortless.json) ran its database step, and the step walked past its own effortless.json
     # to the folder under rulebook-examples/: it recreated erb_talismans_southpark_ontology, the
-    # enclosing project's database, and never made its own.
+    # enclosing project's database, and never made its own. (town-model/ was deleted on 2026-12-18:
+    # the case is a project made inside a project here.)
     def test_a_project_inside_a_project_is_that_project(self):
-        d = REPO / "rulebook-examples" / "talismans-towns" / "town-model"
-        self.assertEqual(self.mod.project_dir(d / "postgres-bootstrap"), d)
+        outer = REPO / "toy-rulebooks" / "star-trek"
+        inner = Path(tempfile.mkdtemp(prefix=".inner-project-for-tests-", dir=outer))      # (a project of its own, inside a project of an area)
+        try:
+            (inner / "postgres-bootstrap").mkdir()
+            (inner / "effortless.json").write_text("{}")
+            self.assertEqual(self.mod.project_dir(inner / "postgres-bootstrap"), inner.resolve())
+            self.assertEqual(self.mod.project_dir(outer / "postgres-bootstrap"), outer)
+        finally:
+            shutil.rmtree(inner, ignore_errors=True)
 
     def test_a_folder_with_no_build_of_its_own_belongs_to_the_project_around_it(self):
         d = REPO / "rulebook-examples" / "talismans-towns"
