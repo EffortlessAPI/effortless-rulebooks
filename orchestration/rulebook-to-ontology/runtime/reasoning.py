@@ -212,9 +212,11 @@ class _Source:
         self.table, self.reversed, self.holds = table, reversed_, holds
         self.frm, self.to = (table.to, table.frm) if reversed_ else (table.frm, table.to)
 
-    @property
-    def pair_key(self) -> str:
-        return "ReversePairKey" if self.reversed else "PairKey"
+    def ends_criteria(self, first: str, second: str) -> str:
+        """COUNTIFS criteria that match this source's rows whose two ends (read in the property's direction) are ``first`` and ``second``:
+        one pair for each end, on the stored fields. Never one pair on a key made by joining the two ends (a computed key): Postgres
+        scans such a key row by row, and a key that is cached is read through its cache for every row of every scan."""
+        return f"{self.table.name}!{{{{{self.frm}}}}}, {first}, {self.table.name}!{{{{{self.to}}}}}, {second}"
 
 
 class _Reasoning:
@@ -632,13 +634,6 @@ class _Reasoning:
                                    formula=f"=INDEX({WORLD}!{{{{{name}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
         return name
 
-    def pair_keys(self, table: _Table):
-        if not table.has("PairKey"):
-            self.new(table, _field("PairKey", "string", "calculated", "The row's two ends, as one value other rows are matched on.",
-                                   formula=f'=CONCAT({{{{{table.frm}}}}}, "|", {{{{{table.to}}}}})'))
-            self.new(table, _field("ReversePairKey", "string", "calculated", "The row's two ends the other way round.",
-                                   formula=f'=CONCAT({{{{{table.to}}}}}, "|", {{{{{table.frm}}}}})'))
-
     def home(self, prop: str) -> tuple:
         """(the table whose rows are the property's facts, whether a row is read backwards for it)."""
         info = self.props[prop]
@@ -786,7 +781,6 @@ class _Reasoning:
             self.final[prop] = own[0]
             return
         self.prepare(table)
-        self.pair_keys(table)
         stated = [f["name"] for f in table.body["schema"] if f["type"] == "raw" and f["datatype"] == "boolean"]
         have = set(table.ends.values())
         if linear:
@@ -808,14 +802,13 @@ class _Reasoning:
             table.body["data"].append({table.key: row_id, table.frm: a, table.to: b, **{f: False for f in stated}, WORLD: WORLD_ID})
             table.ends[row_id] = (a, b)
             have.add((a, b))
-        mine = "ReversePairKey" if backwards else "PairKey"
+        mine = (table.to, table.frm) if backwards else (table.frm, table.to)
         suffix = "Reversed" if backwards else ""
         terms = [f"{{{{{s.holds}}}}}" for s in own]
         for src in foreign:
-            self.pair_keys(src.table)
             count = self.new(table, _field(f"{_cap(prop)}From{src.table.name}{'Reversed' if src.reversed else ''}Count", "integer", "aggregation",
                                            f"How many rows of {src.table.name} make {prop} true between this row's two ends.",
-                                           formula=f"=COUNTIFS({src.table.name}!{{{{{src.pair_key}}}}}, {{{{{mine}}}}}, "
+                                           formula=f"=COUNTIFS({src.ends_criteria(f'{{{{{mine[0]}}}}}', f'{{{{{mine[1]}}}}}')}, "
                                                    f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())"))
             terms.append(f"{{{{{count}}}}} > 0")
         if linear:
@@ -1131,16 +1124,15 @@ class _Reasoning:
     def checks(self) -> list:
         rows = []
 
-        def between(prop, src, key_field, label):
-            """A term that is TRUE when ``prop`` holds between the ends ``key_field`` of ``src``'s row names."""
+        def between(prop, src, swapped, label):
+            """A term that is TRUE when ``prop`` holds between the two ends of ``src``'s row, taken the other way round when ``swapped``."""
             other = self.final[prop]
-            if other.table is src.table and (other.reversed == src.reversed) == (key_field == src.pair_key):
+            if other.table is src.table and (other.reversed == src.reversed) == (not swapped):
                 return f"{{{{{other.holds}}}}}"
-            self.pair_keys(src.table)
-            self.pair_keys(other.table)
+            first, second = (src.to, src.frm) if swapped else (src.frm, src.to)
             count = self.new(src.table, _field(f"{label}Count", "integer", "aggregation",
                                                f"How many rows of {other.table.name} make {prop} true between the ends this check reads.",
-                                               formula=f"=COUNTIFS({other.table.name}!{{{{{other.pair_key}}}}}, {{{{{key_field}}}}}, "
+                                               formula=f"=COUNTIFS({other.ends_criteria(f'{{{{{first}}}}}', f'{{{{{second}}}}}')}, "
                                                        f"{other.table.name}!{{{{{other.holds}}}}}, TRUE())"))
             return f"{{{{{count}}}}} > 0"
 
@@ -1151,7 +1143,7 @@ class _Reasoning:
             done.add(frozenset((p, q)))
             src = self.final[p]
             table, suffix = src.table, "Reversed" if src.reversed else ""
-            both = between(q, src, src.pair_key, f"{_cap(p)}Meets{_cap(q)}{suffix}")
+            both = between(q, src, False, f"{_cap(p)}Meets{_cap(q)}{suffix}")
             flag = self.new(table, _field(f"{_cap(p)}Clashes{_cap(q)}{suffix}", "boolean", "calculated",
                                           f"TRUE when {p} and {q}, which are disjoint, both hold between this row's two ends, and the Disjoint rule is on: a contradiction.",
                                           formula=f"=IF(AND({{{{{self.switch(table, 'disjoint')}}}}}, {{{{{src.holds}}}}}, {both}), TRUE())"))
@@ -1177,7 +1169,7 @@ class _Reasoning:
         for p in sorted(self.asymmetric):
             src = self.final[p]
             suffix = "Reversed" if src.reversed else ""
-            back = between(p, src, "PairKey" if src.reversed else "ReversePairKey", f"{_cap(p)}Back{suffix}")
+            back = between(p, src, True, f"{_cap(p)}Back{suffix}")
             flag = self.new(src.table, _field(f"{_cap(p)}IsBothWays{suffix}", "boolean", "calculated",
                                               f"TRUE when {p}, which never holds both ways, holds from this row's first end to its second and back.",
                                               formula=f"=IF(AND({{{{{src.holds}}}}}, {{{{{src.frm}}}}} <> {{{{{src.to}}}}}, {back}), TRUE())"))
@@ -1348,16 +1340,45 @@ class _Reasoning:
         return self.rb
 
     def cache_facts(self):
-        """The fields every fact is read from say ``"Cache": true``: each ``HoldsField`` and ``ConcludedField`` of ``ERBFactSources``
-        and every ``HoldsDirectly``, when it is computed. A principled cache is data in the rulebook: a substrate that keeps
+        """A computed field says ``"Cache": true`` when it is one of three things, and never otherwise:
+
+        * a fact: each ``HoldsField`` and ``ConcludedField`` of ``ERBFactSources`` and every ``HoldsDirectly``;
+        * a field that reads another table (a lookup or an aggregation): a table of candidate links has tens of thousands of rows, and
+          every view that shows such a field reads it once per row;
+        * a key a count matches on, when it is computed from other tables (a chain's ends), with the count that matches on it: a write
+          can only be followed to the rows it reaches when the key's old values are in its cache.
+
+        A field that reads only its own row's fields stays computed: it is cheap, and every cached field is more for a write to refill.
+        (A count never matches on a key made of two ends joined into one value: it matches each end on its own stored field.)
+        A principled cache is data in the rulebook: a substrate that keeps
         computed values (rulebook-to-postgres keeps them in tables, emptied by a write and refilled at commit) reads the mark;
         one that does not ignores it, and the answers are the same."""
         named = {(r["TableName"], r[c]) for r in self.rb[SOURCES]["data"] for c in ("HoldsField", "ConcludedField") if r.get(c)}
-        for table, body in self.rb.items():
-            if not isinstance(body, dict) or not isinstance(body.get("schema"), list):
-                continue
-            for f in body["schema"]:
-                if f.get("formula") and f.get("type") != "raw" and ((table, f["name"]) in named or f["name"] == "HoldsDirectly"):
+        fields = {t: {f["name"]: f for f in body["schema"]} for t, body in self.rb.items() if isinstance(body, dict) and isinstance(body.get("schema"), list)}
+        for table, by_name in fields.items():
+            for name, f in by_name.items():
+                if f.get("formula") and f.get("type") != "raw" and ((table, name) in named or name == "HoldsDirectly"):
+                    f["Cache"] = True
+        # A count over another table that matches on a field of that table read through a lookup (a chain's ends): the key is
+        # computed from other tables, so a write can only be followed to the rows it reaches when the key is cached (its old
+        # values are in its cache), and the count is cached with it, so a read asks for each count once, not for every row of the
+        # other table once per row. A key that is a stored field, or computed from its own row's stored fields, needs neither.
+        for table, by_name in fields.items():
+            for name, f in by_name.items():
+                if f.get("type") != "aggregation":
+                    continue
+                for other, key in re.findall(r"(\w+)!\{\{(\w+)\}\}", f.get("formula") or ""):
+                    if other in fields and fields[other].get(key, {}).get("type") == "lookup":
+                        fields[other][key]["Cache"] = f["Cache"] = True
+        # A field that reads another table (a lookup or a count): a read of its table pays for that read once for every row, in every
+        # view that shows it, and a table of candidate links has tens of thousands of rows (a world of 1,025 individuals: 65,792 links,
+        # a read of every view 17 s). Cached, the view's call of it is one index probe. Measured without a join in the view
+        # (rulebook-to-postgres README, "A field that asks to be cached"): a full read 15.7 s with only the facts cached, 4.6 s with
+        # these too. A field that reads only its own row's fields stays computed: it is cheap, and every cached field is more to
+        # refill when a write reaches it.
+        for table, by_name in fields.items():
+            for name, f in by_name.items():
+                if f.get("formula") and f.get("type") in ("lookup", "aggregation"):
                     f["Cache"] = True
 
     def keep_definitions(self):
