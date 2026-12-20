@@ -467,8 +467,9 @@ def defined_by_rows(rulebook: dict) -> tuple:
     owl:equivalentClass, and two OWL cannot say). Each definition OWL can say is written as the equivalence it is; a
     number taken from a setting (MinCountFrom) is pinned at the setting's value, because OWL has no settings: a change
     to it is a new ontology. A definition that counts over the facts in hand (MaxCount with IsClosedWorld: "a school
-    nobody attends") is left out, and so is one that reads a class left out: absence concludes nothing in an open
-    world. Where a definition counts (a least number above one), the individuals are declared distinct
+    nobody attends") is left out, and so is one that compares two individuals' values (CompareValue, CompareOp,
+    CompareToValue: OWL 2 has no way to compare a value of one individual with a value of another), and one that
+    reads a class left out: absence concludes nothing in an open world. Where a definition counts (a least number above one), the individuals are declared distinct
     (owl:AllDifferent): OWL does not assume two names are two things, and the rulebook's own count does.
 
     ``from_owl`` reads them back as the rows they were (``_definitions_of_the_file``, ``_lay_definitions``)."""
@@ -485,6 +486,9 @@ def defined_by_rows(rulebook: dict) -> tuple:
         name = said["Class"]
         if said.get("MaxCount") is not None:
             left_out[name] = f"{name}: at most {said['MaxCount']} of the facts in hand, a closed-world count OWL cannot conclude"
+        elif said.get("CompareOp"):
+            left_out[name] = (f"{name}: its {said.get('CompareValue')} {said['CompareOp']} the {said.get('CompareToValue')} of what it "
+                              f"{said.get('OnProperty')}, a comparison of two individuals' values OWL cannot say")
     for said in definitions:        # (a definition that reads a class left out goes with it)
         name = said["Class"]
         reads = [c for c in reasoning._list(said.get("IntersectionOf")) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]

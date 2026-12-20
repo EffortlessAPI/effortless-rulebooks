@@ -42,6 +42,13 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
                class, a least number of a class): ``Is<Class>ByDefinition``, read from the Turtle the definition is kept
                as. A count is written only when the individuals are declared distinct: OWL does not assume two names
                are two things.
+  a comparison  a definition handed in as a row may also compare two values (``CompareValue``, ``CompareOp``,
+               ``CompareToValue``): a member has ``OnProperty`` to some y such that the member's own value of
+               ``CompareValue`` is <, <=, > or >= y's value of ``CompareToValue`` (too short to ride: riding a ride whose
+               minHeight is more than one's heightCm). It is a yes/no field on the property's rows
+               (``<Class>Comparison``, over a lookup of each end's value) that the count reads. A blank value on either
+               end never compares: an unknown height is not too short. OWL 2 cannot compare two individuals' values, so
+               such a definition is never written as OWL; it stays a row.
 
 A fact that holds and that nobody stated is a conclusion (``<Property>IsConcluded``, ``Is<Class>Concluded``). What must
 not hold is a check, and ``ERBCheckSources`` says where each is reported: two disjoint properties between the same two
@@ -85,6 +92,11 @@ SWITCHES = {
     "subclass": ("SubclassIsOn", "Subclass: a member of a class is a member of each class it is a kind of."),
     "disjoint": ("DisjointIsOn", "Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction."),
 }
+# A definition that compares two values: the member's value of CompareValue, CompareOp, the other end's of CompareToValue.
+COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
+COMPARE_OPS = ("<", "<=", ">", ">=")
+COMPARE_WORDS = {"<": "less than", "<=": "at most", ">": "more than", ">=": "at least"}
+NUMBERS = ("integer", "number", "decimal", "float")
 RDF_TYPE = "<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 OWL = "http://www.w3.org/2002/07/owl#"
@@ -431,8 +443,9 @@ class _Reasoning:
         definition read from OWL, and two that OWL cannot say. ``MinCountFrom`` names a setting, a field of the one
         Reasoning row, so the number is data and changing it changes no formula. ``MaxCount`` with ``IsClosedWorld``
         is a count over the facts in hand ("a school nobody attends"): absence concludes nothing in an open world, so
-        it is said to be closed-world, and it is never written as OWL. A class defined this way needs no field of its
-        own on Individuals: nobody is stated to be one."""
+        it is said to be closed-world, and it is never written as OWL. ``CompareValue``, ``CompareOp`` and
+        ``CompareToValue`` compare the member's value with the other end's (``comparable``), which OWL cannot say
+        either. A class defined this way needs no field of its own on Individuals: nobody is stated to be one."""
         for said in self.given_definitions:
             name = said.get("Class")
             if not name:
@@ -453,11 +466,41 @@ class _Reasoning:
                                      "nothing (more may be true than is said). Say IsClosedWorld, or leave it out")
             if said.get("MinCountFrom") and said["MinCountFrom"] not in self.settings:
                 raise ReasoningError(f"The definition of {name} takes its number from the setting {said['MinCountFrom']}, which was not handed in")
+            self.comparable(name, said)
             if on in self.value_props and (said.get("HasValue") is None or _yes(said.get("OnInverse"))):
                 raise ReasoningError(f"The definition of {name} asks a count or a class of the values of {on}, which holds values: only a value itself can be asked of it")
             if name not in self.classes:
                 self.classes[name] = {"field": None, "defined": False, "row": None, "virtual": True}
             self.defined[name] = {**said, "OnInverse": True if _yes(said.get("OnInverse")) else None, "Given": True}
+
+    def comparable(self, name: str, said: dict):
+        """A comparison a definition handed in asks for (CompareValue, CompareOp, CompareToValue), refused by name when
+        no formula can compute it: all three are said or none, the property is a link, and each value is a number held
+        once per individual (a column of Individuals)."""
+        given = [c for c in COMPARISON if said.get(c) not in (None, "")]
+        if not given:
+            return
+        if len(given) != len(COMPARISON):
+            raise ReasoningError(f"The definition of {name} compares values and says only {', '.join(given)}: a comparison is "
+                                 f"{', '.join(COMPARISON)}, all three")
+        if said["CompareOp"] not in COMPARE_OPS:
+            raise ReasoningError(f"The definition of {name} compares with {said['CompareOp']!r}: CompareOp is one of {', '.join(COMPARE_OPS)}")
+        on = said.get("OnProperty")
+        if on not in self.props:
+            raise ReasoningError(f"The definition of {name} compares values across {on or 'no property'}: OnProperty must be a "
+                                 "property that links two individuals")
+        for column in ("CompareValue", "CompareToValue"):
+            prop = said[column]
+            if prop not in self.value_props:
+                raise ReasoningError(f"The definition of {name} compares {prop} ({column}), which is no value property of the ontology")
+            table, _, field = self.value_props[prop]
+            if table != INDIVIDUALS:
+                raise ReasoningError(f"The definition of {name} compares {prop} ({column}), which holds several values for one "
+                                     "individual: a comparison reads one value of each end")
+            datatype = next(f for f in self.people.body["schema"] if f["name"] == field).get("datatype")
+            if datatype not in NUMBERS:
+                raise ReasoningError(f"The definition of {name} compares {prop} ({column}), whose values are {datatype}: a comparison "
+                                     "is between numbers")
 
     def definable(self, name: str, said: dict, distinct: bool):
         """Why no formula can compute the definition; None when one can."""
@@ -513,6 +556,26 @@ class _Reasoning:
             reads.add(filler)
         if said.get("HasValue") is not None:
             criteria.append(f'{table.name}!{{{{{theirs}}}}}, "{said["HasValue"]}"')
+        compared = ""
+        if said.get("CompareOp"):
+            # Each end's value, looked up on the property's own rows, and a yes/no field that compares them: TRUE only
+            # when both are said and the comparison holds (a blank is no number: an unknown height is not too short).
+            ends = []
+            for end, prop in ((mine, said["CompareValue"]), (theirs, said["CompareToValue"])):
+                value = self.value_props[prop][2]
+                looked = f"{end}{_cap(value)}"
+                if not table.has(looked):
+                    datatype = next(f for f in people.body["schema"] if f["name"] == value).get("datatype")
+                    self.new(table, _field(looked, datatype, "lookup", f"The {prop} of the individual at {end}.",
+                                           formula=f"=INDEX({INDIVIDUALS}!{{{{{value}}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+                ends.append(looked)
+            a, b, op = ends[0], ends[1], said["CompareOp"]
+            compared = f" whose {said['CompareValue']} here is {COMPARE_WORDS[op]} the {said['CompareToValue']} there"
+            compares = self.new(table, _field(f"{_cap(name)}Comparison", "boolean", "calculated",
+                                              f"TRUE when the {said['CompareValue']} at {mine} is {COMPARE_WORDS[op]} the {said['CompareToValue']} "
+                                              f"at {theirs}, both said: what {name} compares.",
+                                              formula=f'=IF(AND({{{{{a}}}}} <> "", {{{{{b}}}}} <> "", {{{{{a}}}}} {op} {{{{{b}}}}}), TRUE())'))
+            criteria.append(f"{table.name}!{{{{{compares}}}}}, TRUE()")
         least = int(said["MinCount"]) if said.get("MinCount") is not None else 1
         setting = said.get("MinCountFrom")
         if setting:
@@ -523,7 +586,7 @@ class _Reasoning:
                 self.new(people, _field(setting, "integer", "lookup", f"The setting {setting}, from the one row of {WORLD}.",
                                         formula=f"=INDEX({WORLD}!{{{{{setting}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
         what = f"{on} facts" + (" to it" if said.get("OnInverse") else " of it") + (f" whose other end is a {filler}" if filler else "") \
-            + (f" whose other end is {said['HasValue']}" if said.get("HasValue") is not None else "")
+            + (f" whose other end is {said['HasValue']}" if said.get("HasValue") is not None else "") + compared
         count = self.new(people, _field(f"{_cap(name)}Count", "integer", "aggregation", f"How many {what} hold: what {name} is defined by.",
                                         formula=f"=COUNTIFS({', '.join(criteria)})"))
         if said.get("MaxCount") is not None:      # closed world: counted over the facts in hand
@@ -1400,7 +1463,10 @@ class _Reasoning:
                  "MinCountFrom": f"Table.Field: the field of a one-row table that holds the least number (a setting of {WORLD}).",
                  "OnClass": "The class the counted values must be of.",
                  "MaxCount": "The greatest number of the property's values (closed world only).",
-                 "IsClosedWorld": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it."}
+                 "IsClosedWorld": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it.",
+                 "CompareValue": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end.",
+                 "CompareOp": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values.",
+                 "CompareToValue": "A value property of the individual at the property's other end (minHeight)."}
         kinds = {"OnInverse": "boolean", "IsClosedWorld": "boolean", "MinCount": "integer", "MaxCount": "integer"}
         rows = []
         for said in self.given_definitions:
@@ -1441,7 +1507,8 @@ def add(rulebook: dict, self_links: bool = True, property_switches: bool = False
     ``property_switches``: the one Reasoning row also has a switch for each property (``<Property>IsIn``, TRUE as
     written): switched off, the property's facts are not in effect and nothing concludes it or follows from it.
     ``definitions``: classes defined by rows (``_Reasoning.given``), each a dict of Class, IntersectionOf, OnProperty,
-    OnInverse, HasValue, SomeValuesFrom, MinCount, MinCountFrom, OnClass, MaxCount, IsClosedWorld; ``settings``: the
+    OnInverse, HasValue, SomeValuesFrom, MinCount, MinCountFrom, OnClass, MaxCount, IsClosedWorld, CompareValue,
+    CompareOp, CompareToValue; ``settings``: the
     value of each setting a MinCountFrom names."""
     return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings).build()
 
@@ -1473,7 +1540,7 @@ def given_by(ontology: dict) -> tuple:
     if not isinstance(table, dict) or "data" not in table:
         return [], {}
     definitions, settings = [], {}
-    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld")
+    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld") + COMPARISON
     for row in table["data"]:
         said = {"Class": row.get("ClassDefinitionId"), "Label": row.get("Label"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
         source = row.get("MinCountFrom")
