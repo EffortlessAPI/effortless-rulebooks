@@ -1344,7 +1344,21 @@ class _Reasoning:
                          "data": self.gaps}
         self.keep_definitions()
         self.declare()
+        self.cache_facts()
         return self.rb
+
+    def cache_facts(self):
+        """The fields every fact is read from say ``"Cache": true``: each ``HoldsField`` and ``ConcludedField`` of ``ERBFactSources``
+        and every ``HoldsDirectly``, when it is computed. A principled cache is data in the rulebook: a substrate that keeps
+        computed values (rulebook-to-postgres keeps them in tables, emptied by a write and refilled at commit) reads the mark;
+        one that does not ignores it, and the answers are the same."""
+        named = {(r["TableName"], r[c]) for r in self.rb[SOURCES]["data"] for c in ("HoldsField", "ConcludedField") if r.get(c)}
+        for table, body in self.rb.items():
+            if not isinstance(body, dict) or not isinstance(body.get("schema"), list):
+                continue
+            for f in body["schema"]:
+                if f.get("formula") and f.get("type") != "raw" and ((table, f["name"]) in named or f["name"] == "HoldsDirectly"):
+                    f["Cache"] = True
 
     def keep_definitions(self):
         """The definitions handed in as rows stay rows of the tables (``ClassDefinitions``, the columns they came with):

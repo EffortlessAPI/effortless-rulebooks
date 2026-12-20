@@ -32,6 +32,7 @@ OWL 2 DL document), a description-logic reasoner reads it too: ROBOT with HermiT
 in Docker. See dl_check().
 """
 
+import functools
 import json
 import math
 import os
@@ -58,7 +59,7 @@ def ensure_dependencies():
 
 ensure_dependencies()
 
-from rdflib import Graph, Namespace, Literal, URIRef
+from rdflib import BNode, Graph, Namespace, Literal, URIRef
 from rdflib.namespace import RDF, RDFS, XSD
 import pyoxigraph
 
@@ -105,6 +106,7 @@ def load_manifest(src_dir: Path) -> dict:
 # UTILITY FUNCTIONS
 # =============================================================================
 
+@functools.lru_cache(maxsize=None)
 def camel_to_snake(name: str) -> str:
     """Convert CamelCase to snake_case for output compatibility."""
     s1 = re.sub('(.)([A-Z][a-z]+)', r'\1_\2', name)
@@ -185,6 +187,53 @@ CUSTOM_FUNCTIONS = {
 }
 
 
+FOCUS_PATTERN = re.compile(r'WHERE\s*\{\s*(\$this\s+a\s+\S+)\s*\.')
+OPTIONAL_ON_FOCUS = re.compile(r'OPTIONAL\s*\{(\s*)(\$this\b)')
+
+
+def _focus_in_optionals(construct: str) -> str:
+    """The same rule, with its focus node's class said again at the head of each OPTIONAL group that starts
+    at $this. The rule's own `$this a <Class>` already restricts every such group to the class's individuals,
+    so the answer is the same; but Oxigraph evaluates the group on its own before joining it, over every
+    triple of the group's first property (every link table's `subject`, for a label), and a rule over a
+    table of 128 rows took 70 ms for it, over an empty one the same. Said again, the group is read for the
+    class alone (0.7 ms), and the rules of a world of 257 individuals take a fifth of the time."""
+    focus = FOCUS_PATTERN.search(construct)
+    if focus is None:
+        return construct
+    return OPTIONAL_ON_FOCUS.sub(lambda m: f'OPTIONAL {{{m.group(1)}{focus.group(1)} . {m.group(2)}', construct)
+
+
+KEY_EQUALITY = re.compile(r'FILTER\(\s*COALESCE\(\s*\?(\w+)__key\s*,\s*STR\(\s*\?\1\s*\)\s*\)\s*=\s*COALESCE\(\s*\?(\w+)__key\s*,\s*STR\(\s*\?\2\s*\)\s*\)\s*\)')
+
+
+def _keyed_triple(var: str) -> "re.Pattern":
+    """`<subject> <property> ?var . OPTIONAL { ?var erb:key ?var__key . }`: a value and the key of the row it
+    names (a COUNTIFS' back-FK, in rulebook-to-owl's rules)."""
+    return re.compile(r'(\S+)\s+(\S+)\s+\?' + var + r'\s*\.\s*(OPTIONAL\s*\{\s*\?' + var + r'\s+\S+\s+\?' + var + r'__key\s*\.\s*\})')
+
+
+def _join_on_key_equality(construct: str) -> str:
+    """An aggregate that counts the rows whose value equals this row's, as the generator writes it, is
+    `?child P ?a . ?this Q ?b . FILTER(COALESCE(?a__key, STR(?a)) = COALESCE(?b__key, STR(?b)))`. Oxigraph
+    pairs every ?child with every ?this and then filters: 191 x 4,160 pairs took 1.2 s for one rule of a world
+    of 257 individuals. Each side is made to bind the same variable to that text instead, and the two are
+    joined on it (30 ms, the same rows): an equal pair of texts is a pair the filter lets through, and a row
+    with no value is in neither. A filter this does not recognise is left as it is."""
+    for number, match in enumerate(list(KEY_EQUALITY.finditer(construct))):
+        left, right = _keyed_triple(match.group(1)).search(construct), _keyed_triple(match.group(2)).search(construct)
+        if left is None or right is None or left.start() == right.start():
+            continue
+        shared = f'?_joinkey{number}'
+
+        def side(found, var):
+            return (f'{{ SELECT {found.group(1)} {shared} WHERE {{ {found.group(1)} {found.group(2)} ?{var} . {found.group(3)} '
+                    f'BIND(COALESCE(?{var}__key, STR(?{var})) AS {shared}) }} }}')
+        construct = construct.replace(left.group(0), side(left, match.group(1)), 1).replace(right.group(0), side(right, match.group(2)), 1)
+        construct = construct.replace(match.group(0), '', 1)
+    return construct
+
+
 def load_sparql_rules(shacl_graph: Graph) -> list:
     """Every sh:SPARQLRule as (order, label, target_class, construct, group, derives),
     sorted by sh:order. Both injectors give every rule an sh:order (its depth in
@@ -205,15 +254,15 @@ def load_sparql_rules(shacl_graph: Graph) -> list:
                 order = shacl_graph.value(shape, SH.order)
             if order is None:
                 raise RuntimeError(f"SHACL rule {label} carries no sh:order; it cannot be sequenced.")
-            rules.append((int(order.toPython()), str(label), str(target), str(construct),
+            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_focus_in_optionals(str(construct))),
                           str(group) if group is not None else None,
                           str(derives) if derives is not None else None))
     rules.sort(key=lambda r: (r[0], r[1]))
     return rules
 
 
-def _fire(store, rule) -> int:
-    """Run one rule once; return how many new triples it added.
+def _fire(store, rule, count_new=False) -> int:
+    """Run one rule once; with count_new, return how many new triples it added (otherwise 0).
 
     A rule whose every sub-SELECT returns $this (SHACL 5.3.1; the commercial tool
     and, since 2026-11-25, this repo's injector) means the same evaluated once for
@@ -223,7 +272,8 @@ def _fire(store, rule) -> int:
     _, label, target, construct, _, _ = rule
     query = THIS_VAR.sub('?this', construct)
     where = construct[construct.find('WHERE'):]
-    returns_this = all('$this' in projection for projection in SUBSELECT.findall(where))
+    # (the sub-SELECTs _join_on_key_equality adds only bring a text to join on: they are not the rule's own)
+    returns_this = all('$this' in projection for projection in SUBSELECT.findall(where) if '?_joinkey' not in projection)
     try:
         if returns_this:
             triples = list(store.query(query, custom_functions=CUSTOM_FUNCTIONS))
@@ -234,10 +284,15 @@ def _fire(store, rule) -> int:
                 triples.extend(store.query(query, substitutions={this: node}, custom_functions=CUSTOM_FUNCTIONS))
     except SyntaxError as exc:
         raise RuntimeError(f"SHACL rule {label} is not valid SPARQL: {exc}") from exc
-    before = len(store)
-    store.extend([pyoxigraph.Quad(t.subject, t.predicate, t.object, pyoxigraph.DefaultGraph())
-                  for t in triples])
-    return len(store) - before
+    quads = (pyoxigraph.Quad(t.subject, t.predicate, t.object, pyoxigraph.DefaultGraph()) for t in triples)
+    if not count_new:
+        store.extend(quads)
+        return 0
+    # What is new is found by asking the store about each triple, never by counting it before and after:
+    # a store's length is a scan of the whole store. Only a fixpoint group needs the count.
+    new = [q for q in set(quads) if q not in store]
+    store.extend(new)
+    return len(new)
 
 
 def run_shacl_reasoning(store: "pyoxigraph.Store", rules: list) -> int:
@@ -260,7 +315,7 @@ def run_shacl_reasoning(store: "pyoxigraph.Store", rules: list) -> int:
                 groups.setdefault(rule[4], []).append(rule)
         for name in sorted(groups):
             for _ in range(MAX_FIXPOINT_PASSES):
-                if sum(_fire(store, rule) for rule in groups[name]) == 0:
+                if sum(_fire(store, rule, count_new=True) for rule in groups[name]) == 0:
                     break
             else:
                 raise RuntimeError(f"fixpoint group {name} still added triples after {MAX_FIXPOINT_PASSES} passes")
@@ -275,6 +330,51 @@ def run_shacl_reasoning(store: "pyoxigraph.Store", rules: list) -> int:
                         f"({label}): the rows they read include themselves, a cycle in the DATA "
                         f"(first: {', '.join(sorted(waiting)[:5])}).")
     return len(by_order)
+
+
+class StoreGraph:
+    """The few reads extract_entity_results makes of a graph (subjects of a type, a value, the values of a
+    property), answered from the pyoxigraph store the rules ran in, with rdflib terms. Dumping the store to
+    N-Triples and parsing it into an rdflib Graph first cost more than the rules did."""
+
+    def __init__(self, store):
+        # One pass over the store; the rows' cells are then dictionary lookups, not a query each.
+        self.by_subject_predicate = {}
+        self.by_predicate_object = {}
+        for quad in store:
+            self.by_subject_predicate.setdefault((quad.subject, quad.predicate), []).append(quad.object)
+            self.by_predicate_object.setdefault((quad.predicate, quad.object), []).append(quad.subject)
+
+    # A world has a few hundred thousand cells and a few hundred distinct terms among the ones a row reads
+    # (true, false, small numbers, the same keys): a term is made into an rdflib one once.
+    @staticmethod
+    @functools.lru_cache(maxsize=None)
+    def _out(term):
+        if isinstance(term, pyoxigraph.NamedNode):
+            return URIRef(term.value)
+        if isinstance(term, pyoxigraph.BlankNode):
+            return BNode(term.value)
+        if term.language:
+            return Literal(term.value, lang=term.language)
+        return Literal(term.value, datatype=URIRef(term.datatype.value))
+
+    @staticmethod
+    @functools.lru_cache(maxsize=None)
+    def _in(term):
+        return pyoxigraph.BlankNode(str(term)) if isinstance(term, BNode) else pyoxigraph.NamedNode(str(term))
+
+    def subjects(self, predicate, obj):
+        for subject in self.by_predicate_object.get((self._in(predicate), self._in(obj)), ()):
+            yield self._out(subject)
+
+    def objects(self, subject, predicate):
+        for term in self.by_subject_predicate.get((self._in(subject), self._in(predicate)), ()):
+            yield self._out(term)
+
+    def value(self, subject, predicate):
+        for term in self.objects(subject, predicate):
+            return term
+        return None
 
 
 def extract_entity_results(

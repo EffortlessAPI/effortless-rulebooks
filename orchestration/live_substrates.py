@@ -298,8 +298,7 @@ def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
     rules_graph = Graph()
     rules_graph.parse(src / "rules.shacl.ttl", format="turtle")
     runner.run_shacl_reasoning(store, runner.load_sparql_rules(rules_graph))
-    graph = Graph()
-    graph.parse(data=store.dump(format=pyoxigraph.RdfFormat.N_TRIPLES, from_graph=pyoxigraph.DefaultGraph()), format="nt")
+    graph = runner.StoreGraph(store)  # read in place: dumping the store and parsing it again cost more than the rules
 
     result = {}
     for name, table in tables_of(rulebook).items():
