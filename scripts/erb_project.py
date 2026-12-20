@@ -314,6 +314,99 @@ def project_dir_named(slug: str) -> Path:
     return find_domain_dir(slug)
 
 
+KEEP_SETTING = "keepAcrossDatabaseReset"
+ADMIN_URL = "postgresql://postgres@localhost:5432/postgres"
+
+
+def kept_tables(domain_dir: Path) -> list[tuple[str, bool]]:
+    """The tables a project's database keeps across a reset: [(table, replace)].
+
+    A project declares them in its effortless.json, ProjectSettings
+    `keepAcrossDatabaseReset`: a comma-separated list of tables (`schema.table`, or
+    a table of `public`), each optionally `=replace`. They hold what exists ONLY in
+    the database (the people who signed up, what they saved, the sign-in's signing
+    key), never anything the rulebook says. Their rows are put back after the reset,
+    beside the rows the build loaded: a row the build loaded with the same key wins,
+    unless the table says `=replace`, whose kept rows take the place of the build's
+    (the sign-in seed's key, auth.ml_key: a new one would sign everybody out)."""
+    manifest = json.loads((domain_dir / "effortless.json").read_text(encoding="utf-8"))
+    for setting in manifest.get("ProjectSettings") or []:
+        if setting.get("Name") != KEEP_SETTING:
+            continue
+        out = []
+        for item in str(setting.get("Value") or "").split(","):
+            item = item.strip()
+            if not item:
+                continue
+            name, _, how = item.partition("=")
+            if not re.fullmatch(r"[a-z_][a-z0-9_]*(\.[a-z_][a-z0-9_]*)?", name) or how not in ("", "replace"):
+                raise SystemExit(f"{domain_dir / 'effortless.json'}: {KEEP_SETTING} names {item!r}; each is a table "
+                                 "(schema.table, or a table of public) and optionally =replace")
+            out.append((name if "." in name else f"public.{name}", how == "replace"))
+        return out
+    return []
+
+
+def _psql_value(url: str, sql: str) -> str:
+    run = subprocess.run(["psql", "-Atqc", sql, url], capture_output=True, text=True)
+    if run.returncode != 0:
+        raise SystemExit(f"psql could not ask {url}: {run.stderr.strip()}")
+    return run.stdout.strip()
+
+
+def _pg_dump_for(url: str) -> str:
+    """A pg_dump of the server's own major version: an older one refuses to read it
+    (2026-12-15: two towns and eight saved versions were lost that way)."""
+    server = int(_psql_value(url, "SHOW server_version_num")) // 10000
+    candidates = [shutil_which("pg_dump"), f"/Applications/Postgres.app/Contents/Versions/{server}/bin/pg_dump",
+                  "/Applications/Postgres.app/Contents/Versions/latest/bin/pg_dump"]
+    for c in candidates:
+        if c and Path(c).is_file():
+            out = subprocess.run([c, "--version"], capture_output=True, text=True).stdout
+            m = re.search(r"(\d+)\.", out)
+            if m and int(m.group(1)) == server:
+                return c
+    raise SystemExit(f"no pg_dump of version {server} (the server's) was found, so the tables this project keeps "
+                     "across a reset cannot be copied out. Nothing was reset.")
+
+
+def shutil_which(name: str) -> str | None:
+    import shutil
+    return shutil.which(name)
+
+
+def keep_rows(url: str, tables: list[tuple[str, bool]], log) -> Path | None:
+    """Copy out the rows of the kept tables that exist, before the database is
+    dropped; the copy is a file of INSERTs, kept (its path is printed)."""
+    present = [t for t, _ in tables if _psql_value(url, f"SELECT to_regclass('{t}') IS NOT NULL") == "t"]
+    if not present:
+        return None
+    import tempfile
+    fd, name = tempfile.mkstemp(prefix=f"kept-{url.rsplit('/', 1)[-1]}-", suffix=".sql")
+    os.close(fd)
+    args = [_pg_dump_for(url), "-d", url, "--data-only", "--column-inserts", "--on-conflict-do-nothing"]
+    for t in present:
+        args += ["-t", t]
+    with open(name, "w", encoding="utf-8") as f:
+        run = subprocess.run(args, stdout=f, stderr=subprocess.PIPE, text=True)
+    if run.returncode != 0 or Path(name).stat().st_size == 0:
+        raise SystemExit(f"the tables this project keeps ({', '.join(present)}) could not be copied out of {url}: "
+                         f"{run.stderr.strip() or 'the copy is empty'}. Nothing was reset.")
+    log(f"[db] kept {', '.join(present)} -> {name}")
+    return Path(name)
+
+
+def put_back(url: str, kept: Path, tables: list[tuple[str, bool]], log) -> None:
+    """Lay the kept rows back over the reset database: a `=replace` table loses the
+    rows the build loaded first, when the copy has rows of its own."""
+    text = kept.read_text(encoding="utf-8")
+    for t, replace in tables:
+        if replace and f"INSERT INTO {t} " in text and _psql_value(url, f"SELECT to_regclass('{t}') IS NOT NULL") == "t":
+            run_streaming(["psql", "-v", "ON_ERROR_STOP=1", "-Atqc", f"DELETE FROM {t};", url], cwd=kept.parent, log=log)
+    run_streaming(["psql", "-v", "ON_ERROR_STOP=1", "-q", "-f", str(kept), url], cwd=kept.parent, log=log)
+    log(f"[db] put back what {kept.name} kept")
+
+
 def reset_db(slug: str, domain_dir: Path, log) -> str | None:
     """Recreate the per-project database (only reset it in place when
     DATABASE_URL names one), then apply the freshly generated destructive
@@ -321,7 +414,13 @@ def reset_db(slug: str, domain_dir: Path, log) -> str | None:
     None when the project has no Postgres substrate to reset.
 
     reset-rulebook-db.sh is regenerated by every build and routinely comes back
-    without its executable bit, so it is always invoked as `bash <script>`."""
+    without its executable bit, so it is always invoked as `bash <script>`.
+
+    The tables a project declares it keeps (kept_tables) are copied out first and
+    put back right after: what exists only in the database survives a build, and a
+    save made while the build ran is lost only if it lands in the seconds of the
+    reset itself (owner, 2026-12-20: a version saved during a four-minute build was
+    lost, because the copy was taken before the build and laid back after it)."""
     output_dir = postgres_output_dir(domain_dir)
     if output_dir is None:
         log("[db] no enabled rulebook-to-postgres step — this project has no database to reset")
@@ -333,6 +432,9 @@ def reset_db(slug: str, domain_dir: Path, log) -> str | None:
             f"{output_dir.name}/, so its build should have generated it — check the build log.")
     url = database_url(slug)
     name = db_name(slug)
+    keep = kept_tables(domain_dir)
+    exists = bool(os.environ.get("DATABASE_URL")) or _psql_value(ADMIN_URL, f"SELECT 1 FROM pg_database WHERE datname = '{name}'") == "1"
+    kept = keep_rows(url, keep, log) if keep and exists else None
     if os.environ.get("DATABASE_URL"):
         # A database someone named is theirs: reset it, never drop it.
         log("[db] DATABASE_URL is set: resetting that database in place, not recreating it")
@@ -347,6 +449,8 @@ def reset_db(slug: str, domain_dir: Path, log) -> str | None:
             run_streaming(["psql", "-v", "ON_ERROR_STOP=1", "-Atqc", sql, admin], cwd=domain_dir, log=log)
     log(f"[db] bash {output_dir.name}/reset-rulebook-db.sh against {name}")
     run_streaming(["bash", str(script), url], cwd=domain_dir, log=log)
+    if kept is not None:
+        put_back(url, kept, keep, log)
     return url
 
 
