@@ -92,6 +92,33 @@ SWITCHES = {
     "subclass": ("SubclassIsOn", "Subclass: a member of a class is a member of each class it is a kind of."),
     "disjoint": ("DisjointIsOn", "Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction."),
 }
+# The world's own clock: fields of the one Reasoning row (the same names as on the ontology-form rulebook's one world
+# row, Graphs), and WorldNow, the world's now, which every NOW() of a derived value reads. The one line of clock
+# arithmetic is WorldNow's formula: an engine's own NOW() is the time outside the world, which whoever runs the engines
+# pins to one instant for all of them (FORMULA_NOW, erb.now: the platform's way of handing engines a now).
+CLOCK = (
+    ("ClockInstant", "datetime", "The world's clock: the time it showed when it was last set (paused, run, sped up or wound back)."),
+    ("ClockSetAt", "datetime", "The time outside the world (the engine's NOW()) when the clock was last set."),
+    ("ClockIsRunning", "boolean", "Whether the world's clock runs. Stopped, the world's now stays at ClockInstant."),
+    ("ClockSpeed", "number", "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast; 10: ten times)."),
+)
+WORLD_NOW = "WorldNow"
+WORLD_NOW_FORMULA = ('=IF({{ClockInstant}} <> "", IF(AND({{ClockIsRunning}}, {{ClockSetAt}} <> ""), '
+                     'DATEADD({{ClockInstant}}, ROUND(DATETIME_DIFF(NOW(), {{ClockSetAt}}, "seconds") * {{ClockSpeed}}, 0), "seconds"), '
+                     '{{ClockInstant}}))')
+# A derived value's formula, in the ontology's own names (ERBFields.ValueFormula; Properties.ValueFormula of an ontology-form
+# rulebook, erb:valueFormula in its OWL). Every name in it is one of these; anything else is the rulebook dialect as it is.
+#   {{p}}              the individual's own value of the value property p (a derived value too)
+#   {{link.p}}         the number p of the individual at the other end of link (a link property read its own way; an inverse
+#                      by its own name): the one such value, blank when no link or several links of the kind reach one
+#   SUM/MIN/MAX({{link.p}})  over every link of the kind that holds and reaches a value (SUM of none is 0, MIN and MAX blank)
+#   COUNT({{link}})    how many links of the kind hold
+#   NOW()              the world's now (WorldNow), never the time outside it
+# The value is blank while any value it reads is blank (an unknown start is no end time), except a SUM or a COUNT, which
+# reads the facts in hand.
+AGGREGATED = {"SUM": "SUMIFS", "MIN": "MINIFS", "MAX": "MAXIFS"}
+REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}\s*\)|\bCOUNT\(\s*\{\{(\w+)\}\}\s*\)"
+                       r"|\{\{(\w+)(?:\.(\w+))?\}\}|\b(NOW|TODAY)\(\s*\)")
 # A definition that compares two values: the member's value of CompareValue, CompareOp, the other end's of CompareToValue.
 COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
 COMPARE_OPS = ("<", "<=", ">", ">=")
@@ -232,9 +259,11 @@ class _Source:
 
 
 class _Reasoning:
-    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False, definitions=None, settings=None):
+    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False, definitions=None, settings=None, clock=None):
         self.rb, self.self_links, self.property_switches = rulebook, self_links, property_switches
         self.given_definitions, self.settings = list(definitions or []), dict(settings or {})
+        self.clock = dict(clock) if clock is not None else None          # the world's clock: its fields of the one Reasoning row
+        self.derived = {}                                                 # a derived value's property -> {field, formula}
         self.tables, self.atoms, self.gaps, self.generated = {}, [], [], []     # generated: (table, field) added here
         self.columns = {}               # (table, property, reversed, direct) -> the field that says it
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
@@ -336,6 +365,8 @@ class _Reasoning:
             elif row.get("OntologyRole") == "property":
                 self.values.append(row["FieldName"])
                 self.value_props[row.get("OntologyLabel") or row["FieldName"]] = (INDIVIDUALS, INDIVIDUAL_KEY, row["FieldName"])
+                if row.get("ValueFormula") not in (None, ""):
+                    self.derived[row.get("OntologyLabel") or row["FieldName"]] = {"field": row["FieldName"], "formula": str(row["ValueFormula"])}
                 if row.get("DomainClass"):
                     self.value_domains[row["DomainClass"]].append((INDIVIDUALS, row["FieldName"]))
         self.kept()
@@ -535,6 +566,9 @@ class _Reasoning:
                 field = next(f for f in people.body["schema"] if f["name"] == value)
                 literal = (("TRUE()" if str(wanted).lower() == "true" else "FALSE()") if field["datatype"] == "boolean"
                            else str(wanted) if field["datatype"] in ("integer", "number", "decimal", "float") else f'"{wanted}"')
+                # A blank is no value: a predicate reads it as FALSE, and as 0, so "has the value false" (or 0) would be
+                # true of an individual nobody said anything of. OWL's hasValue needs the value said; so does this.
+                terms.append(_said(people, value))
                 terms.append(f"{{{{{value}}}}} = {literal}")
             else:
                 count = self.new(people, _field(f"{_cap(name)}ValueCount", "integer", "aggregation",
@@ -666,6 +700,14 @@ class _Reasoning:
                 fields.append(_field(f"{_cap(prop)}IsIn", "boolean", "raw",
                                      f"Whether {prop} is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."))
                 row[f"{_cap(prop)}IsIn"] = True
+        if self.clock is not None:
+            for name, datatype, words in CLOCK:
+                fields.append(_field(name, datatype, "raw", words))
+                row[name] = self.clock.get(name)
+            fields.append(_field(WORLD_NOW, "datetime", "calculated",
+                                 "The world's now: the clock's time, and while it runs, as many of the world's seconds more as have "
+                                 "passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.",
+                                 formula=WORLD_NOW_FORMULA))
         self.rb[WORLD] = {"Description": "Which rules are switched on. One row; every table reads its switches from it.",
                           "schema": fields, "data": [row]}
 
@@ -969,6 +1011,153 @@ class _Reasoning:
         self.rules_of[(table.name, final)] = rules | {"chain"}
         self.final[prop] = _Source(table, False, final)
         self.atoms.append(_Atom(table, final, False, prop, "final"))
+
+    # ------------------------------------------------------------------ derived values
+    def derive(self):
+        """Each derived value (an ERBFields property row with a ValueFormula): its column of Individuals computed by the
+        formula, its ontology names (``REFERENCE``) written as the tables' own fields. A value along a link reads the
+        link's facts that HOLD (stated or concluded), through a lookup on the link's own rows and a count and an
+        aggregation on Individuals, each a field of its own: a substrate computes a lookup or an aggregation as the
+        whole formula of a field. Refused by name: a name that is not a value or a link of the ontology, a value along
+        a link that is no number, a table's field written directly, TODAY(), and derived values that read each other."""
+        if not self.derived:
+            return
+        people = self.people
+        datatype_of = lambda column: next(f for f in people.body["schema"] if f["name"] == column).get("datatype")  # noqa: E731
+
+        def column_of(prop: str, where: str) -> str:
+            if prop in self.props:
+                raise ReasoningError(f"The derived value {where} reads {{{{{prop}}}}}, which links two individuals: write "
+                                     f"{{{{{prop}.<a value>}}}} for a value at its other end, or COUNT({{{{{prop}}}}})")
+            if prop not in self.value_props:
+                raise ReasoningError(f"The derived value {where} reads {{{{{prop}}}}}, which is no value property of the ontology")
+            table, _, field = self.value_props[prop]
+            if table != INDIVIDUALS:
+                raise ReasoningError(f"The derived value {where} reads {prop}, which holds several values for one individual: "
+                                     "a formula reads one value of each individual")
+            return field
+
+        def reads(prop: str) -> set:
+            body = self.derived[prop]["formula"]
+            out = set()
+            for m in REFERENCE.finditer(body):
+                named = m.group(3) or m.group(6) or (m.group(5) if not m.group(6) else None)
+                if named in self.derived:
+                    out.add(named)
+            return out
+
+        order, state = [], {}
+
+        def visit(prop, path):
+            if state.get(prop) == "done":
+                return
+            if state.get(prop) == "on":
+                raise ReasoningError(f"The derived values {', '.join(path[path.index(prop):] + [prop])} read each other: "
+                                     "a value computed from itself, which the fields of a rulebook cannot compute")
+            state[prop] = "on"
+            for other in sorted(reads(prop)):
+                visit(other, path + [prop])
+            state[prop] = "done"
+            order.append(prop)
+
+        for prop in sorted(self.derived):
+            visit(prop, [])
+
+        for prop in order:
+            info = self.derived[prop]
+            text = info["formula"].strip()
+            body = text[1:] if text.startswith("=") else text
+            if re.search(r"\w+!\{\{", body):
+                raise ReasoningError(f"The derived value {prop} writes a table's field ({body}): a derived value names the "
+                                     "ontology's values and links ({{value}}, {{link.value}}), never a table")
+            guards = []
+
+            def guard(term):
+                if term not in guards:
+                    guards.append(term)
+
+            def along(link: str, value_prop: str) -> tuple:
+                """(the link's source, the looked-up value's field on its rows, the yes/no field that says the row counts)."""
+                if link not in self.props:
+                    raise ReasoningError(f"The derived value {prop} reads {{{{{link}.{value_prop}}}}}: {link} is no link property of the ontology")
+                column = column_of(value_prop, prop)
+                if datatype_of(column) not in NUMBERS:
+                    raise ReasoningError(f"The derived value {prop} reads {value_prop} along {link}, whose values are "
+                                         f"{datatype_of(column)}: a value read along a link is a number")
+                src = self.final[link]
+                table, theirs = src.table, src.to
+                looked = f"{theirs}{_cap(column)}"
+                if not table.has(looked):
+                    self.new(table, _field(looked, datatype_of(column), "lookup", f"The {value_prop} of the individual at {theirs}.",
+                                           formula=f"=INDEX({INDIVIDUALS}!{{{{{column}}}}}, MATCH({{{{{theirs}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+                counts = f"{_cap(link)}With{_cap(column)}"
+                if not table.has(counts):
+                    self.new(table, _field(counts, "boolean", "calculated",
+                                           f"TRUE when this row makes {link} true and the individual it links to says {value_prop}.",
+                                           formula=f'=IF(AND({{{{{src.holds}}}}}, {{{{{looked}}}}} <> ""), TRUE())'))
+                return src, column, looked, counts
+
+            def on_people(name, typ, datatype, words, formula):
+                if not people.has(name):
+                    self.new(people, _field(name, datatype, typ, words, formula=formula))
+                return name
+
+            def replace(m) -> str:
+                aggregate, a_link, a_value, counted, own, own_value, clock = m.groups()
+                if aggregate:
+                    src, column, looked, counts = along(a_link, a_value)
+                    mine = src.frm
+                    criteria = f"{src.table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE()"
+                    name = on_people(f"{_cap(a_link)}{_cap(column)}{aggregate.title()}", "aggregation",
+                                     "number" if aggregate == "SUM" else datatype_of(column),
+                                     f"The {aggregate.lower()} of {a_value} over the {a_link} links of this individual that hold.",
+                                     f"={AGGREGATED[aggregate]}({src.table.name}!{{{{{looked}}}}}, {criteria})")
+                    if aggregate != "SUM":
+                        many = on_people(f"{_cap(a_link)}{_cap(column)}Count", "aggregation", "integer",
+                                         f"How many {a_link} links of this individual hold and reach a {a_value}.",
+                                         f"=COUNTIFS({criteria})")
+                        guard(f"{{{{{many}}}}} > 0")
+                    return f"{{{{{name}}}}}"
+                if counted:
+                    if counted not in self.props:
+                        raise ReasoningError(f"The derived value {prop} counts {{{{{counted}}}}}, which is no link property of the ontology")
+                    src = self.final[counted]
+                    name = on_people(f"{_cap(counted)}AsSubjectCount", "aggregation", "integer",
+                                     f"How many {counted} facts hold with this individual as their subject.",
+                                     f"=COUNTIFS({src.table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, "
+                                     f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())")
+                    return f"{{{{{name}}}}}"
+                if clock:
+                    if clock == "TODAY":
+                        raise ReasoningError(f"The derived value {prop} reads TODAY(): the world's clock is read with NOW()")
+                    if self.clock is None:
+                        raise ReasoningError(f"The derived value {prop} reads NOW(), the world's clock, and the ontology has no clock "
+                                             f"(the fields {', '.join(n for n, _, _ in CLOCK)} of its one world row)")
+                    self.prepare(people)
+                    on_people(WORLD_NOW, "lookup", "datetime", f"The world's now, from the one row of {WORLD}.",
+                              f"=INDEX({WORLD}!{{{{{WORLD_NOW}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))")
+                    guard(f'{{{{{WORLD_NOW}}}}} <> ""')
+                    return f"{{{{{WORLD_NOW}}}}}"
+                if own_value:
+                    src, column, looked, counts = along(own, own_value)
+                    criteria = f"{src.table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE()"
+                    many = on_people(f"{_cap(own)}{_cap(column)}Count", "aggregation", "integer",
+                                     f"How many {own} links of this individual hold and reach a {own_value}.", f"=COUNTIFS({criteria})")
+                    one = on_people(f"{_cap(own)}{_cap(column)}", "aggregation", datatype_of(column),
+                                    f"The {own_value} at the other end of this individual's {own} link, when exactly one holds "
+                                    f"(read with {many}).", f"=MAXIFS({src.table.name}!{{{{{looked}}}}}, {criteria})")
+                    guard(f"{{{{{many}}}}} = 1")
+                    return f"{{{{{one}}}}}"
+                column = column_of(own, prop)
+                guard(_said(people, column))
+                return f"{{{{{column}}}}}"
+
+            translated = REFERENCE.sub(replace, body)
+            field = next(f for f in people.body["schema"] if f["name"] == info["field"])
+            field["type"] = "calculated"
+            field["formula"] = f"=IF({_and(guards)}, {translated})" if guards else f"={translated}"
+            field["Description"] = (f"{prop}, derived: {text if text.startswith('=') else '=' + text}"
+                                    + (" (blank while a value it reads is blank)." if guards else "."))
 
     # ------------------------------------------------------------------ classes
     def class_fields(self):
@@ -1350,6 +1539,7 @@ class _Reasoning:
             # The properties a closure concludes first: the others of the group may follow from what it concludes.
             for prop in sorted(group, key=lambda n: (n not in self.transitive and n not in self.linear, n)):
                 self.gather(prop)
+        self.derive()           # (before the classes: a definition may read a derived value)
         self.class_fields()
         self.tally = defaultdict(lambda: defaultdict(list))
         rows = []
@@ -1443,6 +1633,25 @@ class _Reasoning:
             for name, f in by_name.items():
                 if f.get("formula") and f.get("type") in ("lookup", "aggregation"):
                     f["Cache"] = True
+        # A field that reads the clock (NOW(), or a field that does, on its own row or through another table) is never
+        # cached: a cache is refilled when a row is written, and the time passing writes no row. Cached, the world's now
+        # and every value computed from it would stand still at the last write (a ride's seconds left, who is still riding).
+        clocked = {(t, n) for t, by_name in fields.items() for n, f in by_name.items() if re.search(r"\b(NOW|TODAY)\(", f.get("formula") or "")}
+        changed = bool(clocked)
+        while changed:
+            changed = False
+            for table, by_name in fields.items():
+                for name, f in by_name.items():
+                    if (table, name) in clocked or not f.get("formula") or f.get("type") == "raw":
+                        continue
+                    text = f["formula"]
+                    reads = {(other, x) for other, x in re.findall(r"(\w+)!\{\{(\w+)\}\}", text)}
+                    reads |= {(table, x) for x in re.findall(r"(?<![!\w])\{\{(\w+)\}\}", text)}
+                    if reads & clocked:
+                        clocked.add((table, name))
+                        changed = True
+        for table, name in clocked:
+            fields[table][name].pop("Cache", None)
 
     def keep_definitions(self):
         """The definitions handed in as rows stay rows of the tables (``ClassDefinitions``, the columns they came with):
@@ -1502,15 +1711,18 @@ class _Reasoning:
                                        "FieldName": field, "OntologyRole": "none"})
 
 
-def add(rulebook: dict, self_links: bool = True, property_switches: bool = False, definitions=None, settings=None) -> dict:
+def add(rulebook: dict, self_links: bool = True, property_switches: bool = False, definitions=None, settings=None,
+        clock=None) -> dict:
     """The rulebook ontology-to-rulebook wrote, with the fields that conclude what its axioms state.
     ``property_switches``: the one Reasoning row also has a switch for each property (``<Property>IsIn``, TRUE as
     written): switched off, the property's facts are not in effect and nothing concludes it or follows from it.
     ``definitions``: classes defined by rows (``_Reasoning.given``), each a dict of Class, IntersectionOf, OnProperty,
     OnInverse, HasValue, SomeValuesFrom, MinCount, MinCountFrom, OnClass, MaxCount, IsClosedWorld, CompareValue,
     CompareOp, CompareToValue; ``settings``: the
-    value of each setting a MinCountFrom names."""
-    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings).build()
+    value of each setting a MinCountFrom names. ``clock``: the world's clock ({ClockInstant, ClockSetAt, ClockIsRunning,
+    ClockSpeed}, ``clock_of``), set on the one Reasoning row with WorldNow, the world's now every NOW() of a derived
+    value reads; None: the world has no clock, and a derived value that reads NOW() is refused."""
+    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings, clock).build()
 
 
 def said(model: dict) -> dict:
@@ -1555,6 +1767,25 @@ def given_by(ontology: dict) -> tuple:
             said["MinCountFrom"], settings[field] = field, int(rows[0][field])
         definitions.append(said)
     return definitions, settings
+
+
+def clock_of(ontology: dict):
+    """The world's clock an ontology-form rulebook holds on its one world row (Graphs): {field: value} of the fields of
+    ``CLOCK``, or None when the row has none of them. A row with some of them and not all is refused by name."""
+    graphs = ontology.get("Graphs")
+    if not isinstance(graphs, dict) or "schema" not in graphs:
+        return None
+    names = {f["name"] for f in graphs["schema"]}
+    have = [n for n, _, _ in CLOCK if n in names]
+    if not have:
+        return None
+    if len(have) != len(CLOCK):
+        raise ReasoningError(f"Graphs holds {', '.join(have)} of the world's clock and not "
+                             f"{', '.join(n for n, _, _ in CLOCK if n not in names)}: a clock is all {len(CLOCK)} fields")
+    rows = graphs.get("data") or []
+    if len(rows) != 1:
+        raise ReasoningError(f"Graphs holds {len(rows)} rows: the world's clock is a field of its one row")
+    return {n: rows[0].get(n) for n, _, _ in CLOCK}
 
 
 def carry(ontology: dict, model: dict) -> dict:

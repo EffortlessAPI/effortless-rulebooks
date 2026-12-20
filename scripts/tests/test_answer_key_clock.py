@@ -230,7 +230,7 @@ class TheGraderPinsEveryEngine(unittest.TestCase):
         not_pinned = next(line for line in said.splitlines() if "NOT pinned" in line)
         self.assertIn("effortless-postgres", pinned)
         self.assertIn("effortless-python", pinned)
-        self.assertIn("effortless-owl", pinned, "its step was built with the same instant")
+        self.assertIn("effortless-owl", pinned, "its runner pins its NOW() at run time (pinned_now)")
         self.assertIn("effortless-xlsx", not_pinned)
         self.assertIn("formula_now", not_pinned)
 

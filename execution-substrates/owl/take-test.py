@@ -313,11 +313,42 @@ def _lookup_once_per_value(construct: str) -> str:
     return construct
 
 
-def load_sparql_rules(shacl_graph: Graph) -> list:
+NOW_CALL = re.compile(r'\bNOW\(\s*\)')
+
+
+def pinned_now(manifest: dict):
+    """The instant every NOW() of the rules is to read, as an xsd:dateTime literal in the rules' own zone, when the
+    run pins the clock (FORMULA_NOW, as every other engine reads it); None when it does not. The rules then read the
+    runner's own clock. rulebook-to-owl says in the manifest which zone its datetimes are written in (``now``); rules
+    built before it said so cannot be pinned, and a run that asks is refused rather than run on the wrong clock."""
+    instant = (os.environ.get("FORMULA_NOW") or "").strip()
+    if not instant:
+        return None
+    said = manifest.get("now")
+    if not isinstance(said, dict) or not said.get("timezone"):
+        raise RuntimeError("FORMULA_NOW asks for the rules' NOW() to be pinned, and src/manifest.json does not say which zone the "
+                           "rules write datetimes in (its 'now'): they were built by a rulebook-to-owl older than 2026-12-20; build them again")
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    try:
+        when = _dt.datetime.fromisoformat(re.sub(r'^(\d{4}-\d{2}-\d{2})\s+', r'\1T', instant).replace("Z", "+00:00"))
+    except ValueError:
+        raise RuntimeError(f"FORMULA_NOW {instant!r} is not an ISO-8601 datetime")
+    zone = _dt.timezone.utc if said["timezone"] == "UTC" else ZoneInfo(said["timezone"])
+    when = (when if when.tzinfo else when.replace(tzinfo=zone)).astimezone(zone)
+    text = when.strftime('%Y-%m-%dT%H:%M:%S') + (('.%06d' % when.microsecond).rstrip('0') if when.microsecond else "")
+    offset = int(when.utcoffset().total_seconds() // 60)
+    text += f"{'-' if offset < 0 else '+'}{abs(offset) // 60:02d}:{abs(offset) % 60:02d}"
+    return f'"{text}"^^<http://www.w3.org/2001/XMLSchema#dateTime>'
+
+
+def load_sparql_rules(shacl_graph: Graph, manifest: dict | None = None) -> list:
     """Every sh:SPARQLRule as (order, label, target_class, construct, group, derives),
     sorted by sh:order. Both injectors give every rule an sh:order (its depth in
-    the formula DAG); a rule without one cannot be sequenced and is refused."""
-    rules = []
+    the formula DAG); a rule without one cannot be sequenced and is refused.
+    ``manifest``: the rules' manifest. When the run pins the clock (FORMULA_NOW), each NOW() of a rule reads that
+    instant (``pinned_now``) instead of the runner's own clock."""
+    rules, now = [], None
     for shape, target in shacl_graph.subject_objects(SH.targetClass):
         group = shacl_graph.value(shape, ERB.fixpointGroup)
         derives = shacl_graph.value(shape, ERB.derives)
@@ -333,7 +364,11 @@ def load_sparql_rules(shacl_graph: Graph) -> list:
                 order = shacl_graph.value(shape, SH.order)
             if order is None:
                 raise RuntimeError(f"SHACL rule {label} carries no sh:order; it cannot be sequenced.")
-            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_path_once(_lookup_once_per_value(_focus_in_optionals(str(construct))))),
+            text = str(construct)
+            if NOW_CALL.search(text) and os.environ.get("FORMULA_NOW"):
+                now = now or pinned_now(manifest or {})
+                text = NOW_CALL.sub(now, text)
+            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_path_once(_lookup_once_per_value(_focus_in_optionals(text)))),
                           str(group) if group is not None else None,
                           str(derives) if derives is not None else None))
     rules.sort(key=lambda r: (r[0], r[1]))
@@ -1000,7 +1035,7 @@ def main(src_dir: Path, substrate_name: str, missing_hint: str):
     print("\nLoading SHACL rules...")
     shacl_graph = Graph()
     shacl_graph.parse(rules_path, format='turtle')
-    rules = load_sparql_rules(shacl_graph)
+    rules = load_sparql_rules(shacl_graph, manifest)
     print(f"   Loaded: {rules_path} ({len(rules)} rules)")
 
     print("\nExecuting SHACL-AF rules in sh:order...")

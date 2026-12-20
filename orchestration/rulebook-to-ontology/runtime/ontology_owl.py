@@ -181,6 +181,9 @@ ERB_TERMS = {
                                                "shacl (a SHACL Core check), sparql-only (a SHACL-SPARQL rule) or untranslated "
                                                "(its rdfs:comment says why)."),
     "formula": ("rulebook formula", "The rulebook's formula of a derived field."),
+    "valueFormula": ("derived value", "What an individual's value of this property is: a formula over its own values, the values "
+                                      "at the other ends of its links and the world's clock (NOW()), in the ontology's own names. "
+                                      "Computed by the rulebook's engines, never by an OWL reasoner, which cannot compute it."),
     "fieldType": ("rulebook field type", "The rulebook's type of a derived field: calculated, lookup or aggregation."),
     "defines": ("defines the class", "The defined class a computed yes/no field concludes membership of."),
     "translationSummary": ("formulas, by how they are read", "How many derived fields are read each way."),
@@ -489,6 +492,11 @@ def defined_by_rows(rulebook: dict) -> tuple:
         elif said.get("CompareOp"):
             left_out[name] = (f"{name}: its {said.get('CompareValue')} {said['CompareOp']} the {said.get('CompareToValue')} of what it "
                               f"{said.get('OnProperty')}, a comparison of two individuals' values OWL cannot say")
+        else:
+            derived = [p for p in (said.get("OnProperty"),) if p in properties and not of._blank(properties[p].get("ValueFormula"))]
+            if derived:
+                left_out[name] = (f"{name}: it reads {derived[0]}, a derived value (erb:valueFormula) that the rulebook's engines "
+                                  "compute and an OWL reasoner cannot, so a reasoner would conclude no member")
     for said in definitions:        # (a definition that reads a class left out goes with it)
         name = said["Class"]
         reads = [c for c in reasoning._list(said.get("IntersectionOf")) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]
@@ -807,6 +815,11 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             if o.datatype(pid) in OWL_DATATYPE:
                 uses_erb = True
                 erb_notes[pid] = [("erb:datatype", [_string(o.datatype(pid))])]
+            if not of._blank(p.get("ValueFormula")):
+                # A derived value: its formula is carried as it is (an annotation), never as an axiom. An OWL reasoner
+                # cannot compute it, so nothing a reasoner is asked about holds a value of it.
+                uses_erb = True
+                erb_notes.setdefault(pid, []).append(("erb:valueFormula", [_string(str(p["ValueFormula"]))]))
         else:
             raise OntologyFormError(f"Property {pid} is of kind {kind!r}; a property links things, holds values or states the class")
         for named in (p.get("DomainClass"), p.get("RangeClass")):
@@ -1364,6 +1377,9 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
     labels, flags = {}, {}
     said_characteristics = []       # (kind, property): irreflexive or asymmetric, as an axiom or as the rulebook's check
     closed_world = URIRef(ERB_NS + "closedWorldCharacteristic")
+    value_formula = URIRef(ERB_NS + "valueFormula")
+    keeps_formulas = "ValueFormula" in {f["name"] for f in of.stored_fields(base["Properties"])}
+    formulas = {}                   # property -> its derived value's formula (erb:valueFormula)
     characteristic = {OWL.FunctionalProperty: "functional (at most one value)", OWL.InverseFunctionalProperty: "inverse functional",
                       OWL.ReflexiveProperty: "reflexive", OWL.IrreflexiveProperty: "irreflexive", OWL.AsymmetricProperty: "asymmetric"}
     type_facts = []
@@ -1423,7 +1439,17 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
                 take(t)
             else:
                 refuse(f"{tid} erb:closedWorldCharacteristic {show(t[2])}: a property that links two things is irreflexive or asymmetric", t)
-        for predicate in annotation_properties - {RDFS.seeAlso, closed_world}:
+        for t in g.triples((node, value_formula, None)):
+            if kind != "datatype" or not isinstance(t[2], Literal):
+                refuse(f"{tid} erb:valueFormula {show(t[2])}: a derived value is a property that holds values, and its formula is text", t)
+            elif not keeps_formulas:
+                refuse(f"{tid} is a derived value ({t[2]}), and the base's Properties has no ValueFormula field to hold its formula", t)
+            elif tid in formulas:
+                refuse(f"{tid} has a second formula, {show(t[2])}; a derived value has one", t)
+            else:
+                formulas[tid] = str(t[2])
+                take(t)
+        for predicate in annotation_properties - {RDFS.seeAlso, closed_world, value_formula}:
             for t in g.triples((node, predicate, None)):
                 ignore(f"{tid} {show(predicate)} {show(t[2])}: an annotation the model has no field for", t)
     keeps_outside_label = o.has_links and "OutsideLabel" in {f["name"] for f in of.stored_fields(base["VocabularyLinks"])}
@@ -1778,6 +1804,8 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
             "Datatype": of._keep_blank(datatypes.get(pid) if kind == "datatype" else None, old.get("Datatype")),
             "DomainClass": domains.get(pid), "RangeClass": ranges.get(pid),
             **{flag: flag in flags.get(pid, ()) for flag in FLAG_KINDS if flag in row}})
+        if keeps_formulas:
+            row["ValueFormula"] = formulas.get(pid)       # the file is the whole ontology: no formula, no derived value
         if ("property", pid) in labels:
             row["Label"] = labels[("property", pid)]
         property_rows.append(row)

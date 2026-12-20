@@ -328,6 +328,19 @@ def from_turtle(turtle: str) -> dict:
         axioms = axioms_row(p)
         axioms["RdfsLabel"] = label_of(p)
         axioms.setdefault("IsFunctional", False)   # one cell would make it functional; the file did not say so
+        derived_by = g.value(p, erb("valueFormula"))
+        if derived_by is not None:
+            # A derived value of the ontology (erb:valueFormula, Properties.ValueFormula of an ontology-form rulebook): a
+            # column nothing states, its formula in the ontology's own names on its ERBFields row. With --reasoning,
+            # reasoning.add makes the column compute it; the formula itself is never OWL.
+            take((p, erb("valueFormula"), derived_by))
+            if facts:
+                raise OntologyFormError(f"<{p}> is a derived value (erb:valueFormula) and the file states {len(facts)} value(s) of it: "
+                                        "a derived value is computed, never stated")
+            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            schema.append(_field(column, datatype, description=f"{pid}: a derived value ({derived_by})."))
+            erb_fields.append(("Individuals", column, "property", pid, None, {**axioms, "ValueFormula": str(derived_by)}))
+            continue
         if not several:
             column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
             if (p, erb("formula"), None) in g:
@@ -457,6 +470,8 @@ def from_turtle(turtle: str) -> dict:
              "RowsAreDistinct", "IsFunctional",
              "IsSymmetric", "IsTransitive", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "DomainClass",
              "RangeClass", "IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass"]
+    if any(len(entry) > 5 and entry[5].get("ValueFormula") for entry in erb_fields):
+        fcols.append("ValueFormula")        # (only when the ontology has a derived value: every other rulebook stays as it was)
     frows = []
     for entry in erb_fields:
         table, column, role, label, type_of = entry[:5]
@@ -588,7 +603,7 @@ def to_rulebook(path: Path, reasoning: bool = False, self_links: bool = True, pr
                 return rules.add(rulebook, self_links=self_links, property_switches=property_switches)
         definitions, settings = rules.given_by(ontology) if ontology is not None else ([], {})
         model = rules.add(from_turtle(text), self_links=self_links, property_switches=property_switches,
-                          definitions=definitions, settings=settings)
+                          definitions=definitions, settings=settings, clock=rules.clock_of(ontology) if ontology is not None else None)
         return rules.carry(ontology, model) if ontology is not None else model
     if path.suffix == ".json":
         rulebook = json.loads(text)

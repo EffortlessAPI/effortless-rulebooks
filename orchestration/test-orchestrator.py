@@ -390,13 +390,14 @@ _CLOCK_UNREAD = object()
 # The instant this run is pinned to; None when the rulebook records none. Read once, from the rulebook itself.
 ANSWER_KEY_AS_OF = _CLOCK_UNREAD
 
-# Engines whose clock is fixed when their step is BUILT: the workbook's stored values are calculated by the tool,
-# and the OWL rules carry NOW() as the tool wrote it. They are pinned only when the step was built with
-# -p formula_now=<the same instant>; a run cannot pin them.
-CLOCK_FIXED_AT_BUILD = {"effortless-xlsx", "effortless-owl"}
-# Engines known to read the pin at run time: Postgres reads erb.now, the generated runtimes read FORMULA_NOW.
+# Engines whose clock is fixed when their step is BUILT: the workbook's stored values are calculated by the tool.
+# It is pinned only when the step was built with -p formula_now=<the same instant>; a run cannot pin it.
+CLOCK_FIXED_AT_BUILD = {"effortless-xlsx"}
+# Engines known to read the pin at run time: Postgres reads erb.now, the generated runtimes read FORMULA_NOW, and the
+# OWL rules' runner writes FORMULA_NOW for each NOW() of the rules (execution-substrates/owl/take-test.py pinned_now;
+# since 2026-12-20: rules built by an older rulebook-to-owl say no zone, and the runner refuses to pin them by name).
 CLOCK_READ_AT_RUN = {"effortless-postgres", "effortless-python", "effortless-golang", "effortless-typescript",
-                     "effortless-entity-framework", "effortless-cobol"}
+                     "effortless-entity-framework", "effortless-cobol", "effortless-owl"}
 
 
 def answer_key_instant(rulebook: dict):

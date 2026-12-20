@@ -446,9 +446,12 @@ before anything is loaded (`ALTER DATABASE ... SET erb.now`) and writes the row;
 gets neither. `test-orchestrator.py` runs every substrate with `FORMULA_NOW=<instant>` and with `erb.now` on the
 substrate's own Postgres connections (`PGOPTIONS`; the project's database is never altered, the running app reads it),
 and says before it grades which engines that reaches:
-- **reached at run time**: Postgres, and the generated Python, Go, TypeScript, Entity Framework and COBOL;
-- **fixed when the step is built**: the workbook (its stored values) and the OWL rules. They are pinned only when
-  their step names `-p formula_now=<the same instant>`; the run says "NOT pinned" otherwise;
+- **reached at run time**: Postgres, and the generated Python, Go, TypeScript, Entity Framework and COBOL, and the OWL
+  rules (since 2026-12-20: their runner, `execution-substrates/owl/take-test.py` `pinned_now`, writes the instant for
+  each `NOW()` of the rules, in the zone `src/manifest.json` `now` names; rules built by an older rulebook-to-owl name
+  none and a pinned run refuses them by name: build them again);
+- **fixed when the step is built**: the workbook (its stored values). It is pinned only when its step names
+  `-p formula_now=<the same instant>`; the run says "NOT pinned" otherwise;
 - **never**: an `ERBCustomizations` row whose SQL calls `now()` or `CURRENT_DATE` itself. Hand-written SQL that is to
   be pinned reads the clock as the generated SQL does (`erb.now` first). The run names such rows.
 A rulebook that reads the clock and records no instant: the run names the fields, once. Never set `erb.now` on a

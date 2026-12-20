@@ -467,6 +467,20 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     holds["unreadable"][f"{name}.{fname}"] = "the field is left out of the ontology"
                     continue
                 source = _from("ERBFields", f"{name}.{fname}") if (name, fname) in said.fields else _from("field", f"{name}.{fname}")
+                value_formula = said.field(name, fname, "ValueFormula")
+                if value_formula is not None:
+                    # A derived value of the ontology (ValueFormula: its formula in the ontology's own names): a property
+                    # that holds values and states none, its formula carried as the ontology form carries it
+                    # (Properties.ValueFormula, erb:valueFormula). The column's own formula is the tables' computation of
+                    # it (reasoning.derive), not a second statement of what it is.
+                    if frole != "property":
+                        raise OntologyFormError(f"ERBFields {name}.{fname} has a ValueFormula and the role {frole}: a derived value is a property")
+                    pid = said.field(name, fname, "OntologyLabel") or f"{name}.{fname}"
+                    holds["fields"][f"{name}.{fname}"] = pid
+                    add_property(pid, "datatype", source, Datatype=of.to_xsd(field.get("datatype")), DomainClass=class_id,
+                                 HasOneCurrentValue=True, ValueFormula=str(value_formula))
+                    axioms_of(pid, lambda k, t=name, f=fname: said.field(t, f, k), source)
+                    continue
                 if frole == "label":
                     holds["fields"][f"{name}.{fname}"] = "label"
                     # The label is this field's text; where it is blank, the individual has no label.
@@ -728,6 +742,11 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         order += 1
         p["SortOrder"] = order
     model["Things"]["data"] = [of._stored_row(model["Things"], t) for t in things]
+    if any(p.get("ValueFormula") for p in properties.values()) and \
+            "ValueFormula" not in {f["name"] for f in model["Properties"]["schema"]}:
+        # A derived value's formula, as an ontology-form rulebook holds it (Properties.ValueFormula): only when one is said.
+        model["Properties"]["schema"].append({"name": "ValueFormula", "datatype": "string", "type": "raw", "nullable": True,
+                                              "Description": "A derived value: its formula, in the ontology's own names."})
     model["Properties"]["data"] = [of._stored_row(model["Properties"], p) for p in properties.values()]
     model["Statements"]["data"] = [of._stored_row(model["Statements"], s) for s in statements]
 

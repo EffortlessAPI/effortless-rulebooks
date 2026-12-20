@@ -777,7 +777,7 @@ def _jdn_sparql(d: str) -> str:
             f'+ FLOOR({y} / 400) - 32045)')
 
 
-_DATE_FUNCS = {'TODAY', 'NOW', 'DATE', 'DATEVALUE'}
+_DATE_FUNCS = {'TODAY', 'NOW', 'DATE', 'DATEVALUE', 'DATEADD'}
 
 
 def _is_date_expr(node: ExprNode, field_types: Optional[Dict[str, str]]) -> bool:
@@ -1088,6 +1088,38 @@ def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
                 raise ValueError("ISBLANK requires 1 argument")
             arg = compile_to_sparql(expr.args[0], field_bindings, field_types)
             return f'(!BOUND({arg}) || STR({arg}) = "")'
+
+        if expr.name == 'DATEADD':
+            # DATEADD(x, n, unit): (x)::timestamptz + n * INTERVAL '1 unit', as the oracle computes it (and erb_dateadd).
+            # Seconds to weeks are an xsd:dayTimeDuration of n times the unit's seconds moving the instant (the zone
+            # is fixed, so the wall clock moves the same); months and years an xsd:yearMonthDuration of whole months,
+            # which SPARQL adds on the calendar, a day past a month's end landing on its last day. A blank date or count
+            # is an unbound value: blank. (Until 2026-12-20 DATEADD was "Unknown function" here, and every field that
+            # read one, a ride's end time and the world's own clock, was left with no rule.)
+            if len(expr.args) != 3:
+                raise ValueError("DATEADD requires 3 arguments (date, count, unit)")
+            unit_node = expr.args[2]
+            if not isinstance(unit_node, LiteralString):
+                raise ValueError("DATEADD unit must be a string literal")
+            unit = unit_node.value.strip().lower()
+            if unit.endswith('s') and unit[:-1] in ('second', 'minute', 'hour', 'day', 'week', 'month', 'year'):
+                unit = unit[:-1]
+            date = compile_to_sparql(expr.args[0], field_bindings, field_types)
+            count = compile_to_sparql(expr.args[1], field_bindings, field_types)
+            if unit in ('month', 'year'):
+                months = f'xsd:integer(({count}) * {12 if unit == "year" else 1})'
+                back = (f'STRDT(CONCAT(IF({months} > 0, "-", ""), "P", STR(ABS({months})), "M"), '
+                        f'xsd:yearMonthDuration)')
+                return f'({date} - {back})'
+            seconds = {'second': 1, 'minute': 60, 'hour': 3600, 'day': 86400, 'week': 604800}.get(unit)
+            if seconds is None:
+                raise ValueError(f"DATEADD unit not supported: {unit_node.value} (second, minute, hour, day, week, month or year)")
+            amount = f'xsd:decimal(({count}) * {seconds})'
+            # (taken off as its negative: pyoxigraph 0.5.13 answers no value for some date + duration it folds as
+            # constants, and answers every subtraction; _date_sparql does the same)
+            back = (f'STRDT(CONCAT(IF({amount} > 0, "-", ""), "PT", STR(ABS({amount})), "S"), '
+                    f'xsd:dayTimeDuration)')
+            return f'({date} - {back})'
 
         if expr.name == 'DATETIME_DIFF':
             # DATETIME_DIFF(end, start, unit) -> whole units between two dates.
@@ -5247,6 +5279,12 @@ def main():
     # Which triples are a closure's edges. They are no field's own property, so without this
     # a consumer that writes individuals from rows has no way to write them.
     manifest['closures'] = closures_for_manifest(tables)
+    # How NOW() reads the clock: pinned when the rules were built (-p formula_now), or the runner's own now, which a
+    # runner pins at run time (FORMULA_NOW, as every other engine reads it) by writing that instant, in this zone, for
+    # each NOW() of the rules. Until 2026-12-20 a run could not pin the rules, so a value that reads the clock agreed
+    # with the other engines only on the day it was built with the pin.
+    manifest['now'] = {'pinnedAt': normalize_datetime_text(DEMO_NOW_DATETIME) if DEMO_NOW_DATETIME else None,
+                       'timezone': ERB_PARAMS['erbTimezone']}
     absence = manifest['conclusionsFromAbsence']
     print(f"Conclusions from absence: {absence['fromAbsence']} of {absence['derivedFields']} derived fields "
           f"rest on a count, a rollup or a blank test"
