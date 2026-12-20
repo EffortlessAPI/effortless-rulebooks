@@ -257,7 +257,9 @@ class TownsItself(unittest.TestCase):
         attends = {f["name"]: f.get("RelatedTo") for f in c["attends"]["schema"]}
         self.assertEqual((attends["Subject"], attends["Object"]), ("Student", "School"))   # domain, range
         parent = {f["name"]: f.get("RelatedTo") for f in c["isParentOf"]["schema"]}
-        self.assertEqual((parent["Subject"], parent["Object"]), ("Things", "Things"))     # neither
+        self.assertEqual((parent["Subject"], parent["Object"]), ("Person", "Things"))     # a domain, no range
+        # 2026-12-19: isParentOf has DomainClass Person in the town's rulebook (the Domain and range rule concludes
+        # that whoever is a parent is a Person), so its Subject is Person; it still has no range, so Object is Things.
         more = with_a_many_valued_value(TEMPLATE)
         many = through_file(of.extract(more))
         value = next(f for f in many["hasNickname"]["schema"] if f["name"] == "Value")
