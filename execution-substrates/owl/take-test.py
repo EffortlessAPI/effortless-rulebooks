@@ -168,7 +168,9 @@ def rdf_value_to_python(value, graph=None, key_property=None):
 # =============================================================================
 
 THIS_VAR = re.compile(r'\$this\b')
+CONSTRUCT_HEAD = re.compile(r'(?:\s*(?:PREFIX\s+\S+\s*<[^>]*>\s*)*)CONSTRUCT\b')
 SUBSELECT = re.compile(r'\bSELECT\b([^{]*?)\bWHERE\b', re.S)
+XSD_STRING = pyoxigraph.NamedNode('http://www.w3.org/2001/XMLSchema#string')
 XSD_DOUBLE = pyoxigraph.NamedNode('http://www.w3.org/2001/XMLSchema#double')
 MAX_FIXPOINT_PASSES = 10000
 
@@ -234,6 +236,83 @@ def _join_on_key_equality(construct: str) -> str:
     return construct
 
 
+PATH_BOTH_ENDS = re.compile(r'(\?\w+)\s+(<[^>\s]+>|[\w-]+:[\w-]+)\+\s+(\?\w+)\s*\.')
+
+
+def _path_once(construct: str) -> str:
+    """`?a <p>+ ?b` with both ends bound by the rule's own triples (an aggregate counting the rows whose two
+    ends are joined by a path) is asked by Oxigraph once for each row, from the one end to the other: 90 us a
+    row, 6 s for the 65,000 ancestor rows of a world of 1,025 individuals. Said as a sub-select that asks for
+    every pair the path joins, once, and joined to the rows, it is the same set of pairs (a path yields each pair
+    once) in 0.35 s. Only `+`: `*` also joins a node to itself even where the node has no triple."""
+    return PATH_BOTH_ENDS.sub(lambda m: f'{{ SELECT {m.group(1)} {m.group(3)} ?_once WHERE {{ {m.group(1)} {m.group(2)}+ {m.group(3)} }} }}', construct)
+
+
+def _group_end(text: str, start: int):
+    """The index of the `}` closing the `{` at text[start], skipping quoted strings; None when it never closes."""
+    depth, i, quote = 0, start, None
+    while i < len(text):
+        c = text[i]
+        if quote:
+            if c == '\\':
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in '"\'':
+            quote = c
+        elif c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return None
+
+
+LOOKUP_GROUP = re.compile(r'OPTIONAL\s*\{(\s*\$this\s+a\s+\S+\s*\.)?(\s*\$this\s+(?!a\s)(\S+)\s+(\?\w+)\s*\.)(.*)\}\s*$', re.S)
+
+
+def _lookup_once_per_value(construct: str) -> str:
+    """A lookup is a group `OPTIONAL { $this a C . $this <link> ?j0 . <what is read from the row ?j0 names> }`
+    whose second half never mentions $this. Oxigraph runs it over every row of C (65,792 ancestor rows of a world
+    of 1,025 individuals: 2 s for a label, 3 s on the two together), though ?j0 takes 1,025 different values. The
+    second half is asked once for each distinct ?j0 (a sub-select over the values the link takes), and joined to the
+    rows on ?j0: the same rows, 0.19 s. A group that has a sub-select, an aggregate or a name outside it is left as it is."""
+    where_at = construct.find('WHERE')
+    if where_at < 0:
+        return construct
+    out, i, count = [], 0, 0
+    for found in re.finditer(r'OPTIONAL\s*\{', construct[where_at:]):
+        start = where_at + found.start()
+        if start < i:
+            continue
+        open_at = construct.index('{', start)
+        end = _group_end(construct, open_at)
+        if end is None:
+            continue
+        group = construct[start:end + 1]
+        m = LOOKUP_GROUP.match(group)
+        if m is None:
+            continue
+        focus_class, link, prop, value, rest = m.groups()
+        if '$this' in rest or re.search(r'\bSELECT\b|\bGROUP\b|\bVALUES\b', rest) or not re.search(re.escape(value) + r'\b', rest):
+            continue
+        outside = construct[:start] + construct[end + 1:]
+        outputs = sorted({v for v in re.findall(r'\?\w+', rest) if v != value and re.search(re.escape(v) + r'\b', outside)})
+        if not outputs:
+            continue
+        klass = re.search(r'\$this\s+a\s+(\S+)', focus_class).group(1) if focus_class else None
+        if klass is None:
+            continue
+        values = (f'{{ SELECT DISTINCT {value} ?_once WHERE {{ ?_t{count} a {klass} . ?_t{count} {prop} {value} . BIND(1 AS ?_once) }} }}')
+        out.append((start, end + 1, f'OPTIONAL {{{focus_class}{link} {{ SELECT {value} {" ".join(outputs)} ?_once WHERE {{ {values} {rest} }} }} }}'))
+        count += 1
+    for start, end, text in reversed(out):
+        construct = construct[:start] + text + construct[end:]
+    return construct
+
+
 def load_sparql_rules(shacl_graph: Graph) -> list:
     """Every sh:SPARQLRule as (order, label, target_class, construct, group, derives),
     sorted by sh:order. Both injectors give every rule an sh:order (its depth in
@@ -254,7 +333,7 @@ def load_sparql_rules(shacl_graph: Graph) -> list:
                 order = shacl_graph.value(shape, SH.order)
             if order is None:
                 raise RuntimeError(f"SHACL rule {label} carries no sh:order; it cannot be sequenced.")
-            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_focus_in_optionals(str(construct))),
+            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_path_once(_lookup_once_per_value(_focus_in_optionals(str(construct))))),
                           str(group) if group is not None else None,
                           str(derives) if derives is not None else None))
     rules.sort(key=lambda r: (r[0], r[1]))
@@ -273,8 +352,13 @@ def _fire(store, rule, count_new=False) -> int:
     query = THIS_VAR.sub('?this', construct)
     where = construct[construct.find('WHERE'):]
     # (the sub-SELECTs _join_on_key_equality adds only bring a text to join on: they are not the rule's own)
-    returns_this = all('$this' in projection for projection in SUBSELECT.findall(where) if '?_joinkey' not in projection)
+    returns_this = all('$this' in projection for projection in SUBSELECT.findall(where) if '?_joinkey' not in projection and '?_once' not in projection)
     try:
+        if returns_this and not count_new and CONSTRUCT_HEAD.match(query) and '_:' not in query[:query.find('WHERE')]:
+            # Said as an INSERT over the same WHERE, the store adds the triples itself: the same triples, with none of
+            # them made into Python objects and handed back (a third of the time of a rule over a 65,000-row table).
+            store.update(query.replace('CONSTRUCT', 'INSERT', 1), custom_functions=CUSTOM_FUNCTIONS)
+            return 0
         if returns_this:
             triples = list(store.query(query, custom_functions=CUSTOM_FUNCTIONS))
         else:
@@ -338,12 +422,20 @@ class StoreGraph:
     N-Triples and parsing it into an rdflib Graph first cost more than the rules did."""
 
     def __init__(self, store):
-        # One pass over the store; the rows' cells are then dictionary lookups, not a query each.
-        self.by_subject_predicate = {}
-        self.by_predicate_object = {}
-        for quad in store:
-            self.by_subject_predicate.setdefault((quad.subject, quad.predicate), []).append(quad.object)
-            self.by_predicate_object.setdefault((quad.predicate, quad.object), []).append(quad.subject)
+        self.store = store
+        self._columns = {}
+        self._converted = {}
+        self._python_columns = {}
+
+    def _column(self, predicate):
+        """Every (subject -> values) of one property, read from the store once and only when a cell of it is asked
+        for (the whole store held 1.5 million triples, most of them of properties no cell reads)."""
+        column = self._columns.get(predicate)
+        if column is None:
+            column = self._columns[predicate] = {}
+            for quad in self.store.quads_for_pattern(None, predicate, None):
+                column.setdefault(quad.subject, []).append(quad.object)
+        return column
 
     # A world has a few hundred thousand cells and a few hundred distinct terms among the ones a row reads
     # (true, false, small numbers, the same keys): a term is made into an rdflib one once.
@@ -364,12 +456,58 @@ class StoreGraph:
         return pyoxigraph.BlankNode(str(term)) if isinstance(term, BNode) else pyoxigraph.NamedNode(str(term))
 
     def subjects(self, predicate, obj):
-        for subject in self.by_predicate_object.get((self._in(predicate), self._in(obj)), ()):
-            yield self._out(subject)
+        for quad in self.store.quads_for_pattern(None, self._in(predicate), self._in(obj)):
+            yield self._out(quad.subject)
 
     def objects(self, subject, predicate):
-        for term in self.by_subject_predicate.get((self._in(subject), self._in(predicate)), ()):
+        for term in self._column(self._in(predicate)).get(self._in(subject), ()):
             yield self._out(term)
+
+    def column_values(self, predicate, key_property):
+        """{subject term: [Python values]} for one property: each cell as rdf_value_to_python makes it."""
+        converted = self._converted
+        key = (predicate, key_property)
+        if key in self._python_columns:
+            return self._python_columns[key]
+        out = self._python_columns[key] = {}
+        for subject, terms in self._column(self._in(predicate)).items():
+            values = []
+            for term in terms:
+                value = converted.get(term, converted)
+                if value is converted:
+                    value = converted[term] = self._python(term, key_property)
+                values.append(value)
+            out[subject] = values
+        return out
+
+    def _python(self, term, key_property):
+        """rdf_value_to_python of the term, without making an rdflib term for the two common kinds: a plain string
+        (its text) and an individual (its row's key, else the local name of its IRI)."""
+        if isinstance(term, pyoxigraph.Literal) and term.datatype == XSD_STRING and not term.language:
+            return term.value
+        if isinstance(term, pyoxigraph.NamedNode):
+            for key in self._column(self._in(key_property)).get(term, ()):
+                if isinstance(key, pyoxigraph.Literal):
+                    return key.value
+                break
+            else:
+                return re.split(r'[#/]', term.value)[-1]
+        return rdf_value_to_python(self._out(term), self, key_property)
+
+    def term_of(self, subject):
+        return self._in(subject)
+
+    def cell_values(self, subject, predicate, key_property):
+        """The values of a cell as Python values, what rdf_value_to_python makes of each of its terms. A term is
+        converted once however many cells hold it (a world has a million cells and a few thousand distinct terms)."""
+        converted = self._converted
+        values = []
+        for term in self._column(self._in(predicate)).get(self._in(subject), ()):
+            value = converted.get(term, converted)
+            if value is converted:
+                value = converted[term] = rdf_value_to_python(self._out(term), self, key_property)
+            values.append(value)
+        return values
 
     def value(self, subject, predicate):
         for term in self.objects(subject, predicate):
@@ -425,6 +563,11 @@ def extract_entity_results(
             by_key.setdefault(str(key), subject)
 
     # Extract each individual
+    # (a graph that is the store itself answers a whole column at once: a million cells were a million calls)
+    columns = None
+    if hasattr(data_graph, 'column_values'):
+        columns = [(f['name'], camel_to_snake(f['name']), data_graph.column_values(URIRef(names['fields'][f['name']]), key_property))
+                   for f in all_fields]
     for i, original_row in enumerate(data):
         pk_value = original_row.get(pk_field) if pk_field else None
         if pk_value is None or str(pk_value).strip() == '':
@@ -447,19 +590,28 @@ def extract_entity_results(
                 record[snake_key] = value
 
         # Query each field from the graph (includes computed values)
-        for field_info in all_fields:
-            field_name = field_info['name']
-            prop_uri = URIRef(names['fields'][field_name])
+        if columns is not None:
+            ind_term = data_graph.term_of(ind_uri)
+            for field_name, snake_key, column in columns:
+                py_values = column.get(ind_term)
+                if not py_values:
+                    continue
+                py_value = py_values[0] if len(py_values) == 1 else _one_value(py_values, table_name, field_name, pk_value)
+                if py_value is not None:
+                    record[snake_key] = py_value
+        else:
+            for field_info in all_fields:
+                field_name = field_info['name']
+                prop_uri = URIRef(names['fields'][field_name])
+                objs = list(data_graph.objects(ind_uri, prop_uri))
+                if not objs:
+                    continue
+                py_values = [rdf_value_to_python(o, data_graph, key_property) for o in objs]
+                snake_key = camel_to_snake(field_name)
+                py_value = _one_value(py_values, table_name, field_name, pk_value)
 
-            objs = list(data_graph.objects(ind_uri, prop_uri))
-            if not objs:
-                continue
-            py_values = [rdf_value_to_python(o, data_graph, key_property) for o in objs]
-            snake_key = camel_to_snake(field_name)
-            py_value = _one_value(py_values, table_name, field_name, pk_value)
-
-            if py_value is not None:
-                record[snake_key] = py_value
+                if py_value is not None:
+                    record[snake_key] = py_value
 
         # Normalize empty strings to None for all string fields
         # (matches semantic intent - empty string means "no value")
