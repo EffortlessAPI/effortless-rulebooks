@@ -632,8 +632,10 @@ def main(argv: list) -> int:
 
 
 if __name__ == "__main__":
+    import reasoning
     try:
         sys.exit(main(sys.argv[1:]))
-    except OntologyFormError as error:
+    except (OntologyFormError, reasoning.ReasoningError) as error:
+        # (what it refuses it says in plain words: a running app hands them to the person who asked, a formula that names no value included)
         print(f"ontology-to-rulebook: {error}", file=sys.stderr)
         sys.exit(1)

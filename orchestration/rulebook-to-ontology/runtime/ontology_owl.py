@@ -471,7 +471,8 @@ def defined_by_rows(rulebook: dict) -> tuple:
     number taken from a setting (MinCountFrom) is pinned at the setting's value, because OWL has no settings: a change
     to it is a new ontology. A definition that counts over the facts in hand (MaxCount with IsClosedWorld: "a school
     nobody attends") is left out, and so is one that compares two individuals' values (CompareValue, CompareOp,
-    CompareToValue: OWL 2 has no way to compare a value of one individual with a value of another), and one that
+    CompareToValue: OWL 2 has no way to compare a value of one individual with a value of another), one that says the
+    classes a member is not of (NotIn, a closed-world complement: OWL concludes no absence), and one that
     reads a class left out: absence concludes nothing in an open world. Where a definition counts (a least number above one), the individuals are declared distinct
     (owl:AllDifferent): OWL does not assume two names are two things, and the rulebook's own count does.
 
@@ -492,6 +493,9 @@ def defined_by_rows(rulebook: dict) -> tuple:
         elif said.get("CompareOp"):
             left_out[name] = (f"{name}: its {said.get('CompareValue')} {said['CompareOp']} the {said.get('CompareToValue')} of what it "
                               f"{said.get('OnProperty')}, a comparison of two individuals' values OWL cannot say")
+        elif reasoning._list(said.get(reasoning.COMPLEMENT)):
+            left_out[name] = (f"{name}: of none of {', '.join(reasoning._list(said[reasoning.COMPLEMENT]))} over the facts in hand, a closed-world "
+                              "complement OWL cannot conclude (an open world never concludes that a membership does not hold)")
         else:
             derived = [p for p in (said.get("OnProperty"),) if p in properties and not of._blank(properties[p].get("ValueFormula"))]
             if derived:
@@ -499,7 +503,7 @@ def defined_by_rows(rulebook: dict) -> tuple:
                                   "compute and an OWL reasoner cannot, so a reasoner would conclude no member")
     for said in definitions:        # (a definition that reads a class left out goes with it)
         name = said["Class"]
-        reads = [c for c in reasoning._list(said.get("IntersectionOf")) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]
+        reads = [c for c in reasoning._list(said.get("IntersectionOf")) + reasoning._list(said.get(reasoning.COMPLEMENT)) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]
         gone = [c for c in reads if c in left_out]
         if name not in left_out and gone:
             left_out[name] = f"{name}: it reads {gone[0]}, which is left out"

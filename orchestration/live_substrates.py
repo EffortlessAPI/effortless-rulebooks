@@ -35,6 +35,8 @@ in its own process, the same computation the runner below performs over files.
 from __future__ import annotations
 
 import argparse
+import functools
+import gc
 import importlib.util
 import json
 import re
@@ -244,7 +246,9 @@ def individuals_from_rows(rulebook: dict, rows: dict, manifest: dict) -> str:
     key_property = manifest["keyProperty"]
     zone = (manifest.get("now") or {}).get("timezone")
 
+    @functools.lru_cache(maxsize=None)
     def iri(table_name: str, key) -> str:
+        # (a row's IRI is asked for once as a row and again for every link that names it: made once)
         return f"<{base}row/{quote(table_name, safe='')}/{quote(str(key), safe='')}>"
 
     lines = []
@@ -308,7 +312,10 @@ def individuals_from_rows(rulebook: dict, rows: dict, manifest: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
+def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict, keep: list | None = None) -> dict:
+    """The OWL engine's answer for the live rows. ``keep``: a list the store is put on when the answer is made, for a
+    caller that ends the process after writing it (main): a store of a world of 1,025 individuals takes 0.7 s to
+    take apart, which the operating system does at once."""
     src = project_dir / "effortless-owl" / "src"
     for required in ("ontology.owl", "rules.shacl.ttl", "manifest.json"):
         if not (src / required).exists():
@@ -320,7 +327,8 @@ def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
     manifest = runner.load_manifest(src)
     store = pyoxigraph.Store()
     store.load(path=str(src / "ontology.owl"), format=pyoxigraph.RdfFormat.TURTLE)
-    store.load(individuals_from_rows(rulebook, rows, manifest).encode("utf-8"), format=pyoxigraph.RdfFormat.N_TRIPLES)
+    # (lenient: these IRIs are made here, each a percent-encoded key, so checking them again is only time)
+    store.load(individuals_from_rows(rulebook, rows, manifest).encode("utf-8"), format=pyoxigraph.RdfFormat.N_TRIPLES, lenient=True)
     rules_graph = Graph()
     rules_graph.parse(src / "rules.shacl.ttl", format="turtle")
     runner.run_shacl_reasoning(store, runner.load_sparql_rules(rules_graph, manifest))     # (FORMULA_NOW: the run's clock)
@@ -334,7 +342,10 @@ def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
             result[name] = None
             continue
         answered = runner.extract_entity_results(graph, name, table["schema"], rows[name], manifest)
-        result[name] = [{f: row.get(runner.camel_to_snake(f)) for f in fields} for row in answered]
+        named = [(f, runner.camel_to_snake(f)) for f in fields]
+        result[name] = [{f: row.get(snake) for f, snake in named} for row in answered]
+    if keep is not None:
+        keep.append(store)
     return result
 
 
@@ -342,14 +353,20 @@ def evaluate_owl(project_dir: Path, rulebook: dict, rows: dict) -> dict:
 # evaluate / compare
 # ----------------------------------------------------------------------------
 
-def evaluate(project_dir: Path, substrate: str, rows: dict, rulebook_file: Path | None = None) -> dict:
+def evaluate(project_dir: Path, substrate: str, rows: dict, rulebook_file: Path | None = None, keep: list | None = None) -> dict:
     rulebook = load_rulebook(project_dir, rulebook_file)
     check_rows(rulebook, rows)
     started = time.time()
-    if substrate == "effortless-owl":
-        tables = evaluate_owl(project_dir, rulebook, rows)
-    else:
-        tables = evaluate_file_substrate(project_dir, substrate, rulebook, rows)
+    # A world's cells are a few million objects that live until the answer is written, and hold no cycles: the
+    # collector's passes over them free nothing, and over a world of 1,025 individuals took 0.8 s of the OWL engine's 11.
+    gc.disable()
+    try:
+        if substrate == "effortless-owl":
+            tables = evaluate_owl(project_dir, rulebook, rows, keep)
+        else:
+            tables = evaluate_file_substrate(project_dir, substrate, rulebook, rows)
+    finally:
+        gc.enable()
     return {"substrate": substrate, "elapsedMs": round((time.time() - started) * 1000), "tables": tables}
 
 
@@ -431,10 +448,11 @@ def main() -> None:
     args = parser.parse_args()
 
     project_dir = args.project_dir.resolve(strict=True)
+    kept = []  # what the answer was made with, left for the operating system to take back (below)
     try:
         if args.command == "evaluate":
             rows = json.loads(args.rows.read_text(encoding="utf-8"))
-            result = evaluate(project_dir, args.substrate, rows, args.rulebook)
+            result = evaluate(project_dir, args.substrate, rows, args.rulebook, kept)
         else:
             answers = {}
             for item in args.answers:
@@ -452,6 +470,12 @@ def main() -> None:
         args.out.write_text(text, encoding="utf-8")
     else:
         print(text)
+    if kept:
+        # The answer is written: the process ends here, without taking apart the store and the millions of cells it
+        # was made from (0.7 s and more over a world of 1,025 individuals, for memory the operating system frees at once).
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)
 
 
 if __name__ == "__main__":

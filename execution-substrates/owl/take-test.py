@@ -33,6 +33,10 @@ in Docker. See dl_check().
 """
 
 import functools
+import queue
+import threading
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 import json
 import math
 import os
@@ -172,6 +176,7 @@ CONSTRUCT_HEAD = re.compile(r'(?:\s*(?:PREFIX\s+\S+\s*<[^>]*>\s*)*)CONSTRUCT\b')
 SUBSELECT = re.compile(r'\bSELECT\b([^{]*?)\bWHERE\b', re.S)
 XSD_STRING = pyoxigraph.NamedNode('http://www.w3.org/2001/XMLSchema#string')
 XSD_DOUBLE = pyoxigraph.NamedNode('http://www.w3.org/2001/XMLSchema#double')
+RDF_TYPE_NODE = pyoxigraph.NamedNode('http://www.w3.org/1999/02/22-rdf-syntax-ns#type')
 MAX_FIXPOINT_PASSES = 10000
 
 
@@ -190,20 +195,50 @@ CUSTOM_FUNCTIONS = {
 
 
 FOCUS_PATTERN = re.compile(r'WHERE\s*\{\s*(\$this\s+a\s+\S+)\s*\.')
+# `OPTIONAL { ?v erb:key ?v__key . }`: the key of the row a value names, read beside the value (rulebook-to-owl's _keyed)
+KEYED_READ = re.compile(r'OPTIONAL\s*\{\s*\?\w+\s+\S+\s+\?\w+__key\s*\.\s*\}')
 OPTIONAL_ON_FOCUS = re.compile(r'OPTIONAL\s*\{(\s*)(\$this\b)')
+FOCUS_FIRST = re.compile(r'\s*\$this\s+a\s+\S+\s*\.')
 
 
 def _focus_in_optionals(construct: str) -> str:
-    """The same rule, with its focus node's class said again at the head of each OPTIONAL group that starts
-    at $this. The rule's own `$this a <Class>` already restricts every such group to the class's individuals,
-    so the answer is the same; but Oxigraph evaluates the group on its own before joining it, over every
-    triple of the group's first property (every link table's `subject`, for a label), and a rule over a
-    table of 128 rows took 70 ms for it, over an empty one the same. Said again, the group is read for the
-    class alone (0.7 ms), and the rules of a world of 257 individuals take a fifth of the time."""
+    """The same rule, with each OPTIONAL group that starts at $this read for the focus node's own rows.
+
+    Oxigraph evaluates an OPTIONAL group on its own before joining it, over every triple of the group's first
+    property (every link table's `subject`, for a label): a rule over a table of 128 rows took 70 ms for it, over
+    an empty one the same. A group of triples alone is read row by row instead, as a LATERAL group (SPARQL
+    SEP-0006, which Oxigraph runs): `$this` is the row's, so each value is one look in the store's index, and the
+    answer is the OPTIONAL's (a group that finds nothing leaves the row as it is). Over the 65,792 ancestor rows
+    of a world of 1,025 individuals, a rule reading three of the row's own values took 380 ms with the class said
+    again in each group (below) and 226 ms so. So is a value read with the key of the row it names beside it
+    (`OPTIONAL { ?v erb:key ?v__key . }` inside the group): a Name made of two labels took 561 ms read once per
+    distinct label (_lookup_once_per_value) and 279 ms so. A group holding any other group of its own (a lookup, which
+    _lookup_once_per_value reads once per value, or a sub-select) has the focus node's class said again at its
+    head instead: the rule's own `$this a <Class>` already restricts the group to the class's individuals, so the
+    answer is the same, and the group is read for the class alone (0.7 ms)."""
     focus = FOCUS_PATTERN.search(construct)
     if focus is None:
         return construct
-    return OPTIONAL_ON_FOCUS.sub(lambda m: f'OPTIONAL {{{m.group(1)}{focus.group(1)} . {m.group(2)}', construct)
+    out, i = [], 0
+    for m in OPTIONAL_ON_FOCUS.finditer(construct):
+        if m.start() < i:
+            continue
+        open_at = construct.index('{', m.start())
+        end = _group_end(construct, open_at)
+        if end is None:
+            continue
+        body = KEYED_READ.sub('', construct[open_at + 1:end])
+        around = _groups_around(construct, m.start())
+        # (LATERAL is the OPTIONAL only where $this is the row's already: the group the OPTIONAL is in begins with `$this a C .`)
+        focused = bool(around) and FOCUS_FIRST.match(construct, around[-1] + 1) is not None
+        if '{' in body or '}' in body or not focused:
+            out.append(construct[i:m.start()] + f'OPTIONAL {{{m.group(1)}{focus.group(1)} . {m.group(2)}')
+            i = m.end()
+        else:
+            out.append(construct[i:m.start()] + 'LATERAL { ' + construct[m.start():end + 1] + ' }')
+            i = end + 1
+    out.append(construct[i:])
+    return ''.join(out)
 
 
 KEY_EQUALITY = re.compile(r'FILTER\(\s*COALESCE\(\s*\?(\w+)__key\s*,\s*STR\(\s*\?\1\s*\)\s*\)\s*=\s*COALESCE\(\s*\?(\w+)__key\s*,\s*STR\(\s*\?\2\s*\)\s*\)\s*\)')
@@ -215,25 +250,124 @@ def _keyed_triple(var: str) -> "re.Pattern":
     return re.compile(r'(\S+)\s+(\S+)\s+\?' + var + r'\s*\.\s*(OPTIONAL\s*\{\s*\?' + var + r'\s+\S+\s+\?' + var + r'__key\s*\.\s*\})')
 
 
+def _groups_around(text: str, at: int) -> tuple:
+    """The `{` of every group that holds text[at], outermost first (quoted strings skipped)."""
+    stack, i, quote = [], 0, None
+    while i < at:
+        c = text[i]
+        if quote:
+            if c == '\\':
+                i += 1
+            elif c == quote:
+                quote = None
+        elif c in '"\'':
+            quote = c
+        elif c == '{':
+            stack.append(i)
+        elif c == '}':
+            stack.pop()
+        i += 1
+    return tuple(stack)
+
+
+OPTIONAL_HEAD = re.compile(r'OPTIONAL\s*\{\s*$')
+RESTATED_CLASS = re.compile(r'^\s*(\S+)\s+a\s+\S+\s*\.\s*')
+
+
 def _join_on_key_equality(construct: str) -> str:
     """An aggregate that counts the rows whose value equals this row's, as the generator writes it, is
     `?child P ?a . ?this Q ?b . FILTER(COALESCE(?a__key, STR(?a)) = COALESCE(?b__key, STR(?b)))`. Oxigraph
     pairs every ?child with every ?this and then filters: 191 x 4,160 pairs took 1.2 s for one rule of a world
     of 257 individuals. Each side is made to bind the same variable to that text instead, and the two are
     joined on it (30 ms, the same rows): an equal pair of texts is a pair the filter lets through, and a row
-    with no value is in neither. A filter this does not recognise is left as it is."""
-    for number, match in enumerate(list(KEY_EQUALITY.finditer(construct))):
-        left, right = _keyed_triple(match.group(1)).search(construct), _keyed_triple(match.group(2)).search(construct)
-        if left is None or right is None or left.start() == right.start():
-            continue
-        shared = f'?_joinkey{number}'
+    with no value is in neither. A filter this does not recognise is left as it is.
 
-        def side(found, var):
-            return (f'{{ SELECT {found.group(1)} {shared} WHERE {{ {found.group(1)} {found.group(2)} ?{var} . {found.group(3)} '
-                    f'BIND(COALESCE(?{var}__key, STR(?{var})) AS {shared}) }} }}')
-        construct = construct.replace(left.group(0), side(left, match.group(1)), 1).replace(right.group(0), side(right, match.group(2)), 1)
-        construct = construct.replace(match.group(0), '', 1)
+    The text is said so that Oxigraph knows it is always there: COALESCE(key, STR(value), value). Oxigraph
+    joins two groups by a hash of their shared variables only when it knows each of them is bound in every
+    answer, and the result of a function (STR) or of a variable an OPTIONAL binds may be missing, as far as it
+    can tell; so it compared every row of one side with every row of the other (65,792 x 768 for a count of a
+    world of 1,025 individuals: 1.4 s; hashed, 0.18 s). The value itself, last, is always bound, and is reached
+    only where STR fails, which it does for a blank node alone; a blank node with no key never matched (the
+    filter's COALESCE failed), and is left out of the side by name, so the rows joined are the filter's.
+    Hashed, each side is read on its own: the class its row is of, where the filter's group says it
+    (`?child a C .`), is said again inside the side, or the side holds the property's triples of every table
+    (every link table has a subject).
+
+    A side may be a value the generator reads in an OPTIONAL of its own (a COUNTIFS' second criteria:
+    `OPTIONAL { ?child Q ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }`, as the next pair). The filter, in the
+    group the OPTIONAL is in, lets no row through whose value is missing, so the OPTIONAL is the same as the
+    value read outright, and the whole OPTIONAL becomes the side. A side anywhere else (deeper, or under
+    another OPTIONAL) is not the filter's alone, and the filter is left as it is."""
+    # Every filter is looked at on the text as the generator wrote it, and all are rewritten at once at the end. The two
+    # sides of the filters that read one row (a count of the rows whose subject AND object are this row's) are one
+    # sub-select: that row is read once, with both texts.
+    plans, taken = [], []
+    for number, match in enumerate(KEY_EQUALITY.finditer(construct)):
+        where = _groups_around(construct, match.start())
+        spans = []
+        for var in (match.group(1), match.group(2)):
+            found = _keyed_triple(var).search(construct)
+            if found is None:
+                break
+            around = _groups_around(construct, found.start())
+            if around == where:
+                spans.append((found.start(), found.end(), found, var))
+                continue
+            if around[:-1] != where:
+                break
+            head = OPTIONAL_HEAD.search(construct, 0, around[-1] + 1)
+            close = _group_end(construct, around[-1])
+            inside = construct[around[-1] + 1:close]
+            restated = RESTATED_CLASS.match(inside)
+            lead = restated.end() if restated and restated.group(1) == found.group(1) else 0
+            if head is None or close is None or inside[lead:].strip() != found.group(0).strip():
+                break
+            spans.append((head.start(), close + 1, found, var))
+        if len(spans) != 2 or spans[0][2].group(1) == spans[1][2].group(1):
+            continue
+        if any(a < y and x < b for a, b, _, _ in spans for x, y in taken):
+            continue
+        taken.extend((a, b) for a, b, _, _ in spans)
+        plans.append((match, where, spans, f'?_joinkey{number}'))
+    if not plans:
+        return construct
+
+    def klass_of(subject, where):
+        for t in re.finditer(re.escape(subject) + r'\s+a\s+(\S+)\s*\.', construct):
+            if _groups_around(construct, t.start()) == where:
+                return f'{subject} a {t.group(1)} . '
+        return ''
+
+    sides = {}  # (subject, the filter's group) -> [(start, end, body, shared)]
+    for match, where, spans, shared in plans:
+        for a, b, found, var in spans:
+            body = (f'{found.group(1)} {found.group(2)} ?{var} . {found.group(3)} '
+                    f'FILTER(BOUND(?{var}__key) || !isBlank(?{var})) '
+                    f'BIND(COALESCE(?{var}__key, STR(?{var}), ?{var}) AS {shared})')
+            sides.setdefault((found.group(1), where), []).append((a, b, body, shared))
+    edits = [(match.start(), match.end(), '') for match, _, _, _ in plans]
+    for (subject, where), parts in sides.items():
+        parts.sort()
+        names = ' '.join(shared for _, _, _, shared in parts)
+        bodies = ' '.join(body for _, _, body, _ in parts)
+        edits.append((parts[0][0], parts[0][1], f'{{ SELECT {subject} {names} WHERE {{ {klass_of(subject, where)}{bodies} }} }}'))
+        edits.extend((a, b, '') for a, b, _, _ in parts[1:])
+    for a, b, text in sorted(edits, reverse=True):
+        construct = construct[:a] + text + construct[b:]
     return construct
+
+
+CHILD_OF_THIS = re.compile(r'(\?child\s+a\s+\S+\s*\.)\s*(\?child\s+\S+\s+\$this\s*\.)')
+
+
+def _children_first(construct: str) -> str:
+    """An aggregate over the rows that name this row, as the generator writes it: `$this a P . ?child a C .
+    ?child <fk> $this .`. Oxigraph starts from $this's class and looks up every triple whose object is the row,
+    of any property (the 512 attendances of a world of 1,025 individuals were found among the 66,000 links whose
+    object is somebody: 157 ms for a count, for each of ten such counts). Said as a sub-select, the children and
+    the row each names are read first, from the child's class, and joined to $this by a hash: the same pairs
+    (both variables are bound by the sub-select's own triples), in 1 ms."""
+    return CHILD_OF_THIS.sub(lambda m: f'{{ SELECT ?child $this WHERE {{ {m.group(1)} {m.group(2)} }} }}', construct)
 
 
 PATH_BOTH_ENDS = re.compile(r'(\?\w+)\s+(<[^>\s]+>|[\w-]+:[\w-]+)\+\s+(\?\w+)\s*\.')
@@ -368,11 +502,41 @@ def load_sparql_rules(shacl_graph: Graph, manifest: dict | None = None) -> list:
             if NOW_CALL.search(text) and os.environ.get("FORMULA_NOW"):
                 now = now or pinned_now(manifest or {})
                 text = NOW_CALL.sub(now, text)
-            rules.append((int(order.toPython()), str(label), str(target), _join_on_key_equality(_path_once(_lookup_once_per_value(_focus_in_optionals(text)))),
+            rules.append((int(order.toPython()), str(label), str(target), _path_once(_lookup_once_per_value(_focus_in_optionals(_children_first(_join_on_key_equality(text))))),
                           str(group) if group is not None else None,
                           str(derives) if derives is not None else None))
     rules.sort(key=lambda r: (r[0], r[1]))
     return rules
+
+
+def _returns_this(construct: str) -> bool:
+    where = construct[construct.find('WHERE'):]
+    # (the sub-SELECTs _join_on_key_equality adds only bring a text to join on: they are not the rule's own)
+    return all('$this' in projection for projection in SUBSELECT.findall(where) if '?_joinkey' not in projection and '?_once' not in projection)
+
+
+def _one_query(rule) -> bool:
+    """A rule that is one query over every focus node at once, constructing no blank node: what the store can add itself."""
+    query = THIS_VAR.sub('?this', rule[3])
+    return _returns_this(rule[3]) and bool(CONSTRUCT_HEAD.match(query)) and '_:' not in query[:query.find('WHERE')]
+
+
+def _constructed(store, rule) -> bytes:
+    """The triples a one-query rule constructs, as N-Triples: the store makes and writes them, none of them a Python
+    object, and lets other threads run meanwhile."""
+    try:
+        return store.query(THIS_VAR.sub('?this', rule[3]), custom_functions=CUSTOM_FUNCTIONS).serialize(format=pyoxigraph.RdfFormat.N_TRIPLES)
+    except SyntaxError as exc:
+        raise RuntimeError(f"SHACL rule {rule[1]} is not valid SPARQL: {exc}") from exc
+
+
+# The rules of one sh:order read only what the orders before them made (an order is a field's depth in the formula DAG),
+# so they are asked at once, each on its own thread: the store answers queries in parallel and releases the interpreter
+# while it does. What each constructs is added as it comes (a write does not disturb a query in flight: each reads the
+# store as it was when it began, and no rule of the order reads what another of it writes). With one processor the
+# rules are said as INSERTs instead, which is quicker one at a time. Over a world of 1,025 individuals the 166 rules took
+# 4.0 s one after another and 3.0 s so (most of an order's time is its slowest rule); the triples are the same.
+RULE_THREADS = max(1, min(8, (getattr(os, 'process_cpu_count', None) or os.cpu_count)() or 1))   # (the processors this process may use)
 
 
 def _fire(store, rule, count_new=False) -> int:
@@ -385,9 +549,7 @@ def _fire(store, rule, count_new=False) -> int:
     SEP-0007 substitution, which is what a SHACL engine does)."""
     _, label, target, construct, _, _ = rule
     query = THIS_VAR.sub('?this', construct)
-    where = construct[construct.find('WHERE'):]
-    # (the sub-SELECTs _join_on_key_equality adds only bring a text to join on: they are not the rule's own)
-    returns_this = all('$this' in projection for projection in SUBSELECT.findall(where) if '?_joinkey' not in projection and '?_once' not in projection)
+    returns_this = _returns_this(construct)
     try:
         if returns_this and not count_new and CONSTRUCT_HEAD.match(query) and '_:' not in query[:query.find('WHERE')]:
             # Said as an INSERT over the same WHERE, the store adds the triples itself: the same triples, with none of
@@ -425,30 +587,100 @@ def run_shacl_reasoning(store: "pyoxigraph.Store", rules: list) -> int:
     by_order = {}
     for rule in rules:
         by_order.setdefault(rule[0], []).append(rule)
-    for order in sorted(by_order):
-        groups = {}
-        for rule in by_order[order]:
-            if rule[4] is None:
-                _fire(store, rule)
-            else:
-                groups.setdefault(rule[4], []).append(rule)
-        for name in sorted(groups):
-            for _ in range(MAX_FIXPOINT_PASSES):
-                if sum(_fire(store, rule, count_new=True) for rule in groups[name]) == 0:
-                    break
-            else:
-                raise RuntimeError(f"fixpoint group {name} still added triples after {MAX_FIXPOINT_PASSES} passes")
-            for _, label, target, _, _, derives in groups[name]:
-                if derives is None:
-                    continue
-                waiting = [s['n'].value for s in store.query(
-                    f'SELECT ?n WHERE {{ ?n a <{target}> . FILTER NOT EXISTS {{ ?n <{ERB.derived}> <{derives}> }} }}')]
-                if waiting:
-                    raise RuntimeError(
-                        f"fixpoint group {name}: {len(waiting)} row(s) of <{target}> never got <{derives}> "
-                        f"({label}): the rows they read include themselves, a cycle in the DATA "
-                        f"(first: {', '.join(sorted(waiting)[:5])}).")
+    pool = ThreadPoolExecutor(RULE_THREADS) if RULE_THREADS > 1 else None
+    # How many rows each rule runs over (its target class's individuals), for _run_together's choice of who runs what.
+    rows_of_class = {}
+    if pool is not None:
+        for target in {rule[2] for rule in rules}:
+            rows_of_class[target] = int(next(iter(store.query(f'SELECT (COUNT(*) AS ?n) WHERE {{ ?n a <{target}> }}')))['n'].value)
+    try:
+        for order in sorted(by_order):
+            _run_order(store, by_order[order], pool, rows_of_class)
+    finally:
+        if pool is not None:
+            pool.shutdown(cancel_futures=True)
     return len(by_order)
+
+
+def _run_together(store, rules: list, pool, rows_of_class: dict) -> None:
+    """One-query rules of one order, each run once: the pool's threads ask the store for what a rule constructs, and this
+    thread adds it; while nothing has come back, this thread takes the next rule itself and has the store add its triples
+    as an INSERT (reading what a rule made back in costs about a third of making it, so this thread is never idle). This
+    thread takes the rules over the most rows first and the pool's threads the fewest first, so the rules whose triples
+    would cost the most to read back are the ones the store adds itself."""
+    waiting = deque(sorted(rules, key=lambda rule: -rows_of_class.get(rule[2], 0)))
+    lock = threading.Lock()
+    made = queue.Queue()
+
+    def next_rule(largest=False):
+        with lock:
+            if not waiting:
+                return None
+            return waiting.popleft() if largest else waiting.pop()
+
+    def ask():
+        while (rule := next_rule()) is not None:
+            try:
+                made.put((rule, _constructed(store, rule), None))
+            except BaseException as error:  # (handed to the thread that adds the triples, and raised there)
+                made.put((rule, None, error))
+
+    asking = [pool.submit(ask) for _ in range(RULE_THREADS - 1)]
+    pending = len(rules)
+    while pending:
+        try:
+            rule, data, error = made.get_nowait()
+        except queue.Empty:
+            rule = next_rule(largest=True)
+            if rule is not None:
+                _fire(store, rule)
+                pending -= 1
+                continue
+            rule, data, error = made.get()
+        pending -= 1
+        if error is not None:
+            for each in asking:
+                each.cancel()
+            with lock:
+                waiting.clear()
+            raise error
+        if data:
+            # (lenient: the store wrote these terms itself, so their IRIs need no checking again)
+            store.load(data, format=pyoxigraph.RdfFormat.N_TRIPLES, lenient=True)
+    for each in asking:
+        each.result()
+
+
+def _run_order(store, rules: list, pool, rows_of_class: dict | None = None) -> None:
+    """The rules of one sh:order: the ones outside a fixpoint group at once (RULE_THREADS), then each fixpoint group."""
+    groups, alone = {}, []
+    for rule in rules:
+        if rule[4] is None:
+            alone.append(rule)
+        else:
+            groups.setdefault(rule[4], []).append(rule)
+    together = [rule for rule in alone if _one_query(rule)] if pool is not None and len(alone) > 1 else []
+    if together:
+        _run_together(store, together, pool, rows_of_class or {})
+    for rule in alone:
+        if not together or rule not in together:
+            _fire(store, rule)
+    for name in sorted(groups):
+        for _ in range(MAX_FIXPOINT_PASSES):
+            if sum(_fire(store, rule, count_new=True) for rule in groups[name]) == 0:
+                break
+        else:
+            raise RuntimeError(f"fixpoint group {name} still added triples after {MAX_FIXPOINT_PASSES} passes")
+        for _, label, target, _, _, derives in groups[name]:
+            if derives is None:
+                continue
+            waiting = [s['n'].value for s in store.query(
+                f'SELECT ?n WHERE {{ ?n a <{target}> . FILTER NOT EXISTS {{ ?n <{ERB.derived}> <{derives}> }} }}')]
+            if waiting:
+                raise RuntimeError(
+                    f"fixpoint group {name}: {len(waiting)} row(s) of <{target}> never got <{derives}> "
+                    f"({label}): the rows they read include themselves, a cycle in the DATA "
+                    f"(first: {', '.join(sorted(waiting)[:5])}).")
 
 
 class StoreGraph:
@@ -490,6 +722,17 @@ class StoreGraph:
     def _in(term):
         return pyoxigraph.BlankNode(str(term)) if isinstance(term, BNode) else pyoxigraph.NamedNode(str(term))
 
+    def rows_of(self, klass, key_property):
+        """{key text: the store's term} of every individual of a class: what subjects(RDF.type, klass) and value(subject,
+        key_property) say, without an rdflib term made for each row. A row's key is the first its key property holds."""
+        keys = self._column(self._in(key_property))
+        out = {}
+        for quad in self.store.quads_for_pattern(None, RDF_TYPE_NODE, self._in(klass)):
+            for key in keys.get(quad.subject, ()):
+                out.setdefault(key.value, quad.subject)
+                break
+        return out
+
     def subjects(self, predicate, obj):
         for quad in self.store.quads_for_pattern(None, self._in(predicate), self._in(obj)):
             yield self._out(quad.subject)
@@ -498,22 +741,30 @@ class StoreGraph:
         for term in self._column(self._in(predicate)).get(self._in(subject), ()):
             yield self._out(term)
 
-    def column_values(self, predicate, key_property):
-        """{subject term: [Python values]} for one property: each cell as rdf_value_to_python makes it."""
-        converted = self._converted
-        key = (predicate, key_property)
-        if key in self._python_columns:
-            return self._python_columns[key]
-        out = self._python_columns[key] = {}
-        for subject, terms in self._column(self._in(predicate)).items():
-            values = []
-            for term in terms:
-                value = converted.get(term, converted)
-                if value is converted:
-                    value = converted[term] = self._python(term, key_property)
-                values.append(value)
-            out[subject] = values
-        return out
+    def column_cells(self, predicate, key_property):
+        """One property's cells as Python values (what rdf_value_to_python makes of each term), read from the store in one
+        pass: ({subject term: its value}, {subject term: [its values]} for the subjects that hold more than one). Over a
+        world of 1,025 individuals a million cells hold one value each, and a list made for each was a million lists."""
+        key = (predicate, key_property, 'cells')
+        found = self._python_columns.get(key)
+        if found is not None:
+            return found
+        converted, python = self._converted, self._python
+        single, several = {}, {}
+        for quad in self.store.quads_for_pattern(None, self._in(predicate), None):
+            term = quad.object
+            value = converted.get(term, converted)
+            if value is converted:
+                value = converted[term] = python(term, key_property)
+            subject = quad.subject
+            if subject not in single:
+                single[subject] = value
+            elif subject in several:
+                several[subject].append(value)
+            else:
+                several[subject] = [single[subject], value]
+        found = self._python_columns[key] = (single, several)
+        return found
 
     def _python(self, term, key_property):
         """rdf_value_to_python of the term, without making an rdflib term for the two common kinds: a plain string
@@ -591,18 +842,26 @@ def extract_entity_results(
         raise ValueError(f"manifest.json has no table {table_name!r}: it was made from another rulebook")
     key_property = URIRef(manifest['keyProperty'])
     pk_field = names['keyField']
-    by_key = {}
-    for subject in data_graph.subjects(RDF.type, URIRef(names['class'])):
-        key = data_graph.value(subject, key_property)
-        if key is not None:
-            by_key.setdefault(str(key), subject)
+    in_store = hasattr(data_graph, 'rows_of')
+    if in_store:
+        # (the store's own terms: making an rdflib term of each of 65,000 rows, and the store's term of it again, took 0.6 s)
+        by_key = data_graph.rows_of(URIRef(names['class']), key_property)
+    else:
+        by_key = {}
+        for subject in data_graph.subjects(RDF.type, URIRef(names['class'])):
+            key = data_graph.value(subject, key_property)
+            if key is not None:
+                by_key.setdefault(str(key), subject)
 
     # Extract each individual
     # (a graph that is the store itself answers a whole column at once: a million cells were a million calls)
     columns = None
-    if hasattr(data_graph, 'column_values'):
-        columns = [(f['name'], camel_to_snake(f['name']), data_graph.column_values(URIRef(names['fields'][f['name']]), key_property))
-                   for f in all_fields]
+    if hasattr(data_graph, 'column_cells'):
+        # Only the computed cells are read from the store: a stored one (raw or relationship) is the row's own value, which the
+        # rules never write (a quarter of a world's cells, and 0.4 s of reading over a world of 1,025 individuals).
+        columns = [(f['name'], camel_to_snake(f['name']), *data_graph.column_cells(URIRef(names['fields'][f['name']]), key_property))
+                   for f in all_fields if f['type'] not in ('raw', 'relationship')]
+        stored_snake_keys = raw_snake_keys | {camel_to_snake(f['name']) for f in all_fields if f['type'] == 'relationship'}
     for i, original_row in enumerate(data):
         pk_value = original_row.get(pk_field) if pk_field else None
         if pk_value is None or str(pk_value).strip() == '':
@@ -617,21 +876,24 @@ def extract_entity_results(
                 f"{table_name}[{i}] (id={pk_value!r}) has no individual of <{names['class']}> "
                 f"carrying that key: the graph and the rulebook are not the same build.")
 
-        # Start with RAW data only; never carry pre-computed values through.
+        # Start with the row's stored data only (raw; and, read from the store, its relationships too); never carry
+        # pre-computed values through.
         record = {}
+        carried = stored_snake_keys if columns is not None else raw_snake_keys
         for key, value in original_row.items():
             snake_key = camel_to_snake(key)
-            if snake_key in raw_snake_keys:
+            if snake_key in carried:
                 record[snake_key] = value
 
         # Query each field from the graph (includes computed values)
         if columns is not None:
-            ind_term = data_graph.term_of(ind_uri)
-            for field_name, snake_key, column in columns:
-                py_values = column.get(ind_term)
-                if not py_values:
+            ind_term = ind_uri if in_store else data_graph.term_of(ind_uri)
+            for field_name, snake_key, single, several in columns:
+                py_value = single.get(ind_term, single)
+                if py_value is single:
                     continue
-                py_value = py_values[0] if len(py_values) == 1 else _one_value(py_values, table_name, field_name, pk_value)
+                if several and ind_term in several:
+                    py_value = _one_value(several[ind_term], table_name, field_name, pk_value)
                 if py_value is not None:
                     record[snake_key] = py_value
         else:

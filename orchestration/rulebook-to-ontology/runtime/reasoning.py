@@ -49,6 +49,12 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
                (``<Class>Comparison``, over a lookup of each end's value) that the count reads. A blank value on either
                end never compares: an unknown height is not too short. OWL 2 cannot compare two individuals' values, so
                such a definition is never written as OWL; it stays a row.
+  a complement  a definition handed in as a row may also say the classes a member must NOT be of (``NotIn``, a list):
+               on the ride is still riding and none of too short, too tall, no start time. Each of those is read as the
+               rules conclude it here, over the facts in hand, and a member is one of whom none of them is concluded: a
+               closed-world reading (an open world concludes nothing from a membership that is not said), so ``NotIn``
+               is allowed only with ``IsClosedWorld``, it is never written as OWL, and it needs something a member IS
+               (``IntersectionOf`` or ``OnProperty``): a class of everything that is not of some classes is no class.
 
 A fact that holds and that nobody stated is a conclusion (``<Property>IsConcluded``, ``Is<Class>Concluded``). What must
 not hold is a check, and ``ERBCheckSources`` says where each is reported: two disjoint properties between the same two
@@ -121,6 +127,8 @@ REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}\s*\)|\bCOUNT\(
                        r"|\{\{(\w+)(?:\.(\w+))?\}\}|\b(NOW|TODAY)\(\s*\)")
 # A definition that compares two values: the member's value of CompareValue, CompareOp, the other end's of CompareToValue.
 COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
+# A definition that says the classes a member is NOT of (a closed-world complement, with IsClosedWorld): a list of classes.
+COMPLEMENT = "NotIn"
 COMPARE_OPS = ("<", "<=", ">", ">=")
 COMPARE_WORDS = {"<": "less than", "<=": "at most", ">": "more than", ">=": "at least"}
 NUMBERS = ("integer", "number", "decimal", "float")
@@ -200,6 +208,18 @@ def _said(table, field: str) -> str:
     if datatype == "boolean":
         return f'CONCAT({{{{{field}}}}}, "") <> ""'
     return f'{{{{{field}}}}} <> ""'
+
+
+def _unsaid(table, field: str) -> str:
+    """The test that a value column says nothing on a row: ``_said`` the other way round (a yes/no value as text first)."""
+    return _said(table, field).replace(' <> ""', ' = ""')
+
+
+def _absent(said: dict) -> bool:
+    """A definition that asks of a value property how many of its values are said, in the closed world (MaxCount with
+    IsClosedWorld, and no value asked for): "nobody said when they started"."""
+    return said.get("MaxCount") is not None and _yes(said.get("IsClosedWorld")) and said.get("HasValue") in (None, "") \
+        and not _yes(said.get("OnInverse"))
 
 
 def _field(name, datatype, typ, description, **more):
@@ -492,17 +512,39 @@ class _Reasoning:
             on = said.get("OnProperty")
             if on and on not in self.props and on not in self.value_props:
                 raise ReasoningError(f"The definition of {name} names the property {on}, which the ontology does not have")
+            self.complement(name, said)
             if said.get("MaxCount") is not None and not _yes(said.get("IsClosedWorld")):
                 raise ReasoningError(f"The definition of {name} says at most {said['MaxCount']}: in an open world a count that is low concludes "
                                      "nothing (more may be true than is said). Say IsClosedWorld, or leave it out")
             if said.get("MinCountFrom") and said["MinCountFrom"] not in self.settings:
                 raise ReasoningError(f"The definition of {name} takes its number from the setting {said['MinCountFrom']}, which was not handed in")
             self.comparable(name, said)
-            if on in self.value_props and (said.get("HasValue") is None or _yes(said.get("OnInverse"))):
-                raise ReasoningError(f"The definition of {name} asks a count or a class of the values of {on}, which holds values: only a value itself can be asked of it")
+            if on in self.value_props and not _absent(said) and (said.get("HasValue") is None or _yes(said.get("OnInverse"))):
+                raise ReasoningError(f"The definition of {name} asks a count or a class of the values of {on}, which holds values: only a value "
+                                     "itself can be asked of it, or (MaxCount with IsClosedWorld) how many of its values are said")
             if name not in self.classes:
                 self.classes[name] = {"field": None, "defined": False, "row": None, "virtual": True}
             self.defined[name] = {**said, "OnInverse": True if _yes(said.get("OnInverse")) else None, "Given": True}
+
+    def complement(self, name: str, said: dict):
+        """The classes a definition handed in says a member is NOT of (NotIn), refused by name when it cannot be read:
+        it is a closed-world reading (IsClosedWorld), it names classes there are (and not the class itself), and it says
+        what a member IS besides (IntersectionOf or OnProperty)."""
+        out = _list(said.get(COMPLEMENT))
+        if not out:
+            return
+        if not _yes(said.get("IsClosedWorld")):
+            raise ReasoningError(f"The definition of {name} says a member is not of {', '.join(out)} (NotIn): in an open world a "
+                                 "membership that is not said concludes nothing (more may be true than is said). Say IsClosedWorld, or leave it out")
+        if not _list(said.get("IntersectionOf")) and not said.get("OnProperty"):
+            raise ReasoningError(f"The definition of {name} says only what a member is not (NotIn {', '.join(out)}): say what a member is "
+                                 "too (IntersectionOf or OnProperty)")
+        given = {d.get("Class") for d in self.given_definitions}
+        for part in out:
+            if part == name:
+                raise ReasoningError(f"The definition of {name} says a member is not of {name} itself (NotIn)")
+            if part not in self.classes and part not in given:
+                raise ReasoningError(f"The definition of {name} names the class {part} (NotIn), which the ontology does not have")
 
     def comparable(self, name: str, said: dict):
         """A comparison a definition handed in asks for (CompareValue, CompareOp, CompareToValue), refused by name when
@@ -541,6 +583,8 @@ class _Reasoning:
         if on is None:
             return None
         if on in self.value_props:
+            if _absent(said):
+                return None
             if said.get("HasValue") is None or said.get("OnInverse"):
                 return f"a count or a class of the values of {on}, which holds values: only a value itself can be asked of it"
             return None
@@ -556,11 +600,30 @@ class _Reasoning:
         said, people = self.defined[name], self.people
         parts = _list(said.get("IntersectionOf"))
         terms, reads = [f"{{{{{self.final_class[c]}}}}}" for c in parts], set(parts)
+        # Closed world: of none of these is the individual concluded a member, over the facts in hand (a blank membership
+        # is no membership: NOT reads it as FALSE, as the stated-or-concluded fields do).
+        for c in _list(said.get(COMPLEMENT)):
+            terms.append(f"NOT({{{{{self.final_class[c]}}}}})")
+            reads.add(c)
         on = said.get("OnProperty")
         if on is None:
             return terms, reads
         if on in self.value_props:
             table, subject, value = self.value_props[on]
+            if _absent(said):
+                # Closed world: how many values of it are SAID, over the facts in hand ("no start time is said"). An open
+                # world concludes nothing from a value that is not said, so this is never OWL (ontology_owl leaves out
+                # every MaxCount); a derived value is blank wherever what it reads is, so only a count can ask it.
+                most = int(said["MaxCount"])
+                if table == INDIVIDUALS:
+                    if most == 0:
+                        terms.append(_unsaid(people, value))
+                else:
+                    count = self.new(people, _field(f"{_cap(name)}ValueCount", "integer", "aggregation",
+                                                    f"How many values of {on} the rows of {table} give this individual.",
+                                                    formula=f'=COUNTIFS({table}!{{{{{subject}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}})'))
+                    terms.append(f"{{{{{count}}}}} <= {most}")
+                return terms, reads
             wanted = said["HasValue"]
             if table == INDIVIDUALS:
                 field = next(f for f in people.body["schema"] if f["name"] == value)
@@ -1297,10 +1360,12 @@ class _Reasoning:
                 raise ReasoningError(f"The classes {', '.join(sorted({x for _, x in building}))} are defined through each other: "
                                      "a recursion the fields of a rulebook cannot compute")
             building.append(("whole", c))
-            for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass")) if x}):
+            for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | set(_list(self.defined[c].get(COMPLEMENT)))
+                               | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass")) if x}):
                 whole(read)
             terms, _ = self.definition(c)
-            closed = " (closed world: counted over the facts in hand)" if self.defined[c].get("MaxCount") is not None else ""
+            closed = " (closed world: counted over the facts in hand)" if self.defined[c].get("MaxCount") is not None else \
+                f" (closed world: of none of {', '.join(_list(self.defined[c][COMPLEMENT]))} over the facts in hand)" if _list(self.defined[c].get(COMPLEMENT)) else ""
             name = f"Is{_cap(c)}"
             if before is None:
                 final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is what {c} is defined as{closed}.",
@@ -1675,7 +1740,8 @@ class _Reasoning:
                  "IsClosedWorld": "TRUE when the count is over the facts in hand: absence concludes nothing in OWL, which never says it.",
                  "CompareValue": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end.",
                  "CompareOp": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values.",
-                 "CompareToValue": "A value property of the individual at the property's other end (minHeight)."}
+                 "CompareToValue": "A value property of the individual at the property's other end (minHeight).",
+                 "NotIn": "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)."}
         kinds = {"OnInverse": "boolean", "IsClosedWorld": "boolean", "MinCount": "integer", "MaxCount": "integer"}
         rows = []
         for said in self.given_definitions:
@@ -1718,7 +1784,7 @@ def add(rulebook: dict, self_links: bool = True, property_switches: bool = False
     written): switched off, the property's facts are not in effect and nothing concludes it or follows from it.
     ``definitions``: classes defined by rows (``_Reasoning.given``), each a dict of Class, IntersectionOf, OnProperty,
     OnInverse, HasValue, SomeValuesFrom, MinCount, MinCountFrom, OnClass, MaxCount, IsClosedWorld, CompareValue,
-    CompareOp, CompareToValue; ``settings``: the
+    CompareOp, CompareToValue, NotIn; ``settings``: the
     value of each setting a MinCountFrom names. ``clock``: the world's clock ({ClockInstant, ClockSetAt, ClockIsRunning,
     ClockSpeed}, ``clock_of``), set on the one Reasoning row with WorldNow, the world's now every NOW() of a derived
     value reads; None: the world has no clock, and a derived value that reads NOW() is refused."""
@@ -1752,7 +1818,7 @@ def given_by(ontology: dict) -> tuple:
     if not isinstance(table, dict) or "data" not in table:
         return [], {}
     definitions, settings = [], {}
-    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld") + COMPARISON
+    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld") + COMPARISON + (COMPLEMENT,)
     for row in table["data"]:
         said = {"Class": row.get("ClassDefinitionId"), "Label": row.get("Label"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
         source = row.get("MinCountFrom")
