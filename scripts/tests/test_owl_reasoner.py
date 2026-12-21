@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO / "orchestration"))
 import owl_reasoner  # noqa: E402
 
-SOUTH_PARK = REPO / "rulebook-examples" / "talismans-towns" / "effortless-rulebook" / "effortless-rulebook.json"
+SOUTH_PARK = REPO / "rulebook-examples" / "effortless-open-worlds" / "effortless-rulebook" / "effortless-rulebook.json"
 NS = "https://example.org/town#"
 HEAD = f"""@prefix : <{NS}> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .

@@ -1,5 +1,5 @@
-[submodule "rulebook-examples/talismans-towns"]
-	path = rulebook-examples/talismans-towns
-	url = https://github.com/EffortlessAPI/talismans-towns.git
+[submodule "rulebook-examples/effortless-open-worlds"]
+	path = rulebook-examples/effortless-open-worlds
+	url = https://github.com/EffortlessAPI/effortless-open-worlds.git
 	branch = main
 	ignore = all

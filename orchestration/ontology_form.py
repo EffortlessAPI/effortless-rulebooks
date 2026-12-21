@@ -17,7 +17,7 @@ _RUNTIME = Path(__file__).resolve().parent / "rulebook-to-ontology" / "runtime" 
 if not _RUNTIME.is_file():
     raise ImportError(f"{_RUNTIME} is missing: build the root project (effortless build; step rulebooktoontologyruntime)")
 # Here the ontology model is the South Park rulebook itself (the definition the tool's form/ontology-form.json is written from).
-_SOUTH_PARK = Path(__file__).resolve().parent.parent / "rulebook-examples" / "talismans-towns" / "effortless-rulebook" / "effortless-rulebook.json"
+_SOUTH_PARK = Path(__file__).resolve().parent.parent / "rulebook-examples" / "effortless-open-worlds" / "effortless-rulebook" / "effortless-rulebook.json"
 if _SOUTH_PARK.is_file():
     os.environ.setdefault("ONTOLOGY_FORM_TEMPLATE", str(_SOUTH_PARK))
 _spec = importlib.util.spec_from_file_location(__name__, _RUNTIME)

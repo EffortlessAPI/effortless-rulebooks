@@ -4,7 +4,7 @@ says when substrates disagree.
 
 An app over a rulebook changes rows; the conformance harness only ever saw the
 rows the rulebook stores. These tests take a real project
-(rulebook-examples/talismans-towns, whose page a person edits),
+(rulebook-examples/effortless-open-worlds, whose page a person edits),
 change its rows the way the page does, and check that:
 
   - the generated TypeScript and the generated OWL rules both follow the change
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "orchestration"))
 import live_substrates as live  # noqa: E402
 
-PROJECT = ROOT / "rulebook-examples" / "talismans-towns"
+PROJECT = ROOT / "rulebook-examples" / "effortless-open-worlds"
 
 
 def stored_rows(rulebook):

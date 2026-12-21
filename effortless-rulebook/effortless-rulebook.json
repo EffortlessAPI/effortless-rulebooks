@@ -5663,13 +5663,13 @@
         "ReadinessState": "toy"
       },
       {
-        "DomainId": "domain-talismans-towns",
+        "DomainId": "domain-effortless-open-worlds",
         "Area": "rulebook-examples",
         "Kind": "example",
         "IsIntentionalException": false,
-        "DomainName": "Talisman's South Park Ontology Explainer",
-        "RelativePath": "rulebook-examples/talismans-towns/",
-        "RulebookPath": "rulebook-examples/talismans-towns/effortless-rulebook/effortless-rulebook.json",
+        "DomainName": "Effortless Open Worlds",
+        "RelativePath": "rulebook-examples/effortless-open-worlds/",
+        "RulebookPath": "rulebook-examples/effortless-open-worlds/effortless-rulebook/effortless-rulebook.json",
         "ComplexityLevel": "advanced",
         "TableCount": "19",
         "KeyFeatures": "her app on interchangeable engines (Postgres views, generated TypeScript, generated OWL/SHACL), live engine conformance, admin over every table with Save to the rulebook, a concept form of the same rows (individuals, a table per class, a table or column per property, ERBTables and ERBFields) edited live, candidate-row generator for new names, Excel both ways on either form, rulebook editor, explainer, docs in 16 languages",
@@ -5677,7 +5677,7 @@
         "ProgressionNote": "Sibling of talismans-special-solutions: the same author's beginner explainer, anchored to her own web app.",
         "ParentDomainId": null,
         "Project": "erb-001",
-        "LaunchProfiles": "launch-domain-talismans-towns",
+        "LaunchProfiles": "launch-domain-effortless-open-worlds",
         "SlotWitnessCount": 22,
         "PresentSlotCount": 19,
         "ImplementationGapCount": 1,
@@ -6586,16 +6586,16 @@
         "LocalServices": "domain-cmcc-core-r0:primary"
       },
       {
-        "ProjectLaunchProfileId": "launch-domain-talismans-towns",
-        "Domain": "domain-talismans-towns",
-        "WorkingDirectory": "rulebook-examples/talismans-towns",
+        "ProjectLaunchProfileId": "launch-domain-effortless-open-worlds",
+        "Domain": "domain-effortless-open-worlds",
+        "WorkingDirectory": "rulebook-examples/effortless-open-worlds",
         "StartCommand": "./start.sh",
         "ExperienceDescription": "Jessica Talisman's South Park explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin",
-        "PrerequisiteNotes": "node, npm, python3 and lsof are required; the app reports each engine's state itself (Postgres needs the project database loaded with scripts/erb_project.py talismans-towns --reset-db; TypeScript and OWL need the build outputs). ./start.sh --editor starts the rulebook editor (docker).",
+        "PrerequisiteNotes": "node, npm, python3 and lsof are required; the app reports each engine's state itself (Postgres needs the project database loaded with scripts/erb_project.py effortless-open-worlds --reset-db; TypeScript and OWL need the build outputs). ./start.sh --editor starts the rulebook editor (docker).",
         "ExperienceKind": "web",
         "IsStartRequired": true,
         "RequiresLocalUrl": true,
-        "LocalServices": "domain-talismans-towns:primary"
+        "LocalServices": "domain-effortless-open-worlds:primary"
       }
     ]
   },
@@ -7253,8 +7253,8 @@
         "Name": "launch-domain-cmcc-core-r0 primary"
       },
       {
-        "ProjectLocalServiceId": "domain-talismans-towns:primary",
-        "LaunchProfile": "launch-domain-talismans-towns",
+        "ProjectLocalServiceId": "domain-effortless-open-worlds:primary",
+        "LaunchProfile": "launch-domain-effortless-open-worlds",
         "ServiceRole": "primary",
         "LocalUrl": "http://localhost:43210/",
         "HealthUrl": "http://localhost:43210/api/health",
@@ -8389,14 +8389,14 @@
         "RawResultsJson": "{\"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 16.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 16.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 273809, \"fields_passed\": 273809, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 13.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 13.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 273809, \"fields_passed\": 273809, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 12.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 12.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 273809, \"fields_passed\": 273809, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 40.0, \"exit_code\": 0, \"score\": 99.99780869146011}, \"last_successful_run\": {\"duration_seconds\": 25.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 67616, \"fields_passed\": 67616, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 4.0, \"exit_code\": 0, \"score\": 99.54384260561194}, \"last_successful_run\": null}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 80.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 80.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 67616, \"fields_passed\": 67616, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 99.99123476584042}, \"last_successful_run\": {\"duration_seconds\": 6.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 67616, \"fields_passed\": 67616, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261126-030220",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261126-030220",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-11-26T03:02:20",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 4.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 4.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31452, \"fields_passed\": 31452, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31452, \"fields_passed\": 31452, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31452, \"fields_passed\": 31452, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31452, \"fields_passed\": 31452, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261126-030532",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261126-030532",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-11-26T03:05:32",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 4.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 4.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31456, \"fields_passed\": 31456, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31456, \"fields_passed\": 31456, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31456, \"fields_passed\": 31456, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31456, \"fields_passed\": 31456, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 10.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 10.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 31456, \"fields_passed\": 31456, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -8929,8 +8929,8 @@
         "RawResultsJson": "{\"python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261201-212410",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261201-212410",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-01T21:24:10",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 7.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 7.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 21.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -9181,8 +9181,8 @@
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261202-043509",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261202-043509",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-02T04:35:09",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 8.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 8.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 21.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -9247,8 +9247,8 @@
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261202-054923",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261202-054923",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-02T05:49:23",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 8.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 8.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 24.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 24.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -9259,8 +9259,8 @@
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 99.13025121384842, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23479, \"fields_failed\": 206, \"score\": 99.13025121384842}}, \"last_successful_run\": null}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261202-093157",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261202-093157",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-02T09:31:57",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 7.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 7.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 21.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 21.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56426, \"fields_passed\": 56426, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -9703,8 +9703,8 @@
         "RawResultsJson": "{\"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261203-165317",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261203-165317",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-03T16:53:17",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 7.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 7.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 19.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 19.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
@@ -9925,38 +9925,38 @@
         "RawResultsJson": "{\"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261204-013749",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261204-013749",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-04T01:37:49",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 8.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 8.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 19.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 19.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 56431, \"fields_passed\": 56431, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261218-014048",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261218-014048",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T01:40:48",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 16.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 16.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 10.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 10.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 44.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 44.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261218-020906",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261218-020906",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T02:09:06",
-        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 16.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 16.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"failure\", \"duration_seconds\": 16.565367937088013, \"exit_code\": 1, \"score\": 100.0, \"error_message\": \"Script failed: Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-towns/testing/effortless-owl/test-answers/ | Description-logic check (ROBOT + HermiT)... |    ROBOT failed: ROBOT wrote no profile report\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 44.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}}"
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 16.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 16.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"failure\", \"duration_seconds\": 16.565367937088013, \"exit_code\": 1, \"score\": 100.0, \"error_message\": \"Script failed: Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/effortless-open-worlds/testing/effortless-owl/test-answers/ | Description-logic check (ROBOT + HermiT)... |    ROBOT failed: ROBOT wrote no profile report\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 44.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139907, \"fields_passed\": 139907, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261218-021230",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261218-021230",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T02:12:30",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 15.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 15.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 45.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 45.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139910, \"fields_passed\": 139910, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261218-095304",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261218-095304",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T09:53:04",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 15.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 15.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 152.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 152.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 139914, \"fields_passed\": 139914, \"fields_failed\": 0, \"score\": 100.0}}}}"
       },
       {
-        "ConformanceRunId": "run-talismans-towns-20261218-225900",
-        "Domain": "domain-talismans-towns",
+        "ConformanceRunId": "run-effortless-open-worlds-20261218-225900",
+        "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T22:59:00",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 18.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 18.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 53.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 53.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
@@ -13411,8 +13411,8 @@
         "DurationSeconds": 4.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030220:effortless-postgres",
-        "Run": "run-talismans-towns-20261126-030220",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030220:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261126-030220",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -13422,8 +13422,8 @@
         "DurationSeconds": 4.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030220:effortless-python",
-        "Run": "run-talismans-towns-20261126-030220",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030220:effortless-python",
+        "Run": "run-effortless-open-worlds-20261126-030220",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -13433,8 +13433,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030220:effortless-typescript",
-        "Run": "run-talismans-towns-20261126-030220",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030220:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261126-030220",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -13444,8 +13444,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030220:effortless-xlsx",
-        "Run": "run-talismans-towns-20261126-030220",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030220:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261126-030220",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -13455,8 +13455,8 @@
         "DurationSeconds": 0.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030532:effortless-owl",
-        "Run": "run-talismans-towns-20261126-030532",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030532:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261126-030532",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -13466,8 +13466,8 @@
         "DurationSeconds": 10.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030532:effortless-postgres",
-        "Run": "run-talismans-towns-20261126-030532",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030532:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261126-030532",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -13477,8 +13477,8 @@
         "DurationSeconds": 4.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030532:effortless-python",
-        "Run": "run-talismans-towns-20261126-030532",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030532:effortless-python",
+        "Run": "run-effortless-open-worlds-20261126-030532",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -13488,8 +13488,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030532:effortless-typescript",
-        "Run": "run-talismans-towns-20261126-030532",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030532:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261126-030532",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -13499,8 +13499,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261126-030532:effortless-xlsx",
-        "Run": "run-talismans-towns-20261126-030532",
+        "ConformanceResultId": "run-effortless-open-worlds-20261126-030532:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261126-030532",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -15490,8 +15490,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261201-212410:effortless-owl",
-        "Run": "run-talismans-towns-20261201-212410",
+        "ConformanceResultId": "run-effortless-open-worlds-20261201-212410:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261201-212410",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -15501,8 +15501,8 @@
         "DurationSeconds": 21.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261201-212410:effortless-postgres",
-        "Run": "run-talismans-towns-20261201-212410",
+        "ConformanceResultId": "run-effortless-open-worlds-20261201-212410:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261201-212410",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -15512,8 +15512,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261201-212410:effortless-python",
-        "Run": "run-talismans-towns-20261201-212410",
+        "ConformanceResultId": "run-effortless-open-worlds-20261201-212410:effortless-python",
+        "Run": "run-effortless-open-worlds-20261201-212410",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -15523,8 +15523,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261201-212410:effortless-typescript",
-        "Run": "run-talismans-towns-20261201-212410",
+        "ConformanceResultId": "run-effortless-open-worlds-20261201-212410:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261201-212410",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -15534,8 +15534,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261201-212410:effortless-xlsx",
-        "Run": "run-talismans-towns-20261201-212410",
+        "ConformanceResultId": "run-effortless-open-worlds-20261201-212410:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261201-212410",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -16458,8 +16458,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-043509:effortless-owl",
-        "Run": "run-talismans-towns-20261202-043509",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-043509:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261202-043509",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -16469,8 +16469,8 @@
         "DurationSeconds": 21.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-043509:effortless-postgres",
-        "Run": "run-talismans-towns-20261202-043509",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-043509:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261202-043509",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -16480,8 +16480,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-043509:effortless-python",
-        "Run": "run-talismans-towns-20261202-043509",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-043509:effortless-python",
+        "Run": "run-effortless-open-worlds-20261202-043509",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -16491,8 +16491,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-043509:effortless-typescript",
-        "Run": "run-talismans-towns-20261202-043509",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-043509:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261202-043509",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -16502,8 +16502,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-043509:effortless-xlsx",
-        "Run": "run-talismans-towns-20261202-043509",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-043509:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261202-043509",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -16865,8 +16865,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-054923:effortless-owl",
-        "Run": "run-talismans-towns-20261202-054923",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-054923:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261202-054923",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -16876,8 +16876,8 @@
         "DurationSeconds": 24.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-054923:effortless-postgres",
-        "Run": "run-talismans-towns-20261202-054923",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-054923:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261202-054923",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -16887,8 +16887,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-054923:effortless-python",
-        "Run": "run-talismans-towns-20261202-054923",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-054923:effortless-python",
+        "Run": "run-effortless-open-worlds-20261202-054923",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -16898,8 +16898,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-054923:effortless-typescript",
-        "Run": "run-talismans-towns-20261202-054923",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-054923:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261202-054923",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -16909,8 +16909,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-054923:effortless-xlsx",
-        "Run": "run-talismans-towns-20261202-054923",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-054923:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261202-054923",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -16942,8 +16942,8 @@
         "DurationSeconds": 0.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-093157:effortless-owl",
-        "Run": "run-talismans-towns-20261202-093157",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-093157:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261202-093157",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -16953,8 +16953,8 @@
         "DurationSeconds": 21.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-093157:effortless-postgres",
-        "Run": "run-talismans-towns-20261202-093157",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-093157:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261202-093157",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -16964,8 +16964,8 @@
         "DurationSeconds": 0.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-093157:effortless-python",
-        "Run": "run-talismans-towns-20261202-093157",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-093157:effortless-python",
+        "Run": "run-effortless-open-worlds-20261202-093157",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -16975,8 +16975,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-093157:effortless-typescript",
-        "Run": "run-talismans-towns-20261202-093157",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-093157:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261202-093157",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -16986,8 +16986,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261202-093157:effortless-xlsx",
-        "Run": "run-talismans-towns-20261202-093157",
+        "ConformanceResultId": "run-effortless-open-worlds-20261202-093157:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261202-093157",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -18702,8 +18702,8 @@
         "DurationSeconds": 0.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261203-165317:effortless-owl",
-        "Run": "run-talismans-towns-20261203-165317",
+        "ConformanceResultId": "run-effortless-open-worlds-20261203-165317:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261203-165317",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -18713,8 +18713,8 @@
         "DurationSeconds": 19.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261203-165317:effortless-postgres",
-        "Run": "run-talismans-towns-20261203-165317",
+        "ConformanceResultId": "run-effortless-open-worlds-20261203-165317:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261203-165317",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -18724,8 +18724,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261203-165317:effortless-python",
-        "Run": "run-talismans-towns-20261203-165317",
+        "ConformanceResultId": "run-effortless-open-worlds-20261203-165317:effortless-python",
+        "Run": "run-effortless-open-worlds-20261203-165317",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -18735,8 +18735,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261203-165317:effortless-typescript",
-        "Run": "run-talismans-towns-20261203-165317",
+        "ConformanceResultId": "run-effortless-open-worlds-20261203-165317:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261203-165317",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -18746,8 +18746,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261203-165317:effortless-xlsx",
-        "Run": "run-talismans-towns-20261203-165317",
+        "ConformanceResultId": "run-effortless-open-worlds-20261203-165317:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261203-165317",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19571,8 +19571,8 @@
         "DurationSeconds": 0.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261204-013749:effortless-owl",
-        "Run": "run-talismans-towns-20261204-013749",
+        "ConformanceResultId": "run-effortless-open-worlds-20261204-013749:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261204-013749",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -19582,8 +19582,8 @@
         "DurationSeconds": 19.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261204-013749:effortless-postgres",
-        "Run": "run-talismans-towns-20261204-013749",
+        "ConformanceResultId": "run-effortless-open-worlds-20261204-013749:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261204-013749",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19593,8 +19593,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261204-013749:effortless-python",
-        "Run": "run-talismans-towns-20261204-013749",
+        "ConformanceResultId": "run-effortless-open-worlds-20261204-013749:effortless-python",
+        "Run": "run-effortless-open-worlds-20261204-013749",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19604,8 +19604,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261204-013749:effortless-typescript",
-        "Run": "run-talismans-towns-20261204-013749",
+        "ConformanceResultId": "run-effortless-open-worlds-20261204-013749:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261204-013749",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19615,8 +19615,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261204-013749:effortless-xlsx",
-        "Run": "run-talismans-towns-20261204-013749",
+        "ConformanceResultId": "run-effortless-open-worlds-20261204-013749:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261204-013749",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19626,8 +19626,8 @@
         "DurationSeconds": 8.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-014048:effortless-owl",
-        "Run": "run-talismans-towns-20261218-014048",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-014048:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261218-014048",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -19637,8 +19637,8 @@
         "DurationSeconds": 44.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-014048:effortless-postgres",
-        "Run": "run-talismans-towns-20261218-014048",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-014048:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261218-014048",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19648,8 +19648,8 @@
         "DurationSeconds": 3.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-014048:effortless-python",
-        "Run": "run-talismans-towns-20261218-014048",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-014048:effortless-python",
+        "Run": "run-effortless-open-worlds-20261218-014048",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19659,8 +19659,8 @@
         "DurationSeconds": 10.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-014048:effortless-typescript",
-        "Run": "run-talismans-towns-20261218-014048",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-014048:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261218-014048",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19670,8 +19670,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-014048:effortless-xlsx",
-        "Run": "run-talismans-towns-20261218-014048",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-014048:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261218-014048",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19681,8 +19681,8 @@
         "DurationSeconds": 16.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-020906:effortless-owl",
-        "Run": "run-talismans-towns-20261218-020906",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-020906:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261218-020906",
         "SubstrateName": "effortless-owl",
         "Status": "failure",
         "Score": 100.0,
@@ -19692,8 +19692,8 @@
         "DurationSeconds": 16.565367937088013
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-020906:effortless-postgres",
-        "Run": "run-talismans-towns-20261218-020906",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-020906:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261218-020906",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19703,8 +19703,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-020906:effortless-python",
-        "Run": "run-talismans-towns-20261218-020906",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-020906:effortless-python",
+        "Run": "run-effortless-open-worlds-20261218-020906",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19714,8 +19714,8 @@
         "DurationSeconds": 9.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-020906:effortless-typescript",
-        "Run": "run-talismans-towns-20261218-020906",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-020906:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261218-020906",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19725,8 +19725,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-020906:effortless-xlsx",
-        "Run": "run-talismans-towns-20261218-020906",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-020906:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261218-020906",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19736,8 +19736,8 @@
         "DurationSeconds": 16.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-021230:effortless-owl",
-        "Run": "run-talismans-towns-20261218-021230",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-021230:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261218-021230",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -19747,8 +19747,8 @@
         "DurationSeconds": 45.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-021230:effortless-postgres",
-        "Run": "run-talismans-towns-20261218-021230",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-021230:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261218-021230",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19758,8 +19758,8 @@
         "DurationSeconds": 3.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-021230:effortless-python",
-        "Run": "run-talismans-towns-20261218-021230",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-021230:effortless-python",
+        "Run": "run-effortless-open-worlds-20261218-021230",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19769,8 +19769,8 @@
         "DurationSeconds": 9.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-021230:effortless-typescript",
-        "Run": "run-talismans-towns-20261218-021230",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-021230:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261218-021230",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19780,8 +19780,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-021230:effortless-xlsx",
-        "Run": "run-talismans-towns-20261218-021230",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-021230:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261218-021230",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19791,8 +19791,8 @@
         "DurationSeconds": 15.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-095304:effortless-owl",
-        "Run": "run-talismans-towns-20261218-095304",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-095304:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261218-095304",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -19802,8 +19802,8 @@
         "DurationSeconds": 152.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-095304:effortless-postgres",
-        "Run": "run-talismans-towns-20261218-095304",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-095304:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261218-095304",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19813,8 +19813,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-095304:effortless-python",
-        "Run": "run-talismans-towns-20261218-095304",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-095304:effortless-python",
+        "Run": "run-effortless-open-worlds-20261218-095304",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19824,8 +19824,8 @@
         "DurationSeconds": 9.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-095304:effortless-typescript",
-        "Run": "run-talismans-towns-20261218-095304",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-095304:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261218-095304",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19835,8 +19835,8 @@
         "DurationSeconds": 2.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-095304:effortless-xlsx",
-        "Run": "run-talismans-towns-20261218-095304",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-095304:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261218-095304",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -19846,8 +19846,8 @@
         "DurationSeconds": 15.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-225900:effortless-owl",
-        "Run": "run-talismans-towns-20261218-225900",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-225900:effortless-owl",
+        "Run": "run-effortless-open-worlds-20261218-225900",
         "SubstrateName": "effortless-owl",
         "Status": "success",
         "Score": 100.0,
@@ -19857,8 +19857,8 @@
         "DurationSeconds": 53.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-225900:effortless-postgres",
-        "Run": "run-talismans-towns-20261218-225900",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-225900:effortless-postgres",
+        "Run": "run-effortless-open-worlds-20261218-225900",
         "SubstrateName": "effortless-postgres",
         "Status": "success",
         "Score": 100.0,
@@ -19868,8 +19868,8 @@
         "DurationSeconds": 3.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-225900:effortless-python",
-        "Run": "run-talismans-towns-20261218-225900",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-225900:effortless-python",
+        "Run": "run-effortless-open-worlds-20261218-225900",
         "SubstrateName": "effortless-python",
         "Status": "success",
         "Score": 100.0,
@@ -19879,8 +19879,8 @@
         "DurationSeconds": 9.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-225900:effortless-typescript",
-        "Run": "run-talismans-towns-20261218-225900",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-225900:effortless-typescript",
+        "Run": "run-effortless-open-worlds-20261218-225900",
         "SubstrateName": "effortless-typescript",
         "Status": "success",
         "Score": 100.0,
@@ -19890,8 +19890,8 @@
         "DurationSeconds": 1.0
       },
       {
-        "ConformanceResultId": "run-talismans-towns-20261218-225900:effortless-xlsx",
-        "Run": "run-talismans-towns-20261218-225900",
+        "ConformanceResultId": "run-effortless-open-worlds-20261218-225900:effortless-xlsx",
+        "Run": "run-effortless-open-worlds-20261218-225900",
         "SubstrateName": "effortless-xlsx",
         "Status": "success",
         "Score": 100.0,
@@ -21186,10 +21186,10 @@
         "LastScannedOn": "2026-12-02T03:02:58"
       },
       {
-        "TestSuiteId": "suite-talismans-towns",
-        "Domain": "domain-talismans-towns",
+        "TestSuiteId": "suite-effortless-open-worlds",
+        "Domain": "domain-effortless-open-worlds",
         "SuiteKind": "conformance",
-        "Runner": "python3 scripts/run-conformance.py talismans-towns",
+        "Runner": "python3 scripts/run-conformance.py effortless-open-worlds",
         "IsRegistered": true,
         "ExpectedSubstrateCount": 5,
         "Notes": "Seeded by scan-test-suites.py from a project with an effortless.json.",
@@ -28407,10 +28407,10 @@
         "ConformanceRun": null
       },
       {
-        "CorpusDomainRunId": "corpus-20261202-030307:talismans-towns",
+        "CorpusDomainRunId": "corpus-20261202-030307:effortless-open-worlds",
         "CorpusRun": "corpus-20261202-030307",
-        "Domain": "domain-talismans-towns",
-        "Suite": "suite-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
+        "Suite": "suite-effortless-open-worlds",
         "BuildStatus": "pass",
         "DbStatus": "pass",
         "ConformanceStatus": "pass",
@@ -28419,8 +28419,8 @@
         "SubstratesPassed": 5,
         "DurationSeconds": 580.2,
         "FirstError": null,
-        "LogPath": "orchestration/corpus-runs/corpus-20261202-030307/logs/talismans-towns.log",
-        "ConformanceRun": "run-talismans-towns-20261202-043509"
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-030307/logs/effortless-open-worlds.log",
+        "ConformanceRun": "run-effortless-open-worlds-20261202-043509"
       },
       {
         "CorpusDomainRunId": "corpus-20261202-044356:causal-autoimmune-architecture",
@@ -28599,10 +28599,10 @@
         "ConformanceRun": "run-a1-effortless-init-sample-20261202-053604"
       },
       {
-        "CorpusDomainRunId": "corpus-20261202-044356:talismans-towns",
+        "CorpusDomainRunId": "corpus-20261202-044356:effortless-open-worlds",
         "CorpusRun": "corpus-20261202-044356",
-        "Domain": "domain-talismans-towns",
-        "Suite": "suite-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
+        "Suite": "suite-effortless-open-worlds",
         "BuildStatus": "pass",
         "DbStatus": "pass",
         "ConformanceStatus": "pass",
@@ -28611,8 +28611,8 @@
         "SubstratesPassed": 5,
         "DurationSeconds": 800.0,
         "FirstError": null,
-        "LogPath": "orchestration/corpus-runs/corpus-20261202-044356/logs/talismans-towns.log",
-        "ConformanceRun": "run-talismans-towns-20261202-054923"
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-044356/logs/effortless-open-worlds.log",
+        "ConformanceRun": "run-effortless-open-worlds-20261202-054923"
       },
       {
         "CorpusDomainRunId": "corpus-20261202-055057:turek-hitchens",
@@ -28663,10 +28663,10 @@
         "ConformanceRun": "run-traffic-ticket-contest-20261202-092209"
       },
       {
-        "CorpusDomainRunId": "corpus-20261202-092536:talismans-towns",
+        "CorpusDomainRunId": "corpus-20261202-092536:effortless-open-worlds",
         "CorpusRun": "corpus-20261202-092536",
-        "Domain": "domain-talismans-towns",
-        "Suite": "suite-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
+        "Suite": "suite-effortless-open-worlds",
         "BuildStatus": "pass",
         "DbStatus": "pass",
         "ConformanceStatus": "pass",
@@ -28675,8 +28675,8 @@
         "SubstratesPassed": 5,
         "DurationSeconds": 381.5,
         "FirstError": null,
-        "LogPath": "orchestration/corpus-runs/corpus-20261202-092536/logs/talismans-towns.log",
-        "ConformanceRun": "run-talismans-towns-20261202-093157"
+        "LogPath": "orchestration/corpus-runs/corpus-20261202-092536/logs/effortless-open-worlds.log",
+        "ConformanceRun": "run-effortless-open-worlds-20261202-093157"
       },
       {
         "CorpusDomainRunId": "corpus-20261202-093303:acme-corporation",
@@ -30039,10 +30039,10 @@
         "ConformanceRun": "run-rulebook-compiler-20261203-164338"
       },
       {
-        "CorpusDomainRunId": "corpus-20261203-151021:talismans-towns",
+        "CorpusDomainRunId": "corpus-20261203-151021:effortless-open-worlds",
         "CorpusRun": "corpus-20261203-151021",
-        "Domain": "domain-talismans-towns",
-        "Suite": "suite-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
+        "Suite": "suite-effortless-open-worlds",
         "BuildStatus": "pass",
         "DbStatus": "pass",
         "ConformanceStatus": "pass",
@@ -30051,8 +30051,8 @@
         "SubstratesPassed": 5,
         "DurationSeconds": 579.5,
         "FirstError": null,
-        "LogPath": "orchestration/corpus-runs/corpus-20261203-151021/logs/talismans-towns.log",
-        "ConformanceRun": "run-talismans-towns-20261203-165317"
+        "LogPath": "orchestration/corpus-runs/corpus-20261203-151021/logs/effortless-open-worlds.log",
+        "ConformanceRun": "run-effortless-open-worlds-20261203-165317"
       },
       {
         "CorpusDomainRunId": "corpus-20261203-235914:acme-corporation",
@@ -30711,10 +30711,10 @@
         "ConformanceRun": "run-rulebook-compiler-20261204-012819"
       },
       {
-        "CorpusDomainRunId": "corpus-20261203-235914:talismans-towns",
+        "CorpusDomainRunId": "corpus-20261203-235914:effortless-open-worlds",
         "CorpusRun": "corpus-20261203-235914",
-        "Domain": "domain-talismans-towns",
-        "Suite": "suite-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
+        "Suite": "suite-effortless-open-worlds",
         "BuildStatus": "pass",
         "DbStatus": "pass",
         "ConformanceStatus": "pass",
@@ -30723,8 +30723,8 @@
         "SubstratesPassed": 5,
         "DurationSeconds": 570.6,
         "FirstError": null,
-        "LogPath": "orchestration/corpus-runs/corpus-20261203-235914/logs/talismans-towns.log",
-        "ConformanceRun": "run-talismans-towns-20261204-013749"
+        "LogPath": "orchestration/corpus-runs/corpus-20261203-235914/logs/effortless-open-worlds.log",
+        "ConformanceRun": "run-effortless-open-worlds-20261204-013749"
       }
     ]
   },
@@ -50436,7 +50436,7 @@
       {
         "ConsistencyFindingId": "cr-23-04",
         "Rule": "cr-23",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "A conformance result was recorded as another run's. Two defects, both found 2026-12-01 when the talismans-southpark-ontology run graded effortless-typescript at 38,340 of 56,426 (its regenerate step had failed) and the row said success, 100, 31,456 fields, the numbers of a run five days earlier, with a summary line of 5 of 5 substrates passed. (1) scripts/run-conformance.py build_rows took Status, Score and the field counts from last_successful_run whenever a substrate had one, against what ConformanceResults says of each field (last_run): a substrate that had ever scored 100 was recorded green for ever. (2) orchestration/test-orchestrator.py recorded a run only from the substrate's own script (take-test.sh ends in grade-and-record.py), so a script that failed before grading recorded nothing and testing/_substrate_results.json kept the previous run's entry; the failure's reason was also lost when the script had printed it on stdout ('Script failed: ' and nothing after). Fixed: the row is the run's own (last_run), the harness records a failed script as this run's failure with this run's counts, and a failure quotes what the script said last. Tests: scripts/tests/test_conformance_records_this_run.py, scripts/tests/test_substrate_graded_on_this_project.py.",
         "Status": "fixed",
         "DetectedOn": "2026-12-01"
@@ -50444,7 +50444,7 @@
       {
         "ConsistencyFindingId": "cr-23-05",
         "Rule": "cr-23",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "Rows recorded before cr-23-04 was fixed said what the old rule said. Replaying every ConformanceRuns row's own record (RawResultsJson) through the corrected rule on 2026-12-01: 52 of 450 ConformanceResults rows were not their own run's, and 38 of them were recorded as success at 100 for a run that scored less (among them procedural-knowledge-ontology runs of 2026-09-13 to 2026-11-27 at 99.8 to 99.998 on golang, python, typescript, entity-framework, postgres and owl; acme-llc owl, python and english at 0; job-search-rag xlsx at 11.1 and 77.8; is-everything-a-language postgres at 82.8; nakedclaude-v3 postgres at 89.0; talismans-special-solutions owl at 10.4; traffic-ticket-contest postgres at 99.98). Corrected the same day with `python3 scripts/replay-conformance-results.py --write`, on the owner's word that what does not pass must show as not passing; the script lists any row that is not its own run's and now finds none. A run whose script failed before grading cannot be found this way: its own record was the stale one.",
         "Status": "fixed",
         "DetectedOn": "2026-12-01"
@@ -50674,17 +50674,17 @@
         "DetectedOn": "2026-11-22"
       },
       {
-        "ConsistencyFindingId": "cr-19-slot-domain-talismans-towns-slot-editor",
+        "ConsistencyFindingId": "cr-19-slot-domain-effortless-open-worlds-slot-editor",
         "Rule": "cr-19",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "domain-talismans-southpark-ontology fails slot-editor: missing enabled transpiler ['effortlessrulebookeditor']",
         "Status": "fixed",
         "DetectedOn": "2026-11-26"
       },
       {
-        "ConsistencyFindingId": "cr-19-slot-domain-talismans-towns-slot-app",
+        "ConsistencyFindingId": "cr-19-slot-domain-effortless-open-worlds-slot-app",
         "Rule": "cr-19",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "domain-talismans-southpark-ontology fails slot-app: none of the expected directories exists: app/|web/|server/|webapp/|admin-app/|admin-portal/",
         "Status": "fixed",
         "DetectedOn": "2026-11-26"
@@ -50692,7 +50692,7 @@
       {
         "ConsistencyFindingId": "cr-27-04",
         "Rule": "cr-27",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "rulebook-to-owl v2026.11.25.2217 does not apply erbBlankLogic=coerce in two shapes that rulebook-to-postgres, rulebook-to-typescript and rulebook-to-python do: (1) a sum with a blank operand (100000 + a MINIFS over no rows) comes out blank instead of 100000; (2) a lookup through an empty link to a calculated field comes out blank instead of that field's formula on a blank row. Found 2026-11-26 by orchestration/live_substrates.py compare: 1,594 of 31,456 computed cells differed (Statements.SnapPosition, Firings.FirstSnapPosition/SecondSnapPosition/OrderKey, Statements.ObjectThingNodeKind). The project's rulebook was rewritten to avoid both shapes (guarded sum; calculated field blank on a blank row) and all five substrates now score 100%; the tool itself is unchanged.",
         "Status": "fixed",
         "DetectedOn": "2026-11-26"
@@ -50700,7 +50700,7 @@
       {
         "ConsistencyFindingId": "cr-27-05",
         "Rule": "cr-27",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "rulebook-to-xlsx v2026.11.29.1336 cannot build a workbook for two shapes of the platform's own closure field, both of which every other registered tool computes (Postgres, TypeScript, Python, OWL). (1) A closure whose EdgeFilterColumn, FromColumn or ToColumn is a computed field fails the build ('a workbook can only close over stored edge fields'): the workbook writes a closure's rows as values when it is built, and has no value for a computed edge. (2) A closure whose relation name is over 31 characters fails the build (Excel's sheet-name limit): vw_<edge_table>_closure_where_<filter> leaves 13 characters for the edge table and the filter together, so no filtered closure on a table named like Parenthoods or StepTransitions fits (procedural-knowledge-ontology's vw_step_transitions_closure_where_avoids_human_approval_gate is 59). Consequence found 2026-12-01: in talismans-southpark-ontology and its SDLAF model a transitive rule that a rule switch gates (edges that hold or not by formula) cannot be a closure field without losing the Excel substrate and the app's Excel export, so the Transitive rule there is applied in rounds with a completeness count (Graphs.IsComplete) instead. What would close it: the workbook computing a closure live (reachability over the edge table by matrix formula, which Excel 2021 can express), or at least reading a computed filter's baked value and aliasing a long relation name. The tool itself is unchanged.",
         "Status": "fixed",
         "DetectedOn": "2026-12-01"
@@ -50708,7 +50708,7 @@
       {
         "ConsistencyFindingId": "cr-27-06",
         "Rule": "cr-27",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "The tools that do not finish green, as the corrected record stands on 2026-12-01 (owner: 'we definitely need to fix all of the tools that don't finish green'). Of the latest recorded conformance run of each of 36 projects, 15 substrate results are not success at 100: causal-autoimmune-architecture owl 70.0 (2026-11-29); causal-autoimmune-architecture xlsx 95.4 (2026-11-29); effortless-banking cobol 39.5 (2026-11-27); effortless-rulebooks effortless-postgres 0.0 (2026-11-27); guessing-game effortless-postgres 88.9 (2026-11-28); is-everything-a-language effortless-postgres 82.8 (2026-11-27); job-search-rag xlsx 77.8 (2026-11-29); nakedclaude-v3 effortless-postgres 89.0 (2026-11-27); nakedclaude-v4 effortless-postgres 90.9 (2026-11-27); procedural-knowledge-ontology effortless-entity-framework 99.991 (2026-11-27); procedural-knowledge-ontology effortless-owl 99.984 (2026-11-27); procedural-knowledge-ontology effortless-postgres 99.998 (2026-11-27); procedural-knowledge-ontology effortless-xlsx 98.9 (2026-11-27); traffic-ticket-contest explain-dag 86.6 (2026-11-27); traffic-ticket-contest python 73.7 (2026-11-27). Each is a disagreement between one tool's output and the answer key on that project, to be traced to a named cause in the tool (or in the answer key) and fixed there; cr-27-01 to cr-27-05 already name some causes (rulebook-to-xlsx ranges and closures, compile-rulebook, rulebook-to-owl). These dates are each project's last run, some of them weeks old: `python3 scripts/run-corpus.py --mode full` grades every project today, and with cr-23-04 fixed a project that is not green fails its run. Recorded under this project because the review of it is what found the record false; the tools are the platform's. All fifteen are green as of 2026-12-02 (cr-27-16 says how).",
         "Status": "fixed",
         "DetectedOn": "2026-12-01"
@@ -50716,7 +50716,7 @@
       {
         "ConsistencyFindingId": "cr-28-01",
         "Rule": "cr-28",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "rulebook-to-owl v2026.11.25.2217 declares relationship fields from a table to itself to be inverses of one another. Properties had four such fields (InverseOf, ChainFirst, ChainSecond, DisjointWith) and the generated ontology.owl said 'chainFirst owl:inverseOf disjointWith', 'chainSecond owl:inverseOf disjointWith' and 'disjointWith owl:inverseOf inverseOf'; with the max-1 restrictions and distinct individuals HermiT found Thing SubClassOf Nothing (dl-check of run-talismans-southpark-ontology-20261126-030220: consistent false, while all 31,452 computed values scored 100%). The project moved those links into a PropertyAxioms table, which the generator does not misread; run -030532 is consistent. The generator's inverse inference is unchanged.",
         "Status": "open",
         "DetectedOn": "2026-11-26"
@@ -50724,7 +50724,7 @@
       {
         "ConsistencyFindingId": "cr-29-01",
         "Rule": "cr-29",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "xlsx-to-rulebook v2026.11.14.1541 does not return for this project's own workbook (effortless-xlsx/talisman-s-south-park-ontology-explainer.xlsx, about 590 KB and about 30,000 formula cells) synced into its own rulebook: 'effortless xlsx-to-rulebook -i upload.xlsx,working-rulebook.json' ran for 22 minutes on 2026-11-26 without returning or failing and was then stopped (the earlier chat session recorded in the project's conversation.txt reports the same tool not returning in 14 minutes for an earlier, smaller workbook). The same tool answers a workbook of a few dozen formula cells in about 30 seconds. The app's Excel import (and the generated rulebook editor's POST /api/import/xlsx, which makes the same call) therefore cannot complete for this project; the app bounds its wait at four minutes and says so.",
         "Status": "fixed",
         "DetectedOn": "2026-11-26"
@@ -50732,7 +50732,7 @@
       {
         "ConsistencyFindingId": "cr-29-02",
         "Rule": "cr-29",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "The effortless CLI (the build installed on 2026-11-19, SSoTmeCLIHandler.ProxyRequest) does not bound or report two failures of a call to a hosted tool, both seen on 2026-11-26 while calling xlsx-to-rulebook for this project. (1) When the connection drops while the request is being sent ('Broken pipe', seen while the tool's workload was restarting), the HttpRequestException is not one of the kinds the method catches (its inner exception is an IOException wrapping the SocketException); the method is async void, so the exception is unhandled and the CLI ends with a stack trace instead of retrying or stating the failure. (2) A 504 from the platform's 120-second request limit is read as 'the tool is still booting' and the same job is sent again 5 seconds later, so a job that is only slow is started a second time next to the one still running (the workload's log shows the second POST 5 seconds after the 504). The first was fixed at its source for this tool by cr-29-01 (the import now answers in seconds); the CLI still behaves this way for any other slow or restarting tool.",
         "Status": "open",
         "DetectedOn": "2026-11-26"
@@ -50740,7 +50740,7 @@
       {
         "ConsistencyFindingId": "cr-29-03",
         "Rule": "cr-29",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "rulebook-to-rulespeak v2026.11.22.1524 (since 2026-11-22 one call to rulebook-to-documentation with rulespeak=true) fails with 'rulebook-to-documentation answered with no files' when the documents it has to hand back are large. Measured 2026-12-01 on this project's rulebook: 14 languages (a 24.2 MB rulespeak.html) come back, all 16 (27.6 MB) do not, while the same request sent to rulebook-to-documentation itself answers in 62 seconds with every file. Cause, reproduced the same day by running the tool with its heap held to its workload's 256Mi: the documentation tool had answered; the forwarder ran out of memory unpacking the answer (it needs about 520 MB for a 28 MB document), its PeerToolClient swallowed the OutOfMemoryException, and the empty list of files was reported as the other tool's fault. Fixed in source (Versioned-Stable-SSoTme-Tools 8264de6e: the error is thrown with the size and the cause, both forwarding tools get 2Gi, tests/large-answer.mjs fails on the old code; rulebook-to-react-explainer-dag had the same defect). NOT PUBLISHED: until rulebook-to-rulespeak is published again the hosted tool still fails, and this project's step rulebooktorulespeak names rulebook-to-documentation itself (files documentation.* in the same folder).",
         "Status": "fixed",
         "DetectedOn": "2026-12-01"
@@ -50868,7 +50868,7 @@
       {
         "ConsistencyFindingId": "cr-30-01",
         "Rule": "cr-30",
-        "Domain": "domain-talismans-towns",
+        "Domain": "domain-effortless-open-worlds",
         "Detail": "Publish to Production from effortlessapi.com on 2026-12-01 at 23:40 made a merge commit on this checkout's main (1c1b0e6f, 'Merge remote-tracking branch origin/effortless-loops-talismans-southpark-ontology') and committed with it a file of another project that was changed in the working tree at that moment (causal-autoimmune-architecture/effortless.json, from an interrupted build). Both are the publish path's: it merged where the doctrine says squash, and it committed what it did not write. The commit is on origin/main; history was not rewritten.",
         "Status": "open",
         "DetectedOn": "2026-12-02"
@@ -50946,10 +50946,10 @@
         "DetectedOn": "2026-12-17"
       },
       {
-        "ConsistencyFindingId": "cr-19-slot-domain-talismans-towns-slot-init-db",
+        "ConsistencyFindingId": "cr-19-slot-domain-effortless-open-worlds-slot-init-db",
         "Rule": "cr-19",
-        "Domain": "domain-talismans-towns",
-        "Detail": "domain-talismans-towns fails slot-init-db: no enabled init-db/initdb/execute entry executes an explicit init-db script",
+        "Domain": "domain-effortless-open-worlds",
+        "Detail": "domain-effortless-open-worlds fails slot-init-db: no enabled init-db/initdb/execute entry executes an explicit init-db script",
         "Status": "open",
         "DetectedOn": "2026-12-17"
       }
@@ -78312,12 +78312,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-effortless-json",
-        "Name": "domain-talismans-towns:slot-effortless-json",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-effortless-json",
+        "Name": "domain-effortless-open-worlds:slot-effortless-json",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-effortless-json",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/effortless.json",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/effortless.json",
         "WitnessedDetail": "valid manifest with ProjectTranspilers",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78338,12 +78338,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-rulebook-dir",
-        "Name": "domain-talismans-towns:slot-rulebook-dir",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-rulebook-dir",
+        "Name": "domain-effortless-open-worlds:slot-rulebook-dir",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-rulebook-dir",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/effortless-rulebook",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/effortless-rulebook",
         "WitnessedDetail": "found effortless-rulebook/",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78364,12 +78364,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-rulebook-file",
-        "Name": "domain-talismans-towns:slot-rulebook-file",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-rulebook-file",
+        "Name": "domain-effortless-open-worlds:slot-rulebook-file",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-rulebook-file",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/effortless-rulebook/effortless-rulebook.json",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/effortless-rulebook/effortless-rulebook.json",
         "WitnessedDetail": "exactly one accepted hub file",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78390,12 +78390,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-meta-table",
-        "Name": "domain-talismans-towns:slot-meta-table",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-meta-table",
+        "Name": "domain-effortless-open-worlds:slot-meta-table",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-meta-table",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/effortless-rulebook/effortless-rulebook.json",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/effortless-rulebook/effortless-rulebook.json",
         "WitnessedDetail": "typed-row __meta__ table found",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78416,12 +78416,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-readme",
-        "Name": "domain-talismans-towns:slot-readme",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-readme",
+        "Name": "domain-effortless-open-worlds:slot-readme",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-readme",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/README.md",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/README.md",
         "WitnessedDetail": "found README.md",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78442,12 +78442,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-readme-bus",
-        "Name": "domain-talismans-towns:slot-readme-bus",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-readme-bus",
+        "Name": "domain-effortless-open-worlds:slot-readme-bus",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-readme-bus",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/README.md",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/README.md",
         "WitnessedDetail": "local-bus section is the final level-two section",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78468,12 +78468,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-claude-md",
-        "Name": "domain-talismans-towns:slot-claude-md",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-claude-md",
+        "Name": "domain-effortless-open-worlds:slot-claude-md",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-claude-md",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/CLAUDE.md",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/CLAUDE.md",
         "WitnessedDetail": "found CLAUDE.md",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78494,9 +78494,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-rulespeak",
-        "Name": "domain-talismans-towns:slot-rulespeak",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-rulespeak",
+        "Name": "domain-effortless-open-worlds:slot-rulespeak",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-rulespeak",
         "IsPresent": true,
         "WitnessedPath": "rulebooktorulespeak",
@@ -78520,9 +78520,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-postgres",
-        "Name": "domain-talismans-towns:slot-postgres",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-postgres",
+        "Name": "domain-effortless-open-worlds:slot-postgres",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-postgres",
         "IsPresent": true,
         "WitnessedPath": "rulebooktopostgres",
@@ -78546,9 +78546,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-init-db",
-        "Name": "domain-talismans-towns:slot-init-db",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-init-db",
+        "Name": "domain-effortless-open-worlds:slot-init-db",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-init-db",
         "IsPresent": false,
         "WitnessedPath": null,
@@ -78572,9 +78572,9 @@
         "IsBlockingGap": true
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-editor",
-        "Name": "domain-talismans-towns:slot-editor",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-editor",
+        "Name": "domain-effortless-open-worlds:slot-editor",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-editor",
         "IsPresent": true,
         "WitnessedPath": "effortlessrulebookeditor",
@@ -78598,9 +78598,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-minimize",
-        "Name": "domain-talismans-towns:slot-minimize",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-minimize",
+        "Name": "domain-effortless-open-worlds:slot-minimize",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-minimize",
         "IsPresent": false,
         "WitnessedPath": null,
@@ -78624,9 +78624,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-explainer",
-        "Name": "domain-talismans-towns:slot-explainer",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-explainer",
+        "Name": "domain-effortless-open-worlds:slot-explainer",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-explainer",
         "IsPresent": true,
         "WitnessedPath": "rulebooktoexplainerdag",
@@ -78650,9 +78650,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-xlsx",
-        "Name": "domain-talismans-towns:slot-xlsx",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-xlsx",
+        "Name": "domain-effortless-open-worlds:slot-xlsx",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-xlsx",
         "IsPresent": true,
         "WitnessedPath": "rulebooktoxlsx",
@@ -78676,12 +78676,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-app",
-        "Name": "domain-talismans-towns:slot-app",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-app",
+        "Name": "domain-effortless-open-worlds:slot-app",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-app",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/app",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/app",
         "WitnessedDetail": "found app/",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78702,12 +78702,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-start-sh",
-        "Name": "domain-talismans-towns:slot-start-sh",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-start-sh",
+        "Name": "domain-effortless-open-worlds:slot-start-sh",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-start-sh",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/start.sh",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/start.sh",
         "WitnessedDetail": "start.sh exists and is executable",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78728,12 +78728,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-start-sh-syntax",
-        "Name": "domain-talismans-towns:slot-start-sh-syntax",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-start-sh-syntax",
+        "Name": "domain-effortless-open-worlds:slot-start-sh-syntax",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-start-sh-syntax",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/start.sh",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/start.sh",
         "WitnessedDetail": "bash -n passes",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78754,12 +78754,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-start-sh-restart",
-        "Name": "domain-talismans-towns:slot-start-sh-restart",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-start-sh-restart",
+        "Name": "domain-effortless-open-worlds:slot-start-sh-restart",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-start-sh-restart",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/start.sh",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/start.sh",
         "WitnessedDetail": "launcher performs declared-port cleanup",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78780,12 +78780,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-start-sh-urls",
-        "Name": "domain-talismans-towns:slot-start-sh-urls",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-start-sh-urls",
+        "Name": "domain-effortless-open-worlds:slot-start-sh-urls",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-start-sh-urls",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/start.sh",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/start.sh",
         "WitnessedDetail": "project identity and modeled localhost services are declared",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78806,12 +78806,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-start-sh-health",
-        "Name": "domain-talismans-towns:slot-start-sh-health",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-start-sh-health",
+        "Name": "domain-effortless-open-worlds:slot-start-sh-health",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-start-sh-health",
         "IsPresent": true,
-        "WitnessedPath": "launch-domain-talismans-towns",
+        "WitnessedPath": "launch-domain-effortless-open-worlds",
         "WitnessedDetail": "primary and health URLs modeled for 1 local service(s)",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78832,12 +78832,12 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-tests",
-        "Name": "domain-talismans-towns:slot-tests",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-tests",
+        "Name": "domain-effortless-open-worlds:slot-tests",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-tests",
         "IsPresent": true,
-        "WitnessedPath": "rulebook-examples/talismans-towns/testing",
+        "WitnessedPath": "rulebook-examples/effortless-open-worlds/testing",
         "WitnessedDetail": "found testing/",
         "WitnessedOn": "2026-12-17",
         "PresentFlag": 1,
@@ -78858,9 +78858,9 @@
         "IsBlockingGap": false
       },
       {
-        "ProjectSlotWitnessId": "domain-talismans-towns:slot-docs",
-        "Name": "domain-talismans-towns:slot-docs",
-        "Domain": "domain-talismans-towns",
+        "ProjectSlotWitnessId": "domain-effortless-open-worlds:slot-docs",
+        "Name": "domain-effortless-open-worlds:slot-docs",
+        "Domain": "domain-effortless-open-worlds",
         "Slot": "slot-docs",
         "IsPresent": false,
         "WitnessedPath": null,
@@ -80396,7 +80396,7 @@
         "Route": "POST /oss-rulebook-to-ontology-rulebook",
         "SubstrateId": null,
         "InjectorScript": "orchestration/ontology_form.py",
-        "Description": "Inject any rulebook into the ontology form of the South Park explainer (rulebook-examples/talismans-towns): tables become classes in Things, records individuals, fields Properties, cells Statements; a formula outside the five-rule vocabulary rides along verbatim in Properties.Formula. Writes <rulebook>.ontology.json beside the step. Given the concept rulebook of an ontology (its __meta__ ontology-form row says so) it lays it over that ontology instead. orchestration/ontology_form.py is the one mapping, both directions; scripts/tests/test_ontology_form.py round-trips the whole corpus.",
+        "Description": "Inject any rulebook into the ontology form of the South Park explainer (rulebook-examples/effortless-open-worlds): tables become classes in Things, records individuals, fields Properties, cells Statements; a formula outside the five-rule vocabulary rides along verbatim in Properties.Formula. Writes <rulebook>.ontology.json beside the step. Given the concept rulebook of an ontology (its __meta__ ontology-form row says so) it lays it over that ontology instead. orchestration/ontology_form.py is the one mapping, both directions; scripts/tests/test_ontology_form.py round-trips the whole corpus.",
         "HttpMethod": "POST",
         "RoutePath": "/oss-rulebook-to-ontology-rulebook",
         "HasSubstrate": false,

@@ -33,7 +33,7 @@ def load_harness(domain: str):
 class BlankLogicGrading(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.harness = load_harness("talismans-towns")
+        cls.harness = load_harness("effortless-open-worlds")
         cls.compare = staticmethod(cls.harness.compare_values)
 
     def test_the_project_settings_are_read(self):

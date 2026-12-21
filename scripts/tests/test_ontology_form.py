@@ -2,7 +2,7 @@
 """The concept form and the ontology form are one rulebook, both ways.
 
 orchestration/ontology_form.py maps any rulebook into the ontology form of
-Jessica Talisman's Bremen explainer (rulebook-examples/talismans-towns-
+Jessica Talisman's Bremen explainer (rulebook-examples/effortless-open-worlds-
 ontology: classes and individuals in Things, fields in Properties, cells in
 Statements) and back. The two tools in effortless-tools/ call it:
 oss-rulebook-to-ontology-rulebook and oss-ontology-rulebook-to-rulebook.
@@ -516,7 +516,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         d = self.changed({"op": "removeTable", "table": "isAncestorOf"})
         self.assertEqual(d["PropertyAxioms"], {"-": ["subproperty:isParentOf~isAncestorOf"]})
         # isAncestorOf has no outside link to take away: RELATIONSHIP's ancestorOf is not linked (2026-12-03, its
-        # vocabulary words its family terms from opposite sides; rulebook-examples/talismans-towns).
+        # vocabulary words its family terms from opposite sides; rulebook-examples/effortless-open-worlds).
         self.assertNotIn("VocabularyLinks", d)
         with self.assertRaisesRegex(of.OntologyFormError, "'isCousinOf', which is not a property"):
             self.after({"op": "patch", "table": "ERBTables", "key": "isParentOf", "values": {"SubPropertyOf": "isCousinOf"}})
@@ -597,13 +597,13 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
 
 
 class TheConceptRulebookFileOfTowns(unittest.TestCase):
-    """rulebook-examples/talismans-towns/concept-rulebook/ holds her ontology's
+    """rulebook-examples/effortless-open-worlds/concept-rulebook/ holds her ontology's
     concept rulebook as a file: what the generated rulebook editor opens there
     (./start.sh --concept-editor). The build's concept-rulebook step writes it
     (scripts/extract-concept-rulebook.py) and so does the app's Save."""
 
-    PROJECT = REPO / "rulebook-examples" / "talismans-towns"
-    FILE = PROJECT / "concept-rulebook" / "talismans-towns-concepts.json"
+    PROJECT = REPO / "rulebook-examples" / "effortless-open-worlds"
+    FILE = PROJECT / "concept-rulebook" / "effortless-open-worlds-concepts.json"
 
     def test_the_committed_file_is_the_hubs_concept_form(self):
         self.assertTrue(self.FILE.is_file(), f"{self.FILE} is missing")

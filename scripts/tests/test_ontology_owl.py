@@ -2,7 +2,7 @@
 """A rulebook in the ontology form is real OWL, both ways.
 
 orchestration/ontology_owl.py writes an ontology-form rulebook (Jessica Talisman's South
-Park model, rulebook-examples/talismans-towns) as the OWL 2 an ontologist
+Park model, rulebook-examples/effortless-open-worlds) as the OWL 2 an ontologist
 opens, and lays such a file back over the rulebook. The two tools in effortless-tools/
 call it: oss-ontology-rulebook-to-owl and oss-owl-to-ontology-rulebook.
 

@@ -44,7 +44,7 @@ spec.loader.exec_module(fix)
 
 def postgres_steps(manifest: dict) -> list[dict]:
     """The steps that build the project's OWN database: rulebook-to-postgres reading the project's own rulebook (its effortless-rulebook/ hub). A
-    project may run the tool on a rulebook it generates too (talismans-towns' town-tables step, whose SQL the app loads into a schema of its own
+    project may run the tool on a rulebook it generates too (effortless-open-worlds' town-tables step, whose SQL the app loads into a schema of its own
     database): that step's database is not the one the build resets, and needs no erb_<slug>."""
     return [t for t in manifest["ProjectTranspilers"]
             if t.get("CommandLine", "").startswith("rulebook-to-postgres") and not t.get("IsDisabled")
@@ -118,7 +118,7 @@ class FindingTheProject(unittest.TestCase):
             shutil.rmtree(inner, ignore_errors=True)
 
     def test_a_folder_with_no_build_of_its_own_belongs_to_the_project_around_it(self):
-        d = REPO / "rulebook-examples" / "talismans-towns"
+        d = REPO / "rulebook-examples" / "effortless-open-worlds"
         self.assertEqual(self.mod.project_dir(d / "concept-rulebook"), d)
 
     def test_outside_a_project_is_refused(self):

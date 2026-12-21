@@ -60,7 +60,7 @@ class TheDeclaration(unittest.TestCase):
             kept_tables(self.manifest("towns=keep"))
 
     def test_the_towns_project_keeps_what_only_its_database_holds(self):
-        kept = dict(kept_tables(REPO / "rulebook-examples" / "talismans-towns"))
+        kept = dict(kept_tables(REPO / "rulebook-examples" / "effortless-open-worlds"))
         for table in ("public.app_users", "public.towns", "public.rulebook_versions"):
             self.assertIn(table, kept)
         self.assertIs(kept.get("auth.ml_key"), True, "the sign-in's key is kept, in place of the new one")

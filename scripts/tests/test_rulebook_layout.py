@@ -32,10 +32,10 @@ import rulebook_layout  # noqa: E402
 import ontology_form  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "rulebook-layout"
-TOWNS = REPO / "rulebook-examples" / "talismans-towns"
+TOWNS = REPO / "rulebook-examples" / "effortless-open-worlds"
 TOWNS_FILES = [
     TOWNS / "effortless-rulebook" / "effortless-rulebook.json",
-    TOWNS / "concept-rulebook" / "talismans-towns-concepts.json",
+    TOWNS / "concept-rulebook" / "effortless-open-worlds-concepts.json",
 ]
 
 

@@ -29,7 +29,7 @@ spec.loader.exec_module(runner)
 import pyoxigraph  # noqa: E402
 from rdflib import Graph  # noqa: E402
 
-TABLES = ROOT / "rulebook-examples" / "talismans-towns" / "town-tables"
+TABLES = ROOT / "rulebook-examples" / "effortless-open-worlds" / "town-tables"
 PROJECTS = [
     (TABLES, TABLES / "effortless-rulebook.rulebook.json", TABLES / "effortless-owl" / "src"),
     (ROOT / "toy-rulebooks" / "acme-llc", ROOT / "toy-rulebooks" / "acme-llc" / "effortless-rulebook" / "acme-llc-rulebook.json",
