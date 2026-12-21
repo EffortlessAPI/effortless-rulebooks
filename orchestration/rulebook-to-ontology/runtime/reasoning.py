@@ -78,6 +78,8 @@ each: never dropped in silence, never claimed.
 OWL does conclude such links; the default follows OWL. ``property_switches=True`` gives the one Reasoning row a
 switch for each property as well (``<Property>IsIn``): switched off, the property's facts are not in effect, nothing
 concludes it and nothing follows from it, which is what a reasoner concludes from the ontology without that property.
+It gives one for each class too (``<Class>ClassIsIn``): switched off, nobody is of the class, stated or concluded, and
+nothing follows from being one (a class it is a kind of, a definition that reads it): the ontology without that class.
 """
 from __future__ import annotations
 
@@ -763,6 +765,10 @@ class _Reasoning:
                 fields.append(_field(f"{_cap(prop)}IsIn", "boolean", "raw",
                                      f"Whether {prop} is part of the ontology. Switched off, its facts are not in effect and nothing concludes it."))
                 row[f"{_cap(prop)}IsIn"] = True
+            for c in sorted(self.classes):
+                fields.append(_field(f"{_cap(c)}ClassIsIn", "boolean", "raw",
+                                     f"Whether the class {c} is part of the ontology. Switched off, nobody is a {c}, stated or concluded."))
+                row[f"{_cap(c)}ClassIsIn"] = True
         if self.clock is not None:
             for name, datatype, words in CLOCK:
                 fields.append(_field(name, datatype, "raw", words))
@@ -793,6 +799,22 @@ class _Reasoning:
             self.new(table, _field(name, "boolean", "lookup", f"Whether the rule is switched on. {words}",
                                    formula=f"=INDEX({WORLD}!{{{{{name}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
         return name
+
+    def class_in(self, c: str) -> str | None:
+        """The class's switch on Individuals (a lookup of the one Reasoning row), when the tables have one for each class."""
+        if not self.property_switches:
+            return None
+        name = f"{_cap(c)}ClassIsIn"
+        if not self.people.has(name):
+            self.prepare(self.people)
+            self.new(self.people, _field(name, "boolean", "lookup", f"Whether the class {c} is part of the ontology.",
+                                         formula=f"=INDEX({WORLD}!{{{{{name}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
+        return name
+
+    def gated(self, c: str, test: str) -> str:
+        """A class's own field: TRUE when `test` is, and the class is part of the ontology."""
+        on = self.class_in(c)
+        return f"=IF(AND({{{{{on}}}}}, {test}), TRUE())" if on else f"=IF({test}, TRUE())"
 
     def is_in(self, table: _Table, prop: str) -> str:
         name = f"{_cap(prop)}IsIn"
@@ -1317,7 +1339,7 @@ class _Reasoning:
                 terms = own(member)
                 mine[member] = terms if len(group) == 1 else [f"{{{{" + self.new(people, _field(
                     f"Is{_cap(member)}Itself", "boolean", "calculated", f"TRUE when this individual is a {member} without the Subclass rule.",
-                    formula=f"=IF({_or(terms)}, TRUE())")) + "}}"]
+                    formula=self.gated(member, _or(terms)))) + "}}"]
             # Classes that are kinds of each other are one class: what is a kind of any of them is a kind of each.
             inputs = []
             for n in sorted({n for member in group for n in narrower[member]} - group):
@@ -1341,7 +1363,7 @@ class _Reasoning:
                 name = f"Is{_cap(member)}Itself" if defined else f"Is{_cap(member)}"
                 words = (f"TRUE when this individual is a {member} without its definition: stated, or concluded by the other rules."
                          if defined else f"TRUE when this individual is a {member}: stated, or concluded.")
-                pre[member] = self.new(people, _field(name, "boolean", "calculated", words, formula=f"=IF({_or(terms)}, TRUE())"))
+                pre[member] = self.new(people, _field(name, "boolean", "calculated", words, formula=self.gated(member, _or(terms))))
                 self.rules_of[(INDIVIDUALS, name)] = ({"domain"} if any(people.has(f"Is{_cap(o)}ByDomain") for o in group) else set()) \
                     | ({"subclass"} if inputs or others else set())
                 if not defined:
@@ -1369,13 +1391,13 @@ class _Reasoning:
             name = f"Is{_cap(c)}"
             if before is None:
                 final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is what {c} is defined as{closed}.",
-                                                   formula=f"=IF({_and(terms)}, TRUE())"))
+                                                   formula=self.gated(c, _and(terms))))
                 self.rules_of[(INDIVIDUALS, name)] = {"definition"}
             else:
                 by = self.new(people, _field(f"Is{_cap(c)}ByDefinition", "boolean", "calculated",
                                              f"TRUE when this individual is what {c} is defined as{closed}.", formula=f"={_and(terms)}"))
                 final[c] = self.new(people, _field(name, "boolean", "calculated", f"TRUE when this individual is a {c}: stated, concluded, or by its definition.",
-                                                   formula=f"=IF(OR({{{{{before}}}}}, {{{{{by}}}}}), TRUE())"))
+                                                   formula=self.gated(c, f"OR({{{{{before}}}}}, {{{{{by}}}}})")))
                 self.rules_of[(INDIVIDUALS, name)] = self.rules_of.get((INDIVIDUALS, before), set()) | {"definition"}
             building.pop()
             return final[c]
@@ -1546,7 +1568,13 @@ class _Reasoning:
             else:
                 self.tally[info["table"].name]["StatedCount"].append(info["stated"])
         for c in sorted(self.stated_class):
-            self.tally[INDIVIDUALS]["StatedCount"].append(self.stated_class[c])
+            on = self.class_in(c)
+            if on:                          # a stated class that is switched out is not in effect: not counted
+                self.tally[INDIVIDUALS]["StatedCount"].append(self.new(people, _field(
+                    f"IsStated{_cap(c)}AndIn", "boolean", "calculated", f"TRUE when this individual is stated to be a {c} and {c} is part of the ontology.",
+                    formula=f"=AND({{{{{self.stated_class[c]}}}}}, {{{{{on}}}}})")))
+            else:
+                self.tally[INDIVIDUALS]["StatedCount"].append(self.stated_class[c])
         for c in sorted(self.concluded_class):
             self.tally[INDIVIDUALS]["ConclusionCount"].append(self.concluded_class[c])
         values = [f'IF({_said(people, v)}, 1, 0)' for v in sorted(self.values)
@@ -1802,9 +1830,11 @@ def said(model: dict) -> dict:
     rules = {kind: world.get(name) is True for kind, (name, _) in SWITCHES.items() if name in fields}
     properties = {src["Term"]: world.get(f"{_cap(src['Term'])}IsIn") is True
                   for src in model[SOURCES]["data"] if src["Kind"] == "link" and f"{_cap(src['Term'])}IsIn" in fields}
-    known = {name for name, _ in SWITCHES.values()} | {f"{_cap(p)}IsIn" for p in properties} | {WORLD_KEY}
+    classes = {src["Term"]: world.get(f"{_cap(src['Term'])}ClassIsIn") is True
+               for src in model[SOURCES]["data"] if src["Kind"] == "class" and f"{_cap(src['Term'])}ClassIsIn" in fields}
+    known = {name for name, _ in SWITCHES.values()} | {f"{_cap(p)}IsIn" for p in properties} | {f"{_cap(c)}ClassIsIn" for c in classes} | {WORLD_KEY}
     settings = {name: world.get(name) for name, field in fields.items() if field["type"] == "raw" and name not in known}
-    return {"rules": rules, "properties": properties, "settings": settings}
+    return {"rules": rules, "properties": properties, "classes": classes, "settings": settings}
 
 
 DEFINITIONS = "ClassDefinitions"
@@ -1866,6 +1896,10 @@ def carry(ontology: dict, model: dict) -> dict:
         name = f"{_cap(str(prop.get('PropertyId')))}IsIn"
         if name in world:
             world[name] = prop.get("IsOutOfOntology") is not True
+    for thing in ontology.get("Things", {}).get("data", []):
+        name = f"{_cap(str(thing.get('ThingId')))}ClassIsIn"
+        if thing.get("Kind") == "class" and name in world:
+            world[name] = thing.get("IsOutOfOntology") is not True
     return model
 
 

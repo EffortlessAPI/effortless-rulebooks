@@ -546,34 +546,48 @@ def defined_by_rows(rulebook: dict) -> tuple:
 
 
 def without_properties_out(rulebook: dict) -> dict:
-    """The rulebook without the properties that are switched out of its ontology (``Properties.IsOutOfOntology``): each
-    such property, the facts stated with it, every axiom that names it and its links to other vocabularies. A property
-    that is out holds no fact and no rule concludes one (``Firings.Applies``), so the ontology a reasoner is asked to
-    hold the rules against is the ontology without it: its axioms left in, an ancestor link nobody states was concluded
-    by the reasoner and by nothing here. The rulebook handed in is not changed."""
-    properties = rulebook.get("Properties")
-    if not of.is_table(properties):
-        return rulebook
-    out = {p["PropertyId"] for p in properties["data"] if p.get("IsOutOfOntology") is True}
-    if not out:
+    """The rulebook without the properties and the classes that are switched out of its ontology
+    (``Properties.IsOutOfOntology``; ``Things.IsOutOfOntology`` on a class row): each such property, the facts stated
+    with it, every axiom that names it and its links to other vocabularies; each such class, the facts that something
+    is one, the subclass links and the domains and ranges that name it. A property that is out holds no fact and no
+    rule concludes one (``Firings.Applies``), and nobody is of a class that is out, stated or concluded, and nothing
+    follows from being one (the tables' ``<Class>ClassIsIn``), so the ontology a reasoner is asked to hold the rules
+    against is the ontology without them: their axioms left in, an ancestor link nobody states was concluded by the
+    reasoner and by nothing here. The rulebook handed in is not changed."""
+    properties, things = rulebook.get("Properties"), rulebook.get("Things")
+    out = {p["PropertyId"] for p in properties["data"] if p.get("IsOutOfOntology") is True} if of.is_table(properties) else set()
+    gone = {t["ThingId"] for t in things["data"] if t.get("Kind") == "class" and t.get("IsOutOfOntology") is True} if of.is_table(things) else set()
+    if not out and not gone:
         return rulebook
     kept = dict(rulebook)
 
     def keep(table: str, names) -> None:
-        if of.is_table(rulebook.get(table)):
-            kept[table] = {**rulebook[table], "data": [r for r in rulebook[table]["data"] if not names(r) & out]}
+        if of.is_table(kept.get(table)):
+            kept[table] = {**kept[table], "data": [r for r in kept[table]["data"] if not names(r) & out]}
 
     keep("Properties", lambda r: {r["PropertyId"]})
     keep("PropertyAxioms", lambda r: {r.get("Property"), r.get("First"), r.get("Second")})
     keep("Statements", lambda r: {r.get("Property")})
     keep("VocabularyLinks", lambda r: {r.get("Property")})
+    if gone:
+        typing = {p["PropertyId"] for p in properties["data"] if p.get("PropertyKind") == "type"} if of.is_table(properties) else set()
+        kept["Things"] = {**things, "data": [{**t, "SubClassOf": None} if t.get("SubClassOf") in gone else t
+                                             for t in things["data"] if t["ThingId"] not in gone]}
+        if of.is_table(kept.get("Statements")):
+            kept["Statements"] = {**kept["Statements"], "data": [r for r in kept["Statements"]["data"]
+                                                                 if not (r.get("Property") in typing and r.get("ObjectThing") in gone)]}
+        if of.is_table(kept.get("Properties")):
+            kept["Properties"] = {**kept["Properties"], "data": [{**p, **{c: None for c in ("DomainClass", "RangeClass") if p.get(c) in gone}}
+                                                                 for p in kept["Properties"]["data"]]}
+        if of.is_table(kept.get("VocabularyLinks")):
+            kept["VocabularyLinks"] = {**kept["VocabularyLinks"], "data": [r for r in kept["VocabularyLinks"]["data"] if r.get("Thing") not in gone]}
     return kept
 
 
 def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None, stated: bool = False,
            extra: list | None = None, functional: bool = False, definitions: bool | None = None) -> str:
     """An ontology-form rulebook as OWL 2 in Turtle. With ``switched``, only the axioms of
-    the rules that are switched on, and only the properties that are in the ontology
+    the rules that are switched on, and only the properties and the classes that are in the ontology
     (``without_properties_out``). ``namespace`` is the IRI every term starts with when the
     rulebook's __meta__ names none; ``stated`` writes the stated facts of an ontology nothing has built.
     ``extra`` is further triples the ontology form has no table for (domain_ontology.build gives them): each
@@ -711,7 +725,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
     out = [f"# {o.meta.get('model_title') or o.meta.get('title') or rulebook.get('Name') or 'An ontology'}\n"
            f"# Generated from the rulebook by rulebook-to-ontology.\n"
            f"# Change the rulebook, not this file."
-           + ("\n# Only the axioms of the rules that are switched on are written, and only the properties that are in the ontology."
+           + ("\n# Only the axioms of the rules that are switched on are written, and only the properties that are in the ontology, and the classes."
               if switched else "") + "\n"]
     out.append("".join(f"@prefix {prefix}: <{namespace}> .\n" for prefix, namespace in o.prefixes))
 
