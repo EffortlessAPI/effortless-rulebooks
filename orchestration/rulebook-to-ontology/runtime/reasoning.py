@@ -1579,13 +1579,19 @@ class _Reasoning:
             self.tally[INDIVIDUALS]["ConclusionCount"].append(self.concluded_class[c])
         values = [f'IF({_said(people, v)}, 1, 0)' for v in sorted(self.values)
                   if next(f for f in people.body["schema"] if f["name"] == v)["type"] == "raw"]
+        # A value the world works out by its formula (a derived value) is a conclusion: nobody states it, and an individual that has one has
+        # one more fact that holds (owner, 2026-12-20: the Fair's ride times belong with "the facts, conclusions or definitions").
+        worked_out = [f'IF({_said(people, self.derived[p]["field"])}, 1, 0)' for p in sorted(self.derived)]
+        if worked_out:
+            self.tally[INDIVIDUALS]["ConclusionCount"]          # (the row counts its conclusions even when no class is concluded on it)
         sums = {"StatedCount": [], "ConclusionCount": [], "ContradictionCount": [], "ViolationCount": []}
         words = {"StatedCount": "How many facts this row states.", "ConclusionCount": "How many conclusions are counted on this row.",
                  "ContradictionCount": "How many contradictions this row shows.", "ViolationCount": "How many checks this row fails."}
         for name in sorted(self.tally):
             table = self.tables[name]
             for kind, flags in sorted(self.tally[name].items()):
-                parts = [f"IF({{{{{f}}}}}, 1, 0)" for f in flags] + (values if name == INDIVIDUALS and kind == "StatedCount" else [])
+                parts = ([f"IF({{{{{f}}}}}, 1, 0)" for f in flags] + (values if name == INDIVIDUALS and kind == "StatedCount" else [])
+                         + (worked_out if name == INDIVIDUALS and kind == "ConclusionCount" else []))
                 if not parts:
                     continue
                 self.prepare(table)
