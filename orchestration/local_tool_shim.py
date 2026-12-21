@@ -32,7 +32,7 @@ OVERWRITE_MODES = {"**/*": "Always"}
 def _assert_oss_prefixed() -> None:
     """Every repo-local tool must be named oss-<tool>.
 
-    The bare names belong to the commercial catalog as
+    The bare names belong to the hosted catalog as
     ``effortless/effortless/<tool>``; the prefix is the only thing stopping a
     repo-local route from shadowing one for every project on the machine. The
     retired ssotme-proxy enforced this at startup and refused to boot without
@@ -48,7 +48,7 @@ def _assert_oss_prefixed() -> None:
     if offenders:
         raise SystemExit(
             f"Repo-local tools missing the 'oss-' prefix: {offenders}. Rename "
-            f"each to oss-<tool> so it can never shadow a commercial catalog "
+            f"each to oss-<tool> so it can never shadow a hosted catalog "
             f"tool of the same bare name."
         )
 

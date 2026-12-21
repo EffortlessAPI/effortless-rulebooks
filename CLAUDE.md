@@ -200,7 +200,7 @@ rule itself: what it cannot attribute (a fact that may follow from a self link) 
 
 **A build step is graded as the tool it names, never as its folder's name (2026-12-02).** `graded_steps` in
 `scripts/erb_project.py` is the one reader of a project's steps, and `get_active_project_substrates`
-(`orchestration/shared.py`), the menu and every grader ask it. A step whose `CommandLine` names a commercial catalog
+(`orchestration/shared.py`), the menu and every grader ask it. A step whose `CommandLine` names a hosted catalog
 tool is graded by that tool's grader, which reads the folder the step writes (`rulebook-to-postgres` by
 `effortless-postgres`, `-owl`, `-xlsx`, `-python`, `-typescript`, `-entity-framework` likewise, `rulebook-to-go` by
 `effortless-golang`, `rulebook-to-cobol` by `effortless-cobol`); a step that names a repo-local route
@@ -216,11 +216,16 @@ a folder to get out of it. Owner: "use commercial tools, do not update the oss t
 name; `effortless-xlsx` reads the workbook the step writes (its `-o`, or the rulebook's Name as the tool spells a file),
 never the first `*.xlsx` by alphabet. Test: `scripts/tests/test_step_is_graded_as_its_tool.py`.
 
-**Which results must be green (owner, 2026-12-02).** The commercial tools are the licensed ones: they must be green on
+**Which results must be green (owner, 2026-12-02).** The hosted tools (the `effortless-*` graders) must be green on
 every project of the corpus, and a red one is a tool to fix. The open-source tools (`oss-*`) are for demonstration and
 are not semantically complete; they are not fixed to make a project green, and their results still count, so a project
 graded on one may stay red: that red says the open-source tool is incomplete. Never make an open-source result
 "informational" to hide it. The one exception is `acme-llc`, which must be green on every engine, open-source included.
+**The hosted tools are free, and nothing here calls them commercial (owner, 2026-12-21).** They are reached by the
+open-source `effortless` CLI (MIT, `npm install -g @effortlessapi/cli`), with no account and no licence; they are not
+licensed commercially, except within EffortlessAPI's own professional services. Run them freely, and say "the hosted
+tools" or "the hosted catalog", never "commercial". Their licensing, when there is any to say, is on the effortlessapi
+site, not here. (Code still says "commercial" in a few comments and test names: the same thing.)
 
 ## Consistency governance
 
@@ -248,7 +253,7 @@ Every new project must register `rulebooktorulespeak` and end its README with th
 >
 > **Every repo-local route carries the `oss-` prefix.** The bare names
 > (`rulebook-to-python`, `rulebook-to-xlsx`, `rulebook-to-owl`,
-> `rulebook-to-airtable`, `airtable-to-rulebook`) belong to the commercial
+> `rulebook-to-airtable`, `airtable-to-rulebook`) belong to the hosted
 > catalog as `effortless/effortless/<tool>`; the prefix is the only thing
 > keeping a repo-local route from shadowing one.
 > `orchestration/local_tool_shim.py` refuses to run if any tool is missing it.

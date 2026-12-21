@@ -122,7 +122,7 @@ Tell me which loop(s) to run next.
 >
 > **Every repo-local route carries the `oss-` prefix.** The bare names
 > (`rulebook-to-python`, `rulebook-to-xlsx`, `rulebook-to-owl`,
-> `rulebook-to-airtable`, `airtable-to-rulebook`) belong to the commercial
+> `rulebook-to-airtable`, `airtable-to-rulebook`) belong to the hosted
 > catalog as `effortless/effortless/<tool>`; the prefix is the only thing
 > keeping a repo-local route from shadowing one.
 > `orchestration/local_tool_shim.py` refuses to run if any tool is missing it.
