@@ -1674,7 +1674,7 @@ class _Reasoning:
                 if not parts:
                     continue
                 self.prepare(table)
-                self.new(table, _field(kind, "integer", "calculated", words[kind], formula="=" + " + ".join(parts)))
+                self.new(table, _field(kind, "integer", "calculated", words[kind], formula="=" + " + ".join(self.summed(table, kind, parts))))
                 total = f"{name}{kind}"
                 world.append(_field(total, "integer", "aggregation", f"{words[kind][:-1]}, over every row of {name}.",
                                     formula=f"=SUMIFS({name}!{{{{{kind}}}}}, {name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
@@ -1702,6 +1702,20 @@ class _Reasoning:
                             formula=total(sums["ViolationCount"])))
         world.append(_field("IsConsistent", "boolean", "calculated", "TRUE when nothing that must not hold does.",
                             formula="=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"))
+
+    SUM_PARTS = 20      # the most terms one formula adds up (a translator nests a sum one level a term; rulebook-to-postgres stops at 50)
+
+    def summed(self, table: _Table, name: str, parts: list) -> list:
+        """The terms of a long sum, as at most SUM_PARTS fields of the same row that each add up at most SUM_PARTS of them. A world with many
+        derived values counts each as a conclusion of every row (the Family Fair's turns: about seventy), and a sum of seventy terms in one
+        formula was more than rulebook-to-postgres would nest (2026-12-22: "Maximum recursion depth (50) exceeded")."""
+        if len(parts) <= self.SUM_PARTS:
+            return parts
+        out = []
+        for n, at in enumerate(range(0, len(parts), self.SUM_PARTS), 1):
+            out.append("{{" + self.new(table, _field(f"{name}Part{n}", "integer", "calculated", f"Part {n} of {name}: the terms it adds up, {self.SUM_PARTS} to a field.",
+                                                       formula="=" + " + ".join(parts[at:at + self.SUM_PARTS]))) + "}}")
+        return self.summed(table, name, out) if len(out) > self.SUM_PARTS else out
 
     # ------------------------------------------------------------------ the whole
     def build(self):
