@@ -685,6 +685,12 @@ CHARACTERISTIC_AXIOMS = {"IsIrreflexive": "irreflexive", "IsAsymmetric": "asymme
 CHARACTERISTIC_DESCRIPTIONS = {
     "IsIrreflexive": "Nothing has this link to itself (OWL IrreflexiveProperty): a fact that says so is a contradiction.",
     "IsAsymmetric": "When A has this link to B, B never has it to A (OWL AsymmetricProperty)."}
+# A chain that holds only through a member of a class (PropertyAxioms.Through on the chain's row; owl:hasSelf in OWL):
+# in the concept form the column ChainThrough, there only when some chain goes through a class.
+THROUGH_COLUMN = "ChainThrough"
+THROUGH_DESCRIPTION = ("With ChainFirst and ChainSecond, the class the chain goes through: the chain holds only where "
+                       "the individual between its two links is a member of this class (OWL: the chain's middle link is "
+                       "the class's own property of being itself, owl:hasSelf).")
 # The axioms a property can have several of: one PropertyAxioms row each, of this kind, keyed
 # kind:property~other, and in the concept form one cell naming the others.
 LIST_AXIOMS = {"SubPropertyOf": "subproperty", "DisjointWith": "disjoint"}
@@ -853,10 +859,14 @@ def _erb_schemas(native: dict, characteristics=()) -> tuple:
                     continue
                 where[f["name"]] = len(out)
                 out.append(attribute(f, note))
+        # A column a class has and an axiom has too (DisjointWith: a class's disjoint classes, a property's disjoint
+        # properties) is one column: the class rows say classes in it, the property rows properties.
         return out + [{"name": name, "datatype": "string", "type": "raw", "nullable": True,
-                       "Description": description} for name, description in AXIOM_FIELDS] \
+                       "Description": description} for name, description in AXIOM_FIELDS if name not in where] \
             + [{"name": name, "datatype": "boolean", "type": "raw", "nullable": True,
-                "Description": CHARACTERISTIC_DESCRIPTIONS[name]} for name in CHARACTERISTIC_AXIOMS if name in characteristics]
+                "Description": CHARACTERISTIC_DESCRIPTIONS[name]} for name in CHARACTERISTIC_AXIOMS if name in characteristics] \
+            + [{"name": THROUGH_COLUMN, "datatype": "string", "type": "raw", "nullable": True,
+                "Description": THROUGH_DESCRIPTION} for _ in [1] if THROUGH_COLUMN in characteristics]
 
     return (merged(SCHEMA_MODULE_TABLE_FIELDS, (("class", native["class_attrs"]), ("property", native["prop_attrs"]))),
             merged(SCHEMA_MODULE_FIELD_FIELDS, (("property", native["prop_attrs"]),)))
@@ -865,8 +875,9 @@ def _erb_schemas(native: dict, characteristics=()) -> tuple:
 def _attribute_names(native: dict) -> tuple:
     """The columns the ontology reads from an ERBTables and from an ERBFields row."""
     props = [f["name"] for f in native["prop_attrs"]]
-    return ([f["name"] for f in native["class_attrs"]] + [n for n in props if n not in
-            {f["name"] for f in native["class_attrs"]}] + list(AXIOM_NAMES), props + list(AXIOM_NAMES))
+    classes = [f["name"] for f in native["class_attrs"]]
+    return (classes + [n for n in props if n not in classes] + [n for n in AXIOM_NAMES if n not in classes + props],
+            props + list(AXIOM_NAMES))
 
 
 def _form_marker(rulebook: dict):
@@ -1084,7 +1095,7 @@ def _extract_native(onto: dict) -> dict:
                         "data": [{k: row[k] for k in names if k in row} for row in onto[name]["data"]]}
 
     # What the structure cannot say: ERBTables and ERBFields.
-    axiom_of = {p["PropertyId"]: dict.fromkeys(AXIOM_NAMES) for p in ordered_props}
+    axiom_of = {p["PropertyId"]: {**dict.fromkeys(AXIOM_NAMES), THROUGH_COLUMN: None} for p in ordered_props}
     for a in onto["PropertyAxioms"]["data"]:
         kind, pid, first, second = a["Kind"], a["Property"], a["First"], a.get("Second")
         for named in (pid, first, second):
@@ -1097,6 +1108,7 @@ def _extract_native(onto: dict) -> dict:
         elif kind == "chain" and second is not None and mine["ChainFirst"] is None:
             expected = f"chain:{pid}"
             mine["ChainFirst"], mine["ChainSecond"] = first, second
+            mine[THROUGH_COLUMN] = None if _blank(a.get("Through")) else a["Through"]
         elif kind in CHARACTERISTIC_AXIOMS.values() and first is None and second is None:
             column = next(name for name, k in CHARACTERISTIC_AXIOMS.items() if k == kind)
             expected, mine[column] = f"{kind}:{pid}", True
@@ -1115,14 +1127,16 @@ def _extract_native(onto: dict) -> dict:
         if a["PropertyAxiomId"] != expected:
             raise OntologyFormError(f"Axiom {a['PropertyAxiomId']} would come back as {expected}")
 
-    characteristics = [name for name in CHARACTERISTIC_AXIOMS if any(mine.get(name) for mine in axiom_of.values())]
+    characteristics = [name for name in CHARACTERISTIC_AXIOMS if any(mine.get(name) for mine in axiom_of.values())] \
+        + ([THROUGH_COLUMN] if any(mine.get(THROUGH_COLUMN) for mine in axiom_of.values()) else [])
 
     def property_attributes(p):
         out = {f["name"]: p.get(f["name"]) for f in native["prop_attrs"]}
         mine = axiom_of[p["PropertyId"]]
         out.update({**{k: v for k, v in mine.items() if k in AXIOM_NAMES},
                     **{column: LINK_SEPARATOR.join(mine[column]) if mine[column] else None for column in LIST_AXIOMS},
-                    **{column: mine.get(column) is True for column in characteristics}})
+                    **{column: mine.get(column) is True for column in characteristics if column in CHARACTERISTIC_AXIOMS},
+                    **({THROUGH_COLUMN: mine[THROUGH_COLUMN]} if THROUGH_COLUMN in characteristics else {})})
         return out
 
     # The mirror: a row per table and a row per field, with the attributes on the rows of
@@ -1310,7 +1324,7 @@ def _read_concepts(concepts: dict, native: dict) -> dict:
     # The attribute rows. ERBTables and ERBFields mirror every table and field; the ontology
     # reads the rows of its classes, its properties and its property columns, and of those
     # only its own columns. A row about a table or a field that is not there says nothing.
-    tables_schema, fields_schema = _erb_schemas(native, tuple(CHARACTERISTIC_AXIOMS))
+    tables_schema, fields_schema = _erb_schemas(native, (*CHARACTERISTIC_AXIOMS, THROUGH_COLUMN))
     table_columns, field_columns = _attribute_names(native)
     for name, schema, needed in ((ERB_TABLES, tables_schema, table_columns),
                                  (ERB_FIELDS, fields_schema, field_columns)):
@@ -1434,8 +1448,11 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
     # and DisjointWith.
     kinds = {k["FiringKindId"] for k in base["FiringKinds"]["data"]} if is_table(base.get("FiringKinds")) else set()
     axioms = {}
+    base_axiom_columns = {f["name"] for f in stored_fields(base["PropertyAxioms"])}
+    class_ids = {t["ThingId"] for t in things if t.get("Kind") == "class"} \
+        | ({d.get("ClassDefinitionId") for d in base["ClassDefinitions"]["data"]} if is_table(base.get("ClassDefinitions")) else set())
 
-    def axiom(aid, kind, pid, first, second):
+    def axiom(aid, kind, pid, first, second, through=None):
         for named in (first, second):
             if named is not None and named not in properties:
                 raise OntologyFormError(f"{pid}: its {kind} axiom names {named!r}, which is not a "
@@ -1444,6 +1461,8 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
             raise OntologyFormError(f"The ontology model has no {kind} rule (FiringKinds)")
         axioms[aid] = {"PropertyAxiomId": aid, "Kind": kind, "Property": pid, "First": first,
                        "Second": second}
+        if through is not None or "Through" in base_axiom_columns:
+            axioms[aid]["Through"] = through
 
     for row in property_rows:
         pid = row["PropertyId"]
@@ -1456,8 +1475,13 @@ def _inject_concepts(concepts: dict, base: dict) -> dict:
             axiom(f"inverse:{pid}", "inverse", pid, inverse, None)
         if (first is None) != (second is None):
             raise OntologyFormError(f"{pid}: a chain has a ChainFirst and a ChainSecond; one is blank")
+        through = None if _blank(attributes.get(THROUGH_COLUMN)) else str(attributes[THROUGH_COLUMN]).strip()
+        if through is not None and first is None:
+            raise OntologyFormError(f"{pid}: ChainThrough says {through!r}, and {pid} is no chain (ChainFirst, ChainSecond)")
+        if through is not None and through not in class_ids:
+            raise OntologyFormError(f"{pid}: its chain goes through {through!r}, which is not a class of the ontology")
         if first is not None:
-            axiom(f"chain:{pid}", "chain", pid, first, second)
+            axiom(f"chain:{pid}", "chain", pid, first, second, through)
         for column, kind in CHARACTERISTIC_AXIOMS.items():
             if attributes.get(column) is True:
                 axiom(f"{kind}:{pid}", kind, pid, None, None)

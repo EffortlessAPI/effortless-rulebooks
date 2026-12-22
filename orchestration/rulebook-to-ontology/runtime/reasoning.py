@@ -28,7 +28,11 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
 
   chain        ``P`` from ``Q`` then ``R``: a table ``<P>Paths`` of every pair of rows that meet (a ``Q`` fact ending where
                an ``R`` fact begins); a path holds when both rows do, and ``P``'s table gathers the paths.
-               Switch ``ChainIsOn``.
+               Switch ``ChainIsOn``. A chain THROUGH a class (``ChainThrough``; OWL's rolification, the middle link the
+               class's own property of being itself, owl:hasSelf) holds only where the individual between its two links is
+               a member of the class: the path also reads that (``MiddleIs<Class>``). Max is riding the Comet while his turn
+               on it is a turn on the ride: has turn, then is a turn on, through RidingTurn. A class whose membership
+               reads the chain's own head is refused by name.
   transitive   ``P`` over any number of links: the property's table holds a row for every pair a path can join (the
                closure of every link that could hold directly: stated here, or named by a row of another table), its
                direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
@@ -291,6 +295,7 @@ class _Reasoning:
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
         self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
         self.chains, self.transitive = {}, set()
+        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, class, field) to fill
         self.linear = {}                 # a chain's head that is one of its own links -> (which link it is, the other link)
         self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
         self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
@@ -367,6 +372,10 @@ class _Reasoning:
                 for s in steps:
                     self.known(s, f"the chain of {p}")
                 self.chains[p] = tuple(steps)
+                if row.get("ChainThrough"):
+                    self.through[p] = row["ChainThrough"]
+            elif row.get("ChainThrough"):
+                raise ReasoningError(f"{p} goes through the class {row['ChainThrough']} (ChainThrough) and is no chain (ChainOf)")
             if row.get("DomainClass"):
                 self.domain[row["DomainClass"]].append(p)
             if row.get("RangeClass"):
@@ -388,12 +397,27 @@ class _Reasoning:
                 self.values.append(row["FieldName"])
                 self.value_props[row.get("OntologyLabel") or row["FieldName"]] = (INDIVIDUALS, INDIVIDUAL_KEY, row["FieldName"])
                 if row.get("ValueFormula") not in (None, ""):
-                    self.derived[row.get("OntologyLabel") or row["FieldName"]] = {"field": row["FieldName"], "formula": str(row["ValueFormula"])}
-                if row.get("DomainClass"):
+                    # A derived value with a domain is computed for the members of that class only, and never concludes it:
+                    # it is worked out, never said (a count is 0, and never blank, of every individual of the world).
+                    self.derived[row.get("OntologyLabel") or row["FieldName"]] = {"field": row["FieldName"], "formula": str(row["ValueFormula"]),
+                                                                                   "domain": row.get("DomainClass") or None}
+                elif row.get("DomainClass"):
                     self.value_domains[row["DomainClass"]].append((INDIVIDUALS, row["FieldName"]))
         self.kept()
         self.definitions()
         self.given()
+        for head, c in sorted(self.through.items()):
+            if c not in self.classes:
+                raise ReasoningError(f"The chain of {head} goes through the class {c}, which the ontology does not have")
+        for prop, info in sorted(self.derived.items()):
+            if info["domain"] and info["domain"] not in self.classes:
+                raise ReasoningError(f"The derived value {prop} is of the class {info['domain']} (its domain), which the ontology does not have")
+        seen_pairs, once = set(), []        # two classes are disjoint both ways: one check, one count
+        for pair in self.disjoint_classes:
+            if frozenset(pair) not in seen_pairs:
+                seen_pairs.add(frozenset(pair))
+                once.append(pair)
+        self.disjoint_classes = once
         for c in list(self.domain) + list(self.range) + list(self.value_domains) + [b for k in self.kinds.values() for b in k] \
                 + [c for pair in self.disjoint_classes for c in pair]:
             if c not in self.classes:
@@ -916,9 +940,19 @@ class _Reasoning:
                                + ("." if self.self_links else ", and the path does not come back to where it began."),
                                formula=f"={meets}"))
         on = self.switch(table, "chain")
+        through = self.through.get(head)
+        middle = []
+        if through:
+            # (its formula is written once the classes are: a class may be defined by a derived value, which reads the links)
+            field = self.new(table, _field(f"MiddleIs{_cap(through)}", "boolean", "lookup",
+                                           f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
+                                           formula=None))
+            self.middles.append((table, head, through, field))
+            middle = [f"{{{{{field}}}}}"]
         self.new(table, _field("Holds", "boolean", "calculated", f"TRUE when this path makes {head} true from PathStart to PathEnd: "
-                               "both facts hold and the Property chain rule is on.",
-                               formula=f"=IF(AND({{{{Meets}}}}, {{{{{on}}}}}, {{{{UpperHolds}}}}, {{{{LowerHolds}}}}), TRUE())"))
+                               "both facts hold" + (f", the individual between them is a {through}," if through else "")
+                               + " and the Property chain rule is on.",
+                               formula=f"=IF({_and(['{{Meets}}', f'{{{{{on}}}}}', '{{UpperHolds}}', '{{LowerHolds}}', *middle])}, TRUE())"))
         starts = defaultdict(list)
         for low_id, (a, b) in self.ends_of(lower).items():
             starts[a].append((low_id, b))
@@ -1241,6 +1275,7 @@ class _Reasoning:
             field = next(f for f in people.body["schema"] if f["name"] == info["field"])
             field["type"] = "calculated"
             field["formula"] = f"=IF({_and(guards)}, {translated})" if guards else f"={translated}"
+            info["guards"], info["translated"] = guards, translated        # (a domain's membership joins the guards: after_classes)
             field["Description"] = (f"{prop}, derived: {text if text.startswith('=') else '=' + text}"
                                     + (" (blank while a value it reads is blank)." if guards else "."))
 
@@ -1412,6 +1447,50 @@ class _Reasoning:
             if info.get("virtual"):
                 self.concluded_class[c] = final[c]      # nobody is stated to be one: every member is a conclusion
         self.stated_class = renamed
+
+    def after_classes(self):
+        """What needs the classes' own fields, written once they are: a derived value of a class (its domain) is
+        computed for that class's members only, blank for everyone else; and a chain through a class reads, on each
+        path, whether the individual between its two links is a member. Each is refused by name when the class's
+        membership reads the thing that reads it (the fields of a rulebook form a DAG)."""
+        people = self.people
+        for prop, info in sorted(self.derived.items()):
+            c = info.get("domain")
+            if not c:
+                continue
+            member = self.final_class[c]
+            if self.reads((INDIVIDUALS, member), (INDIVIDUALS, info["field"])):
+                raise ReasoningError(f"The derived value {prop} is computed for members of {c}, and whether something is a {c} "
+                                     f"reads {prop}: a value computed from itself, which the fields of a rulebook cannot compute")
+            field = next(f for f in people.body["schema"] if f["name"] == info["field"])
+            field["formula"] = f"=IF({_and([f'{{{{{member}}}}}', *info['guards']])}, {info['translated']})"
+            field["Description"] = field["Description"].rstrip(".") + f"; worked out for a {c} only."
+        for table, head, c, name in self.middles:
+            member = self.final_class[c]
+            field = next(f for f in table.body["schema"] if f["name"] == name)
+            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{Middle}}}}, "
+                                f"{INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))")
+            src = self.final[head]
+            if self.reads((INDIVIDUALS, member), (src.table.name, src.holds)):
+                raise ReasoningError(f"The chain of {head} goes through {c}, and whether something is a {c} reads {head} itself: "
+                                     "a recursion the fields of a rulebook cannot compute")
+
+    def reads(self, start: tuple, target: tuple) -> bool:
+        """Whether the field ``start`` (table, field) reads ``target``, by any number of formulas."""
+        formulas = {(t, f["name"]): f.get("formula") or "" for t, body in self.rb.items()
+                    if isinstance(body, dict) and isinstance(body.get("schema"), list) for f in body["schema"]}
+        seen, todo = set(), [start]
+        while todo:
+            at = todo.pop()
+            if at == target:
+                return True
+            if at in seen:
+                continue
+            seen.add(at)
+            text = formulas.get(at, "")
+            todo += [(other, x) for other, x in re.findall(r"(\w+)!\{\{(\w+)\}\}", text)]
+            todo += [(at[0], x) for x in re.findall(r"(?<![!\w])\{\{(\w+)\}\}", text)]
+        return False
 
     def class_order(self, narrower: dict) -> list:
         """The classes in groups: a group is the classes that are kinds of each other."""
@@ -1609,6 +1688,10 @@ class _Reasoning:
             world.append(_field(f"{name}StatedCount", "integer", "aggregation", f"How many values {name} states.",
                                 formula=f"=COUNTIFS({name}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}})"))
             sums["StatedCount"].append(f"{{{{{name}StatedCount}}}}")
+        # How many members each class has (stated, concluded or defined): the size of each class, on the one row.
+        for c in sorted(self.classes):
+            world.append(_field(f"{_cap(c)}MemberCount", "integer", "aggregation", f"How many individuals are a {c}: stated, concluded or by its definition.",
+                                formula=f"=COUNTIFS({INDIVIDUALS}!{{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, {INDIVIDUALS}!{{{{{self.final_class[c]}}}}}, TRUE())"))
         total = lambda parts: "=" + (" + ".join(parts) if parts else "0")   # noqa: E731
         world.append(_field("CountOfStatedFacts", "integer", "calculated", "How many facts are stated.", formula=total(sums["StatedCount"])))
         world.append(_field("CountOfConclusions", "integer", "calculated", "How many facts hold that nobody stated, each counted once.",
@@ -1640,6 +1723,7 @@ class _Reasoning:
                 self.gather(prop)
         self.derive()           # (before the classes: a definition may read a derived value)
         self.class_fields()
+        self.after_classes()
         self.tally = defaultdict(lambda: defaultdict(list))
         rows = []
         for prop in sorted(self.props):

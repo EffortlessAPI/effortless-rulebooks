@@ -64,6 +64,9 @@ def from_turtle(turtle: str) -> dict:
     # The version and the provenance rulebook-to-ontology writes are its notes about the ontology: a new rulebook
     # gets its own when it is written again.
     consumed = set(oo.notes_of_the_tool(g))
+    # A chain that holds only through a member of a class (owl:hasSelf), read as its two links and the class
+    # (ChainThrough), and taken out of the graph: the class's own property of being itself is no table.
+    throughs = oo.rolled_chains(g)
 
     def take(*triples):
         consumed.update(triples)
@@ -299,6 +302,10 @@ def from_turtle(turtle: str) -> dict:
             steps = list(Collection(g, chain))
             if len(steps) == 2 and all(s in ids for s in steps) and "ChainOf" not in row:
                 row["ChainOf"] = ", ".join(ids[s] for s in steps)
+                if p in throughs:
+                    if throughs[p] not in classes:
+                        raise OntologyFormError(f"<{p}>'s property chain goes through <{throughs[p]}>, which is no class of the ontology")
+                    row["ChainThrough"] = ids[throughs[p]]
                 take((p, OWL.propertyChainAxiom, chain))
                 node = chain
                 while node != RDF.nil:
@@ -371,9 +378,14 @@ def from_turtle(turtle: str) -> dict:
     for p in sorted(obj_props, key=lambda p: (-said_of(p), str(p))):
         if p in done:
             continue
+        inverse = next((q for q in g.objects(p, OWL.inverseOf) if q in obj_props), None)
+        # The table is the transitive one's of the pair: the closure runs over the table's direct links, and for the other property
+        # of the pair those exist only while the Inverse rule is on (a transitive ancestor whose inverse is named first by
+        # name lost every ancestor but the parent when Inverse was switched off; found 2026-12-21).
+        if inverse is not None and (inverse, RDF.type, OWL.TransitiveProperty) in g and (p, RDF.type, OWL.TransitiveProperty) not in g:
+            p, inverse = inverse, p
         pid = ids[p]
         take((p, RDF.type, OWL.ObjectProperty))
-        inverse = next((q for q in g.objects(p, OWL.inverseOf) if q in obj_props), None)
         name = f"{pid[:1].upper()}{pid[1:]}Links"
         spec = {"TableName": name, "OntologyRole": "relationship", "OntologyLabel": pid, "SubjectField": "Subject",
                 "ObjectField": "Object", "StatedField": "IsStated", **axioms_row(p)}
@@ -463,6 +475,8 @@ def from_turtle(turtle: str) -> dict:
              "StatedField", "InverseLabel", "InverseRdfsLabel", "InverseStatedField", "IsSymmetric", "IsTransitive",
              "IsFunctional", "IsIrreflexive", "IsAsymmetric", "SubPropertyOf", "DisjointWith", "ChainOf", "DomainClass",
              "RangeClass"]
+    if any(spec.get("ChainThrough") for spec in erb_tables):
+        tcols.insert(tcols.index("ChainOf") + 1, "ChainThrough")     # (only when a chain goes through a class: every other rulebook stays as it was)
     rulebook["ERBTables"] = {"schema": [_field(c, _column_datatype(c)) for c in tcols],
                              "data": [{"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"}]
                              + [{**{c: spec.get(c) for c in tcols}, "ERBTableId": spec.get("TableName")} for spec in erb_tables]}

@@ -493,6 +493,13 @@
     "Description": "For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here."
    },
    {
+    "name": "DisjointWith",
+    "datatype": "string",
+    "type": "raw",
+    "nullable": true,
+    "Description": "For a class: the ThingIds of the classes that share no member with it, separated by ', ' (owl:disjointWith). With the Disjoint rule on, an individual that is a member of this class and of one of those is a contradiction. Blank for an individual, and for a class that is disjoint with nothing named here."
+   },
+   {
     "name": "PortraitName",
     "datatype": "string",
     "type": "lookup",

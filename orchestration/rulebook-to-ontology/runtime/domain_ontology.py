@@ -33,6 +33,7 @@ as further triples.
                      rows that are stated, only each subject's greatest is in effect, so a value that was replaced
                      is not stated. Read from stored values, so it needs no build.
   IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
+  ChainThrough       the class a chain goes through: it holds only through a member of it (owl:hasSelf)
   DomainClass, RangeClass                 the property's axioms
   IsIrreflexive, IsAsymmetric             yes/no: nothing has the link to itself; A to B is never also B to A.
                      owl:IrreflexiveProperty / owl:AsymmetricProperty when the property is SIMPLE under OWL 2 DL
@@ -305,6 +306,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         roles[name] = role
 
     things, properties, axioms, statements, extra = [], {}, [], [], []
+    through_of = {}             # a chain's head -> the class it goes through (ChainThrough)
     definitions, derived_fields = [], []     # (table, field, class, source); (table, field, property, source, class)
     # How this ontology holds each table and field, for the formulas' rules (formulas.read), and its derived fields.
     holds = {"classes": {}, "rows": {}, "fields": {}, "keys": {}, "junctions": {}, "unreadable": {}}
@@ -394,6 +396,9 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             if len(chain) != 2:
                 raise OntologyFormError(f"{_said_where(source)}: ChainOf names {len(chain)} properties; a chain has two links")
             axioms.append(("chain", pid, chain[0], chain[1]))
+            if getter("ChainThrough"):
+                add_class(getter("ChainThrough"), source)
+                through_of[pid] = getter("ChainThrough")
         inverse = getter("InverseOf") or getter("InverseLabel")
         if inverse:
             axioms.append(("inverse", pid, inverse, None))
@@ -721,6 +726,11 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             p["Label"] = said_labels[pid] or None
 
     # The axioms, as PropertyAxioms rows; each names properties that exist.
+    if through_of and "Through" not in {f["name"] for f in model["PropertyAxioms"]["schema"]}:
+        # (a chain through a class: the column is there only when some chain goes through one, so every other model is as it was)
+        model["PropertyAxioms"]["schema"].append({"name": "Through", "datatype": "string", "type": "raw", "nullable": True,
+                                                  "Description": "Of a chain: the class it goes through. The chain holds only where "
+                                                                 "the individual between its two links is a member of this class."})
     seen = set()
     for kind, pid, first, second in axioms:
         for named in (pid, first, second):
@@ -732,7 +742,8 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             continue
         seen.add(aid)
         model["PropertyAxioms"]["data"].append({"PropertyAxiomId": aid, "Kind": kind, "Property": pid,
-                                                "First": first, "Second": second})
+                                                "First": first, "Second": second,
+                                                **({"Through": through_of[pid]} if kind == "chain" and pid in through_of else {})})
 
     order = 0
     for t in things:
