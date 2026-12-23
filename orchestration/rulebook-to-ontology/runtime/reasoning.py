@@ -125,12 +125,25 @@ WORLD_NOW_FORMULA = ('=IF({{ClockInstant}} <> "", IF(AND({{ClockIsRunning}}, {{C
 #                      by its own name): the one such value, blank when no link or several links of the kind reach one
 #   SUM/MIN/MAX({{link.p}})  over every link of the kind that holds and reaches a value (SUM of none is 0, MIN and MAX blank)
 #   COUNT({{link}})    how many links of the kind hold
+#   SUM/MIN/MAX({{link.p}}, <condition>, ...) and COUNT({{link}}, <condition>, ...): only the links whose far end meets
+#                      every condition, each a comparison ``{{link.q}} <op> <here>`` of a value q at the far end (of the same
+#                      link) with the individual's own value ({{r}}), the world's now (NOW()) or a number; <op> is <, <=, >, >=
+#                      or =. Times are compared with times, numbers with numbers; a blank on either side meets no condition
+#                      (the board in force at a turn's check: SUM({{b.minHeight}}, {{b.inForceFrom}} <= {{checkDoneAt}}) -
+#                      SUM({{b.minHeight}}, {{b.inForceUntil}} <= {{checkDoneAt}}))
 #   NOW()              the world's now (WorldNow), never the time outside it
 # The value is blank while any value it reads is blank (an unknown start is no end time), except a SUM or a COUNT, which
 # reads the facts in hand.
 AGGREGATED = {"SUM": "SUMIFS", "MIN": "MINIFS", "MAX": "MAXIFS"}
-REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}\s*\)|\bCOUNT\(\s*\{\{(\w+)\}\}\s*\)"
+_CONDITION = r"\{\{\w+\.\w+\}\}\s*(?:<=|>=|<|>|=)\s*(?:\{\{\w+\}\}|NOW\(\s*\)|-?\d+(?:\.\d+)?)"
+REFERENCE = re.compile(r"\b(SUM|MIN|MAX)\(\s*\{\{(\w+)\.(\w+)\}\}((?:\s*,\s*" + _CONDITION + r")*)\s*\)"
+                       r"|\bCOUNT\(\s*\{\{(\w+)\}\}((?:\s*,\s*" + _CONDITION + r")*)\s*\)"
                        r"|\{\{(\w+)(?:\.(\w+))?\}\}|\b(NOW|TODAY)\(\s*\)")
+# One condition of an aggregation along a link: (link, its far end's value, the comparison, a value here | NOW | a number).
+CONDITION = re.compile(r"\{\{(\w+)\.(\w+)\}\}\s*(<=|>=|<|>|=)\s*(?:\{\{(\w+)\}\}|(NOW)\(\s*\)|(-?\d+(?:\.\d+)?))")
+# A condition's comparison in a field's name, and between two times: a <op> b is DATETIME_DIFF(b, a) <mirrored op> 0.
+CONDITION_WORDS = {"<": "Below", "<=": "AtMost", ">": "Above", ">=": "AtLeast", "=": "Is"}
+MIRRORED = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "=": "="}
 # A definition that compares two values: the member's value of CompareValue, CompareOp, the other end's of CompareToValue.
 COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
 # A definition that says the classes a member is NOT of (a closed-world complement, with IsClosedWorld): a list of classes.
@@ -226,6 +239,11 @@ def _absent(said: dict) -> bool:
     IsClosedWorld, and no value asked for): "nobody said when they started"."""
     return said.get("MaxCount") is not None and _yes(said.get("IsClosedWorld")) and said.get("HasValue") in (None, "") \
         and not _yes(said.get("OnInverse"))
+
+
+def fits(name: str) -> bool:
+    """Whether a field's name keeps its meaning as a Postgres column: Postgres keeps 63 characters of a name (of its snake-case column)."""
+    return len(_snake(name)) <= 63
 
 
 def _field(name, datatype, typ, description, **more):
@@ -1160,9 +1178,11 @@ class _Reasoning:
             body = self.derived[prop]["formula"]
             out = set()
             for m in REFERENCE.finditer(body):
-                named = m.group(3) or m.group(6) or (m.group(5) if not m.group(6) else None)
+                named = m.group(3) or m.group(8) or (m.group(7) if not m.group(8) else None)
                 if named in self.derived:
                     out.add(named)
+                for c in CONDITION.finditer((m.group(4) or "") + (m.group(6) or "")):
+                    out |= {n for n in (c.group(2), c.group(4)) if n in self.derived}
             return out
 
         order, state = [], {}
@@ -1190,6 +1210,7 @@ class _Reasoning:
                 raise ReasoningError(f"The derived value {prop} writes a table's field ({body}): a derived value names the "
                                      "ontology's values and links ({{value}}, {{link.value}}), never a table")
             guards = []
+            conditioned, aggregations = [0], [0]        # this value's condition fields named by number, and its aggregations with conditions
 
             def guard(term):
                 if term not in guards:
@@ -1221,19 +1242,91 @@ class _Reasoning:
                     self.new(people, _field(name, datatype, typ, words, formula=formula))
                 return name
 
+            def lookup_on(table: _Table, end: str, column: str, what: str) -> str:
+                """The value ``column`` of the individual at ``end`` of a link's row, looked up on the row."""
+                looked = f"{end}{_cap(column)}"
+                if not table.has(looked):
+                    self.new(table, _field(looked, datatype_of(column), "lookup", f"The {what} of the individual at {end}.",
+                                           formula=f"=INDEX({INDIVIDUALS}!{{{{{column}}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+                return looked
+
+            def conditions(link: str, text: str) -> tuple:
+                """(the criteria that keep only the link's rows meeting each condition, the name of a field that aggregates with them,
+                and the words they add to its description). Each condition is a yes/no field of the link's own rows: TRUE when both sides
+                are said and compare, named for what it compares (InForceFromAtMostCheckDoneAt). An aggregation with conditions is named for
+                the derived value that reads it and its place there (RideMinCmSum1): a name made of the link, the value and every condition
+                outgrows the 63 characters Postgres keeps of a column's name, and two such names would then be one column."""
+                criteria, words = [], []
+                for c in CONDITION.finditer(text or ""):
+                    c_link, c_value, op, c_own, c_now, c_number = c.groups()
+                    said_as = c.group(0)
+                    if c_link != link:
+                        raise ReasoningError(f"The derived value {prop} adds up along {link} where {said_as}: a condition reads a value at the "
+                                             f"far end of the same link, {{{{{link}.<a value>}}}}")
+                    if link not in self.props:
+                        raise ReasoningError(f"The derived value {prop} reads {{{{{link}}}}}, which is no link property of the ontology")
+                    src = self.final[link]
+                    table = src.table
+                    column = column_of(c_value, prop)
+                    left, left_type = lookup_on(table, src.to, column, c_value), datatype_of(column)
+                    if c_own is not None:
+                        own_column = column_of(c_own, prop)
+                        right, right_type, right_name = lookup_on(table, src.frm, own_column, c_own), datatype_of(own_column), _cap(c_own)
+                        right_term = f"{{{{{right}}}}}"
+                    elif c_now:
+                        if self.clock is None:
+                            raise ReasoningError(f"The derived value {prop} reads NOW(), the world's clock, and the ontology has no clock "
+                                                 f"(the fields {', '.join(n for n, _, _ in CLOCK)} of its one world row)")
+                        self.prepare(table)
+                        right, right_type, right_name = WORLD_NOW, "datetime", "Now"
+                        if not table.has(right):
+                            self.new(table, _field(right, "datetime", "lookup", f"The world's now, from the one row of {WORLD}.",
+                                                   formula=f"=INDEX({WORLD}!{{{{{WORLD_NOW}}}}}, MATCH({{{{{WORLD}}}}}, {WORLD}!{{{{{WORLD_KEY}}}}}, 0))"))
+                        right_term = f"{{{{{right}}}}}"
+                    else:
+                        right, right_type, right_term = None, "number", c_number
+                        right_name = c_number.replace("-", "Minus").replace(".", "Point")
+                    timed = (left_type == "datetime", right_type == "datetime")
+                    if timed[0] != timed[1] or (not timed[0] and (left_type not in NUMBERS or right_type not in NUMBERS)):
+                        raise ReasoningError(f"The derived value {prop} compares {said_as}: {left_type} with {right_type}, a time with a number "
+                                             "(a condition compares a time with a time, or a number with a number)")
+                    said = [_said(table, left)] + ([_said(table, right)] if right is not None else [])
+                    test = (f'DATETIME_DIFF({right_term}, {{{{{left}}}}}, "seconds") {MIRRORED[op]} 0' if timed[0]
+                            else f"{{{{{left}}}}} {op} {right_term}")
+                    name = f"{_cap(c_value)}{CONDITION_WORDS[op]}{right_name}"
+                    if not fits(name):
+                        conditioned[0] += 1
+                        name = f"{_cap(prop)}Condition{conditioned[0]}"
+                    if not fits(name):
+                        raise ReasoningError(f"The derived value {prop} has a condition ({said_as}) whose field would be named {name}, "
+                                             f"{len(_snake(name))} characters as a column: Postgres keeps 63 of a name. Give {prop} a shorter name")
+                    if not table.has(name):
+                        self.new(table, _field(name, "boolean", "calculated",
+                                               f"TRUE when the {c_value} at {src.to} is {COMPARE_WORDS.get(op, 'the same as')} "
+                                               f"{'the world' + chr(39) + 's now' if c_now else (c_own + ' at ' + src.frm if c_own else c_number)}, both said.",
+                                               formula=f"=IF(AND({', '.join(said + [test])}), TRUE())"))
+                    criteria.append(f"{table.name}!{{{{{name}}}}}, TRUE()")
+                    words.append(said_as)
+                if not criteria:
+                    return "", None, ""
+                aggregations[0] += 1
+                return ("".join(f", {c}" for c in criteria), f"{_cap(prop)}{{}}{aggregations[0]}",
+                        f" whose far end meets {' and '.join(words)}")
+
             def replace(m) -> str:
-                aggregate, a_link, a_value, counted, own, own_value, clock = m.groups()
+                aggregate, a_link, a_value, a_conditions, counted, c_conditions, own, own_value, clock = m.groups()
                 if aggregate:
                     src, column, looked, counts = along(a_link, a_value)
+                    more, where, whose = conditions(a_link, a_conditions)
                     mine = src.frm
-                    criteria = f"{src.table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE()"
-                    name = on_people(f"{_cap(a_link)}{_cap(column)}{aggregate.title()}", "aggregation",
+                    criteria = f"{src.table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, {src.table.name}!{{{{{counts}}}}}, TRUE(){more}"
+                    name = on_people(where.format(aggregate.title()) if where else f"{_cap(a_link)}{_cap(column)}{aggregate.title()}", "aggregation",
                                      "number" if aggregate == "SUM" else datatype_of(column),
-                                     f"The {aggregate.lower()} of {a_value} over the {a_link} links of this individual that hold.",
+                                     f"The {aggregate.lower()} of {a_value} over the {a_link} links of this individual that hold{whose}.",
                                      f"={AGGREGATED[aggregate]}({src.table.name}!{{{{{looked}}}}}, {criteria})")
                     if aggregate != "SUM":
-                        many = on_people(f"{_cap(a_link)}{_cap(column)}Count", "aggregation", "integer",
-                                         f"How many {a_link} links of this individual hold and reach a {a_value}.",
+                        many = on_people(where.format(aggregate.title()) + "Count" if where else f"{_cap(a_link)}{_cap(column)}Count", "aggregation", "integer",
+                                         f"How many {a_link} links of this individual hold and reach a {a_value}{whose}.",
                                          f"=COUNTIFS({criteria})")
                         guard(f"{{{{{many}}}}} > 0")
                     return f"{{{{{name}}}}}"
@@ -1241,10 +1334,11 @@ class _Reasoning:
                     if counted not in self.props:
                         raise ReasoningError(f"The derived value {prop} counts {{{{{counted}}}}}, which is no link property of the ontology")
                     src = self.final[counted]
-                    name = on_people(f"{_cap(counted)}AsSubjectCount", "aggregation", "integer",
-                                     f"How many {counted} facts hold with this individual as their subject.",
+                    more, where, whose = conditions(counted, c_conditions)
+                    name = on_people(where.format("Count") if where else f"{_cap(counted)}AsSubjectCount", "aggregation", "integer",
+                                     f"How many {counted} facts hold with this individual as their subject{whose}.",
                                      f"=COUNTIFS({src.table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, "
-                                     f"{src.table.name}!{{{{{src.holds}}}}}, TRUE())")
+                                     f"{src.table.name}!{{{{{src.holds}}}}}, TRUE(){more})")
                     return f"{{{{{name}}}}}"
                 if clock:
                     if clock == "TODAY":
