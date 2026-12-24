@@ -646,18 +646,6 @@ class TheConceptRulebookFileOfTowns(unittest.TestCase):
             self.assertNotEqual(refused.returncode, 0)
             self.assertIn("takes no arguments", refused.stderr)
 
-    def test_the_repositorys_own_step_script_refuses_the_hubs_folder(self):
-        """scripts/extract-concept-rulebook.py is no project's build step any more (the open-worlds project's own
-        tools/ script replaced it on 2026-12-22; no effortless.json names it): what it promises is held on its own.
-        It is committed executable and refuses to write beside or over a hub (it writes nothing here)."""
-        script = REPO / "scripts" / "extract-concept-rulebook.py"
-        mode = subprocess.run(["git", "ls-files", "-s", "scripts/extract-concept-rulebook.py"], cwd=REPO,
-                              capture_output=True, text=True, check=True).stdout.split(" ")[0]
-        self.assertEqual(mode, "100755", "scripts/extract-concept-rulebook.py must be committed executable: -exec runs it directly")
-        refused = subprocess.run([str(script)], cwd=self.PROJECT / "effortless-rulebook", capture_output=True, text=True)
-        self.assertNotEqual(refused.returncode, 0)
-        self.assertIn("never beside or over the hub", refused.stderr)
-
 
 class TheTools(unittest.TestCase):
     def run_tool(self, tool, source: Path, workdir: Path) -> Path:

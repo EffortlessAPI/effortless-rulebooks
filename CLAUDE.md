@@ -175,11 +175,10 @@ vocabulary back into `__meta__`: the one thing it says is `ontology-form = conce
 
 `ERBTables` and `ERBFields` there are the platform's Schema module (the generated rulebook editor's Modules > Schema: one row
 per table and one per field, `GET /api/erb/schema` on a running editor lists its fields), with the ontology's attributes as
-further columns, so the concept rulebook opens in the generated editor like any rulebook. `scripts/extract-concept-rulebook.py`
-is this repository's build step for a project's concept rulebook, written into a folder of its own; since 2026-12-22 no project's
-`effortless.json` names it (South Park's `concept-rulebook/` step is its own `tools/extract-concept-rulebook.py`, over its own
-`app/platform/`), so `scripts/tests/test_ontology_form.py` holds the project's script run on a copy, and this one's refusal of
-the hub's folder on its own. Like `reset-project-db.py` it is committed executable and takes no arguments.
+further columns, so the concept rulebook opens in the generated editor like any rulebook. A project's
+concept rulebook is written, into a folder of its own, by the project's own build step: South Park's `concept-rulebook/` step is its
+`tools/extract-concept-rulebook.py`, over its own `app/platform/` (`scripts/tests/test_ontology_form.py` runs it on a copy). This
+repository's `scripts/extract-concept-rulebook.py` was that step until 2026-12-22 and was removed on 2026-12-24, when no project named it.
 
 ## The ontology form as real OWL, and a reasoner's reading of it (2026-12-01)
 
