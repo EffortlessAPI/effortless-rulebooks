@@ -772,6 +772,11 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
                     + (f", the work of {o.meta['source_author']}" if o.meta.get('source_author') else "")
                     + ": this file was written from the rebuild and is not the author's own.")
     label = o.meta.get("model_title") or o.meta.get("title") or (rulebook.get("Name") if isinstance(rulebook.get("Name"), str) else None)
+    # An ontology read from a file whose header had no rdfs:label says so (``model_title`` present and empty): it is
+    # not given the rulebook's name as one. The same of its comment (``model_comment``).
+    if "model_title" in o.meta and not o.meta["model_title"]:
+        label = None
+    no_comment = "model_comment" in o.meta and not o.meta["model_comment"]
     # The title, description and license an ontologist's tools look for (ROBOT report): the title and the comment as
     # dcterms, and the license only when the rulebook declares one (__meta__ model_license, an IRI): never assumed.
     # An ontology read from a file says which of the two its header had (__meta__ model_dcterms), so it comes back as it was.
@@ -783,14 +788,15 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
                                 f"it lists which of title and description the header has")
     label_for_title = label if "title" in dcterms else None
     header = [("a", ["owl:Ontology"]), ("rdfs:label", [_string(label)] if label else []),
-              ("rdfs:comment", [_string(comment)]), ("dcterms:title", [_string(label_for_title)] if label_for_title else []),
-              ("dcterms:description", [_string(comment)] if "description" in dcterms else []),
+              ("rdfs:comment", [] if no_comment else [_string(comment)]),
+              ("dcterms:title", [_string(label_for_title)] if label_for_title else []),
+              ("dcterms:description", [_string(comment)] if "description" in dcterms and not no_comment else []),
               ("dcterms:license", license_), ("dcterms:source", sources)]
     header_at = len(out)
     outside_rl = []         # the axioms outside OWL 2 RL, named in the header
     out.append(block(f"<{o.iri}>", header))
     out.append("".join(f"dcterms:{name} a owl:AnnotationProperty .\n" for name, used in
-                       (("title", label_for_title), ("description", "description" in dcterms), ("license", license_),
+                       (("title", label_for_title), ("description", "description" in dcterms and not no_comment), ("license", license_),
                         ("source", sources)) if used))
 
     def _with_own_subclass(pairs: list, t: dict) -> list:
@@ -939,7 +945,9 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
 
         def resolve(text, where: str) -> str:
             if isinstance(text, tuple):
-                _, value, datatype = text
+                _, value, datatype, *language = text      # (an optional fourth: the language tag of a label or comment)
+                if language and language[0]:
+                    return _string(value) + "@" + language[0]
                 return _string(value) + (f"^^{datatype}" if datatype else "")
             if not isinstance(text, str) or not text:
                 raise OntologyFormError(f"{where}: {text!r} is no term")
@@ -1236,6 +1244,22 @@ def rolled_chains(g) -> dict:
     return out
 
 
+def own_version(graph) -> set:
+    """The tool's own version of an ontology it wrote: an owl:versionIRI ``<ontology>/version/<hash>`` and the
+    owl:versionInfo that is that same hash (``to_owl`` writes both, ``graph_version``). Any other owl:versionInfo or
+    owl:versionIRI is the ontology's own statement about itself, not the tool's note: a published ontology says its own
+    versions (the Pizza ontology three), and they are kept when it is read into a rulebook."""
+    import re
+    from rdflib import Literal, OWL
+    out = set()
+    for s, iri in graph.subject_objects(OWL.versionIRI):
+        found = re.fullmatch(re.escape(str(s)) + r"/version/([0-9a-f]{16})", str(iri))
+        info = Literal(found.group(1)) if found else None
+        if info is not None and (s, OWL.versionInfo, info) in graph:
+            out.update({(s, OWL.versionIRI, iri), (s, OWL.versionInfo, info)})
+    return out
+
+
 def notes_of_the_tool(graph) -> set:
     """The triples of a graph that are this tool's own notes about the ontology, not the ontology: the version
     (owl:versionIRI, owl:versionInfo), and the provenance (prov:wasDerivedFrom, the prov:Entity each names, and the
@@ -1249,10 +1273,10 @@ def notes_of_the_tool(graph) -> set:
     entities = set(graph.subjects(RDF.type, entity))
     read = set(graph.subjects(URIRef(ERB_NS + "translation"), None))      # derived terms: their comment is the reading
     own_annotations = {URIRef(ERB_NS + name) for name in ERB_TERMS}
-    out = set()
+    out = own_version(graph)
     for t in graph:
         s, p, x = t
-        if str(p) in VERSION_PREDICATES or p == derived or s in entities or s in (derived, entity):
+        if p == derived or s in entities or s in (derived, entity):
             out.add(t)
         elif s in own_annotations and (p in (RDFS.label, RDFS.comment) or (p == RDF.type and x == OWL.AnnotationProperty)):
             out.add(t)      # the tool declaring one of its own annotations

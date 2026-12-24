@@ -506,9 +506,13 @@ class WhatTheModelCannotHoldIsSaid(unittest.TestCase):
                                    'rdfs:seeAlso <http://example.org/pages/fido> ; a owl:Thing .\n'
                                    '<http://example.org/zoo-town> owl:versionInfo "2" .\n', self.book)
         self.assertEqual(report["refused"], [])
-        # Four: the ontology's own owl:versionInfo is the writer's header since rulebook-to-ontology v2026.12.03.1445
-        # (the version is the hash of the graph, written again on every export), so reading it back is not a loss.
-        self.assertEqual(len(report["ignored"]), 4, report["ignored"])
+        # Five. The writer's own header (its owl:versionIRI and the owl:versionInfo that is the same hash of the graph,
+        # written again on every export) is read back with no loss and is not listed. A version note that is not that
+        # pair is the file's own, and is listed since rulebook-to-ontology v2026.12.23.2116: until then every
+        # owl:versionInfo was taken for the writer's, and a file's own was dropped without a word (the Pizza
+        # ontology's three, found by the open-worlds project's session-tests/pizza-imported).
+        self.assertEqual(len(report["ignored"]), 5, report["ignored"])
+        self.assertTrue(any('owl:versionInfo "2"' in line for line in report["ignored"]), report["ignored"])
         self.assertEqual(report["changes"], {})
         self.assertEqual(of.canonical(back), of.canonical(self.book))
 
