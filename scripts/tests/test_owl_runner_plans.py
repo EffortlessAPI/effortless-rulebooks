@@ -1,7 +1,7 @@
 """The OWL runner (execution-substrates/owl/take-test.py, which the conformance harness and live_substrates.py share) says
 rulebook-to-owl's rules again in forms Oxigraph plans better, and runs the rules of one sh:order on threads (2026-12-20:
 a world of 1,025 individuals took 13 s and takes 5; testing/scale/scale.test.mjs SCALE_BIG=1 holds the time). Every
-form is the same rule: this holds that, on the town's tables (the build's town-tables/, whose rules have every pattern
+form is the same rule: this holds that, on the world's tables (the build's world-tables/, whose rules have every pattern
 the forms are for) and on acme-llc's open-source OWL output.
 
   - every rule, as the runner says it, constructs exactly the triples it constructs as rulebook-to-owl wrote it;
@@ -29,7 +29,7 @@ spec.loader.exec_module(runner)
 import pyoxigraph  # noqa: E402
 from rdflib import Graph  # noqa: E402
 
-TABLES = ROOT / "rulebook-examples" / "effortless-open-worlds" / "town-tables"
+TABLES = ROOT / "rulebook-examples" / "effortless-open-worlds" / "world-tables"
 PROJECTS = [
     (TABLES, TABLES / "effortless-rulebook.rulebook.json", TABLES / "effortless-owl" / "src"),
     (ROOT / "toy-rulebooks" / "acme-llc", ROOT / "toy-rulebooks" / "acme-llc" / "effortless-rulebook" / "acme-llc-rulebook.json",

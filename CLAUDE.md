@@ -68,7 +68,7 @@ request and "a publish squashes it" (above) are that repository's now; this one 
 reads the project, the ontology form's tests among them, fails by name). Work on the project is committed and pushed inside the
 folder, which is that repository; this repository records one commit of it and does not show it as changed (`ignore = all`):
 to move the pointer, `git add rulebook-examples/effortless-open-worlds && git commit`. The plan this is the first step of,
-towns as files and South Park out of every name and out of this repository's history, is the project's `TOWNS-PLAN.md`.
+towns as files and South Park out of every name and out of this repository's history, is the project's `notes/towns-plan.md` (closed; its `PLAN.md` holds what is open).
 **Its entry in `.gitmodules` is named for its path too** (`rulebook-examples/effortless-open-worlds`; it kept the old folder's name until a reader
 pointed at it, 2026-12-17). A checkout made before that holds the old name in its own `.git`: move `.git/modules/rulebook-examples/<old name>` to
 `.git/modules/rulebook-examples/effortless-open-worlds`, write `gitdir: ../../.git/modules/rulebook-examples/effortless-open-worlds` into the folder's `.git` file,
@@ -121,7 +121,7 @@ graph; what tables cannot hold is kept in `ERBOntologyAxioms`). The column list 
 **`orchestration/ontology_form.py`, `orchestration/ontology_owl.py` and `scripts/rulebook_layout.py` are the tool's
 own Python, not copies:** each loads `orchestration/rulebook-to-ontology/runtime/`, which the root build step
 `rulebooktoontologyruntime` writes (`-p runtime=true`). Change the tool, publish it, build; never edit the runtime.
-The South Park app's `app/platform/` carries the same runtime (`testing/app/platform-copies.test.mjs`).
+The South Park app's `app/platform/` carries its own copy of the same Python (the project reads nothing outside its repository: `testing/app/standalone.test.mjs` there).
 
 ## Any rulebook as LinkML: `rulebook-to-linkml` and `linkml-to-rulebook` (2026-12-06)
 
@@ -152,7 +152,7 @@ file, byte for byte, and the tool refuses to write a schema that would not give 
   the data into that rulebook in place of its rows.
 - A project that wants the schema as a build output names the step `rulebooktolinkml` (South Park's `linkml/`). The
   harness grades it as nothing. The South Park app's Excel and LinkML routes are one loop over its forms
-  (`FORMS` in its `app/server.js`).
+  (`FORMS` in its `app/routes/formats.mjs`).
 
 ## The ontology form: any rulebook in the South Park model, and back (2026-11-26)
 
@@ -176,8 +176,10 @@ vocabulary back into `__meta__`: the one thing it says is `ontology-form = conce
 `ERBTables` and `ERBFields` there are the platform's Schema module (the generated rulebook editor's Modules > Schema: one row
 per table and one per field, `GET /api/erb/schema` on a running editor lists its fields), with the ontology's attributes as
 further columns, so the concept rulebook opens in the generated editor like any rulebook. `scripts/extract-concept-rulebook.py`
-is the build step that writes a project's concept rulebook into a folder of its own (South Park's `concept-rulebook/`); like
-`reset-project-db.py` it is committed executable and takes no arguments.
+is this repository's build step for a project's concept rulebook, written into a folder of its own; since 2026-12-22 no project's
+`effortless.json` names it (South Park's `concept-rulebook/` step is its own `tools/extract-concept-rulebook.py`, over its own
+`app/platform/`), so `scripts/tests/test_ontology_form.py` holds the project's script run on a copy, and this one's refusal of
+the hub's folder on its own. Like `reset-project-db.py` it is committed executable and takes no arguments.
 
 ## The ontology form as real OWL, and a reasoner's reading of it (2026-12-01)
 

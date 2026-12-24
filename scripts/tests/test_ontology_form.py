@@ -600,7 +600,7 @@ class TheConceptRulebookFileOfTowns(unittest.TestCase):
     """rulebook-examples/effortless-open-worlds/concept-rulebook/ holds her ontology's
     concept rulebook as a file: what the generated rulebook editor opens there
     (./start.sh --concept-editor). The build's concept-rulebook step writes it
-    (scripts/extract-concept-rulebook.py) and so does the app's Save."""
+    (the project's own tools/extract-concept-rulebook.py) and so does the app's Save."""
 
     PROJECT = REPO / "rulebook-examples" / "effortless-open-worlds"
     FILE = PROJECT / "concept-rulebook" / "effortless-open-worlds-concepts.json"
@@ -611,27 +611,49 @@ class TheConceptRulebookFileOfTowns(unittest.TestCase):
         self.assertEqual(
             of.canonical(of.inject(committed, TEMPLATE)), of.canonical(TEMPLATE),
             "The concept rulebook file no longer matches the hub: laying it over the hub would "
-            "change the ontology. Run scripts/extract-concept-rulebook.py from "
-            f"{self.FILE.parent.relative_to(REPO)} (the build's concept-rulebook step), or Save in the app.")
+            "change the ontology. Run tools/extract-concept-rulebook.py in "
+            f"{self.PROJECT.relative_to(REPO)} (the build's concept-rulebook step), or Save in the app.")
 
-    def test_the_build_step_writes_that_file_and_refuses_the_hubs_folder(self):
+    def test_the_build_step_is_the_projects_own_script_and_writes_that_file(self):
+        """Since 2026-12-22 the project stands alone: its concept-rulebook step is its own tools/extract-concept-rulebook.py
+        (over its own app/platform copy of the mapping), which writes into the project's concept-rulebook/ whatever folder
+        it is run from. It is run here in a copy of what it reads (tools/, app/platform/, the hub), so nothing is written
+        into the project; its output must be what this repository's mapping gives."""
+        steps = json.loads((self.PROJECT / "effortless.json").read_text())["ProjectTranspilers"]
+        step = next(s for s in steps if s["Name"] == "concept-rulebook")
+        self.assertEqual((step["RelativePath"], step["CommandLine"]), ("/concept-rulebook", "-exec ../tools/extract-concept-rulebook.py"))
+        names = [s["Name"] for s in steps]
+        self.assertLess(names.index("compile-rulebook"), names.index("concept-rulebook"),
+                        "the mapping reads the computed values compile-rulebook bakes")
+        mode = subprocess.run(["git", "ls-files", "-s", "tools/extract-concept-rulebook.py"], cwd=self.PROJECT,
+                              capture_output=True, text=True, check=True).stdout.split(" ")[0]
+        self.assertEqual(mode, "100755", "tools/extract-concept-rulebook.py must be committed executable: -exec runs it directly")
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = Path(tmp) / self.PROJECT.name
+            (copy / "effortless-rulebook").mkdir(parents=True)
+            shutil.copytree(self.PROJECT / "tools", copy / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(self.PROJECT / "app" / "platform", copy / "app" / "platform", ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copy(self.PROJECT / "effortless-rulebook" / "effortless-rulebook.json", copy / "effortless-rulebook")
+            for folder in ("concept-rulebook", "effortless-rulebook", "."):
+                work = copy / folder
+                work.mkdir(exist_ok=True)
+                target = copy / "concept-rulebook" / self.FILE.name
+                target.unlink(missing_ok=True)
+                done = subprocess.run([str(copy / "tools" / "extract-concept-rulebook.py")], cwd=work, capture_output=True, text=True)
+                self.assertEqual(done.returncode, 0, f"run from {folder}: {done.stderr}")
+                self.assertEqual(json.loads(target.read_text(encoding="utf-8")), through_file(of.extract(TEMPLATE)), f"run from {folder}")
+            refused = subprocess.run([str(copy / "tools" / "extract-concept-rulebook.py"), "extra"], cwd=copy, capture_output=True, text=True)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn("takes no arguments", refused.stderr)
+
+    def test_the_repositorys_own_step_script_refuses_the_hubs_folder(self):
+        """scripts/extract-concept-rulebook.py is no project's build step any more (the open-worlds project's own
+        tools/ script replaced it on 2026-12-22; no effortless.json names it): what it promises is held on its own.
+        It is committed executable and refuses to write beside or over a hub (it writes nothing here)."""
         script = REPO / "scripts" / "extract-concept-rulebook.py"
         mode = subprocess.run(["git", "ls-files", "-s", "scripts/extract-concept-rulebook.py"], cwd=REPO,
                               capture_output=True, text=True, check=True).stdout.split(" ")[0]
         self.assertEqual(mode, "100755", "scripts/extract-concept-rulebook.py must be committed executable: -exec runs it directly")
-        steps = json.loads((self.PROJECT / "effortless.json").read_text())["ProjectTranspilers"]
-        step = next(s for s in steps if s["Name"] == "concept-rulebook")
-        self.assertEqual((step["RelativePath"], step["CommandLine"]), ("/concept-rulebook", "-exec ../../../scripts/extract-concept-rulebook.py"))
-        names = [s["Name"] for s in steps]
-        self.assertLess(names.index("compile-rulebook"), names.index("concept-rulebook"),
-                        "the mapping reads the computed values compile-rulebook bakes")
-        before = self.FILE.read_text(encoding="utf-8")
-        try:
-            done = subprocess.run([str(script)], cwd=self.FILE.parent, capture_output=True, text=True)
-            self.assertEqual(done.returncode, 0, done.stderr)
-            self.assertEqual(json.loads(self.FILE.read_text(encoding="utf-8")), through_file(of.extract(TEMPLATE)))
-        finally:
-            self.FILE.write_text(before, encoding="utf-8")
         refused = subprocess.run([str(script)], cwd=self.PROJECT / "effortless-rulebook", capture_output=True, text=True)
         self.assertNotEqual(refused.returncode, 0)
         self.assertIn("never beside or over the hub", refused.stderr)
