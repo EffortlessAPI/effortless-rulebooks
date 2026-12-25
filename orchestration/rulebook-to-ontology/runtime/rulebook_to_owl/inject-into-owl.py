@@ -1290,6 +1290,14 @@ def compile_to_sparql(expr: ExprNode, field_bindings: Dict[str, str] = None,
                 raise ValueError("ABS requires 1 argument")
             return f'ABS({compile_to_sparql(expr.args[0], field_bindings, field_types)})'
 
+        if expr.name == 'VALUE':
+            # VALUE(text): (text)::NUMERIC, as the Python oracle (erb_value) and Postgres read it. A text that is no number is unbound here
+            # (blank), where Postgres raises. (Until 2026-12-25 it was "Unknown function", and a field that reads a fact's text as its number
+            # computed nothing on the OWL rules: Effortless Open Worlds' next house number.)
+            if len(expr.args) != 1:
+                raise ValueError("VALUE requires 1 argument")
+            return f'xsd:decimal(STR({compile_to_sparql(expr.args[0], field_bindings, field_types)}))'
+
         if expr.name == 'SQRT':
             if len(expr.args) != 1:
                 raise ValueError("SQRT requires 1 argument")

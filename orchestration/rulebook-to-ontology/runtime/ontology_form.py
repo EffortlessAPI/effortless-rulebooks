@@ -1975,6 +1975,9 @@ def _forget_property(doc: dict, pid: str) -> None:
                 row["InverseOf"] = None
             if pid in (row.get("ChainFirst"), row.get("ChainSecond")):
                 row["ChainFirst"] = row["ChainSecond"] = None
+                for column in (THROUGH_COLUMN, FROM_COLUMN):       # (the chain goes whole: the class it goes through or is from with it)
+                    if column in row:
+                        row[column] = None
             for column in LIST_AXIOMS:
                 if not _blank(row.get(column)):
                     others = [part.strip() for part in str(row[column]).split(",")]

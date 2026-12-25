@@ -1410,12 +1410,14 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
     defined_only = {r.get("ClassDefinitionId") for r in (base.get("ClassDefinitions") or {}).get("data", [])} - {t["ThingId"] for t in o.things} \
         if of.is_table(base.get("ClassDefinitions")) else set()
     rolled_ids = {}         # (the chain's head, From | Through) -> the id of a class the base only defines
+    # (the tool's own notes are not something said of the class: the tables' OWL says where it came from, prov:wasDerivedFrom, as of every term)
+    notes = notes_of_the_tool(g)
     for head, found in rolled.items():
         for column, c in ((THROUGH, found["through"]), (FROM, found["from"])):
             local_id = str(c)[len(o.namespace):] if c is not None and str(c).startswith(o.namespace) else None
             if local_id in defined_only:
                 rolled_ids[(head, column)] = local_id
-                said = set(g.triples((c, None, None))) | set(g.triples((None, None, c))) | set(g.triples((None, c, None)))
+                said = (set(g.triples((c, None, None))) | set(g.triples((None, None, c))) | set(g.triples((None, c, None)))) - notes
                 if all(t[0] == c and (t[1] in (RDF.type, RDFS.label)) for t in said):
                     for t in said:
                         g.remove(t)

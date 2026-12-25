@@ -96,11 +96,16 @@ class TheExportIsAnOntologyOfItsOwn(unittest.TestCase):
         g = graph(oo.to_owl(book))
         mine = rdflib.Namespace({r["MetaKey"]: r["StringValue"] for r in book["__meta__"]["data"]}["model_namespace"])
         closed = {r["ClassDefinitionId"] for r in rows if r.get("IsClosedWorld") is True}
+        # (a class a chain begins from or goes through is also the equivalent of "is this class itself", a hasSelf restriction: that is how the chain
+        # is written, and defines nothing; where people live with no home stated begins from the closed-world class Has no home stated, 2026-12-25)
+        defines = lambda c: any((r, OWL.hasSelf, None) not in g for r in g.objects(c, OWL.equivalentClass))
         for row in rows:
-            said = (mine[row["ClassDefinitionId"]], OWL.equivalentClass, None) in g
+            said = defines(mine[row["ClassDefinitionId"]])
             self.assertEqual(said, row["ClassDefinitionId"] not in closed,
                              f"{row['ClassDefinitionId']}: a definition OWL can say is in the file, a closed-world count is not")
-        self.assertNotIn("equivalentClass", oo.to_owl(book, switched=True), "the file a reasoner holds the rules against says no definition")
+        switched = graph(oo.to_owl(book, switched=True))       # (a chain's "is this class itself", a hasSelf restriction, defines nothing)
+        self.assertFalse([c for c, r in switched.subject_objects(OWL.equivalentClass) if (r, OWL.hasSelf, None) not in switched],
+                         "the file a reasoner holds the rules against says no definition")
         back, report = oo.from_owl(oo.to_owl(book), book)
         self.assertEqual(report, {"refused": [], "ignored": [], "changes": {}})
         self.assertEqual(stored(back["ClassDefinitions"]), stored(book["ClassDefinitions"]))

@@ -181,13 +181,14 @@ class EdgeCases(unittest.TestCase):
 def with_a_many_valued_value(template: dict) -> dict:
     """The town with one property more: a value a thing may have several of (two nicknames for one person). The town
     itself has had none since has age left it (2026-12-19), and such a property is a table of its own in the concept
-    form, which this test holds; the rows are made the way the town's own are (a copy of an address and of its fact)."""
+    form, which this test holds; the rows are made the way the town's own are (a copy of a favorite color and of its fact: the town's
+    addresses became homes, things of their own, on 2026-12-25)."""
     town = json.loads(json.dumps(template))
-    address = next(p for p in town["Properties"]["data"] if p["PropertyId"] == "hasAddress")
-    town["Properties"]["data"].append({**address, "PropertyId": "hasNickname", "Label": "has nickname", "Name": "has nickname",
+    color = next(p for p in town["Properties"]["data"] if p["PropertyId"] == "hasFavoriteColor")
+    town["Properties"]["data"].append({**color, "PropertyId": "hasNickname", "Label": "has nickname", "Name": "has nickname",
                                        "HasOneCurrentValue": False, "DomainClass": None,
                                        "SortOrder": max(p["SortOrder"] for p in town["Properties"]["data"]) + 1})
-    said = next(s for s in town["Statements"]["data"] if s["Property"] == "hasAddress" and s["IsInEffect"])
+    said = next(s for s in town["Statements"]["data"] if s.get("ObjectThing") is None and s["IsInEffect"])      # (any value said)
     last = max(s["SortOrder"] for s in town["Statements"]["data"] if type(s.get("SortOrder")) is int)
     for i, nickname in enumerate(("Bud", "Chief"), start=1):
         town["Statements"]["data"].append({**said, "StatementId": f"{said['Subject']}|hasNickname|{nickname}", "Property": "hasNickname",
@@ -292,9 +293,10 @@ class TownsItself(unittest.TestCase):
                          ("isAncestorOf", None))
         self.assertEqual((tables["Person"]["Label"], tables["Person"]["SortOrder"]), ("Person", 8))
         fields = {r["ERBFieldId"]: r for r in c["ERBFields"]["data"]}
-        # The property columns: the street's three of a person (2026-12-13), and her two of a student.
+        # The property columns: the street's two of a person (2026-12-13; the address became a home, 2026-12-25), her two of a
+        # student, and a house's number and street.
         self.assertEqual([k for k, r in fields.items() if r["Label"]],
-                         ["Person.hasFavoriteColor", "Person.hasAddress", "Person.isJuggler", "Student.hasGradeLevel", "Student.hasRole"])
+                         ["Person.hasFavoriteColor", "Person.isJuggler", "Student.hasGradeLevel", "Student.hasRole", "House.houseNumber", "House.onStreet"])
         self.assertEqual(fields["Student.hasGradeLevel"]["CurrentValueWording"], "grade level")
         # The one thing __meta__ says is which form this is, as a string.
         marker = [r for r in c["__meta__"]["data"] if r["MetaKey"] == of.FORM_META_KEY]
@@ -510,8 +512,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual((axiom["Kind"], axiom["Property"], axiom["First"], axiom["Second"]),
                          ("subproperty", "isParentOf", "isRelatedTo", None))
         # The base's own axiom keeps its place; what the concept rulebook says of it reads back the same.
-        self.assertEqual([a["PropertyAxiomId"] for a in after["PropertyAxioms"]["data"]][-2:],
-                         ["subproperty:isParentOf~isAncestorOf", "subproperty:isParentOf~isRelatedTo"])
+        self.assertEqual([a["PropertyAxiomId"] for a in after["PropertyAxioms"]["data"]],
+                         [a["PropertyAxiomId"] for a in TEMPLATE["PropertyAxioms"]["data"]] + ["subproperty:isParentOf~isRelatedTo"])
         # A broader property that goes takes the axiom with it, and no other.
         d = self.changed({"op": "removeTable", "table": "isAncestorOf"})
         self.assertEqual(d["PropertyAxioms"], {"-": ["subproperty:isParentOf~isAncestorOf"]})
@@ -540,7 +542,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
     def test_a_property_removed_takes_its_axioms_and_facts_and_no_others(self):
         d = self.changed({"op": "removeTable", "table": "isChildOf"})
         self.assertEqual(d["Properties"], {"-": ["isChildOf"]})
-        self.assertEqual(d["PropertyAxioms"], {"-": ["inverse:isChildOf", "inverse:isParentOf"]})
+        # (and the chain it is the first link of: lives at a parent's home, is child of then keeps house at, from Child at home; 2026-12-25)
+        self.assertEqual(d["PropertyAxioms"], {"-": ["chain:parentHome", "inverse:isChildOf", "inverse:isParentOf"]})
         self.assertTrue(d["Statements"]["-"])
         self.assertTrue(all("|isChildOf|" in sid for sid in d["Statements"]["-"]))
         # Its link to an outside vocabulary goes with it; every other link stays.
@@ -580,7 +583,8 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                "the model has no IsFunctional")
         broken(lambda c: next(r for r in c["ERBTables"]["data"] if r["ERBTableId"] == "isParentOf").update(InverseOf="isUncleOf"),
                "'isUncleOf', which is not a property")
-        broken(lambda c: c["ERBFields"]["schema"].pop(), "ERBFields lacks DisjointWith")
+        # (a column the model needs, taken away: DisjointWith, whatever columns come after it, a chain's ChainFrom since 2026-12-25)
+        broken(lambda c: c["ERBFields"].update(schema=[f for f in c["ERBFields"]["schema"] if f["name"] != "DisjointWith"]), "ERBFields lacks DisjointWith")
         with self.assertRaisesRegex(of.OntologyFormError, "IsInEffect"):
             of.inject(self.concepts, {**TEMPLATE, "Statements": {**TEMPLATE["Statements"], "data": [
                 {k: v for k, v in row.items() if k != "IsInEffect"} for row in TEMPLATE["Statements"]["data"]]}})
@@ -589,7 +593,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                                               "values": {"ThingId": "Stanley"}}], TEMPLATE)
         # A copy of what the structure says is not where to change it.
         with self.assertRaisesRegex(of.OntologyFormError, "follows the table or field"):
-            of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBFields", "key": "Person.hasAddress",
+            of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBFields", "key": "Person.hasFavoriteColor",
                                               "values": {"Datatype": "integer"}}], TEMPLATE)
         with self.assertRaisesRegex(of.OntologyFormError, "no place for it"):
             of.edit_concepts(self.concepts, [{"op": "patch", "table": "ERBTables", "key": "Person",
