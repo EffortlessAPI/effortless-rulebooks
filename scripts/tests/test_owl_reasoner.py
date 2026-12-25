@@ -6,6 +6,7 @@ test is printed as skipped, never as passed).
 
     python3 scripts/tests/test_owl_reasoner.py
 """
+import copy
 import json
 import sys
 import unittest
@@ -170,6 +171,107 @@ class Compare(unittest.TestCase):
             s.pop("Holds")
         with self.assertRaisesRegex(owl_reasoner.of.OntologyFormError, "carry no Holds value"):
             owl_reasoner.compare(self.rulebook, "an unbuilt rulebook")
+
+
+@unittest.skipUnless(OK, f"HermiT cannot be asked here: {WHY}")
+class SelfLinks(unittest.TestCase):
+    """A self link HermiT concludes never excuses a difference (2026-12-25). Until then compare filed EVERY fact only HermiT
+    held as "may follow from a self link" once HermiT concluded one, and said the two agree. settle states the self links
+    on a copy, has the engine compute it (here a stand-in, below) and asks HermiT again. The open-worlds project holds the
+    same on its own copy of this module and through its app (testing/app/owl-self-links.test.mjs).
+
+    The rows are made here: three individuals A, B, C; A parent of B, A friend of B, B friend of C; the inverse, symmetric
+    and transitive rules on and friendship transitive. HermiT's answer is real. The ENGINE's answer is made by hand:
+    every fact HermiT holds that the rows have a row for (no self link: no rule here concludes one), less one inverse
+    conclusion when `drop` is set, as an engine with a fault would give."""
+
+    def setUp(self):
+        rb = json.loads(SOUTH_PARK.read_text(encoding="utf-8"))
+        self.A, self.B, self.C = [t["ThingId"] for t in rb["Things"]["data"] if t["Kind"] == "individual"][:3]
+        stated = {f"{self.A}|isParentOf|{self.B}", f"{self.A}|isFriendOf|{self.B}", f"{self.B}|isFriendOf|{self.C}"}
+        for p in rb["Properties"]["data"]:
+            if p["PropertyId"] in ("isFriendOf", "isParentOf", "isChildOf"):
+                p["IsOutOfOntology"] = False
+            if p["PropertyId"] == "isFriendOf":
+                p["IsSymmetric"], p["IsTransitive"] = True, True
+        for rule in rb["Rules"]["data"]:
+            rule["IsEnabled"] = rule["RuleId"] in ("inverse", "symmetric", "transitive")
+        for s in rb["Statements"]["data"]:
+            s["IsInEffect"] = s["IsStated"] = s["StatementId"] in stated
+        self.assertEqual(sum(1 for s in rb["Statements"]["data"] if s["IsStated"]), 3, "the rulebook has candidate rows for the three facts")
+        read = owl_reasoner.reading(rb)
+        self.assertTrue(read["ran"] and read["consistent"], read)
+        self.hermit = {tuple(f) for f in read["facts"]}
+        self.self_links = sorted(" ".join(f) for f in self.hermit if f[0] == f[2])
+        self.assertGreaterEqual(len(self.self_links), 3, "HermiT links each friend to itself")
+        self.dropped = f"{self.B}|isChildOf|{self.A}"
+        self.rb = rb
+
+    def engine(self, rows, drop):
+        for s in rows["Statements"]["data"]:
+            fact = (s["Subject"], s["Property"], s.get("ObjectThing"))
+            held = fact in self.hermit and (s["Subject"] != s.get("ObjectThing") or s["IsStated"]) and not (drop and s["StatementId"] == self.dropped)
+            s["Holds"], s["PendingUnit"] = (True if held else None), 0
+        for g in rows["Graphs"]["data"]:
+            g["IsConsistent"], g["IsComplete"] = True, True
+        return rows
+
+    def restater(self, rows, drop):
+        def restate(links):
+            again = copy.deepcopy(rows)
+            template = again["Statements"]["data"][0]
+            for s, p, o in links:
+                key = f"{s}|{p}|{o}"
+                row = next((x for x in again["Statements"]["data"] if x["StatementId"] == key), None)
+                if row is None:
+                    row = {**template, "StatementId": key, "Subject": s, "Property": p, "ObjectThing": o, "ObjectValue": None, "Name": f"{s} {p} {o}"}
+                    again["Statements"]["data"].append(row)
+                row["IsStated"] = row["IsInEffect"] = True
+            return self.engine(again, drop)
+        return restate
+
+    def test_a_fact_hermit_holds_and_the_engine_lacks_is_a_difference_whatever_self_links(self):
+        faulty = self.engine(copy.deepcopy(self.rb), True)
+        words = next(s["Name"] for s in faulty["Statements"]["data"] if s["StatementId"] == self.dropped)
+        first = owl_reasoner.compare(faulty)
+        self.assertFalse(first["agree"], f"the comparison says the two agree over {words!r} (filed as may follow: {first.get('afterSelfLinks')})")
+        self.assertEqual(first["onlyReasoner"], [words])
+        r = owl_reasoner.settle(faulty, self.restater(faulty, True))
+        self.assertEqual((r["ran"], r["agree"], r["exact"], r["askings"]), (True, False, False, 2))
+        self.assertEqual((r["onlyReasoner"], r["onlyHere"]), ([words], []))
+        self.assertEqual(sorted(" ".join(f) for f in r["statedSelfLinks"]), self.self_links)
+        self.assertNotIn("afterSelfLinks", r)
+
+    def test_with_no_fault_the_two_agree_once_the_self_links_are_stated(self):
+        sound = self.engine(copy.deepcopy(self.rb), False)
+        first = owl_reasoner.compare(sound)
+        self.assertEqual((first["agree"], first["exact"], first["onlyReasoner"]), (True, False, []), "self links alone are no difference")
+        r = owl_reasoner.settle(sound, self.restater(sound, False))
+        self.assertEqual((r["ran"], r["agree"], r["exact"], r["askings"], r["onlyReasoner"], r["onlyHere"], r["pending"]), (True, True, True, 2, [], [], []))
+        self.assertEqual(sorted(" ".join(f) for f in r["statedSelfLinks"]), self.self_links)
+
+    def test_a_restatement_that_fails_is_never_agreement(self):
+        sound = self.engine(copy.deepcopy(self.rb), False)
+
+        def fails(links):
+            raise RuntimeError("this engine computes only the live rows")
+        r = owl_reasoner.settle(sound, fails)
+        self.assertEqual((r["ran"], r["agree"], r["exact"]), (False, False, False))
+        self.assertIn("could not be computed: this engine computes only the live rows", r["reason"])
+
+    def test_a_self_link_stated_and_still_not_held_is_a_difference(self):
+        sound = self.engine(copy.deepcopy(self.rb), False)
+        stubborn = self.restater(sound, False)
+
+        def forgets(links):
+            rows = stubborn(links)
+            for s in rows["Statements"]["data"]:
+                if s["Subject"] == s.get("ObjectThing"):
+                    s["Holds"] = None          # an engine that does not hold a fact it was handed as stated
+            return rows
+        r = owl_reasoner.settle(sound, forgets)
+        self.assertEqual((r["ran"], r["agree"], r["exact"]), (True, False, False))
+        self.assertEqual(sorted(r["onlyReasoner"]), self.self_links)
 
 
 HERS = ("inverse", "symmetric", "chain", "domain", "disjoint")

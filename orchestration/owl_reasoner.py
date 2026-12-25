@@ -9,6 +9,10 @@ concluded, fact for fact:
                          assertion it entails about the named individuals.
 * ``compare(rulebook)``  the rulebook written as OWL with only the axioms of the rules that are switched on
                          (``to_owl(switched=True)``), reasoned over, and held against ``Statements.Holds``.
+* ``reading(rulebook)``  HermiT's reading alone, in the rulebook's own ids and with nothing compared: for whoever holds it
+                         against facts of its own (the world's tables, which conclude for every kind of fact a world brings).
+                         An ontology HermiT finds inconsistent, or refuses as outside OWL 2 DL, is read a second time with
+                         the axioms that only forbid left out (``FORBIDDING``), and that reading is given beside the first.
 * ``ask(rulebook)``      the rulebook's competency questions (``CompetencyQuestions``: a fact, the answer an
                          ontologist expects, the rules it is asked with), answered by the engine's values, by HermiT
                          (holds, does-not-hold, not-known) and by pySHACL's closed world, each graded or reported.
@@ -20,20 +24,28 @@ an engine: nothing it says goes into the rulebook.
 Two things are not a disagreement, and both are counted in the result, never dropped in silence:
 
 * A link from a thing to itself. The South Park model's reasoner (her page's own) refuses to conclude one;
-  OWL concludes it, and whatever follows from it. Such links are listed under ``selfLinks``. When HermiT has
-  concluded one, a further fact only HermiT has may follow from it, and is listed under ``afterSelfLinks``:
-  this module applies no rule, so it cannot say which. Whoever needs to know states those self links in the
-  rulebook and asks again (a stated self link is read by the rules here too): the two then agree exactly, or
-  the difference is real. ``testing/app/owl-reasoner.test.mjs`` in the South Park project does exactly that.
+  OWL concludes it. Such links are listed under ``selfLinks``.
 * A conclusion the rulebook's rounds did not reach. The rulebook says so itself (``Graphs.IsComplete``,
   ``Statements.PendingUnit``): a fact HermiT entails and the rulebook marks as pending is listed under ``pending``.
 
-Everything else HermiT entails and the rulebook does not, or the other way round, is a difference.
+Everything else HermiT entails and the rulebook does not, or the other way round, is a difference, self links or
+none. A fact HermiT draws FROM a self link is one: this module applies no rule, so it cannot say that a fact follows
+from one, and never files one as "may follow". ``settle`` is the one way to tell: it has the caller state HermiT's
+self links in a scratch copy of the rows (a stated self link is read by the rules here too), compute that, and asks
+HermiT again, until HermiT concludes no self link the rows do not hold. The answer is then the same facts, the same
+facts once those self links are stated (listed), or a difference with every fact listed each way. The app's Ask
+HermiT and ``testing/app/owl-reasoner.test.mjs`` in the open-worlds project both go through it.
 
 Usage:
     python3 orchestration/owl_reasoner.py reason  <file.ttl>
     python3 orchestration/owl_reasoner.py compare <ontology.json>      (a built rulebook: its computed values are read)
-    python3 orchestration/owl_reasoner.py ask     <ontology.json>      (its CompetencyQuestions, answered three ways)
+    python3 orchestration/owl_reasoner.py settle  <ontology.json>      (compare, and with self links ask again with them stated:
+                                                                          for each restatement it prints {"restate": [[s, p, o], ...]}
+                                                                          and reads one line, the path of the rows with those links
+                                                                          stated and computed, or {"error": "..."})
+    python3 orchestration/owl_reasoner.py ask     <ontology.json> [--about <thing>]   (its CompetencyQuestions, answered three ways;
+                                                                          --about: only the ones a thing is the subject or object of)
+    python3 orchestration/owl_reasoner.py reading <ontology.json>      (HermiT's facts in the rulebook's ids, nothing compared)
 """
 
 from __future__ import annotations
@@ -116,7 +128,7 @@ def reason(turtle_text: str) -> dict:
             report = (out / "profile.txt").read_text(encoding="utf-8") if (out / "profile.txt").is_file() else log
             found = sorted({line.split(" [")[0].strip() for line in report.splitlines()
                             if line.strip() and not line.startswith(("OWL 2 DL Profile Report", "PROFILE VIOLATION"))})
-            return {"ran": False, "refused": True,
+            return {"ran": False, "refused": True, "violations": found,
                     "reason": "The file is outside OWL 2 DL, so HermiT's answer would not be complete: " + "; ".join(found)[:600]}
         result = {"ran": True, "reasoner": "HermiT, through ROBOT"}
         if "inconsistent" in log.lower():
@@ -125,8 +137,11 @@ def reason(turtle_text: str) -> dict:
         if done.returncode != 0 or not reasoned.is_file():
             # HermiT refuses a file that is outside OWL 2 DL (a disjoint pair on a property that is transitive or
             # chained, a chain that feeds itself): that is its answer, in its own words.
+            # The profile check above has already passed, so this is no refusal of a file outside OWL 2 DL: ROBOT did not get as far as an
+            # answer (its container could not start, it ran out of memory, HermiT threw). Said as HermiT not reached, never as its answer
+            # (until 2026-12-24 it was reported as a refusal, and the validator showed a green seal over a world HermiT had said nothing about).
             lines = [line.strip() for line in log.splitlines() if line.strip() and not line.startswith("Use the -")]
-            return {"ran": False, "refused": True, "reason": "HermiT did not reason over the file: " + " ".join(lines[-3:])[:600]}
+            return {"ran": False, "refused": False, "reason": "HermiT did not reason over the file: " + " ".join(lines[-3:])[:600]}
         graph = rdflib.Graph()
         graph.parse(str(reasoned), format="turtle")
         individuals = {str(s) for s in graph.subjects(rdflib.RDF.type, rdflib.OWL.NamedIndividual)}
@@ -184,7 +199,7 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
     if not said["consistent"]:
         # Everything follows from a contradiction, so there is nothing to hold fact against fact.
         return {**result, "agree": here_consistent is False, "exact": here_consistent is False, "facts": None, "onlyHere": [],
-                "onlyReasoner": [], "pending": [], "selfLinks": [], "afterSelfLinks": []}
+                "onlyReasoner": [], "pending": [], "selfLinks": []}
 
     theirs, outside = set(), 0
     for s, p, o in said["assertions"]:
@@ -203,26 +218,158 @@ def compare(rulebook: dict, what: str = "the rulebook") -> dict:
     only_reasoner = theirs - holds
     only_here = holds - theirs
     reached_later = sorted(only_reasoner & pending)
-    further = sorted(only_reasoner - pending)
-    # With a self link among HermiT's conclusions, a further fact of its own may follow from that link.
-    after_self_links = further if self_links else []
-    differences = [] if self_links else further
+    # Every other fact only HermiT holds is a difference, self links or none: a fact that may follow from a self link is
+    # told from one that does not only by stating the links and asking again (settle). Until 2026-12-25 any self link
+    # filed every such fact as "may follow from a self link", and the two were said to agree over a real difference.
+    differences = sorted(only_reasoner - pending)
     say = lambda fact: words.get(fact) or " ".join(fact)
     return {
         **result,
         "facts": len(theirs),
         # Agreement: nothing the rulebook holds is missing from HermiT's answer, and what HermiT adds is a self link
-        # (never concluded here, by her reasoner's rule), a fact that may follow from one, or a fact the rulebook
-        # itself says is pending. `exact` is the plain case: the same facts, and no self link in play.
+        # (never concluded here, by her reasoner's rule) or a fact the rulebook itself says is pending. `exact` is the
+        # plain case: the same facts, and no self link in play.
         "agree": here_consistent and not only_here and not differences,
         "exact": here_consistent and not only_here and not only_reasoner and not self_links,
         "onlyHere": [say(f) for f in sorted(only_here)],
         "onlyReasoner": [say(f) for f in differences],
         "pending": [say(f) for f in reached_later],
         "selfLinks": [list(f) for f in self_links],
-        "afterSelfLinks": [say(f) for f in after_self_links],
         "outsideVocabularyFacts": outside,
     }
+
+
+# How many times HermiT's self links are stated and HermiT asked again before the answer is that it never settled. Each
+# restatement adds only links HermiT concluded and the rows did not hold (a self link of a broader property, of an inverse),
+# so it ends; the bound is for a caller whose restatement does not take.
+SETTLE_LIMIT = 12
+# The start of each line `settle` on the command line writes for its caller (a restatement asked for, the result).
+SETTLE_MARK = "@@owl-settle "
+
+
+def settle(rulebook: dict, restate, what: str = "the rulebook") -> dict:
+    """``compare``, and when HermiT concludes self links, the comparison after they are stated: the one implementation.
+
+    ``restate(links)`` is the caller's: handed every self link to state so far (``[[subject, property, object], ...]``),
+    it returns rows like ``rulebook`` with those links stated (in effect) and with the values the same engine computes
+    for them, from a scratch copy (nothing it does may touch the rows it was handed). HermiT is asked again about those
+    rows and the two compared; again while HermiT concludes a self link the rows do not hold. So a fact HermiT drew from
+    a self link holds here too once the link is stated, or it is a difference: nothing is filed as "may follow".
+
+    The answer is ``compare``'s, of the last asking, with:
+
+    * ``selfLinks``: the self links HermiT concluded at the first asking (as ``compare`` says them);
+    * ``statedSelfLinks``: every self link stated before the last asking (empty when HermiT was asked once);
+    * ``followedOnceStated``: the facts only HermiT held at the first asking that hold here once the links are stated;
+    * ``askings``: how many times HermiT was asked;
+    * ``firstAsking``: ``facts`` and ``here`` of the first asking (the rows as handed over, before anything was stated);
+    * ``agree``/``exact``: of the last asking. ``exact`` is true when the facts are the same, with the self links stated
+      if any were (``statedSelfLinks`` says so).
+
+    A restatement or a later asking that fails, or a self link HermiT still holds alone after it was stated, is never
+    agreement: ``ran`` is False with the ``reason`` for the first two, and the third is a difference.
+    """
+    first = compare(rulebook, what)
+    plain = {**first, "statedSelfLinks": [], "followedOnceStated": [], "askings": 1, "firstAsking": {"facts": first.get("facts"), "here": first["here"]}}
+    if not first["ran"] or not first["consistent"] or not first["selfLinks"]:
+        return plain
+    said_first = lambda links: "; ".join(" ".join(f) for f in links)
+    stated, last, askings = [], first, 1
+    while last["selfLinks"]:
+        again = [f for f in last["selfLinks"] if f not in stated]
+        if not again:
+            # Stated in the rows and still not held there: the engine does not hold a fact somebody stated. A difference.
+            still = [" ".join(f) for f in last["selfLinks"]]
+            last = {**last, "agree": False, "exact": False, "onlyReasoner": sorted(last["onlyReasoner"] + still)}
+            break
+        if askings > SETTLE_LIMIT:
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded more links from a thing to itself each time those it had concluded were stated, "
+                              f"{askings} askings in all ({said_first(stated)})"}
+        stated = stated + again
+        try:
+            rows = restate([list(f) for f in stated])
+        except Exception as e:     # the restatement is the caller's engine: what it says is the answer's reason, never agreement
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded {len(stated)} links from a thing to itself ({said_first(stated)}), and the rows with "
+                              f"them stated could not be computed: {e}"}
+        last = compare(rows, f"{what}, with HermiT's self links stated")
+        askings += 1
+        if not last["ran"]:
+            return {**plain, "ran": False, "agree": False, "exact": False, "askings": askings, "statedSelfLinks": stated,
+                    "reason": f"HermiT concluded {len(stated)} links from a thing to itself ({said_first(stated)}); asked again with "
+                              f"them stated, it gave no answer: {last['reason']}"}
+        if not last["consistent"]:
+            break
+    still_only = set(last["onlyReasoner"]) | set(last["pending"])
+    return {**last, "selfLinks": first["selfLinks"], "statedSelfLinks": stated, "askings": askings, "firstAsking": plain["firstAsking"],
+            "followedOnceStated": [f for f in first["onlyReasoner"] + first["pending"] if f not in still_only]}
+
+
+# The rules that conclude no fact: their axioms only say what cannot be (two properties, or two classes, that share nothing).
+# They are what makes an ontology inconsistent, and a disjoint pair on a property that is transitive or chained is what puts
+# a file outside OWL 2 DL. Left out, what remains is the ontology's conclusions, which a reasoner can then be asked about.
+FORBIDDING = ("disjoint",)
+
+
+def _in_words(text: str, onto, rulebook: dict) -> str:
+    """A line of the OWL 2 DL profile report with each term of this rulebook said by its label, in quotes, where the report
+    prints its IRI (<https://.../ns/towns#canReach> reads "can reach"). An IRI that is no term of the rulebook stays as it is."""
+    labels = {("property", p["PropertyId"]): p.get("Label") or p["PropertyId"] for p in onto.properties}
+    labels.update({("thing", t["ThingId"]): t.get("Label") or t["ThingId"] for t in rulebook["Things"]["data"]})
+
+    def say(match):
+        term = onto.term_of_iri.get(match.group(1))
+        return f'"{labels[term]}"' if term in labels else match.group(0)
+    return re.sub(r"<([^<>\s]+)>", say, text)
+
+
+def _read(rulebook: dict, onto) -> dict:
+    """One asking of HermiT: the rulebook as OWL for the rules that are on, and its answer in the rulebook's own ids."""
+    said = reason(ontology_owl.to_owl(rulebook, switched=True))
+    if not said["ran"]:
+        return {"ran": False, "refused": said.get("refused") is True, "reason": said["reason"],
+                "violations": [_in_words(v, onto, rulebook) for v in said.get("violations", [])]}
+    result = {"ran": True, "reasoner": said["reasoner"], "consistent": said["consistent"]}
+    if not said["consistent"]:
+        return {**result, "facts": None, "outside": 0}        # everything follows from a contradiction: there is no list
+    facts, outside = set(), 0
+    for s, p, o in said["assertions"]:
+        subject = onto.term_of_iri.get(s)
+        if p == RDF_TYPE:
+            target, prop = onto.term_of_iri.get(o), onto.type_pid
+        else:
+            found = onto.term_of_iri.get(p)
+            target, prop = onto.term_of_iri.get(o), found[1] if found and found[0] == "property" else None
+        if not subject or not target or prop is None or subject[0] != "thing" or target[0] != "thing":
+            outside += 1          # a fact in another vocabulary's terms: for whoever reads the file
+            continue
+        facts.add((subject[1], prop, target[1]))
+    return {**result, "facts": sorted(map(list, facts)), "outside": outside}
+
+
+def reading(rulebook: dict, what: str = "the rulebook") -> dict:
+    """HermiT's reading of the ontology for the rules that are switched on, and nothing compared.
+
+    ``{"ran", "reasoner", "consistent", "facts": [[subject, property, object], ...], "outside", "aside"}``: every link
+    between two things and every class of a thing that HermiT holds, stated or entailed, in the rulebook's own ids (the
+    type property for "is a"; a link from a thing to itself among them). ``facts`` is None for an ontology it finds
+    inconsistent; ``ran`` is False, with ``reason`` and ``refused``, when it could not be asked or refused the file.
+
+    In those two cases, and when a rule of ``FORBIDDING`` is on, HermiT is asked a second time about the same rows with
+    those rules off, and that reading is ``aside`` (with ``rules``, the ones left out): an ontology that contradicts
+    itself is consistent without the axioms that forbid, so its conclusions can be held fact against fact, and a file
+    outside OWL 2 DL only for a disjoint pair is inside it. ``aside`` is None when there was no second asking.
+    """
+    onto = ontology_owl._Ontology(rulebook, what)
+    first = _read(rulebook, onto)
+    result = {**first, "aside": None}
+    if (not first["ran"] and first["refused"]) or (first["ran"] and not first["consistent"]):
+        left_out = [r["RuleId"] for r in rulebook["Rules"]["data"] if r["RuleId"] in FORBIDDING and r.get("IsEnabled") is True]
+        if left_out:
+            rules = {**rulebook["Rules"], "data": [({**r, "IsEnabled": False} if r["RuleId"] in left_out else r) for r in rulebook["Rules"]["data"]]}
+            result["aside"] = {"rules": left_out, **_read({**rulebook, "Rules": rules}, onto)}
+    return result
 
 
 ANSWERS = ("holds", "does-not-hold", "not-known")
@@ -244,7 +391,7 @@ def _closed_world(graph, s: str, p: str, o: str, inference: str) -> str:
     return "present" if conforms else "absent"
 
 
-def ask(rulebook: dict, what: str = "the rulebook") -> dict:
+def ask(rulebook: dict, what: str = "the rulebook", about: str | None = None) -> dict:
     """The rulebook's competency questions (its ``CompetencyQuestions`` table), each answered three ways.
 
     A question is a fact (``Subject``, ``Property``, ``Object``; the type property for "is a"), the answer an
@@ -259,6 +406,9 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
       inconsistent is does-not-hold (its negation is entailed); neither is not-known.
     * ``closedWorld`` / ``afterRL``: pySHACL over the facts as stated, and over them after OWL 2 RL's rules: present
       or absent. Reported, never graded: the closed world has no "not known", which is the point of asking it.
+
+    ``about`` (a thing's id) asks only the questions that thing is the subject or the object of; with none of those,
+    HermiT is not asked at all.
     """
     if not of.is_table(rulebook.get("CompetencyQuestions")):
         raise of.OntologyFormError(f"{what} has no CompetencyQuestions table: there is nothing to ask")
@@ -268,8 +418,12 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
         raise of.OntologyFormError(f"{what}: Statements rows carry no Holds value: build the rulebook first, or hand over an engine's values")
     rules_on = {r["RuleId"] for r in rulebook["Rules"]["data"] if r.get("IsEnabled") is True}
     known_rules = {r["RuleId"] for r in rulebook["Rules"]["data"]}
+    rule_label = {r["RuleId"]: r.get("Label") or r["RuleId"] for r in rulebook["Rules"]["data"]}
     holds = {(s["Subject"], s["Property"], s.get("ObjectThing")): s.get("Holds") is True for s in statements}
     out_of_ontology = {p["PropertyId"]: p.get("Label") or p["PropertyId"] for p in onto.properties if p.get("IsOutOfOntology") is True}
+    rows = [r for r in rulebook["CompetencyQuestions"]["data"] if about is None or about in (r.get("Subject"), r.get("Object"))]
+    if about is not None and not rows:
+        return {"ran": True, "reasoner": None, "rulesOn": sorted(rules_on), "questions": [], "asked": 0, "skipped": 0, "agree": True}
     turtle = ontology_owl.to_owl(rulebook, switched=True)
     base = reason(turtle)
     result = {"ran": base["ran"], "reasoner": base.get("reasoner"), "rulesOn": sorted(rules_on), "questions": []}
@@ -281,7 +435,7 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
     import rdflib
     stated = rdflib.Graph().parse(data=turtle, format="turtle")
     entailed = {tuple(a) for a in base["assertions"]}
-    for row in sorted(rulebook["CompetencyQuestions"]["data"], key=lambda r: (r.get("SortOrder") or 0, r["CompetencyQuestionId"])):
+    for row in sorted(rows, key=lambda r: (r.get("SortOrder") or 0, r["CompetencyQuestionId"])):
         qid, expected = row["CompetencyQuestionId"], row.get("Expected")
         if expected not in ANSWERS:
             raise of.OntologyFormError(f"CompetencyQuestions {qid}: Expected is {expected!r}: one of {', '.join(ANSWERS)}")
@@ -297,12 +451,15 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
         q = {"id": qid, "question": row.get("Question"), "expected": expected, "rulesOn": needs}
         off = [r for r in needs if r not in rules_on]
         if off:
-            result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off)})
+            # (needs: what the question waits for, for a page that says it in its own words: the rules by their labels)
+            result["questions"].append({**q, "asked": False, "reason": "needs these rules on: " + ", ".join(off),
+                                        "needs": {"rules": [rule_label.get(r, r) for r in off]}})
             continue
         # A kind of fact switched out of the ontology is not in the file HermiT reads (to_owl, switched): nothing is
         # known of it there or here, so the question is not one this state of the ontology can be asked.
         if prop in out_of_ontology:
-            result["questions"].append({**q, "asked": False, "reason": f"needs {out_of_ontology[prop]} in the ontology: it is switched out"})
+            result["questions"].append({**q, "asked": False, "reason": f"needs {out_of_ontology[prop]} in the ontology: it is switched out",
+                                        "needs": {"kind": out_of_ontology[prop]}})
             continue
         s_iri, o_iri = onto.thing_iri[subject], onto.thing_iri[obj]
         p_iri = RDF_TYPE if prop == onto.type_pid else onto.property_iri[prop]
@@ -327,14 +484,33 @@ def ask(rulebook: dict, what: str = "the rulebook") -> dict:
 
 
 def main(argv: list) -> int:
-    if len(argv) == 2 and argv[0] == "ask":
-        print(json.dumps(ask(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name), indent=2, ensure_ascii=False))
+    if argv[:1] == ["ask"] and (len(argv) == 2 or (len(argv) == 4 and argv[2] == "--about")):
+        about = argv[3] if len(argv) == 4 else None
+        print(json.dumps(ask(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name, about), indent=2, ensure_ascii=False))
+        return 0
+    if len(argv) == 2 and argv[0] == "reading":
+        print(json.dumps(reading(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name), ensure_ascii=False))
         return 0
     if len(argv) == 2 and argv[0] == "reason":
         print(json.dumps(reason(Path(argv[1]).read_text(encoding="utf-8")), indent=2))
         return 0
     if len(argv) == 2 and argv[0] == "compare":
         print(json.dumps(compare(json.loads(Path(argv[1]).read_text(encoding="utf-8")), Path(argv[1]).name), indent=2, ensure_ascii=False))
+        return 0
+    if len(argv) == 2 and argv[0] == "settle":
+        # The caller computes each restatement (it holds the engine): asked on stdout, answered on stdin, one line each. Lines
+        # of ours carry SETTLE_MARK, so whatever else is printed meanwhile (the ROBOT runner's progress) is no message.
+        def restate(links):
+            print(SETTLE_MARK + json.dumps({"restate": links}, ensure_ascii=False), flush=True)
+            line = sys.stdin.readline()
+            if not line.strip():
+                raise RuntimeError("the caller gave no rows for the restatement")
+            answer = json.loads(line)
+            if isinstance(answer, dict) and "error" in answer:
+                raise RuntimeError(answer["error"])
+            return json.loads(Path(answer["rows"]).read_text(encoding="utf-8"))
+        result = settle(json.loads(Path(argv[1]).read_text(encoding="utf-8")), restate, Path(argv[1]).name)
+        print(SETTLE_MARK + json.dumps({"result": result}, ensure_ascii=False), flush=True)
         return 0
     raise SystemExit(re.split(r"\nUsage:\n", __doc__)[1])
 

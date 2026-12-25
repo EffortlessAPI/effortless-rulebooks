@@ -196,8 +196,13 @@ that the Turtle model Jessica Talisman's own page offers is a subset of the Sout
 `orchestration/owl_reasoner.py` hands that file to HermiT (ROBOT in Docker, through the harness's own runner in
 `execution-substrates/owl/take-test.py`) and holds what it entails against the rulebook's `Statements.Holds`, fact for
 fact, with only the axioms of the rules that are switched on. HermiT is the answer key, never an engine. It applies no
-rule itself: what it cannot attribute (a fact that may follow from a self link) it lists as such. The South Park app's
-"Ask HermiT" and `testing/app/owl-reasoner.test.mjs` there are its two callers.
+rule itself, so it never files a fact as "may follow from a self link" (until 2026-12-25 any self link HermiT concluded
+excused every other fact only HermiT held, and the two were said to agree over a real difference): `settle` has the
+caller state HermiT's self links on a scratch copy, compute it and asks HermiT again, and the answer is the same facts,
+the same facts once those links are stated, or a difference. This file and the open-worlds project's
+`app/platform/orchestration/owl_reasoner.py` are the same file (keep them so); its app's "Ask HermiT",
+`testing/app/owl-reasoner.test.mjs` and `owl-self-links.test.mjs` there, and `scripts/tests/test_owl_reasoner.py` here
+are its callers.
 
 **A build step is graded as the tool it names, never as its folder's name (2026-12-02).** `graded_steps` in
 `scripts/erb_project.py` is the one reader of a project's steps, and `get_active_project_substrates`
