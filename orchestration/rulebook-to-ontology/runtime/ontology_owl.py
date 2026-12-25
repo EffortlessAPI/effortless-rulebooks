@@ -47,6 +47,12 @@ DomainClass, RangeClass                     ``rdfs:domain``, ``rdfs:range``
                                             CSelf ; owl:hasSelf true ]``: the chain holds
                                             only through a member of C (rolification;
                                             OWL 2 DL, outside OWL 2 RL)
+``PropertyAxioms`` chain with From C       ``owl:propertyChainAxiom ( CSelf First Second )``,
+                                            or ``( CSelf First )`` for a chain of one link
+                                            (Second blank, only with a From): the chain
+                                            holds only from a member of C (the same
+                                            rolification; with a Through T as well,
+                                            ``( CSelf First TSelf Second )``)
 ``PropertyAxioms`` disjoint                 ``owl:propertyDisjointWith``
 ``Things.DisjointWith`` of a class          ``owl:disjointWith`` (ids separated by ', '; the Disjoint rule's switch)
 ``VocabularyLinks``, Relation ``is``        the term is written with that outside IRI
@@ -187,6 +193,10 @@ OUTSIDE_RL = "Outside OWL 2 RL (inside OWL 2 DL): "
 # property of being itself (rolification: ``C owl:equivalentClass [ owl:onProperty CSelf ; owl:hasSelf true ]``), named
 # by this suffix on the class's id. ``rolled_chains`` reads it back.
 THROUGH, SELF_SUFFIX = "Through", "Self"
+# A chain that holds only from a member of a class (PropertyAxioms.From): its FIRST link is the class's own property of
+# being itself, the same property a chain through the class has (``( CSelf First Second )``; with a Through T too,
+# ``( CSelf First TSelf Second )``). With a From a chain may be one link (Second blank): ``( CSelf First )``.
+FROM = "From"
 DEFINED_WORDS = " is defined: a member is exactly something that "     # how a defined class's comment says it
 # The tool's own annotations, each declared (with a label, for ROBOT report) when the file uses it.
 ERB_TERMS = {
@@ -601,8 +611,9 @@ def without_properties_out(rulebook: dict) -> dict:
                                                                  for p in kept["Properties"]["data"]]}
         if of.is_table(kept.get("VocabularyLinks")):
             kept["VocabularyLinks"] = {**kept["VocabularyLinks"], "data": [r for r in kept["VocabularyLinks"]["data"] if r.get("Thing") not in gone]}
-        if of.is_table(kept.get("PropertyAxioms")):       # a chain through a class that is out: nobody is of it, so it concludes nothing
-            kept["PropertyAxioms"] = {**kept["PropertyAxioms"], "data": [r for r in kept["PropertyAxioms"]["data"] if r.get(THROUGH) not in gone]}
+        if of.is_table(kept.get("PropertyAxioms")):       # a chain through or from a class that is out: nobody is of it, so it concludes nothing
+            kept["PropertyAxioms"] = {**kept["PropertyAxioms"], "data": [r for r in kept["PropertyAxioms"]["data"]
+                                                                         if r.get(THROUGH) not in gone and r.get(FROM) not in gone]}
     return kept
 
 
@@ -685,14 +696,17 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             raise OntologyFormError(f"Axiom {aid} names a property that links things and one that holds values")
         if kind in ("inverse", "subproperty", "disjoint") and second is not None:
             raise OntologyFormError(f"Axiom {aid} ({kind}) names a third property")
-        if kind == "chain" and second is None:
-            raise OntologyFormError(f"Axiom {aid}: a chain has two links")
-        through = a.get(THROUGH)
-        if not of._blank(through):
-            if kind != "chain":
-                raise OntologyFormError(f"Axiom {aid} ({kind}) says Through {through!r}: only a chain goes through a class")
-            if (through not in o.thing or o.thing[through]["Kind"] != "class") and through not in defined_only:
-                raise OntologyFormError(f"Axiom {aid} goes through {through!r}, which is not a class of the ontology")
+        through, start = a.get(THROUGH), a.get(FROM)
+        if kind == "chain" and second is None and of._blank(start):
+            raise OntologyFormError(f"Axiom {aid}: a chain has two links, or one link from a class (From)")
+        if kind == "chain" and second is None and not of._blank(through):
+            raise OntologyFormError(f"Axiom {aid}: a chain of one link goes through {through!r}, and has nothing between two links to go through")
+        for column, value, words in ((THROUGH, through, "goes through"), (FROM, start, "is from")):
+            if not of._blank(value):
+                if kind != "chain":
+                    raise OntologyFormError(f"Axiom {aid} ({kind}) says {column} {value!r}: only a chain {words} a class")
+                if (value not in o.thing or o.thing[value]["Kind"] != "class") and value not in defined_only:
+                    raise OntologyFormError(f"Axiom {aid} {words} {value!r}, which is not a class of the ontology")
         if not on(kind):
             continue
         if kind == "inverse":
@@ -700,7 +714,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
         elif kind == "subproperty":
             axioms[pid]["broader"].append(first)
         elif kind == "chain":
-            axioms[pid]["chains"].append((first, second, None if of._blank(through) else through))
+            axioms[pid]["chains"].append((first, second, None if of._blank(through) else through, None if of._blank(start) else start))
         elif kind == "disjoint":
             axioms[pid]["disjoint"].append(first)
         else:
@@ -852,17 +866,23 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
         for _, iri in found:
             outside[iri] = "owl:Class" if o.thing[tid]["Kind"] == "class" else "owl:NamedIndividual"
     blocks, erb_notes, uses_erb = [], {}, False
-    rolled = {}         # a class a chain goes through -> the IRI of its own property of being itself
+    rolled = {}         # a class a chain goes through or is from -> the IRI of its own property of being itself
 
     def selves(c: str) -> str:
-        """The middle link of a chain through the class c: c's property of being itself (rolification)."""
+        """The middle link of a chain through the class c, or the first of a chain from it: c's property of being itself
+        (rolification), one for each class however many chains name it."""
         if c not in rolled:
             iri = o.namespace + c + SELF_SUFFIX
             if iri in o.term_of_iri:
-                raise OntologyFormError(f"A chain goes through {c}, whose own property would be <{iri}>: that is already "
+                raise OntologyFormError(f"A chain goes through or is from {c}, whose own property would be <{iri}>: that is already "
                                         f"the IRI of {o.term_of_iri[iri][1]}")
             rolled[c] = iri
         return term(rolled[c])
+
+    def chain_list(first, second, through, start) -> str:
+        members = ([selves(start)] if start else []) + [prop(first)] + ([selves(through)] if through else []) \
+            + ([prop(second)] if second else [])
+        return f"( {' '.join(members)} )"
     for p in o.properties:
         pid, kind = p["PropertyId"], p["PropertyKind"]
         if pid == o.type_pid:
@@ -919,11 +939,11 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             ("rdfs:subPropertyOf", [prop(q) for q in mine["broader"]] + [f"[ owl:inverseOf {prop(q)} ]" for q in mine["oneway"]]
              + own_links["rdfs:subPropertyOf"]),
             ("owl:equivalentProperty", own_links["owl:equivalentProperty"]),
-            ("owl:propertyChainAxiom", [f"( {prop(first)} {selves(through) + ' ' if through else ''}{prop(second)} )"
-                                        for first, second, through in mine["chains"]]),
+            ("owl:propertyChainAxiom", [chain_list(*chain) for chain in mine["chains"]]),
             ("owl:propertyDisjointWith", [prop(q) for q in mine["disjoint"]])]))
     for c, iri in sorted(rolled.items()):
-        heads = sorted(pid for pid, mine in axioms.items() if any(t == c for _, _, t in mine["chains"]))
+        heads = sorted(pid for pid, mine in axioms.items() if any(t == c for _, _, t, _ in mine["chains"]))
+        starts = sorted(pid for pid, mine in axioms.items() if any(s == c for _, _, _, s in mine["chains"]))
         if c not in o.thing:
             # A class the rulebook defines by a row OWL cannot say (it reads a derived value, or the clock): declared, so the chain can name
             # it; who is one is the rulebook's to conclude, never a reasoner's.
@@ -931,14 +951,18 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             if own in o.term_of_iri:
                 raise OntologyFormError(f"A chain goes through {c}, whose IRI <{own}> is already the IRI of {o.term_of_iri[own][1]}")
             blocks.append(block(term(own), [("a", ["owl:Class"]), ("rdfs:label", [_string(defined_only[c].get("Label") or c)])]))
+        roles = ([f"the middle link of the chain of {', '.join(heads)}, which therefore holds only through a {c}"] if heads else []) \
+            + ([f"the first link of the chain of {', '.join(starts)}, which therefore holds only from a {c}"] if starts else [])
         blocks.append(block(term(iri), [
             ("a", ["owl:ObjectProperty"]),
             ("rdfs:label", [_string(f"is this {(o.thing[c] if c in o.thing else defined_only[c]).get('Label') or c} itself")]),
-            ("rdfs:comment", [_string(f"Links a {c} to itself and nothing else: the middle link of the chain of "
-                                      f"{', '.join(heads)}, which therefore holds only through a {c}.")])]))
+            ("rdfs:comment", [_string(f"Links a {c} to itself and nothing else: {'; and '.join(roles)}.")])]))
         blocks.append(f"{thing(c) if c in o.thing else term(o.namespace + c)} owl:equivalentClass "
                       f"[ a owl:Restriction ; owl:onProperty {term(iri)} ; owl:hasSelf true ] .\n")
-        outside_rl.append(f"the chain{'s' if len(heads) > 1 else ''} of {', '.join(heads)} through {c} (owl:hasSelf)")
+        if heads:
+            outside_rl.append(f"the chain{'s' if len(heads) > 1 else ''} of {', '.join(heads)} through {c} (owl:hasSelf)")
+        if starts:
+            outside_rl.append(f"the chain{'s' if len(starts) > 1 else ''} of {', '.join(starts)} from {c} (owl:hasSelf)")
     out.append("# Properties\n\n" + "\n".join(blocks))
     if extra:
         known_prefixes = {prefix for prefix, _ in o.prefixes} | {"erb", "prov"}
@@ -1197,11 +1221,14 @@ VERSION_PREDICATES = (NS["owl"] + "versionIRI", NS["owl"] + "versionInfo")
 
 
 def rolled_chains(g) -> dict:
-    """The chains that hold only through a member of a class, as ``to_owl`` writes them (``( First CSelf Second )`` with
-    ``C owl:equivalentClass [ owl:onProperty CSelf ; owl:hasSelf true ]``), TAKEN OUT of the graph: each such chain is
-    put back as its two outer links, and the class's equivalence and its own property go, so the rest of a reader reads
-    a chain of two as it always has. ``{the chain's head: the class}``, as nodes of the graph. A property of being
-    oneself that anything else names is left in the graph with everything about it, where the reader says what it is."""
+    """The chains that hold only through a member of a class, or only from one, as ``to_owl`` writes them
+    (``( First CSelf Second )`` through C, ``( CSelf First Second )`` from C, ``( FSelf First TSelf Second )`` both,
+    ``( CSelf First )`` a chain of one link from C; with ``C owl:equivalentClass [ owl:onProperty CSelf ; owl:hasSelf
+    true ]``), TAKEN OUT of the graph: each such chain is put back as its links that are no class's own property, and
+    the class's equivalence and its own property go, so the rest of a reader reads the chain's links as it always has.
+    ``{the chain's head: {"through": the class or None, "from": the class or None}}``, as nodes of the graph. A property
+    of being oneself that anything else names is left in the graph with everything about it, where the reader says
+    what it is."""
     from rdflib import BNode, Literal
     from rdflib.collection import Collection
     from rdflib.namespace import OWL, RDF
@@ -1218,7 +1245,16 @@ def rolled_chains(g) -> dict:
             members = list(Collection(g, listed))
         except Exception:
             continue
-        if len(members) != 3 or members[1] not in selves or head in out:
+        # Where the classes' own properties stand: ( F Q T R ), ( Q T R ), ( F Q R ) and ( F Q ) are the shapes to_owl writes.
+        shape = tuple(m in selves for m in members)
+        start = through = None
+        if shape == (False, True, False):
+            through = members[1]
+        elif shape == (True, False, False) or shape == (True, False):
+            start = members[0]
+        elif shape == (True, False, True, False):
+            start, through = members[0], members[2]
+        if (start is None and through is None) or head in out:
             continue
         walk = listed
         while walk is not None and walk != RDF.nil:
@@ -1226,12 +1262,14 @@ def rolled_chains(g) -> dict:
             g.remove((walk, None, None))
             walk = following
         g.remove((head, OWL.propertyChainAxiom, listed))
-        two = BNode()
-        Collection(g, two, [members[0], members[2]])
-        g.add((head, OWL.propertyChainAxiom, two))
-        out[head] = selves[members[1]][0]
+        links = BNode()
+        Collection(g, links, [m for m in members if m not in selves])
+        g.add((head, OWL.propertyChainAxiom, links))
+        out[head] = {"through": selves[through][0] if through is not None else None,
+                     "from": selves[start][0] if start is not None else None}
+    used = {c for found in out.values() for c in found.values() if c is not None}
     for own, (c, r) in selves.items():
-        if c not in out.values():
+        if c not in used:
             continue
         g.remove((c, OWL.equivalentClass, r))
         g.remove((r, None, None))
@@ -1366,20 +1404,21 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
 
     g = _parse(turtle_text)
     o = _Ontology(base, "The base ontology")
-    throughs = rolled_chains(g)                           # (taken out of the graph too: a chain through a class is read as its two links)
-    # A chain through a class the base only defines (a ClassDefinitions row with no Things row: it reads the clock): the file declares the
-    # class so the chain can name it, and that declaration is no new class of the base.
+    rolled = rolled_chains(g)                             # (taken out of the graph too: a chain through or from a class is read as its links)
+    # A chain through or from a class the base only defines (a ClassDefinitions row with no Things row: it reads the clock): the file declares
+    # the class so the chain can name it, and that declaration is no new class of the base.
     defined_only = {r.get("ClassDefinitionId") for r in (base.get("ClassDefinitions") or {}).get("data", [])} - {t["ThingId"] for t in o.things} \
         if of.is_table(base.get("ClassDefinitions")) else set()
-    through_ids = {}
-    for head, c in throughs.items():
-        local_id = str(c)[len(o.namespace):] if str(c).startswith(o.namespace) else None
-        if local_id in defined_only:
-            through_ids[head] = local_id
-            said = set(g.triples((c, None, None))) | set(g.triples((None, None, c))) | set(g.triples((None, c, None)))
-            if all(t[0] == c and (t[1] in (RDF.type, RDFS.label)) for t in said):
-                for t in said:
-                    g.remove(t)
+    rolled_ids = {}         # (the chain's head, From | Through) -> the id of a class the base only defines
+    for head, found in rolled.items():
+        for column, c in ((THROUGH, found["through"]), (FROM, found["from"])):
+            local_id = str(c)[len(o.namespace):] if c is not None and str(c).startswith(o.namespace) else None
+            if local_id in defined_only:
+                rolled_ids[(head, column)] = local_id
+                said = set(g.triples((c, None, None))) | set(g.triples((None, None, c))) | set(g.triples((None, c, None)))
+                if all(t[0] == c and (t[1] in (RDF.type, RDFS.label)) for t in said):
+                    for t in said:
+                        g.remove(t)
     defined = _definitions_of_the_file(g, base, o)        # taken out of the graph: the rest is read as it always was
     refused, ignored, consumed = [], [], set()
     built_in = tuple(NS[prefix] for prefix in ("owl", "rdf", "rdfs", "xsd"))      # the language's own terms
@@ -1836,23 +1875,26 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
                 if walk is None:
                     members = None
             links = [own_property(m, "object") for m in members] if members is not None else []
-            if kind != "object" or members is None or len(links) != 2 or None in links:
+            one_link = node in rolled and rolled[node]["from"] is not None and rolled[node]["through"] is None
+            if kind != "object" or members is None or len(links) not in ((1, 2) if one_link else (2,)) or None in links:
                 refuse(f"{tid} has a property chain of {len(members or [])} link{'s' if len(members or []) != 1 else ''}"
                        f"{'' if members is None or None not in links else ' that names something other than a property of this ontology'}; "
-                       f"a chain here is two properties that link things", t, *cells)
+                       f"a chain here is two properties that link things, or one from a class", t, *cells)
             elif f"chain:{tid}" in axiom_rows:
                 refuse(f"{tid} has a second property chain; a property here has one", t, *cells)
             else:
-                axiom("chain", tid, links[0], links[1])
+                axiom("chain", tid, links[0], links[1] if len(links) == 2 else None)
                 take(t, *cells)
-                if node in through_ids:
-                    axiom_rows[f"chain:{tid}"][THROUGH] = through_ids[node]
-                elif node in throughs:
-                    found = terms.get(throughs[node])
-                    if found is None or found[0] != "thing" or kinds.get(throughs[node]) != "class":
-                        refuse(f"{tid}'s property chain goes through {show(throughs[node])}, which is not a class of this ontology")
-                    else:
-                        axiom_rows[f"chain:{tid}"][THROUGH] = found[1]
+                for column, key, words in ((THROUGH, "through", "goes through"), (FROM, "from", "is from")):
+                    if (node, column) in rolled_ids:
+                        axiom_rows[f"chain:{tid}"][column] = rolled_ids[(node, column)]
+                    elif node in rolled and rolled[node][key] is not None:
+                        c = rolled[node][key]
+                        found = terms.get(c)
+                        if found is None or found[0] != "thing" or kinds.get(c) != "class":
+                            refuse(f"{tid}'s property chain {words} {show(c)}, which is not a class of this ontology")
+                        else:
+                            axiom_rows[f"chain:{tid}"][column] = found[1]
         for t in g.triples((node, OWL.propertyDisjointWith, None)):
             other = own_property(t[2])
             if other is None or kinds[t[2]] != kind:

@@ -64,9 +64,9 @@ def from_turtle(turtle: str) -> dict:
     # The version and the provenance rulebook-to-ontology writes are its notes about the ontology: a new rulebook
     # gets its own when it is written again.
     consumed = set(oo.notes_of_the_tool(g))
-    # A chain that holds only through a member of a class (owl:hasSelf), read as its two links and the class
-    # (ChainThrough), and taken out of the graph: the class's own property of being itself is no table.
-    throughs = oo.rolled_chains(g)
+    # A chain that holds only through a member of a class, or only from one (owl:hasSelf), read as its links and the
+    # class (ChainThrough, ChainFrom), and taken out of the graph: the class's own property of being itself is no table.
+    rolled = oo.rolled_chains(g)
 
     def take(*triples):
         consumed.update(triples)
@@ -318,12 +318,16 @@ def from_turtle(turtle: str) -> dict:
                 take((p, pred, named[0]))
         for chain in g.objects(p, OWL.propertyChainAxiom):
             steps = list(Collection(g, chain))
-            if len(steps) == 2 and all(s in ids for s in steps) and "ChainOf" not in row:
+            found = rolled.get(p, {})
+            # (a chain of one link is one only from a class: ( CSelf Q ) in the file)
+            if len(steps) in ((1, 2) if found.get("from") is not None and found.get("through") is None else (2,)) \
+                    and all(s in ids for s in steps) and "ChainOf" not in row:
                 row["ChainOf"] = ", ".join(ids[s] for s in steps)
-                if p in throughs:
-                    if throughs[p] not in classes:
-                        raise OntologyFormError(f"<{p}>'s property chain goes through <{throughs[p]}>, which is no class of the ontology")
-                    row["ChainThrough"] = ids[throughs[p]]
+                for column, key, words in (("ChainThrough", "through", "goes through"), ("ChainFrom", "from", "is from")):
+                    if found.get(key) is not None:
+                        if found[key] not in classes:
+                            raise OntologyFormError(f"<{p}>'s property chain {words} <{found[key]}>, which is no class of the ontology")
+                        row[column] = ids[found[key]]
                 take((p, OWL.propertyChainAxiom, chain))
                 node = chain
                 while node != RDF.nil:
@@ -497,6 +501,8 @@ def from_turtle(turtle: str) -> dict:
              "RangeClass"]
     if any(spec.get("ChainThrough") for spec in erb_tables):
         tcols.insert(tcols.index("ChainOf") + 1, "ChainThrough")     # (only when a chain goes through a class: every other rulebook stays as it was)
+    if any(spec.get("ChainFrom") for spec in erb_tables):
+        tcols.insert(tcols.index("ChainOf") + 1, "ChainFrom")        # (only when a chain is from a class: every other rulebook stays as it was)
     rulebook["ERBTables"] = {"schema": [_field(c, _column_datatype(c)) for c in tcols],
                              "data": [{"ERBTableId": "Individuals", "TableName": "Individuals", "OntologyRole": "individuals"}]
                              + [{**{c: spec.get(c) for c in tcols}, "ERBTableId": spec.get("TableName")} for spec in erb_tables]}

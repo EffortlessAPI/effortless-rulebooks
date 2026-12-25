@@ -33,6 +33,13 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
                a member of the class: the path also reads that (``MiddleIs<Class>``). Max is riding the Comet while his turn
                on it is a turn on the ride: has turn, then is a turn on, through RidingTurn. A class whose membership
                reads the chain's own head is refused by name.
+               A chain FROM a class (``ChainFrom``; rolification of the chain's start, ``( CSelf Q R )``) holds only
+               where the individual it begins at is a member of the class: the path reads that too (``StartIs<Class>``).
+               With a From, a chain may be ONE link (``ChainOf`` naming one property): ``P`` from ``Q``, from C, is
+               ``Q(a, b)`` where a is a C, a table ``<P>Paths`` of one row per ``Q`` row. A chain whose head is its
+               own second link (lives at: makes a home with, then lives at, from HasNoHomeStated) runs over its steps
+               with each step of the other link holding only from a member. Refused by name: a one-link chain with no
+               From, a From on a chain whose head is its own first link, a class whose membership reads the head.
   transitive   ``P`` over any number of links: the property's table holds a row for every pair a path can join (the
                closure of every link that could hold directly: stated here, or named by a row of another table), its
                direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
@@ -313,7 +320,8 @@ class _Reasoning:
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
         self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
         self.chains, self.transitive = {}, set()
-        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, class, field) to fill
+        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, head, class, field, key, kind) to fill
+        self.start = {}                  # a chain's head -> the class it is from (ChainFrom): the class its start is a member of
         self.linear = {}                 # a chain's head that is one of its own links -> (which link it is, the other link)
         self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
         self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
@@ -385,15 +393,25 @@ class _Reasoning:
                 self.subproperty(p, m)
             if row.get("ChainOf"):
                 steps = _list(row["ChainOf"])
-                if len(steps) != 2:
-                    raise ReasoningError(f"{p} is a chain of {len(steps)} links ({row['ChainOf']}): a chain is two")
+                if len(steps) == 1 and not row.get("ChainFrom"):
+                    raise ReasoningError(f"{p} is a chain of one link ({row['ChainOf']}) from no class: a chain of one link holds "
+                                         "only from a member of a class (ChainFrom); without one it is a subproperty (SubPropertyOf)")
+                if len(steps) not in (1, 2):
+                    raise ReasoningError(f"{p} is a chain of {len(steps)} links ({row['ChainOf']}): a chain is two, or one from a class (ChainFrom)")
+                if len(steps) == 1 and row.get("ChainThrough"):
+                    raise ReasoningError(f"{p} is a chain of one link ({row['ChainOf']}) through the class {row['ChainThrough']} "
+                                         "(ChainThrough): a chain of one link has nothing between two links to go through")
                 for s in steps:
                     self.known(s, f"the chain of {p}")
                 self.chains[p] = tuple(steps)
                 if row.get("ChainThrough"):
                     self.through[p] = row["ChainThrough"]
+                if row.get("ChainFrom"):
+                    self.start[p] = row["ChainFrom"]
             elif row.get("ChainThrough"):
                 raise ReasoningError(f"{p} goes through the class {row['ChainThrough']} (ChainThrough) and is no chain (ChainOf)")
+            elif row.get("ChainFrom"):
+                raise ReasoningError(f"{p} is from the class {row['ChainFrom']} (ChainFrom) and is no chain (ChainOf)")
             if row.get("DomainClass"):
                 self.domain[row["DomainClass"]].append(p)
             if row.get("RangeClass"):
@@ -427,6 +445,9 @@ class _Reasoning:
         for head, c in sorted(self.through.items()):
             if c not in self.classes:
                 raise ReasoningError(f"The chain of {head} goes through the class {c}, which the ontology does not have")
+        for head, c in sorted(self.start.items()):
+            if c not in self.classes:
+                raise ReasoningError(f"The chain of {head} is from the class {c} (ChainFrom), which the ontology does not have")
         for prop, info in sorted(self.derived.items()):
             if info["domain"] and info["domain"] not in self.classes:
                 raise ReasoningError(f"The derived value {prop} is of the class {info['domain']} (its domain), which the ontology does not have")
@@ -766,9 +787,9 @@ class _Reasoning:
             for m, _, _ in rules:
                 if m != n:
                     graph[n].add(m)
-        for head, (q, r) in self.chains.items():
-            graph[q].add(head)
-            graph[r].add(head)
+        for head, links in self.chains.items():
+            for link in links:
+                graph[link].add(head)
         order, index, low, on, stack, counter = [], {}, {}, set(), [], [0]
 
         def visit(v):
@@ -925,62 +946,99 @@ class _Reasoning:
         return name
 
     # ------------------------------------------------------------------ chains
+    def member_field(self, table: _Table, head: str, c: str, key: str, name: str, words: str, kind: str) -> str:
+        """A yes/no lookup on ``table``: whether the individual at its field ``key`` is a member of the class ``c``. Its formula
+        is written once the classes are (``after_classes``: a class may be defined by a derived value, which reads the links)."""
+        field = self.new(table, _field(name, "boolean", "lookup", words, formula=None))
+        self.middles.append((table, head, c, field, key, kind))
+        return field
+
     def chain(self, head: str, group: set):
-        q, r = self.chains[head]
-        upper, lower = self.final[q], self.final[r]
+        links = self.chains[head]
+        q, r = links[0], (links[1] if len(links) == 2 else None)
+        upper, lower = self.final[q], (self.final[r] if r else None)
+        start = self.start.get(head)
         name = f"{_cap(head)}Paths"
         if name in self.rb:
             raise ReasoningError(f"The rulebook already has a table named {name}")
         key = f"{name}Id"
         look = lambda field, via, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{via}}}}}, "   # noqa: E731
                                         f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
-        schema = [
-            _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, then a row that makes {r} true."),
-            _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
-            _field("Lower", "string", "relationship", f"The row that makes {r} true.", RelatedTo=lower.table.name),
-            _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
-            _field("Middle", "string", "lookup", f"Where the {q} fact ends.", formula=look(upper.to, "Upper", upper)),
-            _field("LowerStart", "string", "lookup", f"Where the {r} fact begins.", formula=look(lower.frm, "Lower", lower)),
-            _field("PathEnd", "string", "lookup", f"Where the path ends: what the {r} fact links to.", formula=look(lower.to, "Lower", lower)),
-            _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
-            _field("LowerHolds", "boolean", "lookup", f"Whether the {r} fact holds.", formula=look(lower.holds, "Lower", lower)),
-        ]
-        body = {"Description": f"{head}: every pair of rows that meet, a {q} fact then a {r} fact. A path holds when both do.",
-                "schema": schema, "data": []}
+        if lower is None:
+            # A chain of one link, from a class: one path for each row that makes q true, holding where it begins at a member.
+            schema = [
+                _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, from a {start}."),
+                _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
+                _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
+                _field("PathEnd", "string", "lookup", f"Where the path ends: what the {q} fact links to.", formula=look(upper.to, "Upper", upper)),
+                _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
+            ]
+            description = f"{head}: every row that makes {q} true. A path holds when it does and it begins at a {start}."
+        else:
+            schema = [
+                _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, then a row that makes {r} true."),
+                _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
+                _field("Lower", "string", "relationship", f"The row that makes {r} true.", RelatedTo=lower.table.name),
+                _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
+                _field("Middle", "string", "lookup", f"Where the {q} fact ends.", formula=look(upper.to, "Upper", upper)),
+                _field("LowerStart", "string", "lookup", f"Where the {r} fact begins.", formula=look(lower.frm, "Lower", lower)),
+                _field("PathEnd", "string", "lookup", f"Where the path ends: what the {r} fact links to.", formula=look(lower.to, "Lower", lower)),
+                _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
+                _field("LowerHolds", "boolean", "lookup", f"Whether the {r} fact holds.", formula=look(lower.holds, "Lower", lower)),
+            ]
+            description = f"{head}: every pair of rows that meet, a {q} fact then a {r} fact. A path holds when both do."
+        body = {"Description": description, "schema": schema, "data": []}
         self.rb[name] = body
         table = _Table(name, body, key, "PathStart", "PathEnd")
         table.upper, table.lower = upper, lower
         self.tables[name] = table
         self.generated += [(name, f["name"]) for f in schema]
         self.prepare(table)
-        meets = "{{Middle}} = {{LowerStart}}" if self.self_links else "AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"
-        self.new(table, _field("Meets", "boolean", "calculated", "Whether the first fact ends where the second begins"
-                               + ("." if self.self_links else ", and the path does not come back to where it began."),
-                               formula=f"={meets}"))
+        terms = []
+        if lower is not None:
+            meets = "{{Middle}} = {{LowerStart}}" if self.self_links else "AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"
+            self.new(table, _field("Meets", "boolean", "calculated", "Whether the first fact ends where the second begins"
+                                   + ("." if self.self_links else ", and the path does not come back to where it began."),
+                                   formula=f"={meets}"))
+            terms.append("{{Meets}}")
+        elif not self.self_links:
+            self.new(table, _field("Meets", "boolean", "calculated", "Whether the path does not come back to where it began.",
+                                   formula="={{PathStart}} <> {{PathEnd}}"))
+            terms.append("{{Meets}}")
         on = self.switch(table, "chain")
+        terms += [f"{{{{{on}}}}}", "{{UpperHolds}}"] + (["{{LowerHolds}}"] if lower is not None else [])
         through = self.through.get(head)
-        middle = []
+        if start:
+            terms.append("{{" + self.member_field(table, head, start, "PathStart", f"StartIs{_cap(start)}",
+                                                  f"Whether the individual the path begins at (PathStart) is a {start}: the chain is from it.",
+                                                  "from") + "}}")
         if through:
-            # (its formula is written once the classes are: a class may be defined by a derived value, which reads the links)
-            field = self.new(table, _field(f"MiddleIs{_cap(through)}", "boolean", "lookup",
-                                           f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
-                                           formula=None))
-            self.middles.append((table, head, through, field))
-            middle = [f"{{{{{field}}}}}"]
+            terms.append("{{" + self.member_field(table, head, through, "Middle", f"MiddleIs{_cap(through)}",
+                                                  f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
+                                                  "through") + "}}")
+        facts = "both facts hold" if lower is not None else f"the {q} fact holds"
         self.new(table, _field("Holds", "boolean", "calculated", f"TRUE when this path makes {head} true from PathStart to PathEnd: "
-                               "both facts hold" + (f", the individual between them is a {through}," if through else "")
-                               + " and the Property chain rule is on.",
-                               formula=f"=IF({_and(['{{Meets}}', f'{{{{{on}}}}}', '{{UpperHolds}}', '{{LowerHolds}}', *middle])}, TRUE())"))
-        starts = defaultdict(list)
-        for low_id, (a, b) in self.ends_of(lower).items():
-            starts[a].append((low_id, b))
-        for up_id, (a, middle) in sorted(self.ends_of(upper).items()):
-            for low_id, b in sorted(starts.get(middle, [])):
+                               + facts + (f", it begins at a {start}" if start else "")
+                               + (f", the individual between them is a {through}" if through else "")
+                               + ("," if start or through else "") + " and the Property chain rule is on.",
+                               formula=f"=IF({_and(terms)}, TRUE())"))
+        if lower is None:
+            for up_id, (a, b) in sorted(self.ends_of(upper).items()):
                 if a == b and not self.self_links:
                     continue
-                row_id = f"{up_id}~{low_id}"
-                body["data"].append({key: row_id, "Upper": up_id, "Lower": low_id, WORLD: WORLD_ID})
-                table.ends[row_id] = (a, b)
+                body["data"].append({key: up_id, "Upper": up_id, WORLD: WORLD_ID})
+                table.ends[up_id] = (a, b)
+        else:
+            starts = defaultdict(list)
+            for low_id, (a, b) in self.ends_of(lower).items():
+                starts[a].append((low_id, b))
+            for up_id, (a, middle) in sorted(self.ends_of(upper).items()):
+                for low_id, b in sorted(starts.get(middle, [])):
+                    if a == b and not self.self_links:
+                        continue
+                    row_id = f"{up_id}~{low_id}"
+                    body["data"].append({key: row_id, "Upper": up_id, "Lower": low_id, WORLD: WORLD_ID})
+                    table.ends[row_id] = (a, b)
         self.rules_of[(name, "Holds")] = {"chain"}
         self.atoms.append(_Atom(table, "Holds", False, head, "path"))
 
@@ -988,9 +1046,14 @@ class _Reasoning:
         """None for a chain of two properties known before its head. For a chain whose head is one of its own two links
         (located in, then part of, gives located in), which link the head is and the other one: a closure computes it.
         Any other chain that reads what its head makes true is refused by name."""
-        q, r = self.chains[head]
-        if q not in group and r not in group:
+        links = self.chains[head]
+        if not any(link in group for link in links):
             return None
+        if len(links) == 1:
+            raise ReasoningError(f"The chain of {head} ({links[0]}, from {self.start.get(head)}) reads a property that {head} itself "
+                                 "makes true: a chain of one link reads a property known before its head, which the fields of a "
+                                 "rulebook can compute; this recursion they cannot")
+        q, r = links
         refused = ReasoningError(f"The chain of {head} ({q}, {r}) reads a property that {head} itself makes true: a recursion "
                                  "other than a transitive property's own or a chain that extends its own head by one link, "
                                  "which the fields of a rulebook cannot compute")
@@ -1002,6 +1065,15 @@ class _Reasoning:
         # properties that are subproperties of each other) feeds the chain's conclusions back in a way one closure does not follow.
         if any(m in group and kind != "inverse" for n in group for m, _, kind in self.rules[n]):
             raise refused
+        if head in self.through:
+            # (extend() runs over steps that know no individual between two links: a class there would be left out unsaid)
+            raise ReasoningError(f"The chain of {head} ({q}, {r}) goes through the class {self.through[head]} (ChainThrough) and its "
+                                 f"head is one of its own links: a chain that extends its own head is computed by a closure over "
+                                 "its steps, which does not read a class between two links. Not written here")
+        if q == head and head in self.start:
+            raise ReasoningError(f"The chain of {head} ({q}, {r}) is from the class {self.start[head]} (ChainFrom) and its head is its "
+                                 "own first link: a chain from a class extends its own head when the head is its second link "
+                                 f"({r if r != head else 'another property'}, then {head}). Not written here")
         return ("first", r) if q == head else ("second", q)
 
     def ends_of(self, source: _Source) -> dict:
@@ -1114,14 +1186,24 @@ class _Reasoning:
                    else f"Where the step ends: an individual, or for a {prop} link its own end point ({mark}<individual>)."),
             _field("OwnHolds", "boolean", "lookup", f"Whether the {prop} link holds without the chain.", formula=look(directly, "OwnLink", table)),
             _field("OtherHolds", "boolean", "lookup", f"Whether the {other} link holds.", formula=look(link.holds, "OtherLink", link.table)),
-            _field("Holds", "boolean", "calculated", "TRUE when the link this step is holds.", formula="=IF(OR({{OwnHolds}}, {{OtherHolds}}), TRUE())"),
         ]
-        body = {"Description": f"The steps the chain of {prop} runs over: each direct {prop} link, and each {other} link.", "schema": schema, "data": []}
+        start = self.start.get(prop)       # (recursion() lets a From through only when the head is the second link)
+        if start:
+            schema.append(_field("Holds", "boolean", "calculated", f"TRUE when the link this step is holds: a {prop} link, or a {other} "
+                                 f"link from a {start} (the chain is from {start}: each {other} link it runs over begins at one).",
+                                 formula=f"=IF(OR({{{{OwnHolds}}}}, AND({{{{OtherHolds}}}}, {{{{StartIs{_cap(start)}}}}})), TRUE())"))
+        else:
+            schema.append(_field("Holds", "boolean", "calculated", "TRUE when the link this step is holds.", formula="=IF(OR({{OwnHolds}}, {{OtherHolds}}), TRUE())"))
+        body = {"Description": f"The steps the chain of {prop} runs over: each direct {prop} link, and each {other} link"
+                               + (f" that begins at a {start}." if start else "."), "schema": schema, "data": []}
         self.rb[name] = body
         steps = _Table(name, body, key, "StepFrom", "StepTo")
         steps.steps = True
         self.tables[name] = steps
         self.generated += [(name, f["name"]) for f in schema]
+        if start:
+            self.member_field(steps, prop, start, "StepFrom", f"StartIs{_cap(start)}",
+                              f"Whether the individual the step begins at (StepFrom) is a {start}: a {other} step holds only from one.", "from")
         self.prepare(steps)
         self.new(steps, _field(f"{name}Closure", "string", "closure", f"Every place the chain of {prop} reaches, by any number of steps.",
                                EdgeTable=name, FromColumn="StepFrom", ToColumn="StepTo", EdgeFilterColumn="Holds"))
@@ -1544,8 +1626,9 @@ class _Reasoning:
 
     def after_classes(self):
         """What needs the classes' own fields, written once they are: a derived value of a class (its domain) is
-        computed for that class's members only, blank for everyone else; and a chain through a class reads, on each
-        path, whether the individual between its two links is a member. Each is refused by name when the class's
+        computed for that class's members only, blank for everyone else; a chain through a class reads, on each
+        path, whether the individual between its two links is a member; and a chain from a class, whether the individual
+        its path (or, for a chain that extends its own head, its step) begins at is one. Each is refused by name when the class's
         membership reads the thing that reads it (the fields of a rulebook form a DAG)."""
         people = self.people
         for prop, info in sorted(self.derived.items()):
@@ -1559,15 +1642,15 @@ class _Reasoning:
             field = next(f for f in people.body["schema"] if f["name"] == info["field"])
             field["formula"] = f"=IF({_and([f'{{{{{member}}}}}', *info['guards']])}, {info['translated']})"
             field["Description"] = field["Description"].rstrip(".") + f"; worked out for a {c} only."
-        for table, head, c, name in self.middles:
+        for table, head, c, name, key, kind in self.middles:
             member = self.final_class[c]
             field = next(f for f in table.body["schema"] if f["name"] == name)
-            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{Middle}}}}, "
+            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{{key}}}}}, "
                                 f"{INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))")
             src = self.final[head]
             if self.reads((INDIVIDUALS, member), (src.table.name, src.holds)):
-                raise ReasoningError(f"The chain of {head} goes through {c}, and whether something is a {c} reads {head} itself: "
-                                     "a recursion the fields of a rulebook cannot compute")
+                raise ReasoningError(f"The chain of {head} {'goes through' if kind == 'through' else 'is from'} {c}, and whether "
+                                     f"something is a {c} reads {head} itself: a recursion the fields of a rulebook cannot compute")
 
     def reads(self, start: tuple, target: tuple) -> bool:
         """Whether the field ``start`` (table, field) reads ``target``, by any number of formulas."""
@@ -1712,6 +1795,15 @@ class _Reasoning:
                 self.new(table, _field(to, "string", "lookup", "The name of the individual the row ends at.", formula=look(table.to)))
                 prop = next(p for p, t in self.owner.items() if t is table)
                 name = f'=CONCAT({{{{{frm}}}}}, " {self.words[prop]} ", {{{{{to}}}}})'
+            elif table.lower is None:       # a chain of one link, from a class
+                via = lambda field, link, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{link}}}}}, "   # noqa: E731
+                                                f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
+                self.new(table, _field(frm, "string", "lookup", "The name of the individual the path begins at.",
+                                       formula=via(f"{table.upper.frm}Label", "Upper", table.upper)))
+                self.new(table, _field(to, "string", "lookup", "The name of the individual the path ends at.",
+                                       formula=via(f"{table.upper.to}Label", "Upper", table.upper)))
+                head = next(a.prop for a in self.atoms if a.table is table)
+                name = f'=CONCAT({{{{{frm}}}}}, " {self.words[head]} ", {{{{{to}}}}})'
             else:
                 via = lambda field, link, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{link}}}}}, "   # noqa: E731
                                                 f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
