@@ -199,7 +199,9 @@ fact, with only the axioms of the rules that are switched on. HermiT is the answ
 rule itself, so it never files a fact as "may follow from a self link" (until 2026-12-25 any self link HermiT concluded
 excused every other fact only HermiT held, and the two were said to agree over a real difference): `settle` has the
 caller state HermiT's self links on a scratch copy, compute it and asks HermiT again, and the answer is the same facts,
-the same facts once those links are stated, or a difference. This file and the open-worlds project's
+the same facts once those links are stated, or a difference. Its answer names the classes HermiT says can have no
+member (`unsatisfiable`, since 2026-12-25: ROBOT stops at such a class, so the individuals are asked about a second time
+with each such class's own axioms left out; until then a world with one was reported as not reasoned over). This file and the open-worlds project's
 `app/platform/orchestration/owl_reasoner.py` are the same file (keep them so); its app's "Ask HermiT",
 `testing/app/owl-reasoner.test.mjs` and `owl-self-links.test.mjs` there, and `scripts/tests/test_owl_reasoner.py` here
 are its callers.

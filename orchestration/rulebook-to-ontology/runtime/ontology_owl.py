@@ -502,8 +502,10 @@ def defined_by_rows(rulebook: dict) -> tuple:
     to it is a new ontology. A definition that counts over the facts in hand (MaxCount with IsClosedWorld: "a school
     nobody attends") is left out, and so is one that compares two individuals' values (CompareValue, CompareOp,
     CompareToValue: OWL 2 has no way to compare a value of one individual with a value of another), one that says the
-    classes a member is not of (NotIn, a closed-world complement: OWL concludes no absence), and one that
-    reads a class left out: absence concludes nothing in an open world. Where a definition counts (a least number above one), the individuals are declared distinct
+    classes a member is not of over the facts in hand (NotIn with IsClosedWorld, a closed-world complement: OWL
+    concludes no absence), and one that reads a class left out: absence concludes nothing in an open world. A union
+    (UnionOf) is owl:unionOf, "every value is of the class" (AllValuesFrom) is owl:allValuesFrom, and NotIn without
+    IsClosedWorld is owl:complementOf: each is written. Where a definition counts (a least number above one), the individuals are declared distinct
     (owl:AllDifferent): OWL does not assume two names are two things, and the rulebook's own count does.
 
     ``from_owl`` reads them back as the rows they were (``_definitions_of_the_file``, ``_lay_definitions``)."""
@@ -523,7 +525,7 @@ def defined_by_rows(rulebook: dict) -> tuple:
         elif said.get("CompareOp"):
             left_out[name] = (f"{name}: its {said.get('CompareValue')} {said['CompareOp']} the {said.get('CompareToValue')} of what it "
                               f"{said.get('OnProperty')}, a comparison of two individuals' values OWL cannot say")
-        elif reasoning._list(said.get(reasoning.COMPLEMENT)):
+        elif reasoning._list(said.get(reasoning.COMPLEMENT)) and reasoning._yes(said.get("IsClosedWorld")):
             left_out[name] = (f"{name}: of none of {', '.join(reasoning._list(said[reasoning.COMPLEMENT]))} over the facts in hand, a closed-world "
                               "complement OWL cannot conclude (an open world never concludes that a membership does not hold)")
         else:
@@ -533,7 +535,8 @@ def defined_by_rows(rulebook: dict) -> tuple:
                                   "compute and an OWL reasoner cannot, so a reasoner would conclude no member")
     for said in definitions:        # (a definition that reads a class left out goes with it)
         name = said["Class"]
-        reads = [c for c in reasoning._list(said.get("IntersectionOf")) + reasoning._list(said.get(reasoning.COMPLEMENT)) + [said.get("SomeValuesFrom"), said.get("OnClass")] if c]
+        reads = [c for c in reasoning._list(said.get("IntersectionOf")) + reasoning._list(said.get(reasoning.COMPLEMENT)) + reasoning._list(said.get(reasoning.UNION))
+                 + [said.get("SomeValuesFrom"), said.get("OnClass"), said.get(reasoning.ONLY)] if c]
         gone = [c for c in reads if c in left_out]
         if name not in left_out and gone:
             left_out[name] = f"{name}: it reads {gone[0]}, which is left out"
@@ -547,6 +550,7 @@ def defined_by_rows(rulebook: dict) -> tuple:
             added.append({"ThingId": name, "Label": said.get("Label") or name, "Kind": "class"})
         on = said.get("OnProperty")
         spec = {"where": f"{reasoning.DEFINITIONS} {name}", "class": name, "intersection": reasoning._list(said.get("IntersectionOf")),
+                "union": reasoning._list(said.get(reasoning.UNION)), "not": reasoning._list(said.get(reasoning.COMPLEMENT)),
                 "on": on, "inverse": reasoning._yes(said.get("OnInverse"))}
         if on is not None:
             if on not in properties:
@@ -558,6 +562,8 @@ def defined_by_rows(rulebook: dict) -> tuple:
                     spec["value"] = ("literal", str(said["HasValue"]), properties[on].get("Datatype") or "xsd:string")
             elif said.get("SomeValuesFrom"):
                 spec["some"] = said["SomeValuesFrom"]
+            elif said.get(reasoning.ONLY):
+                spec["only"] = said[reasoning.ONLY]
             else:
                 number = settings[said["MinCountFrom"]] if said.get("MinCountFrom") else said.get("MinCount")
                 if number is None:
@@ -573,6 +579,31 @@ def defined_by_rows(rulebook: dict) -> tuple:
         extra.append(("#alldifferent", individuals, reasoning.DEFINITIONS))
     doc = {**rulebook, "Things": {**rulebook["Things"], "data": things + added}}
     return doc, extra, [left_out[name] for name in sorted(left_out)]
+
+
+def closed_by_rows(rulebook: dict, more: list = ()) -> list:
+    """The further axioms that say the rulebook's closures (``Things.ClosedProperties``: the facts stated of this
+    individual for the property are all it has): one ``#closed`` for each individual and property, written by ``to_owl``
+    as the individual typed "the property only to these", the values it states (owl:allValuesFrom of an owl:oneOf; of
+    owl:Nothing when it states none). It is what lets a reasoner conclude "only" (a vegetarian pizza has only
+    vegetarian toppings) in an open world. The individuals are declared distinct with it (owl:AllDifferent, unless
+    ``more`` already does): "only to these" says nothing about how many there are while two names may be one thing,
+    and the rulebook's own rows are distinct. Written with the definitions, and left out with them."""
+    import reasoning
+    closed = reasoning.closed_by(rulebook)
+    if not closed:
+        return []
+    kinds = {r["PropertyId"]: r.get("PropertyKind") for r in _rows(rulebook, "Properties")}
+    out = []
+    for individual in sorted(closed):
+        for pid in sorted(set(closed[individual])):
+            if kinds.get(pid) != "object":
+                raise OntologyFormError(f"Things {individual}: {reasoning.CLOSED} names {pid!r}, which is no property that links two things")
+            out.append(("#closed", (individual, pid), None))
+    individuals = [t["ThingId"] for t in _rows(rulebook, "Things") if t["Kind"] == "individual"]
+    if len(individuals) > 1 and not any(e[0] == "#alldifferent" and e[2] == reasoning.DEFINITIONS for e in more):
+        out.append(("#alldifferent", individuals, reasoning.DEFINITIONS))
+    return out
 
 
 def without_properties_out(rulebook: dict) -> dict:
@@ -640,7 +671,7 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
         rulebook = without_properties_out(rulebook)
     if definitions:
         rulebook, more, _ = defined_by_rows(rulebook)
-        extra = list(extra or []) + more
+        extra = list(extra or []) + more + closed_by_rows(rulebook, more)
     o = _Ontology(rulebook, "The rulebook", namespace=namespace, stated=stated)
     by_length = sorted(o.prefixes, key=lambda p: -len(p[1]))
 
@@ -994,6 +1025,14 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             """A defined class: owl:equivalentClass of its classes and its restriction, and its definition in words."""
             where = spec["where"]
             parts, words = [thing(c) for c in spec["intersection"]], [f"is a {c}" for c in spec["intersection"]]
+            if spec.get("union"):
+                parts.append(f"[ a owl:Class ; owl:unionOf ( {' '.join(thing(c) for c in spec['union'])} ) ]")
+                words.append("is " + " or ".join(f"a {c}" for c in spec["union"]))
+                outside_rl.append(f"the definition of {thing(spec['class'])} (a union, owl:unionOf, in an equivalence)")
+            for c in spec.get("not") or []:
+                parts.append(f"[ a owl:Class ; owl:complementOf {thing(c)} ]")
+                words.append(f"is not a {c}")
+                outside_rl.append(f"the definition of {thing(spec['class'])} (a complement, owl:complementOf)")
             pid = spec["on"]
             if pid is not None:
                 on_term = f"[ owl:inverseOf {prop(pid)} ]" if spec["inverse"] else prop(pid)
@@ -1010,6 +1049,10 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
                     said.append(f"owl:someValuesFrom {thing(spec['some'])}")
                     words.append(f"is what some {spec['some']} has {pid} to" if spec["inverse"] else f"has {pid} to some {spec['some']}")
                     outside_rl.append(f"the definition of {thing(spec['class'])} (an existential, owl:someValuesFrom, in an equivalence)")
+                elif "only" in spec:
+                    said.append(f"owl:allValuesFrom {thing(spec['only'])}")
+                    words.append(f"has {pid} only to a {spec['only']}")
+                    outside_rl.append(f"the definition of {thing(spec['class'])} (a universal, owl:allValuesFrom, in an equivalence)")
                 else:
                     if pid in complex_:
                         raise OntologyFormError(
@@ -1041,6 +1084,17 @@ def to_owl(rulebook: dict, switched: bool = False, namespace: str | None = None,
             where = f"Further axiom {number} ({subject} {predicate} ...)"
             if subject == "#defined":
                 lines.append(defined(predicate))
+                continue
+            if subject == "#closed":
+                # A closure: the individual has the property only to the values it states (the facts in effect).
+                individual, pid = predicate
+                values = sorted({thing(s["ObjectThing"]) for s in o.facts
+                                 if s["Subject"] == individual and s["Property"] == pid and s.get("ObjectThing") is not None})
+                among = f"[ a owl:Class ; owl:oneOf ( {' '.join(values)} ) ]" if values else "owl:Nothing"
+                lines.append(f"{thing(individual)} a [ a owl:Restriction ; owl:onProperty {prop(pid)} ; owl:allValuesFrom {among} ] .\n")
+                note = "the closures (an individual typed by a universal over the values it states, owl:allValuesFrom of owl:oneOf)"
+                if note not in outside_rl:
+                    outside_rl.append(note)
                 continue
             if subject == "#ontology":
                 header.append((resolve(predicate, where), [resolve(obj, where)]))
@@ -1422,6 +1476,7 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
                     for t in said:
                         g.remove(t)
     defined = _definitions_of_the_file(g, base, o)        # taken out of the graph: the rest is read as it always was
+    closures, closure_refusals = _closures_of_the_file(g, base, o)     # (taken out of the graph too)
     refused, ignored, consumed = [], [], set()
     built_in = tuple(NS[prefix] for prefix in ("owl", "rdf", "rdfs", "xsd"))      # the language's own terms
     file_namespaces = sorted(((prefix, str(namespace)) for prefix, namespace in g.namespaces()), key=lambda p: -len(p[1]))
@@ -1438,6 +1493,8 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
         ignored.append(line)
         consumed.update(triples)
 
+    for line in closure_refusals:
+        refuse(line)
     # The version and the provenance are the writer's notes about the file, not the ontology: taken, without a line.
     tool_notes = notes_of_the_tool(g)
     take(*tool_notes)
@@ -2113,6 +2170,13 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
         for name, table, rows in (("Vocabularies", vocabularies_t, vocabulary_rows), ("VocabularyLinks", links_t, link_data)):
             result[name] = table if rows == _rows(base, name) else {**table, "data": rows}
 
+    if closures is not None:
+        # The closures the file names are the closures: an individual it names none for has none.
+        import reasoning
+        laid = [{**t, reasoning.CLOSED: ", ".join(sorted(closures.get(t["ThingId"], ()))) or None} if t.get("Kind") == "individual" else t
+                for t in result["Things"]["data"]]
+        if laid != result["Things"]["data"]:
+            result["Things"] = {**result["Things"], "data": laid}
     for name in ("Things", "Properties", "PropertyAxioms", "Statements", "Vocabularies", "VocabularyLinks"):
         if of.is_table(base.get(name)) and result[name] is not base[name]:
             key = base[name]["schema"][0]["name"]
@@ -2183,6 +2247,58 @@ def _definitions_of_the_file(g, base: dict, o: "_Ontology"):
     return found or None
 
 
+def _closures_of_the_file(g, base: dict, o: "_Ontology") -> tuple:
+    """The closures a file states, TAKEN OUT of the graph: an individual typed "this property only to these" (a
+    restriction with owl:allValuesFrom of an owl:oneOf, or of owl:Nothing), where "these" are exactly the values the
+    file states of it for that property. ``({individual: [properties]}, what is refused)``; None in place of the
+    closures when the file states none and declares no individuals distinct with definitions beside them: such a file
+    says nothing about closures (the base's stand). A typing of that shape whose values are not the stated ones is
+    refused by name: the rulebook holds a closure as "the facts stated are all there are", never as a list of its own."""
+    import reasoning
+    from rdflib import BNode, URIRef
+    from rdflib.collection import Collection
+    from rdflib.namespace import OWL, RDF
+    properties = {URIRef(iri): pid for pid, iri in o.property_iri.items() if o.property[pid].get("PropertyKind") == "object"}
+    local = lambda node: unquote(str(node)[len(o.namespace):])     # noqa: E731
+    found, refusals, any_found = {}, [], False
+    for x, node in sorted(g.subject_objects(RDF.type), key=str):
+        if not isinstance(x, URIRef) or not isinstance(node, BNode) or (node, RDF.type, OWL.Restriction) not in g:
+            continue
+        said = {p: v for _, p, v in g.triples((node, None, None)) if p != RDF.type}
+        if set(said) != {OWL.onProperty, OWL.allValuesFrom} or said[OWL.onProperty] not in properties or not str(x).startswith(o.namespace):
+            continue
+        among, cells = said[OWL.allValuesFrom], [(x, RDF.type, node), *g.triples((node, None, None))]
+        if among == OWL.Nothing:
+            values = set()
+        elif isinstance(among, BNode) and {p for _, p, _ in g.triples((among, None, None))} == {RDF.type, OWL.oneOf}:
+            head = g.value(among, OWL.oneOf)
+            values = set(Collection(g, head))
+            cells += list(g.triples((among, None, None)))
+            walk = head
+            while walk is not None and walk != RDF.nil:
+                cells += list(g.triples((walk, None, None)))
+                walk = g.value(walk, RDF.rest)
+        else:
+            continue
+        any_found = True
+        pid, stated = properties[said[OWL.onProperty]], set(g.objects(x, said[OWL.onProperty]))
+        for t in cells:
+            g.remove(t)
+        if values != stated:
+            names = lambda nodes: ", ".join(sorted(local(n) if str(n).startswith(o.namespace) else str(n) for n in nodes)) or "nothing"   # noqa: E731
+            refusals.append(f"{local(x)} is said to have {pid} only to {names(values)}, and the file states {pid} of it to {names(stated)}: "
+                            "a closure says the values stated are all there are, and these are not the values stated")
+            continue
+        found.setdefault(local(x), []).append(pid)
+    if not any_found:
+        return None, []
+    column = reasoning.CLOSED
+    if found and not any(f["name"] == column for f in base["Things"]["schema"]):
+        refusals.append(f"The file states a closure (of {', '.join(sorted(found))}), and this rulebook's Things has no {column} column to hold it")
+        return None, refusals
+    return found, refusals
+
+
 def _lay_definitions(result: dict, base: dict, found: dict, report: dict) -> None:
     """The definitions a file names, laid over the base's ClassDefinitions rows. A row OWL cannot say (a closed-world
     count, or one that reads it) is kept: the file never held it. Of the others the file is the whole: a row it does
@@ -2192,8 +2308,12 @@ def _lay_definitions(result: dict, base: dict, found: dict, report: dict) -> Non
     import reasoning
     table = base[reasoning.DEFINITIONS]
     key = table["schema"][0]["name"]
-    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass")
+    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass",
+               reasoning.UNION, reasoning.ONLY, reasoning.COMPLEMENT)
     names = {f["name"] for f in table["schema"]}
+    lacking = sorted({c for said, _ in found.values() for c in said if c in columns and c not in names})
+    if lacking:
+        raise OntologyFormError(f"The file defines a class with {', '.join(lacking)}, and this rulebook's {reasoning.DEFINITIONS} has no such column to hold it")
     unsayable = {line.split(":", 1)[0] for line in defined_by_rows(base)[2]}
     found, rows, settings = dict(found), [], {}
     for row in table["data"]:

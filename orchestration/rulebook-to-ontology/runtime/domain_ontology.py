@@ -59,7 +59,9 @@ as further triples.
                      object, value and stated fields are named by its ERBTables row and need no row here.
   OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
                      of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
-                     field's text, or for a link the ValueField of the row it names), none
+                     field's text, or for a link the ValueField of the row it names), closure (a yes/no field: TRUE
+                     states that the facts stated of the row for the property OntologyLabel names are all it has;
+                     in OWL the individual typed "the property only to these"), none
   OntologyLabel, TypeOf, SubClassOf (for a type field: the class TypeOf is a kind of), DisjointClasses (for a type
   field: classes that share no member with TypeOf, owl:disjointWith), RowsAreDistinct (for a type field: the rows it
   says are members are distinct individuals, owl:AllDifferent), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional,
@@ -100,8 +102,9 @@ import ontology_form as of
 
 OntologyFormError = of.OntologyFormError
 
+CLOSED = "ClosedProperties"      # Things: the properties whose stated values are all the individual has (a closure)
 ROLES_OF_TABLES = ("class", "individuals", "relationship", "records", "property", "none")
-ROLES_OF_FIELDS = ("property", "type", "label", "seeAlso", "none")
+ROLES_OF_FIELDS = ("property", "type", "label", "seeAlso", "closure", "none")
 TYPE_PROPERTY = "isA"
 
 
@@ -468,6 +471,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
 
     # Pass 2: what each table says.
     by_id = {t["ThingId"]: t for t in things}
+    closures = {}       # an individual -> the properties whose stated values are all it has
     for name, table in tables:
         role, schema = roles[name], table["schema"]
         fields = {f["name"]: f for f in schema}
@@ -508,6 +512,18 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     add_property(pid, "datatype", source, Datatype=of.to_xsd(field.get("datatype")), DomainClass=class_id,
                                  HasOneCurrentValue=True, ValueFormula=str(value_formula))
                     axioms_of(pid, lambda k, t=name, f=fname: said.field(t, f, k), source)
+                    continue
+                if frole == "closure":
+                    # A closure: TRUE states that the values stated of the row's individual for the property (OntologyLabel)
+                    # are all it has. The ontology form holds it on the individual (Things.ClosedProperties), and its OWL
+                    # types the individual "the property only to these".
+                    closed_property = said.field(name, fname, "OntologyLabel")
+                    if not closed_property:
+                        raise OntologyFormError(f"{_said_where(source)} is a closure and names no property (OntologyLabel)")
+                    holds["unreadable"][f"{name}.{fname}"] = f"it states that the {closed_property} facts stated of the row are all it has (a closure), not a value"
+                    for row in table["data"]:
+                        if row.get(fname) is True:
+                            closures.setdefault(row[key], []).append(closed_property)
                     continue
                 if frole == "label":
                     holds["fields"][f"{name}.{fname}"] = "label"
@@ -782,6 +798,16 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
     for p in properties.values():
         order += 1
         p["SortOrder"] = order
+    if closures:
+        # A closure, as an ontology-form rulebook holds it (Things.ClosedProperties): only when one is said.
+        for individual, closed in closures.items():
+            for pid in closed:
+                if pid not in properties or properties[pid].get("PropertyKind") != "object":
+                    raise OntologyFormError(f"A closure is stated of {individual} for {pid!r}, which is no property that links two things")
+            by_id[individual][CLOSED] = ", ".join(sorted(closed))
+        if CLOSED not in {f["name"] for f in model["Things"]["schema"]}:
+            model["Things"]["schema"].append({"name": CLOSED, "datatype": "string", "type": "raw", "nullable": True,
+                                              "Description": "An individual: the properties (comma-separated) whose facts stated of it are all it has."})
     model["Things"]["data"] = [of._stored_row(model["Things"], t) for t in things]
     if any(p.get("ValueFormula") for p in properties.values()) and \
             "ValueFormula" not in {f["name"] for f in model["Properties"]["schema"]}:

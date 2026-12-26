@@ -58,6 +58,29 @@ class Reason(unittest.TestCase):
 """)
         self.assertEqual(facts(r), {("a", "attends", "b"), ("a", "a", "Person"), ("b", "a", "School")})
 
+    def test_a_class_that_can_have_no_member_is_named_and_the_individuals_are_still_answered_about(self):
+        # ROBOT stops at a class that can have no member and writes no answer, so a world with one (the Pizza tutorial's
+        # cheesey vegetable topping: a kind of two disjoint classes) came back as "HermiT did not reason over the file"
+        # (2026-12-25). The class is HermiT's finding; what holds of the individuals is asked again with it set aside.
+        r = owl_reasoner.reason(HEAD + """
+:Cheese a owl:Class ; owl:disjointWith :Vegetable . :Vegetable a owl:Class . :Topping a owl:Class .
+:Cheese rdfs:subClassOf :Topping . :Vegetable rdfs:subClassOf :Topping .
+:CheeseyVegetable a owl:Class ; rdfs:subClassOf :Cheese , :Vegetable .
+:a a :Cheese . :b a :Vegetable .
+""")
+        self.assertTrue(r["ran"], r)
+        self.assertTrue(r["consistent"])
+        self.assertEqual(r["unsatisfiable"], [NS + "CheeseyVegetable"])
+        self.assertEqual(facts(r), {("a", "a", "Cheese"), ("a", "a", "Topping"), ("b", "a", "Vegetable"), ("b", "a", "Topping")})
+        # Something stated to be one is a contradiction, as it always was.
+        r = owl_reasoner.reason(HEAD + """
+:Cheese a owl:Class ; owl:disjointWith :Vegetable . :Vegetable a owl:Class .
+:CheeseyVegetable a owl:Class ; rdfs:subClassOf :Cheese , :Vegetable .
+:a a :CheeseyVegetable .
+""")
+        self.assertTrue(r["ran"], r)
+        self.assertFalse(r["consistent"])
+
     def test_a_member_of_a_class_is_a_member_of_the_broader_class(self):
         # ROBOT asserts only the DIRECT types unless told otherwise, so a Student who is a Person because Student is a
         # kind of Person came back as a Student only, and the comparison called "is a Person" a fact HermiT does not

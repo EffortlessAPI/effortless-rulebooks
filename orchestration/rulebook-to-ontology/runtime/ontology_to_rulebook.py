@@ -539,8 +539,10 @@ def from_turtle(turtle: str) -> dict:
 
 def _definition(g, c, ids, classes, properties):
     """A defined class's owl:equivalentClass, as the ERBFields definition columns ({columns}, [its triples]), when it
-    has the shape a rulebook declares (domain_ontology: classes, and at most one restriction of one property with
-    one of hasValue, someValuesFrom, a minimum count); None for any other, which is kept as it is."""
+    has the shape a rulebook declares (domain_ontology; an ontology-form rulebook's ClassDefinitions): named classes
+    it is all of (IntersectionOf), at most one union of named classes (UnionOf), complements of named classes (NotIn:
+    OWL's complement, an open world's), and at most one restriction of one property with one of hasValue,
+    someValuesFrom, allValuesFrom (AllValuesFrom) or a minimum count; None for any other, which is kept as it is."""
     from rdflib import BNode, Literal, OWL, RDF, URIRef
     from rdflib.collection import Collection
     found = list(g.objects(c, OWL.equivalentClass))
@@ -558,22 +560,55 @@ def _definition(g, c, ids, classes, properties):
             walk = g.value(walk, RDF.rest)
         return out if walk is not None else None
 
-    if (node, RDF.type, OWL.Restriction) in g:
-        named, restriction = [], node
+    def shape(n):
+        """What a nameless part is: ("restriction" | "union" | "complement", ...) or None."""
+        predicates = {p for _, p, _ in own(n)}
+        if (n, RDF.type, OWL.Restriction) in g:
+            return ("restriction",)
+        if predicates == {RDF.type, OWL.unionOf} and (n, RDF.type, OWL.Class) in g:
+            head = g.value(n, OWL.unionOf)
+            listed, more = list(Collection(g, head)), list_cells(head)
+            if more is None or len(listed) < 2 or any(not isinstance(m, URIRef) or m not in classes for m in listed):
+                return None
+            return ("union", listed, own(n) + more)
+        if predicates == {RDF.type, OWL.complementOf} and (n, RDF.type, OWL.Class) in g:
+            other = g.value(n, OWL.complementOf)
+            if not isinstance(other, URIRef) or other not in classes:
+                return None
+            return ("complement", other, own(n))
+        return None
+
+    top = shape(node)
+    if top is not None:
+        named, nameless = [], [(node, top)]
     elif {p for _, p, _ in own(node)} == {RDF.type, OWL.intersectionOf} and (node, RDF.type, OWL.Class) in g:
         head = g.value(node, OWL.intersectionOf)
         listed, more = list(Collection(g, head)), list_cells(head)
         if more is None:
             return None
         named = [m for m in listed if isinstance(m, URIRef)]
-        nameless = [m for m in listed if isinstance(m, BNode)]
-        if any(m not in classes for m in named) or len(nameless) > 1 or (not nameless and len(named) < 2):
+        nameless = [(m, shape(m)) for m in listed if isinstance(m, BNode)]
+        if any(m not in classes for m in named) or any(kind is None for _, kind in nameless) or len(named) + len(nameless) < 2:
             return None
         cells += own(node) + more
-        restriction = nameless[0] if nameless else None
     else:
         return None
+    restrictions = [m for m, kind in nameless if kind[0] == "restriction"]
+    unions = [kind for _, kind in nameless if kind[0] == "union"]
+    complements = [kind for _, kind in nameless if kind[0] == "complement"]
+    if len(restrictions) > 1 or len(unions) > 1:
+        return None
+    if complements and not (named or unions or restrictions):
+        return None                 # (only what a member is not: no row says that)
     said["IntersectionOf"] = ", ".join(ids[m] for m in named) or None
+    if unions:
+        said["UnionOf"] = ", ".join(ids[m] for m in unions[0][1])
+        cells += unions[0][2]
+    if complements:
+        said["NotIn"] = ", ".join(ids[kind[1]] for kind in complements)
+        for kind in complements:
+            cells += kind[2]
+    restriction = restrictions[0] if restrictions else None
     if restriction is not None:
         triples = own(restriction)
         on = g.value(restriction, OWL.onProperty)
@@ -592,6 +627,8 @@ def _definition(g, c, ids, classes, properties):
             said["HasValue"] = str(value) if isinstance(value, Literal) else ids.get(value)
         elif set(rest) == {OWL.someValuesFrom} and rest[OWL.someValuesFrom] in classes:
             said["SomeValuesFrom"] = ids[rest[OWL.someValuesFrom]]
+        elif set(rest) == {OWL.allValuesFrom} and rest[OWL.allValuesFrom] in classes and not inverse:
+            said["AllValuesFrom"] = ids[rest[OWL.allValuesFrom]]
         elif set(rest) == {OWL.minQualifiedCardinality, OWL.onClass} and rest[OWL.onClass] in classes:
             said.update({"MinCount": int(rest[OWL.minQualifiedCardinality]), "OnClass": ids[rest[OWL.onClass]]})
         elif set(rest) == {OWL.minCardinality}:
@@ -645,7 +682,8 @@ def to_rulebook(path: Path, reasoning: bool = False, self_links: bool = True, pr
                 return rules.add(rulebook, self_links=self_links, property_switches=property_switches)
         definitions, settings = rules.given_by(ontology) if ontology is not None else ([], {})
         model = rules.add(from_turtle(text), self_links=self_links, property_switches=property_switches,
-                          definitions=definitions, settings=settings, clock=rules.clock_of(ontology) if ontology is not None else None)
+                          definitions=definitions, settings=settings, clock=rules.clock_of(ontology) if ontology is not None else None,
+                          closures=rules.closed_by(ontology) if ontology is not None else None)
         return rules.carry(ontology, model) if ontology is not None else model
     if path.suffix == ".json":
         rulebook = json.loads(text)

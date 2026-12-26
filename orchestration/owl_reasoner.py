@@ -93,6 +93,12 @@ def reason(turtle_text: str) -> dict:
     ``{"ran": True, "reasoner": ..., "consistent": bool, "assertions": [[s, p, o], ...]}`` with every class and
     object-property assertion about a named individual that is stated or entailed (IRIs). An inconsistent
     ontology entails everything, so it has no assertions.
+
+    ``"unsatisfiable"`` lists the classes HermiT says can have no member (a kind of two disjoint classes: the Pizza
+    tutorial's CheeseyVegetableTopping), when there are any. ROBOT stops at such a class and writes nothing, so the
+    assertions are then asked for a second time with each such class's own axioms left out (what it is a kind of, what
+    it is defined as, what it is disjoint with): the class is free, the ontology is otherwise the same, and what holds
+    of the individuals is read from that answer. A consistent ontology has no member of such a class.
     """
     ok, why = available()
     if not ok:
@@ -103,6 +109,28 @@ def reason(turtle_text: str) -> dict:
         import rdflib
     except ImportError:
         return {"ran": False, "reason": "rdflib is not installed (pip install rdflib): it reads what the reasoner wrote"}
+    answer = _reason_once(runner, rdflib, turtle_text)
+    if answer.get("unsatisfiable") and "assertions" not in answer:
+        # Classes that can have no member: HermiT's finding, kept. What holds of the individuals is asked again with
+        # those classes freed (their own axioms left out), since ROBOT writes no answer while one is there.
+        graph = rdflib.Graph().parse(data=turtle_text, format="turtle")
+        own = (rdflib.RDFS.subClassOf, rdflib.OWL.equivalentClass, rdflib.OWL.disjointWith)
+        for iri in answer["unsatisfiable"]:
+            for predicate in own:
+                graph.remove((rdflib.URIRef(iri), predicate, None))
+            graph.remove((None, rdflib.OWL.disjointWith, rdflib.URIRef(iri)))
+        again = _reason_once(runner, rdflib, graph.serialize(format="turtle"))
+        if not again.get("ran") or again.get("unsatisfiable"):
+            return {"ran": False, "refused": False, "unsatisfiable": answer["unsatisfiable"],
+                    "reason": "HermiT says these classes can have no member, and gave no answer about the individuals with them set aside: "
+                              + ", ".join(answer["unsatisfiable"]) + ". " + str(again.get("reason") or "")}
+        return {**again, "unsatisfiable": answer["unsatisfiable"]}
+    return answer
+
+
+def _reason_once(runner, rdflib, turtle_text: str) -> dict:
+    """One ROBOT run over the file (the OWL 2 DL profile, then HermiT): ``reason``'s answer, with ``unsatisfiable`` and
+    no ``assertions`` when ROBOT stopped at classes that can have no member."""
     with tempfile.TemporaryDirectory(prefix="owl-reasoner-") as tmp:
         src, out = Path(tmp) / "in", Path(tmp) / "out"
         src.mkdir()
@@ -134,6 +162,9 @@ def reason(turtle_text: str) -> dict:
         if "inconsistent" in log.lower():
             return {**result, "consistent": False, "assertions": []}
         reasoned = out / "reasoned.ttl"
+        unsatisfiable = sorted(set(re.findall(r"unsatisfiable:\s*<?([^\s>]+)>?", log)))
+        if unsatisfiable and (done.returncode != 0 or not reasoned.is_file()):
+            return {**result, "consistent": True, "unsatisfiable": unsatisfiable}
         if done.returncode != 0 or not reasoned.is_file():
             # HermiT refuses a file that is outside OWL 2 DL (a disjoint pair on a property that is transitive or
             # chained, a chain that feeds itself): that is its answer, in its own words.
