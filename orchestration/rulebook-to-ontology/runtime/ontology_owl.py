@@ -503,7 +503,9 @@ def defined_by_rows(rulebook: dict) -> tuple:
     nobody attends") is left out, and so is one that compares two individuals' values (CompareValue, CompareOp,
     CompareToValue: OWL 2 has no way to compare a value of one individual with a value of another), one that says the
     classes a member is not of over the facts in hand (NotIn with IsClosedWorld, a closed-world complement: OWL
-    concludes no absence), and one that reads a class left out: absence concludes nothing in an open world. A union
+    concludes no absence), and one that reads a class left out: absence concludes nothing in an open world. So is one
+    whose HasValue names, as the value of a link, an individual the ontology does not have (it left, or has not joined):
+    nobody can be one. A union
     (UnionOf) is owl:unionOf, "every value is of the class" (AllValuesFrom) is owl:allValuesFrom, and NotIn without
     IsClosedWorld is owl:complementOf: each is written. Where a definition counts (a least number above one), the individuals are declared distinct
     (owl:AllDifferent): OWL does not assume two names are two things, and the rulebook's own count does.
@@ -530,9 +532,15 @@ def defined_by_rows(rulebook: dict) -> tuple:
                               "complement OWL cannot conclude (an open world never concludes that a membership does not hold)")
         else:
             derived = [p for p in (said.get("OnProperty"),) if p in properties and not of._blank(properties[p].get("ValueFormula"))]
+            on = said.get("OnProperty")
             if derived:
                 left_out[name] = (f"{name}: it reads {derived[0]}, a derived value (erb:valueFormula) that the rulebook's engines "
                                   "compute and an OWL reasoner cannot, so a reasoner would conclude no member")
+            elif said.get("HasValue") is not None and on in properties and properties[on].get("PropertyKind") == "object" \
+                    and (said["HasValue"] not in have or have[said["HasValue"]]["Kind"] != "individual"):
+                # (it has left the world, or has not joined: the row stands, nobody is a member, and the file has no individual to name)
+                left_out[name] = (f"{name}: it has {on} to {said['HasValue']}, which is no individual of the ontology (it has left, or "
+                                  "is not there yet): nobody can be one, and the file has no such individual to name")
     for said in definitions:        # (a definition that reads a class left out goes with it)
         name = said["Class"]
         reads = [c for c in reasoning._list(said.get("IntersectionOf")) + reasoning._list(said.get(reasoning.COMPLEMENT)) + reasoning._list(said.get(reasoning.UNION))
