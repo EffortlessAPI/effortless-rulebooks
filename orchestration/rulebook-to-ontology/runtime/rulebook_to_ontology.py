@@ -58,12 +58,15 @@ def is_ontology_form(rulebook: dict) -> bool:
 PROFILES = ("exact-source",)
 
 
-def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str | None = None, definitions=None) -> dict:
+def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str | None = None, definitions=None, only=None) -> dict:
     """{file name: text} for the forms of one rulebook. ``profile="exact-source"`` adds, for each vocabulary the
     rulebook's terms are linked to as the same terms, ``<stem>.<VocabularyId>.ttl``: that source's graph and nothing
     else (``ontology_owl.exact_source``). ``definitions``: as ``ontology_owl.to_owl``'s (False leaves out the classes
     the rulebook defines as rows of ClassDefinitions; the default writes them). A rulebook of tables written from an
-    ontology-form rulebook holds those rows too (``reasoning.keep_definitions``), and says them the same way."""
+    ontology-form rulebook holds those rows too (``reasoning.keep_definitions``), and says them the same way.
+    ``only``: the names of the files wanted; each of the others is not made at all (a caller that reads one form
+    never pays to lay out, or to write, the rest: the concept and ontology forms are two whole documents laid out,
+    the SHACL shapes a second reading of the rulebook)."""
     if profile is not None and profile not in PROFILES:
         raise OntologyFormError(f"-p profile={profile!r}: the profiles are {', '.join(PROFILES)}")
     marker = of._form_marker(rulebook)
@@ -73,7 +76,7 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
             f"it is laid over its base ontology, not read on its own. Give the ontology it came from.")
     extra, declared = [], False
     if is_ontology_form(rulebook):
-        ontology, concepts, stated = rulebook, of.extract(rulebook), False
+        ontology, concepts, stated = rulebook, None, False        # (its concept form is extracted when it is asked for, below)
     elif domain_ontology.has_declarations(rulebook):
         # A domain model: its ERBTables and ERBFields say what its tables and fields are in the ontology.
         (ontology, extra), concepts, stated, declared = domain_ontology.build(rulebook), rulebook, True, True
@@ -100,13 +103,14 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
         names, derived = None, []
     reading = formulas.read(rulebook, ontology, names, derived, namespace, stated)
     extra = extra + reading.extra
-    out = {
-        f"{stem}.concepts.json": rulebook_layout.format_document(concepts),
-        f"{stem}.ontology.json": rulebook_layout.format_document(ontology),
-        f"{stem}.ttl": oo.to_owl(_with_definitions(ontology, rulebook), namespace=namespace, stated=stated, extra=extra,
-                                  functional=stated, definitions=definitions),
-        f"{stem}.shapes.ttl": shapes.to_shacl(ontology, namespace=namespace, stated=stated, additions=reading.shapes),
+    makers = {
+        f"{stem}.concepts.json": lambda: rulebook_layout.format_document(of.extract(rulebook) if concepts is None else concepts),
+        f"{stem}.ontology.json": lambda: rulebook_layout.format_document(ontology),
+        f"{stem}.ttl": lambda: oo.to_owl(_with_definitions(ontology, rulebook), namespace=namespace, stated=stated, extra=extra,
+                                         functional=stated, definitions=definitions),
+        f"{stem}.shapes.ttl": lambda: shapes.to_shacl(ontology, namespace=namespace, stated=stated, additions=reading.shapes),
     }
+    out = {name: make() for name, make in makers.items() if only is None or name in only}
     if profile == "exact-source":
         sources = sorted({link.get("Vocabulary") for link in (ontology.get("VocabularyLinks") or {}).get("data", [])
                           if link.get("Relation") in oo.IDENTITY_RELATIONS})
@@ -114,7 +118,10 @@ def forms(rulebook: dict, stem: str, namespace: str | None = None, profile: str 
             raise OntologyFormError("-p profile=exact-source: no term of the rulebook is linked to an outside vocabulary "
                                     "as the same term (VocabularyLinks Relation " + ", ".join(oo.IDENTITY_RELATIONS) + ")")
         for vocabulary in sources:
-            out[f"{stem}.{vocabulary}.ttl"] = oo.exact_source(ontology, vocabulary, namespace=namespace, stated=stated)
+            if only is None or f"{stem}.{vocabulary}.ttl" in only:
+                out[f"{stem}.{vocabulary}.ttl"] = oo.exact_source(ontology, vocabulary, namespace=namespace, stated=stated)
+    if only is not None and set(only) - set(out):
+        raise OntologyFormError(f"forms(only=...) names {', '.join(sorted(set(only) - set(out)))}, which are no form of this rulebook")
     return out
 
 
