@@ -137,10 +137,27 @@ class Reason(unittest.TestCase):
         self.assertEqual(facts(r), {("a", "friend", "b"), ("b", "friend", "a"), ("a", "friend", "a"), ("b", "friend", "b")})
 
 
+def without_carried_kinds(rulebook):
+    """The rulebook without the kinds of fact the world brings and the platform carries (Properties.IsCarried).
+
+    The stored rows' own engine concludes nothing of such a kind (it has no candidate rows: the project's
+    app/lib/candidates.mjs), and the world's tables conclude it; the app hands HermiT's comparison the tables' conclusions
+    for a world that brings one (app/lib/owl.mjs, fromTables), and the project's testing/app/owl-reasoner.test.mjs holds
+    that. These tests hand compare the stored rows' Holds, so they ask about the kinds those rows conclude. Until
+    2026-12-28 they kept the town's carried kinds (isClassmateOf, symmetric; teachesAt, a chain), and HermiT's
+    conclusions of them were read as facts the rulebook lacks: Dax is classmate of Donny, Rory of Cleo, Ms Carter
+    teaches at Bremen Elementary."""
+    carried = {p["PropertyId"] for p in rulebook["Properties"]["data"] if p.get("IsCarried") is True}
+    rulebook["Properties"]["data"] = [p for p in rulebook["Properties"]["data"] if p["PropertyId"] not in carried]
+    rulebook["PropertyAxioms"]["data"] = [a for a in rulebook["PropertyAxioms"]["data"] if not carried & {a.get(k) for k in ("Property", "First", "Second")}]
+    rulebook["Statements"]["data"] = [s for s in rulebook["Statements"]["data"] if s["Property"] not in carried]
+    return rulebook
+
+
 @unittest.skipUnless(OK, f"HermiT cannot be asked here: {WHY}")
 class Compare(unittest.TestCase):
     def setUp(self):
-        self.rulebook = json.loads(SOUTH_PARK.read_text(encoding="utf-8"))
+        self.rulebook = without_carried_kinds(json.loads(SOUTH_PARK.read_text(encoding="utf-8")))
 
     def test_the_built_south_park_rulebook_agrees_exactly(self):
         r = owl_reasoner.compare(self.rulebook, SOUTH_PARK.name)
