@@ -1038,6 +1038,15 @@ def _find_java(folder: Path):
     return None
 
 
+def _starts(java: Path) -> bool:
+    """Whether this java runs at all. macOS empties the temporary folder of files nobody has read for three days, one by one, so a JRE
+    fetched days ago can keep its bin/java and lose lib/jvm.cfg ("could not open jvm.cfg" on every run, 2026-12-27)."""
+    try:
+        return subprocess.run([str(java), '-version'], capture_output=True, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def _local_robot():
     """(java, robot.jar) of the private copy, fetched on first use. Raises RuntimeError saying what is missing."""
     import hashlib
@@ -1045,6 +1054,9 @@ def _local_robot():
     jar = ROBOT_LOCAL_HOME / f'robot-{ROBOT_VERSION}.jar'
     jre = ROBOT_LOCAL_HOME / 'jre'
     java = _find_java(jre) if jre.is_dir() else None
+    if java is not None and not _starts(java):
+        shutil.rmtree(jre)                   # (what the cleaning left of it: fetched whole again below)
+        java = None
     if java is not None and jar.is_file():
         return java, jar
     ROBOT_LOCAL_HOME.mkdir(parents=True, exist_ok=True)
