@@ -297,6 +297,69 @@ class SelfLinks(unittest.TestCase):
         self.assertEqual(sorted(r["onlyReasoner"]), self.self_links)
 
 
+@unittest.skipUnless(OK, f"HermiT cannot be asked here: {WHY}")
+class Definitions(unittest.TestCase):
+    """The file HermiT reads states the classes the rulebook defines wherever OWL 2 DL can, and the closures (2026-12-28: until
+    then it stated none, so HermiT could vouch for no defined class, and the open-worlds validator marked a pizza's Vegetarian
+    "by the engines alone"). A membership HermiT concludes of one is held fact for fact; one the rows hold of a definition the
+    file leaves out is listed, never held; a definition that reads a kind switched out of the ontology is left out by name.
+    The open-worlds project holds the same through its app (testing/app/validator-defined-classes.test.mjs)."""
+
+    def setUp(self):
+        self.rb = json.loads(SOUTH_PARK.read_text(encoding="utf-8"))
+        row = next(s for s in self.rb["Statements"]["data"] if s["StatementId"] == "Rory|isJuggler|true")
+        row["IsStated"] = row["IsInEffect"] = True
+        for p in self.rb["Properties"]["data"]:
+            if p["PropertyId"] == "isJuggler":
+                p["IsOutOfOntology"] = False
+
+    def hold(self, subject, cls):
+        template = self.rb["Statements"]["data"][0]
+        self.rb["Statements"]["data"].append({**template, "StatementId": f"{subject}|isA|{cls}", "Subject": subject, "Property": "isA", "ObjectThing": cls,
+                                              "ObjectValue": None, "IsStated": False, "IsInEffect": False, "Holds": True, "PendingUnit": 0, "Name": f"{subject} is a {cls}"})
+
+    def test_hermit_says_who_is_of_a_defined_class(self):
+        read = owl_reasoner.reading(self.rb)
+        self.assertTrue(read["ran"] and read["consistent"], read)
+        self.assertIn(["Rory", "isA", "Juggles"], read["facts"])
+        self.assertIn("Juggles", read["definitions"]["written"])
+        self.assertRegex(read["definitions"]["leftOut"]["EmptyBuilding"], "closed-world count")
+        plain = owl_reasoner.reading(self.rb, definitions=False)
+        self.assertNotIn(["Rory", "isA", "Juggles"], plain["facts"])
+        self.assertEqual((plain["definitions"]["asked"], plain["definitions"]["written"]), (False, []))
+
+    def test_a_membership_the_rows_lack_is_a_difference_and_one_they_hold_agrees(self):
+        r = owl_reasoner.compare(self.rb, "rows that hold no membership of a defined class", definitions=True)
+        self.assertTrue(r["ran"], r)
+        self.assertIn("Rory isA Juggles", r["onlyReasoner"], "HermiT concludes it and the rows do not: a difference, never excused")
+        self.hold("Rory", "Juggles")
+        r = owl_reasoner.compare(self.rb, "rows that hold it", definitions=True)
+        self.assertNotIn("Rory is a Juggles", r["onlyReasoner"] + r["onlyHere"])
+        self.assertNotIn("Rory isA Juggles", r["onlyReasoner"])
+        # Asked without the definitions, the membership is no fact HermiT can be held to: listed, not held.
+        r = owl_reasoner.compare(self.rb, "the same rows, the file stating no definition")
+        self.assertIn("Rory is a Juggles", r["notInFile"])
+        self.assertNotIn("Rory is a Juggles", r["onlyHere"])
+
+    def test_a_membership_of_a_definition_the_file_leaves_out_is_listed_not_held(self):
+        school = "Rory"         # (the comparison holds facts, whatever they say: an engine with a fault could hold this one)
+        self.hold(school, "EmptyBuilding")
+        r = owl_reasoner.compare(self.rb, "rows that hold a closed-world membership", definitions=True)
+        self.assertIn(f"{school} is a EmptyBuilding", r["notInFile"])
+        self.assertNotIn(f"{school} is a EmptyBuilding", r["onlyHere"])
+        self.assertRegex(r["definitions"]["leftOut"]["EmptyBuilding"], "closed-world count")
+
+    def test_a_definition_that_reads_a_kind_switched_out_is_left_out_by_name(self):
+        for p in self.rb["Properties"]["data"]:
+            if p["PropertyId"] == "isJuggler":
+                p["IsOutOfOntology"] = True
+        read = owl_reasoner.reading(self.rb)
+        self.assertTrue(read["ran"], read)
+        self.assertNotIn("Juggles", read["definitions"]["written"])
+        self.assertRegex(read["definitions"]["leftOut"]["Juggles"], "switched out of the ontology")
+        self.assertNotIn(["Rory", "isA", "Juggles"], read["facts"])
+
+
 HERS = ("inverse", "symmetric", "chain", "domain", "disjoint")
 
 
