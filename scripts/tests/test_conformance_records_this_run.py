@@ -150,7 +150,7 @@ class ARunThatIsNotGreenFails(unittest.TestCase):
             saved = (run_conformance.run_harness, run_conformance.record_rows, run_conformance.run_report_generator,
                      run_conformance.print_curated_report_list, sys.argv)
             run_conformance.run_harness = lambda slug, domain_dir, allow: results_path
-            run_conformance.record_rows = lambda path, run_row, rows: recorded.append((run_row, rows))
+            run_conformance.record_rows = lambda path, run_row, rows, judgement: recorded.append((run_row, rows))
             run_conformance.run_report_generator = lambda slug, domain_dir: Path(tmp) / "report.html"
             run_conformance.print_curated_report_list = lambda domain_dir, report: None
             sys.argv = ["run-conformance.py", "acme-llc", "--skip-build"]

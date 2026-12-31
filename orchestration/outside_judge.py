@@ -51,6 +51,7 @@ import importlib.util
 import json
 import math
 import sys
+import traceback
 from collections import Counter
 from pathlib import Path
 
@@ -748,7 +749,8 @@ def record(testing_dir, said):
 
 def judge_project(slug, rulebook, testing_dir, blank_logic):
     """Judge the answers Postgres gave in this project's run, and write the result beside them. A question that cannot be put (answers
-    from other rows, a rulebook that is an ontology itself) is written as not run, with why: the run it belongs to stands."""
+    from other rows, a rulebook that is an ontology itself, HermiT out of time or out of reach) is written as not run, with why: the run
+    it belongs to stands."""
     folder = Path(testing_dir) / POSTGRES / "test-answers"
     try:
         if not folder.is_dir():
@@ -757,6 +759,9 @@ def judge_project(slug, rulebook, testing_dir, blank_logic):
         said = judge(rulebook, answers, blank_logic, stem=slug)
     except OutsideJudgeError as e:
         said = {"ran": False, "reason": str(e)}
+    except Exception as e:                  # (the run's grades are made: a judge that breaks is said in full, and does not lose them)
+        traceback.print_exc()
+        said = {"ran": False, "reason": f"the outside judge stopped on an error: {type(e).__name__}: {e}"}
     return record(testing_dir, said)
 
 

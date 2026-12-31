@@ -4,15 +4,19 @@
 A reader found the README's results table with 16 rows under the words "17 of 17" (2026-12-17), and the
 headline resting on six values. So the README no longer states a result by hand: the block between the
 two markers is this script's output, made from `ConformanceRuns` / `ConformanceResults` (each project's
-most recent recorded run, and for every project and engine its most recent result) and from
-`RulebookDomains` (how many projects there are).
+most recent recorded run, and for every project and engine its most recent result), from
+`OutsideJudgements` (what HermiT concluded about the values Postgres gave in that run) and from
+`RulebookDomains` (where each project is).
 
     python3 scripts/readme-results.py            # print the block
     python3 scripts/readme-results.py --check    # exit 1 when README.md does not hold it
     python3 scripts/readme-results.py --write    # put it into README.md
 
+The owner's rule for its words (2026-12-31): no exact count of examples or of substrates in a sentence, and no commentary on what a result fails to
+show. A score is a row of a table with its date.
+
 Run --write after a conformance run or a corpus run has been recorded. It states stored values only
-(Score, FieldsTested, FieldsPassed, RanOn): nothing here is computed again.
+(Score, FieldsTested, FieldsPassed, RanOn, ValuesAgreed, ValuesDisagreed, ValuesOutside) and their totals.
 """
 import json
 import sys
@@ -22,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RULEBOOK = ROOT / 'effortless-rulebook' / 'effortless-rulebook.json'
 README = ROOT / 'README.md'
 START, END = '<!-- results:start (scripts/readme-results.py) -->', '<!-- results:end -->'
-# The project every engine is pointed at, however small: the README shows its run engine by engine.
+# The example built to the most engines: the README shows its results engine by engine.
 BREADTH = 'domain-acme-llc'
 
 
@@ -34,83 +38,76 @@ def is_100(result):
     return float(result['Score']) == 100.0
 
 
+def latest_results(runs, results):
+    """(project, engine) -> its most recent result."""
+    latest = {}
+    for x in results:
+        key = (runs[x['Run']]['Domain'], x['SubstrateName'])
+        if key not in latest or runs[x['Run']]['RanOn'] > runs[latest[key]['Run']]['RanOn']:
+            latest[key] = x
+    return latest
+
+
+def under_100(latest):
+    """The most recent results that are a score under 100 (a run that compared no value gave no score)."""
+    return sorted(((k, x) for k, x in latest.items() if not is_100(x) and (x.get('FieldsTested') or float(x['Score']) > 0)), key=lambda kx: kx[0])
+
+
+def right(x):
+    return f"{n(x['FieldsPassed'])} of {n(x['FieldsTested'])}" if x.get('FieldsTested') else ''
+
+
 def block():
     rb = json.loads(RULEBOOK.read_text())
     domains = {d['DomainId']: d for d in rb['RulebookDomains']['data']}
     runs = {r['ConformanceRunId']: r for r in rb['ConformanceRuns']['data']}
     results = rb['ConformanceResults']['data']
-
+    judged_in = {j['Run']: j for j in rb['OutsideJudgements']['data']}    # run -> what HermiT found of it
     latest_run = {}                       # project -> its most recent run
     for r in runs.values():
         if r['Domain'] not in latest_run or r['RanOn'] > latest_run[r['Domain']]['RanOn']:
             latest_run[r['Domain']] = r
-    of_run, latest_result = {}, {}        # run -> its results; (project, engine) -> most recent result
+    latest_result = latest_results(runs, results)
+    of_run = {}
     for x in results:
-        run = runs[x['Run']]
         of_run.setdefault(x['Run'], []).append(x)
-        key = (run['Domain'], x['SubstrateName'])
-        if key not in latest_result or run['RanOn'] > runs[latest_result[key]['Run']]['RanOn']:
-            latest_result[key] = x
 
     def link(domain_id):
         d = domains[domain_id]
         return f"[{d['RelativePath'].rstrip('/').split('/')[-1]}]({d['RelativePath']})"
 
-    rows = []                             # (values, project, day, results of its latest run)
+    def hermit(run_id):
+        """The three HermiT cells of a project's row: values judged, agreed, disagreed."""
+        j = judged_in.get(run_id)
+        if j is None or not j['WasRun']:
+            return '' if j is None else 'not run', '', ''
+        return tuple(n(v) for v in (j['ValuesAgreed'] + j['ValuesDisagreed'], j['ValuesAgreed'], j['ValuesDisagreed']))
+
+    rows = []                             # (values, project, its latest run, that run's results)
     for domain_id, run in latest_run.items():
-        xs = [x for x in of_run.get(run['ConformanceRunId'], []) if x.get('FieldsTested')]
+        xs = sorted((x for x in of_run.get(run['ConformanceRunId'], []) if x.get('FieldsTested')), key=lambda x: x['SubstrateName'])
         if xs:
-            rows.append((max(int(x['FieldsTested']) for x in xs), domain_id, run['RanOn'][:10], sorted(xs, key=lambda x: x['SubstrateName'])))
+            rows.append((max(int(x['FieldsTested']) for x in xs), domain_id, run, xs))
     rows.sort(key=lambda r: (-r[0], r[1]))
-    several = [r for r in rows if len(r[3]) > 1 and r[1] != BREADTH]
-    alone = [r for r in rows if len(r[3]) == 1]
+    asked = [j for j in (judged_in.get(r[2]['ConformanceRunId']) for r in rows) if j and j['WasRun']]
+    agreed, disagreed = (sum(j[c] for j in asked) for c in ('ValuesAgreed', 'ValuesDisagreed'))
 
-    kinds = {}
-    for d in domains.values():
-        kinds[d['Kind']] = kinds.get(d['Kind'], 0) + 1
-    out = [START, '']
-    out.append(f"**{kinds.get('example', 0) + kinds.get('toy', 0)} projects** are in the catalog ({kinds.get('example', 0)} examples and {kinds.get('toy', 0)} toys), "
-               f"and {len(rows)} of them have a recorded run with something to grade. The tables below are each project's most recent recorded run.")
-    out += ['', '### Several engines, one rulebook', '',
-            'Each engine listed computed every value of the project and was compared with the answer key, value by value.', '',
-            '| Project | Values compared | Engines at 100% | Not at 100% | Run |', '|---|---:|---|---|---|']
-    for values, domain_id, day, xs in several:
+    out = [START, '', '### Results by example', '',
+           "Each example's most recent run. An engine at 100% gave the answer key's value for each derived value of the example. HermiT was asked what "
+           f"Postgres concluded, and agreed on {n(agreed)} values" + (f' and disagreed on {n(disagreed)}.' if disagreed else '.'), '',
+           '| Example | Values | Engines at 100% | HermiT judged | Agreed | Disagreed | Run |', '|---|---:|---|---:|---:|---:|---|']
+    for values, domain_id, run, xs in rows:
         good = ', '.join(f"`{x['SubstrateName']}`" for x in xs if is_100(x))
-        bad = ', '.join(f"`{x['SubstrateName']}` {n(x['FieldsPassed'])} of {n(x['FieldsTested'])}" for x in xs if not is_100(x))
-        out.append(f"| {link(domain_id)} | {n(values)} | {good} | {bad} | {day} |")
+        out.append(f"| {link(domain_id)} | {n(values)} | {good} | {' | '.join(hermit(run['ConformanceRunId']))} | {run['RanOn'][:10]} |")
+    out.append(f"| **Total** | | | {n(agreed + disagreed)} | {n(agreed)} | {n(disagreed)} | |")
 
-    out += ['', '### One engine: the build runs, and nothing more is claimed', '',
-            f"{len(alone)} projects are graded on one engine only. For the {sum(1 for r in alone if r[3][0]['SubstrateName'] == 'effortless-postgres')} where that engine is "
-            "`effortless-postgres`, the result is Postgres compared with an answer key Postgres made: it shows the rulebook builds, loads and "
-            "answers, and says nothing about two engines agreeing.", '',
-            ', '.join(f"{link(domain_id)} ({n(values)}{'' if xs[0]['SubstrateName'] == 'effortless-postgres' else ', `' + xs[0]['SubstrateName'] + '`'}"
-                      f"{'' if is_100(xs[0]) else ', ' + n(xs[0]['FieldsPassed']) + ' passed'})" for values, domain_id, day, xs in alone) + '.']
+    out += ['', '### ACME, engine by engine', '', f'The most recent result of each engine on {link(BREADTH)}.', '', '| Engine | Values right | Run |', '|---|---:|---|']
+    out += [f"| `{s}` | {right(x)} | {runs[x['Run']]['RanOn'][:10]} |" for (d, s), x in sorted(latest_result.items()) if d == BREADTH]
 
-    b = next((r for r in rows if r[1] == BREADTH), None)
-    if b:
-        values, domain_id, day, xs = b
-        out += ['', f'### Every pipeline, on {n(values)} values', '',
-                f"{link(domain_id)} is three customers and two computed fields: {n(values)} values of text joined together. Its run of {day} graded "
-                f"{len(xs)} engines:", '', '| Engine | Values right |', '|---|---|']
-        out += [f"| `{x['SubstrateName']}` | {n(x['FieldsPassed'])} of {n(x['FieldsTested'])} |" for x in xs]
-        older = sorted((s, x) for (d, s), x in latest_result.items() if d == domain_id and x['Run'] != latest_run[domain_id]['ConformanceRunId'])
-        if older:
-            out += ['', 'Not in that run, and last graded earlier: ' + ', '.join(
-                f"`{s}` ({n(x['FieldsPassed'])} of {n(x['FieldsTested'])}, {runs[x['Run']]['RanOn'][:10]})" for s, x in older if x.get('FieldsTested')) + '.']
-        out += ['', 'That shows each pipeline is wired from the rulebook to a running artifact and back to a grade. It does not show that those '
-                'engines hold the rules of a real domain: for that, read the first table.']
-
-    short = sorted(((d, s), x) for (d, s), x in latest_result.items() if not is_100(x) and d != BREADTH)
-    out += ['', '### Where an engine fell short', '',
-            'For every project and engine, the most recent result that was not 100%. These are results, never hidden and never made "informational":', '']
-    for (d, s), x in short:
-        day = runs[x['Run']]['RanOn'][:10]
-        if x.get('FieldsTested'):
-            out.append(f"- `{s}` on {link(d)}: {n(x['FieldsPassed'])} of {n(x['FieldsTested'])} ({float(x['Score']):.1f}%), {day}")
-        elif float(x['Score']) == 0:
-            out.append(f"- `{s}` on {link(d)}: no values were compared, {day}")
-        else:
-            out.append(f"- `{s}` on {link(d)}: {float(x['Score']):.1f}%, {day}")
+    under = under_100(latest_result)
+    if under:
+        out += ['', '### Scores under 100%', '', '| Example | Engine | Values right | Score | Run |', '|---|---|---:|---:|---|']
+        out += [f"| {link(d)} | `{s}` | {right(x)} | {float(x['Score']):.1f}% | {runs[x['Run']]['RanOn'][:10]} |" for (d, s), x in under]
     out += ['', END]
     return '\n'.join(out)
 

@@ -63,7 +63,7 @@ _The repo-governing rulebook: every governed project including the root, witness
 
 | Name | Purpose | Architecture | Entry Point | Portal URL | Proxy URL | Repository Root | Domain Count ƒ | Skill Count ƒ | Consistency Rule Count ƒ | Phase Count ƒ | Toy Domain Count ƒ | Deprecated Skill Count ƒ | Priced Phase Count ƒ | Story Total ƒ | Open Finding Total ƒ | Isolated Skill Count ƒ | Done Story Total ƒ | Toy Share ƒ | Clean Domain Count ƒ | Satisfied Rule Count ƒ | Cardless Domain Count ƒ | Weighted Done Total ƒ | Avg Phase Done Percent ƒ | Consistency Percent ƒ | Rule Compliance Percent ƒ | Shippable Tab Count ƒ | Healthy Skill Count ƒ | Programme Progress Percent ƒ | Is Repo Consistent ƒ | Layout Slot Count ƒ | Fully Implemented Count ƒ | Runner Capability Count ƒ | Decided Capability Count ƒ | Resolved Capability Count ƒ | Is Runner Inventory Complete ƒ | Is Runner Succession Complete ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Effortlessly Invariant Rulesbooks | One repo, one shape. Every Effortless project — showcase examples and toys alike, the legacy runner included — is laid out the same way so any effortless-rulebook-project viewer or editor can open any of them interchangeably; this rulebook records the shape, grades every project against it, and tracks the programme that makes the repo consistent. | Repo root is itself an Effortless project (effortless.json + effortless-rulebook/). rulebook-examples/<slug>/ are fully implemented projects; toy-rulebooks/<slug>/ implement a piece or two. The filesystem is authoritative; RulebookDomains mirrors it. | ./start.sh | — | — | ./ | 44.0 | 37.0 | 30.0 | 5.0 | 26.0 | 1.0 | 5.0 | 54.0 | 47.0 | 4.0 | 50.0 | 59.0 | 33.0 | 17.0 | 16.0 | 134.0 | 92.0 | 75.0 | 57.0 | 5.0 | 32.0 | 92.0 | false | 22.0 | 28.0 | 12.0 | 12.0 | 11.0 | true | false |
+| Effortlessly Invariant Rulesbooks | One repo, one shape. Every Effortless project — showcase examples and toys alike, the legacy runner included — is laid out the same way so any effortless-rulebook-project viewer or editor can open any of them interchangeably; this rulebook records the shape, grades every project against it, and tracks the programme that makes the repo consistent. | Repo root is itself an Effortless project (effortless.json + effortless-rulebook/). rulebook-examples/<slug>/ are fully implemented projects; toy-rulebooks/<slug>/ implement a piece or two. The filesystem is authoritative; RulebookDomains mirrors it. | ./start.sh | — | — | ./ | 44.0 | 37.0 | 30.0 | 5.0 | 26.0 | 1.0 | 5.0 | 54.0 | 64.0 | 4.0 | 50.0 | 59.0 | 22.0 | 17.0 | 16.0 | 134.0 | 92.0 | 50.0 | 57.0 | 5.0 | 32.0 | 92.0 | false | 22.0 | 0.0 | 12.0 | 12.0 | 11.0 | true | false |
 
 _ƒ marks a computed column._
 
@@ -184,7 +184,7 @@ _ƒ marks a computed column._
 | Name | A defined attribute. | — |
 | Kind | A defined attribute. | _airtable \| admin-portal \| llm-direct \| manual-json \| reverse-sync_ |
 | Direction | A defined attribute. | _input (writes into rulebook) \| output (reads from rulebook) \| bidirectional_ |
-| Required | True when an empty string. | _False for all input spokes — any one is sufficient, none is required_ |
+| Required | A defined attribute. | _False for all input spokes — any one is sufficient, none is required_ |
 | Purpose | A defined attribute. | — |
 | Authority | A defined attribute. | _On conflict, the rulebook JSON wins; spokes are the editors, not the SSoT_ |
 | Is Bidirectional | True when the direction is “bidirectional”. | _Order 1. Spoke both reads and writes the hub._ |
@@ -212,7 +212,7 @@ _ƒ marks a computed column._
 | **Rulebook Domain** | Customer ontologies: each domain has its own rulebook + substrate generation. Domains form a TREE — ParentDomainId links a more-elaborate domain back to the simpler one it grew out of (e.g. Talisman ADVANCED ← Talisman BASIC). The UI uses this to present related rulebooks as a set rather than a flat list, and to drive 'next step in the progression' navigation. | — |
 | Area | A defined attribute. | _Witnessed physical container: root, rulebook-examples, or toy-rulebooks. Classification is derived separately._ |
 | Kind | A defined attribute. | _Declared classification: root \| toy \| example. A toy is a statement of intent (a small teaching rulebook), not a count of files; change this value to re-classify a project. The folder it lives in is witnessed separately as Area._ |
-| Is Intentional Exception | True when an empty string. | _True only for the two doctrine-sanctioned containers that deliberately carry no rulebook (naked-claude-vs-effortless-claude, volunteer-shift-scheduler-demo)._ |
+| Is Intentional Exception | A defined attribute. | _True only for the two doctrine-sanctioned containers that deliberately carry no rulebook (naked-claude-vs-effortless-claude, volunteer-shift-scheduler-demo)._ |
 | Name | The same as its domain name. | _Order 1. Display alias (calculated). Order 1._ |
 | Domain Name | A defined attribute. | — |
 | Relative Path | A defined attribute. | _rulebook-examples/{domain}/ — each domain is a self-contained Effortless project_ |
@@ -285,9 +285,9 @@ _ƒ marks a computed column._
 
 | Area | Kind | Is Intentional Exception | Name ƒ | Domain Name | Relative Path | Rulebook Path | Complexity Level | Table Count | Key Features | Purpose | Progression Note | Slug ƒ | Is Toy ƒ | Toy Flag ƒ | Has Rulebook ƒ | Finding Count ƒ | Flavor Card Count ƒ | Child Domain Count ƒ | Expected Rulebook Path ƒ | Open Finding Count ƒ | Has Flavor Card ƒ | Is Progression Root ƒ | Is Standard Layout ƒ | Is Fully Consistent ƒ | Clean Flag ƒ | Consistency Grade ƒ | Needs Flavor Card ƒ | Needs Flavor Flag ƒ | Layout Flag ƒ | Conformance Score ƒ | Is Showcase Ready ƒ | Conformance Band ƒ | Showcase Flag ƒ | Slot Witness Count ƒ | Conformance Run Count ƒ | Present Slot Count ƒ | Implementation Gap Count ƒ | Universal Gap Count ƒ | Slot Coverage Percent ƒ | Required Slot Count ƒ | Required Present Count ƒ | Required Gap Count ƒ | Is Fully Implemented ƒ | Fully Implemented Flag ƒ | Required Slot Coverage Percent ƒ | Expected Area ƒ | Is Misfiled ƒ | Readiness State ƒ | Test Suite Count ƒ | Runnable Suite Count ƒ | Gradable Suite Count ƒ | Corpus Attempt Count ƒ | Latest Attempt Count ƒ | Latest Green Count ƒ | Latest Fully Green Count ƒ | Is Green in Latest Corpus Run ƒ | Corpus Test State ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| toy-rulebooks | toy | false | ACME Corporation | ACME Corporation | toy-rulebooks/acme-corporation/ | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | advanced | 6 | Hub promotion candidate; demonstrates rulebook-first workflow | Enterprise demo: ACME Corp operations | Independent root for the ACME enterprise progression. Targets all 15+ substrates; serves as the wide-coverage demo for license-quality transpilers. | acme-corporation | true | 1.0 | true | 1.0 | 1.0 | 1.0 | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | 0.0 | true | true | true | true | 1.0 | clean | false | 0.0 | 1.0 | 4.0 | false | exemplary | 0.0 | 22.0 | 7.0 | 18.0 | 1.0 | 0.0 | 82.0 | 13.0 | 13.0 | 0.0 | false | 0.0 | 100.0 | toy-rulebooks | false | toy | 1.0 | 1.0 | 1.0 | 9.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
-| toy-rulebooks | toy | false | ACME LLC | ACME LLC | toy-rulebooks/acme-llc/ | toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json | advanced | 4 | Hub promotion candidate; demonstrates rulebook-first workflow | Enterprise demo: ACME LLC operations | Smaller-scope variant of ACME Corporation — same enterprise universe, narrower operational slice. Demonstrates rulebook reuse across related but distinct legal entities. | acme-llc | true | 1.0 | true | 4.0 | 1.0 | 0.0 | toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json | 2.0 | true | false | true | false | 0.0 | minor | false | 0.0 | 1.0 | 3.0 | false | acceptable | 0.0 | 22.0 | 13.0 | 16.0 | 3.0 | 2.0 | 73.0 | 13.0 | 11.0 | 2.0 | false | 0.0 | 85.0 | toy-rulebooks | false | toy | 1.0 | 1.0 | 1.0 | 10.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
-| rulebook-examples | example | false | Causal Autoimmune Architecture | Causal Autoimmune Architecture | rulebook-examples/causal-autoimmune-architecture/ | rulebook-examples/causal-autoimmune-architecture/effortless-rulebook/effortless-rulebook.json | advanced | 39 | — | Systems-medicine ontology: causal chains in autoimmune architecture with OWL + Postgres substrates and a German rulespeak track. | — | causal-autoimmune-architecture | false | 0.0 | true | 9.0 | 0.0 | 0.0 | rulebook-examples/causal-autoimmune-architecture/effortless-rulebook/causal-autoimmune-architecture-rulebook.json | 0.0 | false | false | true | true | 1.0 | clean | true | 1.0 | 1.0 | 3.0 | true | acceptable | 1.0 | 22.0 | 10.0 | 20.0 | 0.0 | 0.0 | 91.0 | 17.0 | 17.0 | 0.0 | true | 1.0 | 100.0 | rulebook-examples | false | example-ready | 1.0 | 1.0 | 1.0 | 11.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
+| toy-rulebooks | toy | false | ACME Corporation | ACME Corporation | toy-rulebooks/acme-corporation/ | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | advanced | 6 | Hub promotion candidate; demonstrates rulebook-first workflow | Enterprise demo: ACME Corp operations | Independent root for the ACME enterprise progression. Targets all 15+ substrates; serves as the wide-coverage demo for license-quality transpilers. | acme-corporation | true | 1.0 | true | 1.0 | 1.0 | 1.0 | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | 0.0 | true | true | true | true | 1.0 | clean | false | 0.0 | 1.0 | 4.0 | false | exemplary | 0.0 | 22.0 | 8.0 | 17.0 | 2.0 | 0.0 | 77.0 | 13.0 | 13.0 | 0.0 | false | 0.0 | 100.0 | toy-rulebooks | false | toy | 1.0 | 1.0 | 1.0 | 9.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
+| toy-rulebooks | toy | false | ACME LLC | ACME LLC | toy-rulebooks/acme-llc/ | toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json | advanced | 4 | Hub promotion candidate; demonstrates rulebook-first workflow | Enterprise demo: ACME LLC operations | Smaller-scope variant of ACME Corporation — same enterprise universe, narrower operational slice. Demonstrates rulebook reuse across related but distinct legal entities. | acme-llc | true | 1.0 | true | 4.0 | 1.0 | 0.0 | toy-rulebooks/acme-llc/effortless-rulebook/acme-llc-rulebook.json | 2.0 | true | false | true | false | 0.0 | minor | false | 0.0 | 1.0 | 3.0 | false | acceptable | 0.0 | 22.0 | 13.0 | 15.0 | 4.0 | 2.0 | 68.0 | 13.0 | 11.0 | 2.0 | false | 0.0 | 85.0 | toy-rulebooks | false | toy | 1.0 | 1.0 | 1.0 | 10.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
+| rulebook-examples | example | false | Causal Autoimmune Architecture | Causal Autoimmune Architecture | rulebook-examples/causal-autoimmune-architecture/ | rulebook-examples/causal-autoimmune-architecture/effortless-rulebook/effortless-rulebook.json | advanced | 39 | — | Systems-medicine ontology: causal chains in autoimmune architecture with OWL + Postgres substrates and a German rulespeak track. | — | causal-autoimmune-architecture | false | 0.0 | true | 10.0 | 0.0 | 0.0 | rulebook-examples/causal-autoimmune-architecture/effortless-rulebook/causal-autoimmune-architecture-rulebook.json | 1.0 | false | false | true | false | 0.0 | minor | true | 1.0 | 1.0 | 2.0 | false | acceptable | 0.0 | 22.0 | 11.0 | 19.0 | 1.0 | 0.0 | 86.0 | 17.0 | 16.0 | 1.0 | false | 0.0 | 94.0 | rulebook-examples | false | example-incomplete | 1.0 | 1.0 | 1.0 | 11.0 | 1.0 | 1.0 | 1.0 | true | fully-green |
 
 _ƒ marks a computed column._
 
@@ -302,8 +302,8 @@ _ƒ marks a computed column._
 | Experience Description | A defined attribute. | _What the launch command starts._ |
 | Prerequisite Notes | A defined attribute. | _Explicit setup or dependency requirements._ |
 | Experience Kind | A defined attribute. | _web \| editor \| rulespeak \| rulebook \| cli._ |
-| Is Start Required | True when an empty string. | _False only for intentional non-project containers._ |
-| Requires Local URL | True when an empty string. | _Whether this experience must expose a localhost URL._ |
+| Is Start Required | A defined attribute. | _False only for intentional non-project containers._ |
+| Requires Local URL | A defined attribute. | _Whether this experience must expose a localhost URL._ |
 | Name | Computed as the domain, followed by “ launch”. | _Order 1. Human display alias._ |
 | Local Services | A defined attribute. | _Reverse relationship: localhost services started by this profile._ |
 | Primary Service Count | The total is primary flag across the project local services related to the project launch profile. | _Order 1. Number of services marked primary._ |
@@ -395,6 +395,7 @@ _ƒ marks a computed column._
 | Raw Results JSON | A defined attribute. | _JSON-encoded verbatim copy of the run's testing/_substrate_results.json, for audit/replay. Same string-blob convention as __meta__.JsonValue._ |
 | Domain Name | Taken from the linked domain. | _Order 1. Display name of the tested project._ |
 | Conformance Results | A defined attribute. | _Reverse relationship: one row per substrate graded in this run._ |
+| Outside Judgements | A defined attribute. | _Reverse relationship: what the outside reasoner concluded about this run's Postgres answers._ |
 | Total Substrates | The number of conformance results related to the conformance run. | _Order 1. Substrates graded in this run._ |
 | Passing Substrate Count | The total is passing flag across the conformance results related to the conformance run. | _Order 2. Substrates that passed (IsPassingFlag = 1) in this run._ |
 | Failing Substrate Count | Computed as the total substrates minus the passing substrate count. | _Order 3. TotalSubstrates minus PassingSubstrateCount._ |
@@ -446,17 +447,43 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **Outside Judgement** | One row per recorded conformance run: what a reasoner this project did not write concluded about the values Postgres gave in that run (orchestration/outside_judge.py, recorded by scripts/run-conformance.py from the project's testing/outside-judge/hermit.json). Inside, a run compares engines built by different tools with each other through the answer key; this is the check from outside. WasRun FALSE carries the reason and no counts. | — |
+| Name | The same as its outside judgement ID. | _Order 1. Display alias (calculated)._ |
+| Run | A defined attribute. | _FK to the conformance run whose Postgres answers were judged._ |
+| Judge | A defined attribute. | _The outside reasoner that was asked: HermiT, an OWL 2 DL reasoner, through ROBOT._ |
+| Was Run | A defined attribute. | _True when the judge read the project's stored rows and rules and gave its conclusions. A run in which it could judge no value was still run: its counts say so._ |
+| Reason | A defined attribute. | _Why it was not run, when WasRun is FALSE: Postgres was not graded, the rulebook cannot be written as OWL, or the judge did not finish. Blank when it was run._ |
+| Values Agreed | A defined attribute. | _Derived values the judge concluded as Postgres did. Blank when it was not run._ |
+| Values Disagreed | A defined attribute. | _Derived values the judge concluded otherwise than Postgres. Each one is named in the project's testing/outside-judge/hermit.json. Blank when it was not run._ |
+| Values Outside | A defined attribute. | _Derived values the judge was not asked about or left open, with a count for each reason in hermit.json. Not part of ValuesAgreed. Blank when it was not run._ |
+| Values Judged | Computed as the values agreed plus the values disagreed. | _Order 1. ValuesAgreed plus ValuesDisagreed: the values the judge reached a conclusion on._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Judge | Was Run | Reason | Values Agreed | Values Disagreed | Values Outside | Values Judged ƒ |
+|---|---|---|---|---|---|---|---|
+| run-customer-crm-20261231-164314:HermiT | HermiT | true | — | 31 | 0 | 360 | 31 |
+| run-nakedclaude-v1-20261231-164332:HermiT | HermiT | true | — | 5 | 0 | 0 | 5 |
+| run-expense-approval-20261231-164340:HermiT | HermiT | true | — | 3 | 0 | 19 | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **Test Suite** | Registered test suites. One DECLARED row per suite the corpus runner is expected to execute: the repo-root formula-parser pytest suite plus one cross-substrate conformance suite per governed project. IsRegistered is a declaration, never inferred from the filesystem; the AnswerKeyCount / HasEffortlessJson / HasPostgresBootstrap columns are witnessed by scripts/scan-test-suites.py so RegistrationState can say WHY a registered suite is not yet runnable. | — |
 | Name | The same as its test suite ID. | _Order 1. Display alias (calculated)._ |
 | Domain | A defined attribute. | _FK to the governed project this suite tests. Blank for repo-root suites that test the platform itself._ |
 | Suite Kind | A defined attribute. | _DECLARED. conformance (cross-substrate harness over a project) \| pytest (a python test module at the repo root)._ |
 | Runner | A defined attribute. | _DECLARED. The command that runs this suite, relative to the repo root._ |
-| Is Registered | True when an empty string. | _DECLARED. This suite is part of the corpus the runner is expected to execute. An unregistered suite is skipped BY DECLARATION, never by accident._ |
+| Is Registered | A defined attribute. | _DECLARED. This suite is part of the corpus the runner is expected to execute. An unregistered suite is skipped BY DECLARATION, never by accident._ |
 | Expected Substrate Count | A defined attribute. | _DECLARED. How many execution substrates this suite should grade. 0 for pytest suites._ |
 | Notes | A defined attribute. | _Why this suite is (or is not yet) registered._ |
 | Answer Key Count | A defined attribute. | _WITNESSED by scan-test-suites.py: files in <project>/testing/answer-keys/._ |
-| Has Effortless JSON | True when an empty string. | _WITNESSED: the project has an effortless.json and can therefore be built._ |
-| Has Postgres Bootstrap | True when an empty string. | _WITNESSED: postgres-bootstrap/reset-rulebook-db.sh exists, so the per-domain DB can be reset before grading._ |
+| Has Effortless JSON | A defined attribute. | _WITNESSED: the project has an effortless.json and can therefore be built._ |
+| Has Postgres Bootstrap | A defined attribute. | _WITNESSED: postgres-bootstrap/reset-rulebook-db.sh exists, so the per-domain DB can be reset before grading._ |
 | Last Scanned on | A defined attribute. | _WITNESSED: ISO timestamp of the last scan-test-suites.py run that refreshed the witness fields._ |
 | Domain Name | Taken from the linked domain. | _Order 1. Display name of the tested project._ |
 | Domain Kind | Taken from the linked domain. | _Order 1. Declared kind (root \| toy \| example) of the tested project._ |
@@ -491,7 +518,7 @@ _ƒ marks a computed column._
 | Mode | A defined attribute. | _build-only (build + db reset, conformance skipped) \| full (build + db reset + conformance)._ |
 | Started on | A defined attribute. | _ISO timestamp the fan-out began._ |
 | Finished on | A defined attribute. | _ISO timestamp the fan-out finished. Blank while the run is still in flight._ |
-| Is Latest | True when an empty string. | _TRUE on exactly one row: the most recently STARTED corpus run. The runner clears it from every other row._ |
+| Is Latest | A defined attribute. | _TRUE on exactly one row: the most recently STARTED corpus run. The runner clears it from every other row._ |
 | Target Count | A defined attribute. | _How many suites the runner selected for this fan-out._ |
 | Status Path | A defined attribute. | _Repo-relative path to this run's status.json, the live artifact the explorer tails._ |
 | Notes | A defined attribute. | _Free-text note about why this fan-out was run (baseline, post-fix re-run, ...)._ |
@@ -627,7 +654,7 @@ _ƒ marks a computed column._
 | Intent | A defined attribute. | _What this type is FOR — one sentence_ |
 | Example Formula | A defined attribute. | _A representative formula or definition shape_ |
 | Storage Mode | A defined attribute. | _stored \| derived-at-read \| derived-at-write — where this field's value lives_ |
-| Read Only in Ui | True when an empty string. | _True if the portal should never let users edit this field's value directly_ |
+| Read Only in Ui | A defined attribute. | _True if the portal should never let users edit this field's value directly_ |
 | Expressive Tier | A defined attribute. | _Which substrate ExpressiveCompleteness tier is required to faithfully evaluate this — full \| partial-formula \| partial-aggregation \| shape-only_ |
 | Is Stored | True when the storage mode is “stored”. | _Order 1. Field type is stored in the base table._ |
 | Is Fully Expressive Tier | True when the expressive tier is “full”. | _Order 1. Field type belongs to the full expressive tier._ |
@@ -656,7 +683,7 @@ _ƒ marks a computed column._
 | Origin | A defined attribute. | _Where the dialect's surface syntax comes from (Excel, Airtable, etc.)._ |
 | Field Ref Syntax | A defined attribute. | _How a rulebook formula references another field._ |
 | String Concat | A defined attribute. | _How strings are concatenated in this dialect._ |
-| Case Sensitive | True when an empty string. | — |
+| Case Sensitive | A defined attribute. | — |
 | Example Formula | A defined attribute. | — |
 | Primary Substrates | A defined attribute. | _Substrates that have the richest support for this dialect._ |
 | Status | A defined attribute. | _active \| experimental \| deprecated_ |
@@ -816,13 +843,13 @@ _ƒ marks a computed column._
 | Slash Command | Computed as a slash, followed by the name. | _Order 1. The slash command users invoke, e.g. /effortless-cmcc_ |
 | Category | A defined attribute. | _theory \| modeling \| pipeline \| setup \| tooling \| data \| ecosystem \| features_ |
 | Load Gate | A defined attribute. | _When this skill may load: effortless-project (dual-marker gate), explicit-request, evaluative-question, entry-point (may also load to create the marker), or proactive._ |
-| Is Entry Point | True when an empty string. | _True for skills allowed to load outside a marked Effortless project because their job is to create or manage the tooling itself._ |
+| Is Entry Point | A defined attribute. | _True for skills allowed to load outside a marked Effortless project because their job is to create or manage the tooling itself._ |
 | Status | A defined attribute. | _active or deprecated. Deprecated skills remain modeled so the catalog explains what replaced them._ |
 | One Line Summary | A defined attribute. | _One sentence describing when to use this skill_ |
 | Audience | A defined attribute. | _customer \| general — who this skill is written for_ |
 | Local Mirror Path | Computed as “docs/skills/”, followed by the name, followed by “/SKILL.md”. | _Order 1. Path to the derived local mirror of this skill. Generated by clone-skills.sh; DO NOT EDIT by hand._ |
 | Clone URL | A defined attribute. | _Raw GitHub URL from which clone-skills.sh pulls a fresh copy of this skill_ |
-| Highlight in Readme | True when an empty string. | _True if this skill should appear in the README skills highlights table — the ones most directly relevant to building with this repo_ |
+| Highlight in Readme | A defined attribute. | _True if this skill should appear in the README skills highlights table — the ones most directly relevant to building with this repo_ |
 | Project | A defined attribute. | _FK to ProjectMetadata — roots this catalog row to the platform row so repo-wide rollups exist on one dashboard record._ |
 | Outbound Routes | A defined attribute. | _Reverse relationship: routes leaving this skill._ |
 | Inbound Routes | A defined attribute. | _Reverse relationship: routes arriving at this skill._ |
@@ -865,7 +892,7 @@ _ƒ marks a computed column._
 | Quoted Price | A defined attribute. | _Illustrative planning weight in currency units. Progress-report contract: any phase carrying a price must contain stories that carry criteria._ |
 | Duration Months | A defined attribute. | _Planned duration in months._ |
 | Phase Kind | A defined attribute. | _fixed-price \| priced-option. Progress-report mirrors IsInBaseBid/IsFixedPrice from this._ |
-| Is Current Bid | True when an empty string. | _Exactly one phase carries TRUE (progress-report hard requirement)._ |
+| Is Current Bid | A defined attribute. | _Exactly one phase carries TRUE (progress-report hard requirement)._ |
 | Summary | A defined attribute. | _One-paragraph scope of the phase._ |
 | Project | A defined attribute. | _FK to ProjectMetadata — roots the phase to the platform dashboard row._ |
 | ERB Packages | A defined attribute. | _Reverse relationship: packages landing primarily in this phase._ |
@@ -934,7 +961,7 @@ _ƒ marks a computed column._
 | Title | A defined attribute. | _Discipline label._ |
 | Share Percent | A defined attribute. | _Share of total effort. Client-visible rows sum to exactly 100._ |
 | Description | A defined attribute. | _What work belongs to this discipline._ |
-| Client Visible | True when an empty string. | _Included in the client-facing 100% split._ |
+| Client Visible | A defined attribute. | _Included in the client-facing 100% split._ |
 | Sort Order | A defined attribute. | _Display order._ |
 | Visible Share | Determined by priority: the share percent if the client visible flag is set; in all other cases, 0. | _Order 1. SharePercent when client-visible, else 0 (the client split must sum to 100)._ |
 | Is Major Discipline | True when the share percent is at least 20. | _Order 1. Discipline takes at least a fifth of effort._ |
@@ -1112,11 +1139,11 @@ _ƒ marks a computed column._
 | Name | The same as its acceptance criterion ID. | _Order 1. Display alias (calculated). Order 1._ |
 | User Story | A defined attribute. | _FK to UserStories._ |
 | Criterion | A defined attribute. | _Testable statement that must hold for the story to be accepted._ |
-| Is Met | True when an empty string. | _Witnessed: the criterion currently holds._ |
+| Is Met | A defined attribute. | _Witnessed: the criterion currently holds._ |
 | Met Flag | Determined by priority: 1 if the met flag is set; in all other cases, 0. | _Order 1. 1 when met — rollup carrier._ |
 | Story Req ID | Taken from the linked user story. | _Order 1. ReqId of the owning story._ |
 | Story Status | Taken from the linked user story. | _Order 1. Asserted status of the owning story._ |
-| Story is Done | True when the acceptance criterion's user story is a done. | _Order 2. Whether the owning story is asserted done._ |
+| Story is Done | True when the linked user story is done. | _Order 2. Whether the owning story is asserted done._ |
 | Story Criterion Count | Taken from the linked user story. | _Order 2. Sibling criteria count._ |
 | Is Inconsistent With Story | True when all of the following hold: the story is done (a missing value counts as false) and the met flag is not set. ⚠︎ mechanical <!-- rulespeak:reword --> | _Order 3. Story says done but this criterion is not met._ |
 | Share of Story | Determined by priority: 0 if the story criterion count (a missing value counts as 0) is 0; in all other cases, 100 divided by the story criterion count rounded to 0 decimal place(s). | _Order 3. Percent of the story this criterion represents._ |
@@ -1149,7 +1176,7 @@ _ƒ marks a computed column._
 | Check Mechanism | A defined attribute. | _How the rule is verified (shell/jq sketch or derived-field reference)._ |
 | Fix Playbook | A defined attribute. | _How to bring a violating project into conformance._ |
 | Source Doctrine | A defined attribute. | _Where the rule is stated (CLAUDE.md section or skill)._ |
-| Is Scanner Derived | True when an empty string. | _True when this rule's findings are re-derived by scripts/scan-project-slots.py; they close by re-running the scan, never by hand._ |
+| Is Scanner Derived | A defined attribute. | _True when this rule's findings are re-derived by scripts/scan-project-slots.py; they close by re-running the scan, never by hand._ |
 | Project | A defined attribute. | _FK to ProjectMetadata._ |
 | Consistency Findings | A defined attribute. | _Reverse relationship: findings of this rule._ |
 | Finding Count | The number of consistency findings related to the consistency rule. | _Order 1. Findings recorded under this rule (any status)._ |
@@ -1213,9 +1240,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Detail | Status | Detected on | Is Open ƒ | Open Flag ƒ | Is Repo Scope ƒ | Rule Severity ƒ | Rule is Scanner Derived ƒ | Rule Code ƒ | Domain Name ƒ | Is Open Critical ƒ | Is Hand Closable ƒ | Domain Finding Count ƒ | Rule Finding Count ƒ | Domain Open Finding Count ƒ | Rule Open Finding Count ƒ | Is Sole Finding on Domain ƒ | Is Sole Blocker ƒ | Rule is Satisfied ƒ | Domain Grade ƒ | Priority ƒ | Is Last Mile ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| domain-effortless-rulebooks x cr-01 | Filename typo: effortless-rulesbooks-rulebook.json. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Effortless Rulebooks | false | false | 6.0 | 5.0 | 0.0 | 0.0 | false | false | true | clean | closed | false |
-| domain-naive-set-theory x cr-01 | Rulebook sits at the project root as effortless-rulebook.json; no effortless-rulebook/ directory. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Naive Set Theory | false | false | 18.0 | 5.0 | 0.0 | 0.0 | false | false | true | clean | closed | false |
-| domain-veritasium-power-laws-and-fractals x cr-01 | Rulebook is ssot/ERB_veritasium-power-laws-and-fractals.json. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Veritasium Power Laws And Fractals | false | false | 17.0 | 5.0 | 0.0 | 0.0 | false | false | true | clean | closed | false |
+| domain-effortless-rulebooks x cr-01 | Filename typo: effortless-rulesbooks-rulebook.json. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Effortless Rulebooks | false | false | 7.0 | 5.0 | 1.0 | 0.0 | false | false | true | minor | closed | false |
+| domain-naive-set-theory x cr-01 | Rulebook sits at the project root as effortless-rulebook.json; no effortless-rulebook/ directory. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Naive Set Theory | false | false | 18.0 | 5.0 | 1.0 | 0.0 | false | false | true | minor | closed | false |
+| domain-veritasium-power-laws-and-fractals x cr-01 | Rulebook is ssot/ERB_veritasium-power-laws-and-fractals.json. | fixed | 2026-08-30T00:00:00.000Z | false | 0.0 | false | major | false | canonical-rulebook-path | Veritasium Power Laws And Fractals | false | false | 17.0 | 5.0 | 1.0 | 0.0 | false | false | true | minor | closed | false |
 
 _ƒ marks a computed column._
 
@@ -1338,9 +1365,9 @@ _ƒ marks a computed column._
 | Title | A defined attribute. | _Human label of the slot._ |
 | Kind | A defined attribute. | _file \| directory \| executable \| manifest \| rulebook \| rulebook-table \| readme-final-section \| transpiler \| init-db \| one-of-directories \| start-script-syntax \| start-script-restart \| start-script-urls \| start-script-health._ |
 | Pattern | A defined attribute. | _The exact path or manifest condition checked._ |
-| Required for Root | True when an empty string. | _The repository root must fill this slot._ |
-| Required for Example | True when an empty string. | _A fully implemented example must fill this slot._ |
-| Required for Toy | True when an empty string. | _Every governed toy must fill this universal slot._ |
+| Required for Root | A defined attribute. | _The repository root must fill this slot._ |
+| Required for Example | A defined attribute. | _A fully implemented example must fill this slot._ |
+| Required for Toy | A defined attribute. | _Every governed toy must fill this universal slot._ |
 | Description | A defined attribute. | _Why the slot exists._ |
 | Project | A defined attribute. | _FK to the root ProjectMetadata row._ |
 | Witnesses | A defined attribute. | _Reverse relationship: project scans of this slot._ |
@@ -1371,7 +1398,7 @@ _ƒ marks a computed column._
 | Name | The same as its project slot witness ID. | _Order 1. Display alias._ |
 | Domain | A defined attribute. | _FK to the governed project row._ |
 | Slot | A defined attribute. | _FK to the canonical layout slot._ |
-| Is Present | True when an empty string. | _The strict scan currently passes this slot._ |
+| Is Present | A defined attribute. | _The strict scan currently passes this slot._ |
 | Witnessed Path | A defined attribute. | _The matched repository-relative path or transpiler Name._ |
 | Witnessed Detail | A defined attribute. | _Exact observed success or failure._ |
 | Witnessed on | A defined attribute. | _ISO date of the scan._ |
@@ -1397,9 +1424,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Is Present | Witnessed Path | Witnessed Detail | Witnessed on | Present Flag ƒ | Slot Required for Root ƒ | Slot Required for Example ƒ | Slot Required for Toy ƒ | Domain Area ƒ | Domain Kind ƒ | Domain is Exception ƒ | Is Required Here ƒ | Implementation Gap Flag ƒ | Universal Gap Flag ƒ | Is Gap ƒ | Gap Flag ƒ | Required Here Flag ƒ | Required Present Flag ƒ | Witness State ƒ | Is Blocking Gap ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| domain-acme-corporation:slot-effortless-json | true | toy-rulebooks/acme-corporation/effortless.json | valid manifest with ProjectTranspilers | 2026-11-26 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
-| domain-acme-corporation:slot-rulebook-dir | true | toy-rulebooks/acme-corporation/effortless-rulebook | found effortless-rulebook/ | 2026-11-26 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
-| domain-acme-corporation:slot-rulebook-file | true | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | exactly one accepted hub file | 2026-11-26 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
+| domain-acme-corporation:slot-effortless-json | true | toy-rulebooks/acme-corporation/effortless.json | valid manifest with ProjectTranspilers | 2026-12-17 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
+| domain-acme-corporation:slot-rulebook-dir | true | toy-rulebooks/acme-corporation/effortless-rulebook | found effortless-rulebook/ | 2026-12-17 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
+| domain-acme-corporation:slot-rulebook-file | true | toy-rulebooks/acme-corporation/effortless-rulebook/acme-corporation-rulebook.json | exactly one accepted hub file | 2026-12-17 | 1.0 | true | true | true | toy-rulebooks | toy | false | true | 0.0 | 0.0 | false | 0.0 | 1.0 | 1.0 | filled | false |
 
 _ƒ marks a computed column._
 
@@ -1482,7 +1509,7 @@ _ƒ marks a computed column._
 | Transpiler Source | A defined attribute. | _licensed-effortless-tool \| local-injector \| external. WHO BUILT THE GENERATOR — provenance, not trustworthiness. Replaces the old IsProduction column. See FramingInvariants.framing-003._ |
 | Maturity | A defined attribute. | _prototype \| demonstrating \| reference-quality — how complete THIS substrate's implementation is. Independent of TranspilerSource._ |
 | Expressive Completeness | A defined attribute. | _full \| partial-aggregation \| partial-formula \| shape-only — which formula classes this substrate can faithfully evaluate. A factual property of the substrate engine._ |
-| Can Be Answer Key | True when an empty string. | _Can serve as the oracle (SSoT) in a conformance run if the user designates it. True for any substrate whose output is fully witnessable. NOT an authority ranking — see ax-002._ |
+| Can Be Answer Key | A defined attribute. | _Can serve as the oracle (SSoT) in a conformance run if the user designates it. True for any substrate whose output is fully witnessable. NOT an authority ranking — see ax-002._ |
 | Determinism | A defined attribute. | _deterministic \| stochastic \| externally-influenced — pure-function reproducibility class of the substrate_ |
 | Runtime Kind | A defined attribute. | _database \| spreadsheet \| binary \| text-emit \| graph \| docs — what kind of artifact this substrate produces / runs as_ |
 | Status | A defined attribute. | _Operational status (active, proof-of-concept, deprecated). Lifecycle, not trustworthiness._ |
@@ -1644,7 +1671,7 @@ _ƒ marks a computed column._
 | Version | A defined attribute. | — |
 | Type | A defined attribute. | _Language, tool, service, or external API_ |
 | Purpose | A defined attribute. | — |
-| Required | True when an empty string. | — |
+| Required | A defined attribute. | — |
 | Is Language | True when the type is “Language”. | _Order 1. Dependency is a language runtime._ |
 | Required Flag | Determined by priority: 1 if the required flag is set; in all other cases, 0. | _Order 1. 1 when required — rollup carrier._ |
 | Is Required Language | True when all of the following hold: the language flag is set and the required flag is set. | _Order 2. A language runtime the repo cannot run without._ |
@@ -1703,7 +1730,7 @@ _ƒ marks a computed column._
 | **Substrate Contract Phase** | The three-phase contract every execution substrate implements. Inject is structural (schema → SDK), Execute is functional (compute), Grade is comparison. All three are 100% domain-agnostic — they translate whatever the rulebook defines without knowing what it means. Together with EvaluationSteps (the substeps within each phase) and EvaluationArtifacts (the JSON files that flow between phases), this forms the full evaluation subgraph: Phase → Steps → Artifacts. | — |
 | Order | A defined attribute. | — |
 | Name | A defined attribute. | — |
-| Domain Agnostic | True when an empty string. | _Whether this phase's code is generic across all rulebooks. All three are true by design._ |
+| Domain Agnostic | A defined attribute. | _Whether this phase's code is generic across all rulebooks. All three are true by design._ |
 | Input | A defined attribute. | — |
 | Output | A defined attribute. | — |
 | Script Pattern | A defined attribute. | _Filename pattern under each execution-substrates/<technology>/ folder._ |
@@ -1874,7 +1901,7 @@ _ƒ marks a computed column._
 | Determinism | A defined attribute. | _'non-deterministic' for all LLMs; low temperature reduces variance but does not eliminate it._ |
 | Typical Accuracy | A defined attribute. | _Observed conformance on the English substrate against deterministic answer keys._ |
 | Speed Relative to Deterministic | A defined attribute. | _Order-of-magnitude slowdown vs. a deterministic substrate like Python or Postgres._ |
-| Local Runtime | True when an empty string. | _True if runnable without network._ |
+| Local Runtime | A defined attribute. | _True if runnable without network._ |
 | Notes | A defined attribute. | — |
 | Is Deterministic | True when the determinism is “deterministic”. | _Order 1. Provider grades deterministically._ |
 | Requires API Key | True when the env var has a value. | _Order 1. Provider needs an API key from the environment._ |
@@ -2070,8 +2097,8 @@ _ƒ marks a computed column._
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | A defined attribute. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | A defined attribute. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
-| Is Meta Table | True when an empty string. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
-| Is Tenant Scoped | True when an empty string. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
+| Is Meta Table | A defined attribute. | _True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync._ |
+| Is Tenant Scoped | A defined attribute. | _True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role._ |
 | Tenant Parent Table | A defined attribute. | _For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through._ |
 | Tenant Parent Field | A defined attribute. | _The field on this table that points at TenantParentTable, when tenancy is inherited from a parent._ |
 | Sort Order | A defined attribute. | _Display order in lists and reports._ |
@@ -2094,7 +2121,7 @@ _ƒ marks a computed column._
 | Field Name | A defined attribute. | _The field name as it appears in the rulebook schema._ |
 | Field Type | A defined attribute. | _How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table._ |
 | Datatype | A defined attribute. | _The rulebook datatype: string, integer, number, boolean, datetime._ |
-| Is Primary Key | True when an empty string. | _True for the field that identifies a row of its table._ |
+| Is Primary Key | A defined attribute. | _True for the field that identifies a row of its table._ |
 | Description | A defined attribute. | _What this field means. Copied from the rulebook on first sync and never overwritten afterwards._ |
 
 <details open>
@@ -2115,8 +2142,8 @@ _ƒ marks a computed column._
 | Description | A defined attribute. | _What this role is for and who typically holds it._ |
 | Default CRUD | A defined attribute. | _Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override._ |
 | Default Row Filter | A defined attribute. | _Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter._ |
-| Is Admin Equivalent | True when an empty string. | _True for a role that bypasses every restriction and sees every table and row._ |
-| Is Tenant Exempt | True when an empty string. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
+| Is Admin Equivalent | A defined attribute. | _True for a role that bypasses every restriction and sees every table and row._ |
+| Is Tenant Exempt | A defined attribute. | _True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it._ |
 | Sort Order | A defined attribute. | _Display order._ |
 
 | Term | Description | Narrative Comment |
@@ -2126,7 +2153,7 @@ _ƒ marks a computed column._
 | Display Name | A defined attribute. | _Name shown in the application._ |
 | ERB Role | A defined attribute. | _The role this user holds._ |
 | External User ID | A defined attribute. | _The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email._ |
-| Is Active | True when an empty string. | _False disables the account without deleting its history._ |
+| Is Active | A defined attribute. | _False disables the account without deleting its history._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2194,7 +2221,7 @@ _ƒ marks a computed column._
 | Title | A defined attribute. | _Discipline name._ |
 | Share Percent | A defined attribute. | _Percentage of every price attributed to this discipline._ |
 | Description | A defined attribute. | _What this discipline covers._ |
-| Client Visible | True when an empty string. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
+| Client Visible | A defined attribute. | _False hides the discipline from the client-facing report and from the sum-to-100 check._ |
 | Sort Order | A defined attribute. | _Display order._ |
 
 <details open>
@@ -2215,7 +2242,7 @@ _ƒ marks a computed column._
 | Quoted Price | A defined attribute. | _The price quoted for this phase, in the currency of the proposal._ |
 | Duration Months | A defined attribute. | _Planned duration in months._ |
 | Phase Kind | A defined attribute. | _fixed-price, time-and-materials or priced-option. Drives the commercial grouping._ |
-| Is Current Bid | True when an empty string. | _True for the single phase this document is asking for._ |
+| Is Current Bid | A defined attribute. | _True for the single phase this document is asking for._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2227,7 +2254,7 @@ _ƒ marks a computed column._
 | ERB Feature | A defined attribute. | _The feature this story implements._ |
 | ERB Effort Class | A defined attribute. | _The complexity band, chosen by what the work is._ |
 | Depends on Story | A defined attribute. | _A story that must exist before this one. Drives the scope cascade; must be acyclic._ |
-| Needs New Rulebook Modelling | True when an empty string. | _True when delivering this story requires new core modelling in the rulebook._ |
+| Needs New Rulebook Modelling | A defined attribute. | _True when delivering this story requires new core modelling in the rulebook._ |
 | Spike Coverage Percent | A defined attribute. | _How much of this story was prototyped before the bid, as a percentage._ |
 | Rulebook Gap Note | A defined attribute. | _The note shown when the story needs new modelling._ |
 | Roadblock | A defined attribute. | _When set, the story is waiting on someone outside the build._ |
@@ -2239,7 +2266,7 @@ _ƒ marks a computed column._
 | Criterion | A defined attribute. | _The testable statement._ |
 | Sort Order | A defined attribute. | _The order criteria are read in._ |
 | Depends on Criterion | A defined attribute. | _A criterion that must pass before this one is meaningful._ |
-| Is Accepted | True when an empty string. | _True once the client has accepted this criterion as met._ |
+| Is Accepted | A defined attribute. | _True once the client has accepted this criterion as met._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2249,7 +2276,7 @@ _ƒ marks a computed column._
 | Body | A defined attribute. | _The prose. Supports **bold**, *italic* and {placeholder} facts._ |
 | Mode | A defined attribute. | _replace, append or prepend; default append._ |
 | Sort Order | A defined attribute. | _Order within a section key._ |
-| Client Visible | True when an empty string. | _False hides this row from the client-facing document._ |
+| Client Visible | A defined attribute. | _False hides this row from the client-facing document._ |
 
 ## 2 Fact Types
 
@@ -2266,6 +2293,7 @@ _ƒ marks a computed column._
 - a **legacy runner capability** references exactly one **project metadata**
 - a **conformance run** references exactly one **rulebook domain**
 - a **conformance result** references exactly one **conformance run**
+- an **outside judgement** references exactly one **conformance run**
 - a **test suite** may reference one **rulebook domain**
 - a **corpus run** may reference one **corpus domain run**
 - a **corpus domain run** references exactly one **corpus run**
@@ -2354,6 +2382,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A conformance run **must** have a ran on.
 - A conformance result **must** reference exactly one conformance run as its run.
 - A conformance result **must** have a substrate name and a status.
+- An outside judgement **must** reference exactly one conformance run as its run.
+- An outside judgement **must** have a judge, and record whether it was run.
 - A test suite **must** have a suite kind; a runner; and an expected substrate count, and record whether it is registered.
 - A corpus run **must** have a mode and a started on, and record whether it is a latest.
 - A corpus domain run **must** reference exactly one corpus run.
@@ -2386,7 +2416,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A user story **must** reference exactly one effort class.
 - A user story **must** have a req ID; a story text; a status; and a dev progress percent.
 - An acceptance criterion **must** reference exactly one user story.
-- An acceptance criterion **must** have a criterion, and record whether it is a met.
+- An acceptance criterion **must** have a criterion, and record whether it is met.
 - A consistency rule **must** reference exactly one project metadata as its project.
 - A consistency rule **must** have a rule code; a severity; a scope; and a statement, and record whether it is scanner derived.
 - A consistency finding **must** reference exactly one consistency rule as its rule.
@@ -2567,7 +2597,7 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-126 Name** | A legacy runner capability's name is the same as its title. |
 | **DR-127 Is Decided** | A legacy runner capability is considered decided if all of the following hold: the decision has a value and the destination has a value. |
 | **DR-128 Decided Flag** | The legacy runner capability's decided flag is determined by the following priority:<br>1. 1, if all of the following hold: the decision has a value and the destination has a value;<br>2. in all other cases, 0. |
-| **DR-129 Is Kept** | A legacy runner capability is considered a kept if at least one of the following holds: the decision is “promote” or the decision is “separate”. |
+| **DR-129 Is Kept** | A legacy runner capability is considered kept if at least one of the following holds: the decision is “promote” or the decision is “separate”. |
 | **DR-130 Is Resolved** | A legacy runner capability is considered resolved if the status is “done”. |
 | **DR-131 Resolved Flag** | The legacy runner capability's resolved flag is determined by the following priority:<br>1. 1, if the status is “done”;<br>2. in all other cases, 0. |
 | **DR-132 Capability State** | The legacy runner capability's capability state is determined by the following priority:<br>1. “undecided”, if the decided flag is not set;<br>2. “resolved”, if the resolved flag is set;<br>3. in all other cases, “decided”. |
@@ -2583,495 +2613,497 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-142 Is Passing** | A conformance result is considered passing if all of the following hold: the status is “success” and the score is at least 100. |
 | **DR-143 Is Passing Flag** | A conformance result is considered a passing flag if all of the following hold: the status is “success” and the score is at least 100. |
 | **DR-144 Run Domain Name** | A conformance result's run domain name — taken from the linked run. |
-| **DR-145 Name** | A test suite's name is the same as its test suite ID. |
-| **DR-146 Domain Name** | A test suite's domain name — taken from the linked domain. |
-| **DR-147 Domain Kind** | A test suite's domain kind — taken from the linked domain. |
-| **DR-148 Has Answer Keys** | A test suite is considered to have an answer keys if the answer key count is greater than 0. |
-| **DR-149 Is Runnable** | A test suite is considered runnable if all of the following hold: the registered flag is set and at least one of the following holds: all of the following hold: the suite kind is “pytest” and the test file count is greater than 0 or all of the following hold: the suite kind is not “pytest” and the effortless JSON flag is set. |
-| **DR-150 Runnable Flag** | The test suite's runnable flag is determined by the following priority:<br>1. 1, if all of the following hold: the registered flag is set and at least one of the following holds: all of the following hold: the suite kind is “pytest” and the test file count is greater than 0 or all of the following hold: the suite kind is not “pytest” and the effortless JSON flag is set;<br>2. in all other cases, 0. |
-| **DR-151 Is Gradable** | A test suite is considered gradable if all of the following hold: the registered flag is set and at least one of the following holds: the suite kind is “pytest” or all of the following hold: the effortless JSON flag is set and the answer key count is greater than 0. |
-| **DR-152 Gradable Flag** | The test suite's gradable flag is determined by the following priority:<br>1. 1, if all of the following hold: the registered flag is set and at least one of the following holds: the suite kind is “pytest” or all of the following hold: the effortless JSON flag is set and the answer key count is greater than 0;<br>2. in all other cases, 0. |
-| **DR-153 Registration State** | The test suite's registration state is determined by the following priority:<br>1. “unregistered”, if the registered flag is not set;<br>2. “no-test-files” if the test file count is 0, in all other cases “ready”, if the suite kind is “pytest”;<br>3. “no-effortless-json”, if the effortless JSON flag is not set;<br>4. “never-exercised”, if the answer key count is 0;<br>5. in all other cases, “ready”. |
-| **DR-154 Corpus Domain Run Count** | A test suite's corpus domain run count is the number of corpus domain runs related to the test suite. |
-| **DR-155 Has Been Exercised** | A test suite is considered to have been exercised if at least one of the following holds: the answer key count is greater than 0 or the postgres bootstrap flag is set. |
-| **DR-156 Name** | A corpus run's name is the same as its corpus run ID. |
-| **DR-157 Domain Run Count** | A corpus run's domain run count is the number of corpus domain runs related to the corpus run. |
-| **DR-158 Green Domain Count** | A corpus run's green domain count is the total green flag across the corpus domain runs related to the corpus run. |
-| **DR-159 Fully Green Domain Count** | A corpus run's fully green domain count is the total fully green flag across the corpus domain runs related to the corpus run. |
-| **DR-160 Build Failure Count** | A corpus run's build failure count is the total build failed flag across the corpus domain runs related to the corpus run. |
-| **DR-161 Db Failure Count** | A corpus run's db failure count is the total db failed flag across the corpus domain runs related to the corpus run. |
-| **DR-162 Conformance Failure Count** | A corpus run's conformance failure count is the total conformance failed flag across the corpus domain runs related to the corpus run. |
-| **DR-163 Total Duration Seconds** | A corpus run's total duration seconds is the total duration seconds across the corpus domain runs related to the corpus run. |
-| **DR-164 Red Domain Count** | A corpus run's red domain count is computed as the domain run count minus the green domain count. |
-| **DR-165 Green Percent** | The corpus run's green percent is determined by the following priority:<br>1. 0, if the domain run count is 0;<br>2. in all other cases, 100 times the green domain count divided by the domain run count rounded to 1 decimal place(s). |
-| **DR-166 Fully Green Percent** | The corpus run's fully green percent is determined by the following priority:<br>1. 0, if the domain run count is 0;<br>2. in all other cases, 100 times the fully green domain count divided by the domain run count rounded to 1 decimal place(s). |
-| **DR-167 Is Complete** | A corpus run is considered a complete if the finished on has a value. |
-| **DR-168 Is Corpus Green** | A corpus run is considered a corpus green if all of the following hold: the domain run count is greater than 0 and the red domain count is 0. |
-| **DR-169 Overall Status** | The corpus run's overall status is determined by the following priority:<br>1. “running”, if the finished on is blank;<br>2. “no-targets”, if the domain run count is 0;<br>3. “green”, if the red domain count is 0;<br>4. in all other cases, “red”. |
-| **DR-170 Name** | A corpus domain run's name is the same as its corpus domain run ID. |
-| **DR-171 Domain Name** | A corpus domain run's domain name — taken from the linked domain. |
-| **DR-172 Domain Kind** | A corpus domain run's domain kind — taken from the linked domain. |
-| **DR-173 Corpus Run Mode** | A corpus domain run's corpus run mode — taken from the linked corpus run. |
-| **DR-174 Corpus Run is Latest** | A corpus domain run's corpus run is latest when the linked corpus run is a latest. |
-| **DR-175 Is Green** | A corpus domain run is considered a green if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”. |
-| **DR-176 Green Flag** | The corpus domain run's green flag is determined by the following priority:<br>1. 1, if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”;<br>2. in all other cases, 0. |
-| **DR-177 Is Fully Green** | A corpus domain run is considered a fully green if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”. |
-| **DR-178 Fully Green Flag** | The corpus domain run's fully green flag is determined by the following priority:<br>1. 1, if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”;<br>2. in all other cases, 0. |
-| **DR-179 Build Failed Flag** | The corpus domain run's build failed flag is determined by the following priority:<br>1. 1, if the build status is “fail”;<br>2. in all other cases, 0. |
-| **DR-180 Db Failed Flag** | The corpus domain run's db failed flag is determined by the following priority:<br>1. 1, if the db status is “fail”;<br>2. in all other cases, 0. |
-| **DR-181 Conformance Failed Flag** | The corpus domain run's conformance failed flag is determined by the following priority:<br>1. 1, if the conformance status is “fail”;<br>2. in all other cases, 0. |
-| **DR-182 Failing Phase** | The corpus domain run's failing phase is determined by the following priority:<br>1. “build”, if the build status is “fail”;<br>2. “db”, if the db status is “fail”;<br>3. “conformance”, if the conformance status is “fail”;<br>4. in all other cases, an empty string. |
-| **DR-183 Latest Green Flag** | The corpus domain run's latest green flag is determined by the following priority:<br>1. 1, if all of the following hold: the corpus run is latest flag is set; the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”;<br>2. in all other cases, 0. |
-| **DR-184 Latest Fully Green Flag** | The corpus domain run's latest fully green flag is determined by the following priority:<br>1. 1, if all of the following hold: the corpus run is latest flag is set; the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”;<br>2. in all other cases, 0. |
-| **DR-185 Latest Attempt Flag** | The corpus domain run's latest attempt flag is determined by the following priority:<br>1. 1, if the corpus run is latest flag is set;<br>2. in all other cases, 0. |
-| **DR-186 Name** | A rulebook flavor's name is the same as its display name. |
-| **DR-187 Derived Field Count** | A rulebook flavor's derived field count is computed as the calculated count plus the aggregation count plus the lookup count. |
-| **DR-188 Has Domain** | A rulebook flavor is considered to have a domain if the domain has a value. |
-| **DR-189 Tag Count** | A rulebook flavor's tag count is the number of flavor tags related to the rulebook flavor. |
-| **DR-190 Answer Key Target Count** | The rulebook flavor's answer key target count is determined by the following priority:<br>1. 0, if the good answer key for is blank;<br>2. in all other cases, the length of the good answer key for minus the length of the good answer key for with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-191 Domain Area** | A rulebook flavor's domain area — taken from the linked domain. |
-| **DR-192 Derived Ratio** | The rulebook flavor's derived ratio is determined by the following priority:<br>1. 0, if the entity count is 0;<br>2. in all other cases, the derived field count divided by the entity count rounded to 2 decimal place(s). |
-| **DR-193 Is Tagged** | A rulebook flavor is considered tagged if the tag count is greater than 0. |
-| **DR-194 Is Toy Flavor** | A rulebook flavor is considered a toy flavor if the domain area is “toy-rulebooks”. |
-| **DR-195 Domain Finding Count** | A rulebook flavor's domain finding count — taken from the linked domain. |
-| **DR-196 Domain Open Finding Count** | A rulebook flavor's domain open finding count — taken from the linked domain. |
-| **DR-197 Is Dense Derivation** | A rulebook flavor is considered a dense derivation if the derived ratio is at least 1. |
-| **DR-198 Is Catalog Complete** | A rulebook flavor is considered a catalog complete if all of the following hold: the domain flag is set and the tagged flag is set. |
-| **DR-199 Domain is Consistent** | A rulebook flavor's domain is consistent is true when the rulebook flavor's domain is fully consistent. |
-| **DR-200 Domain is Standard Layout** | A rulebook flavor's domain is standard layout when the linked domain is a standard layout. |
-| **DR-201 Is Showcase Card** | A rulebook flavor is considered a showcase card if all of the following hold: the catalog complete flag is set and the domain open finding count (a missing value counts as 1) is 0. |
-| **DR-202 Is Catalog Ready** | A rulebook flavor is considered catalog-ready if all of the following hold: the showcase card flag is set and the domain is consistent (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-203 Domain Conformance Score** | A rulebook flavor's domain conformance score — taken from the linked domain. |
-| **DR-204 Name** | A field type taxonomy's name is the same as its type name. |
-| **DR-205 Is Stored** | A field type taxonomy is considered stored if the storage mode is “stored”. |
-| **DR-206 Is Fully Expressive Tier** | A field type taxonomy is considered a fully expressive tier if the expressive tier is “full”. |
-| **DR-207 Is Stored and Editable** | A field type taxonomy is considered stored-and-editable if all of the following hold: the stored flag is set and the read only in ui flag is not set. |
-| **DR-208 Tier Label** | The field type taxonomy's tier label is determined by the following priority:<br>1. “input”, if the stored and editable flag is set;<br>2. “derived-full”, if the fully expressive tier flag is set;<br>3. in all other cases, “derived-partial”. |
-| **DR-209 Is Input Tier** | A field type taxonomy is considered an input tier if the tier label is “input”. |
-| **DR-210 Ui Hint** | The field type taxonomy's ui hint is determined by the following priority:<br>1. “editable”, if the input tier flag is set;<br>2. in all other cases, “read-only”. |
-| **DR-211 Is Active** | A formula dialect is considered active if the status is “active”. |
-| **DR-212 Primary Substrate Count** | The formula dialect's primary substrate count is determined by the following priority:<br>1. 0, if the primary substrates is blank;<br>2. in all other cases, the length of the primary substrates minus the length of the primary substrates with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-213 Is Active Multi Substrate** | A formula dialect is considered an active multi substrate if all of the following hold: the active flag is set and the primary substrate count is greater than 1. |
-| **DR-214 Dialect Role** | The formula dialect's dialect role is determined by the following priority:<br>1. “primary”, if the active multi substrate flag is set;<br>2. “niche”, if the active flag is set;<br>3. in all other cases, “retired”. |
-| **DR-215 Is Primary Dialect** | A formula dialect is considered a primary dialect if the dialect role is “primary”. |
-| **DR-216 Dialect Label** | The formula dialect's dialect label is determined by the following priority:<br>1. the name, followed by “ (primary)”, if the primary dialect flag is set;<br>2. in all other cases, the name. |
-| **DR-217 Name** | A demo narrative's name is computed as the narrative name, followed by “ / ”, followed by the step name. |
-| **DR-218 Is Deprecated** | A demo narrative is considered deprecated if the status is “deprecated”. |
-| **DR-219 Is Superseded** | A demo narrative is considered superseded if the superseded by has a value. |
-| **DR-220 Domain Name** | A demo narrative's domain name — taken from the linked related domain ID. |
-| **DR-221 Is Retired** | A demo narrative is considered retired if at least one of the following holds: the deprecated flag is set or the superseded flag is set. |
-| **DR-222 Domain is Toy** | A demo narrative's domain is toy when the linked related domain ID is a toy. |
-| **DR-223 Is Retired Toy Story** | A demo narrative is considered a retired toy story if all of the following hold: the retired flag is set and the domain is toy (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-224 Is Live Story** | A demo narrative is considered a live story if all of the following hold: the retired flag is not set and the related domain ID has a value. |
-| **DR-225 Story State** | The demo narrative's story state is determined by the following priority:<br>1. “live”, if the live story flag is set;<br>2. “retired-toy”, if the retired toy story flag is set;<br>3. in all other cases, “retired”. |
-| **DR-226 Is Current Story** | A demo narrative is considered a current story if the story state is “live”. |
-| **DR-227 Name** | A glossary's name is the same as its term. |
-| **DR-228 Alias Count** | The glossary's alias count is determined by the following priority:<br>1. 0, if the aliases is blank;<br>2. in all other cases, the length of the aliases minus the length of the aliases with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-229 Has Implementation** | A glossary is considered to have an implementation if the implemented as has a value. |
-| **DR-230 Implementation Kind** | The glossary's implementation kind is determined by the following priority:<br>1. an empty string, if the length of the implemented as (a missing value counts as an empty string) is the length of the implemented as (a missing value counts as an empty string) with every “:” replaced by an empty string;<br>2. in all other cases, the first the position of “:” within the implemented as minus 1 character(s) of the implemented as. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-231 Is File Backed** | A glossary is considered file-backed if the implementation kind is “file”. |
-| **DR-232 Is Rich Term** | A glossary is considered a rich term if all of the following hold: the alias count is greater than 0 and the implementation flag is set. |
-| **DR-233 Term Quality** | The glossary's term quality is determined by the following priority:<br>1. “anchored” if the file backed flag is set, in all other cases “rich”, if the rich term flag is set;<br>2. “implemented”, if the implementation flag is set;<br>3. in all other cases, “definition-only”. |
-| **DR-234 Is Anchored** | A glossary is considered anchored if the term quality is “anchored”. |
-| **DR-235 Glossary Tier** | The glossary's glossary tier is determined by the following priority:<br>1. “tier-1”, if the anchored flag is set;<br>2. “tier-2”, if the term quality is “rich”;<br>3. in all other cases, “tier-3”. |
-| **DR-236 Name** | A rulebook tag's name is the same as its label. |
-| **DR-237 Usage Count** | A rulebook tag's usage count is the number of flavor tags related to the rulebook tag. |
-| **DR-238 Is Source Tag** | A rulebook tag is considered a source tag if the category is “source”. |
-| **DR-239 Is Unused** | A rulebook tag is considered unused if the usage count is 0. |
-| **DR-240 Unused Flag** | The rulebook tag's unused flag is determined by the following priority:<br>1. 1, if the usage count is 0;<br>2. in all other cases, 0. |
-| **DR-241 Tag Health** | The rulebook tag's tag health is determined by the following priority:<br>1. “unused”, if the unused flag is set;<br>2. “common”, if the usage count is at least 5;<br>3. in all other cases, “rare”. |
-| **DR-242 Is Retirement Candidate** | A rulebook tag is considered a retirement candidate if the tag health is “unused”. |
-| **DR-243 Tag Action** | The rulebook tag's tag action is determined by the following priority:<br>1. “retire”, if the retirement candidate flag is set;<br>2. in all other cases, “keep”. |
-| **DR-244 Name** | A flavor tag's name is computed as the flavor, followed by “:”, followed by the tag. |
-| **DR-245 Tag Label** | A flavor tag's tag label — taken from the linked tag. |
-| **DR-246 Tag Category** | A flavor tag's tag category — taken from the linked tag. |
-| **DR-247 Flavor Display Name** | A flavor tag's flavor display name — taken from the linked flavor. |
-| **DR-248 Is Source Tagging** | A flavor tag is considered source-tagging if the tag category is “source”. |
-| **DR-249 Flavor Tag Count** | A flavor tag's flavor tag count — taken from the linked flavor. |
-| **DR-250 Is Sole Tag** | A flavor tag is considered a sole tag if the flavor tag count (a missing value counts as 0) is 1. |
-| **DR-251 Tag Share** | The flavor tag's tag share is determined by the following priority:<br>1. 0, if the flavor tag count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the flavor tag count rounded to 0 decimal place(s). |
-| **DR-252 Is Defining Tag** | A flavor tag is considered a defining tag if all of the following hold: the sole tag flag is set and the source tagging flag is set. |
-| **DR-253 Tag Weight** | The flavor tag's tag weight is determined by the following priority:<br>1. 2, if the defining tag flag is set;<br>2. in all other cases, 1. |
-| **DR-254 Slash Command** | A claude skill's slash command is computed as a slash, followed by the name. |
-| **DR-255 Local Mirror Path** | A claude skill's local mirror path is computed as “docs/skills/”, followed by the name, followed by “/SKILL.md”. |
-| **DR-256 Is Deprecated** | A claude skill is considered deprecated if the status is “deprecated”. |
-| **DR-257 Deprecated Flag** | The claude skill's deprecated flag is determined by the following priority:<br>1. 1, if the status is “deprecated”;<br>2. in all other cases, 0. |
-| **DR-258 Outbound Route Count** | A claude skill's outbound route count is the number of skill routes related to the claude skill. |
-| **DR-259 Inbound Route Count** | A claude skill's inbound route count is the number of skill routes related to the claude skill. |
-| **DR-260 Is Customer Facing** | A claude skill is considered customer-facing if the audience is “customer”. |
-| **DR-261 Is Isolated** | A claude skill is considered isolated if all of the following hold: the outbound route count is 0 and the inbound route count is 0. |
-| **DR-262 Isolated Flag** | The claude skill's isolated flag is determined by the following priority:<br>1. 1, if all of the following hold: the outbound route count is 0 and the inbound route count is 0;<br>2. in all other cases, 0. |
-| **DR-263 Is Hub** | A claude skill is considered a hub if the outbound route count is at least 5. |
-| **DR-264 Route Degree** | A claude skill's route degree is computed as the outbound route count plus the inbound route count. |
-| **DR-265 Skill Role** | The claude skill's skill role is determined by the following priority:<br>1. “isolated”, if the isolated flag is set;<br>2. “hub”, if the hub flag is set;<br>3. “leaf”, if the inbound route count is greater than 0;<br>4. in all other cases, “source”. |
-| **DR-266 Is Live Hub** | A claude skill is considered a live hub if all of the following hold: the hub flag is set and the deprecated flag is not set. |
-| **DR-267 Is Deprecated But Routed** | A claude skill is considered deprecated-but-routed if all of the following hold: the deprecated flag is set and the route degree is greater than 0. |
-| **DR-268 Catalog State** | The claude skill's catalog state is determined by the following priority:<br>1. “deprecated-routed”, if the deprecated but routed flag is set;<br>2. “hub”, if the live hub flag is set;<br>3. in all other cases, the skill role. |
-| **DR-269 Healthy Flag** | The claude skill's healthy flag is determined by the following priority:<br>1. 0, if at least one of the following holds: the deprecated but routed flag is set or the isolated flag is set;<br>2. in all other cases, 1. |
-| **DR-270 Needs Catalog Action** | A claude skill is considered to need a catalog action if the healthy flag is 0. |
-| **DR-271 Catalog Label** | A claude skill's catalog label is computed as the name, followed by “ [”, followed by the catalog state, followed by “]”. |
-| **DR-272 Name** | A build phase's name is the same as its title. |
-| **DR-273 Story Count** | A build phase's story count is the number of user stories related to the build phase. |
-| **DR-274 Package Count** | A build phase's package count is the number of ERB packages related to the build phase. |
-| **DR-275 Is Priced** | A build phase is considered priced if the quoted price (a missing value counts as 0) is greater than 0. |
-| **DR-276 Priced Flag** | The build phase's priced flag is determined by the following priority:<br>1. 1, if the quoted price (a missing value counts as 0) is greater than 0;<br>2. in all other cases, 0. |
-| **DR-277 Is Fixed Price** | A build phase is considered a fixed price if the phase kind is “fixed-price”. |
-| **DR-278 Done Story Count** | A build phase's done story count is the total done flag across the user stories related to the build phase. |
-| **DR-279 Effort Weight Sum** | A build phase's effort weight sum is the total effort weight across the user stories related to the build phase. |
-| **DR-280 Has Stories** | A build phase is considered to have a stories if the story count is greater than 0. |
-| **DR-281 Done Percent** | The build phase's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
-| **DR-282 Weighted Done Sum** | A build phase's weighted done sum is the total weighted done across the user stories related to the build phase. |
-| **DR-283 Is Priced With Stories** | A build phase is considered a priced with stories if all of the following hold: the priced flag is set and the stories flag is set. |
-| **DR-284 Weighted Done Percent** | The build phase's weighted done percent is determined by the following priority:<br>1. 0, if the effort weight sum is 0;<br>2. in all other cases, 100 times the weighted done sum divided by the effort weight sum rounded to 0 decimal place(s). |
-| **DR-285 Avg Story Progress** | A build phase's avg story progress is the average derived progress percent across the user stories related to the build phase. |
-| **DR-286 Is Contract Safe** | A build phase is considered a contract safe if at least one of the following holds: the priced flag is not set or the priced with stories flag is set. |
-| **DR-287 Phase State** | The build phase's phase state is determined by the following priority:<br>1. “complete”, if the weighted done percent is 100;<br>2. “in-progress”, if the weighted done percent is greater than 0;<br>3. “bid”, if the current bid flag is set;<br>4. in all other cases, “planned”. |
-| **DR-288 Is Report Safe** | A build phase is considered a report safe if all of the following hold: the contract safe flag is set and the stories flag is set. |
-| **DR-289 Name** | An effort class's name is the same as its title. |
-| **DR-290 Story Count** | An effort class's story count is the number of user stories related to the effort class. |
-| **DR-291 Weighted Story Load** | An effort class's weighted story load is computed as the story count times the complexity weight. |
-| **DR-292 Is Heavy Load** | An effort class is considered a heavy load if the weighted story load is at least 20. |
-| **DR-293 Load Band** | The effort class's load band is determined by the following priority:<br>1. “heavy”, if the heavy load flag is set;<br>2. in all other cases, “light”. |
-| **DR-294 Class Label** | An effort class's class label is computed as the title, followed by “ (”, followed by the load band, followed by “)”. |
-| **DR-295 Name** | A delivery discipline's name is the same as its title. |
-| **DR-296 Visible Share** | The delivery discipline's visible share is determined by the following priority:<br>1. the share percent, if the client visible flag is set;<br>2. in all other cases, 0. |
-| **DR-297 Is Major Discipline** | A delivery discipline is considered a major discipline if the share percent is at least 20. |
-| **DR-298 Is Visible Major** | A delivery discipline is considered a visible major if all of the following hold: the client visible flag is set and the major discipline flag is set. |
-| **DR-299 Discipline Tier** | The delivery discipline's discipline tier is determined by the following priority:<br>1. “major”, if the visible major flag is set;<br>2. “minor”, if the client visible flag is set;<br>3. in all other cases, “internal”. |
-| **DR-300 Is Client Headline** | A delivery discipline is considered a client headline if the discipline tier is “major”. |
-| **DR-301 Discipline Label** | The delivery discipline's discipline label is determined by the following priority:<br>1. the title, followed by “ *”, if the client headline flag is set;<br>2. in all other cases, the title. |
-| **DR-302 Name** | An ERB package's name is the same as its title. |
-| **DR-303 Category Count** | An ERB package's category count is the number of ERB feature categories related to the ERB package. |
-| **DR-304 Feature Count** | An ERB package's feature count is the number of ERB features related to the ERB package. |
-| **DR-305 Phase Title** | An ERB package's phase title — taken from the linked primary phase. |
-| **DR-306 Phase Number** | An ERB package's phase number — taken from the linked primary phase. |
-| **DR-307 Story Count** | An ERB package's story count is the total story count across the ERB features related to the ERB package. |
-| **DR-308 Phase is Priced** | An ERB package's phase is priced when the linked primary phase is priced. |
-| **DR-309 Done Story Count** | An ERB package's done story count is the total done story count across the ERB features related to the ERB package. |
-| **DR-310 Is Priced Package** | An ERB package is considered a priced package if all of the following hold: the phase is priced (a missing value counts as false) and the story count is greater than 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-311 Done Percent** | The ERB package's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
-| **DR-312 Avg Feature Done Percent** | An ERB package's avg feature done percent is the average done percent across the ERB features related to the ERB package. |
-| **DR-313 Is Complete** | An ERB package is considered a complete if the done percent is 100. |
-| **DR-314 Package State** | The ERB package's package state is determined by the following priority:<br>1. “complete”, if the done percent is 100;<br>2. “in-progress”, if the avg feature done percent (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
-| **DR-315 Name** | An ERB feature category's name is the same as its title. |
-| **DR-316 Feature Count** | An ERB feature category's feature count is the number of ERB features related to the ERB feature category. |
-| **DR-317 Story Count** | An ERB feature category's story count is the number of user stories related to the ERB feature category. |
-| **DR-318 Package Title** | An ERB feature category's package title — taken from the linked ERB package. |
-| **DR-319 Has Stories** | An ERB feature category is considered to have a stories if the story count is greater than 0. |
-| **DR-320 Package Feature Count** | An ERB feature category's package feature count — taken from the linked ERB package. |
-| **DR-321 Feature Done Story Count** | An ERB feature category's feature done story count is the total done story count across the ERB features related to the ERB feature category. |
-| **DR-322 Share of Package Features** | The ERB feature category's share of package features is determined by the following priority:<br>1. 0, if the package feature count is 0;<br>2. in all other cases, 100 times the feature count divided by the package feature count rounded to 0 decimal place(s). |
-| **DR-323 Done Percent** | The ERB feature category's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the feature done story count divided by the story count rounded to 0 decimal place(s). |
-| **DR-324 Avg Story Progress** | An ERB feature category's avg story progress is the average derived progress percent across the user stories related to the ERB feature category. |
-| **DR-325 Epic State** | The ERB feature category's epic state is determined by the following priority:<br>1. “complete”, if the done percent is 100;<br>2. “in-progress”, if the avg story progress (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
-| **DR-326 Name** | An ERB feature's name is the same as its title. |
-| **DR-327 Story Count** | An ERB feature's story count is the number of user stories related to the ERB feature. |
-| **DR-328 Category Title** | An ERB feature's category title — taken from the linked category. |
-| **DR-329 Package Title** | An ERB feature's package title — taken from the linked ERB package. |
-| **DR-330 Done Story Count** | An ERB feature's done story count is the total done flag across the user stories related to the ERB feature. |
-| **DR-331 Has Stories** | An ERB feature is considered to have a stories if the story count is greater than 0. |
-| **DR-332 Category Story Count** | An ERB feature's category story count — taken from the linked category. |
-| **DR-333 Done Percent** | The ERB feature's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
-| **DR-334 Share of Epic Stories** | The ERB feature's share of epic stories is determined by the following priority:<br>1. 0, if the category story count is 0;<br>2. in all other cases, 100 times the story count divided by the category story count rounded to 0 decimal place(s). |
-| **DR-335 Avg Story Progress** | An ERB feature's avg story progress is the average derived progress percent across the user stories related to the ERB feature. |
-| **DR-336 Is Complete** | An ERB feature is considered a complete if the done percent is 100. |
-| **DR-337 Feature State** | The ERB feature's feature state is determined by the following priority:<br>1. “complete”, if the complete flag is set;<br>2. “in-progress”, if the avg story progress (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
-| **DR-338 Name** | A user story's name is the same as its req ID. |
-| **DR-339 Criterion Count** | A user story's criterion count is the number of acceptance criteria related to the user story. |
-| **DR-340 Is Done** | A user story is considered a done if the status is “done”. |
-| **DR-341 Done Flag** | The user story's done flag is determined by the following priority:<br>1. 1, if the status is “done”;<br>2. in all other cases, 0. |
-| **DR-342 Effort Weight** | A user story's effort weight is the complexity weight of the user story's effort class. |
-| **DR-343 Phase Number** | A user story's phase number — taken from the linked build phase. |
-| **DR-344 Feature Title** | A user story's feature title — taken from the linked feature. |
-| **DR-345 Met Criterion Count** | A user story's met criterion count is the total met flag across the acceptance criteria related to the user story. |
-| **DR-346 Has Criteria** | A user story is considered to have a criteria if the criterion count is greater than 0. |
-| **DR-347 Weighted Done** | A user story's weighted done is computed as the done flag times the effort weight. |
-| **DR-348 Derived Progress Percent** | The user story's derived progress percent is determined by the following priority:<br>1. 100 times the met criterion count divided by the criterion count rounded to 0 decimal place(s), if the criteria flag is set;<br>2. in all other cases, the dev progress percent. |
-| **DR-349 Is Acceptance Complete** | A user story is considered an acceptance complete if all of the following hold: the criteria flag is set and the met criterion count is the criterion count. |
-| **DR-350 Has Status Drift** | A user story is considered to have a status drift if all of the following hold: the done flag is set and the met criterion count is not the criterion count. |
-| **DR-351 Weighted Progress** | A user story's weighted progress is computed as the derived progress percent times the effort weight (a missing value counts as 0). |
-| **DR-352 Progress State** | The user story's progress state is determined by the following priority:<br>1. “drift”, if the status drift flag is set;<br>2. “accepted”, if the acceptance complete flag is set;<br>3. “in-flight”, if the derived progress percent is greater than 0;<br>4. in all other cases, “not-started”. |
-| **DR-353 Priority Band** | The user story's priority band is determined by the following priority:<br>1. “fix-first”, if the progress state is “drift”;<br>2. “continue”, if the progress state is “in-flight”;<br>3. in all other cases, “queue”. |
-| **DR-354 Report Label** | A user story's report label is computed as the req ID, followed by a space, followed by the progress state. |
-| **DR-355 Name** | An acceptance criterion's name is the same as its acceptance criterion ID. |
-| **DR-356 Met Flag** | The acceptance criterion's met flag is determined by the following priority:<br>1. 1, if the met flag is set;<br>2. in all other cases, 0. |
-| **DR-357 Story Req ID** | An acceptance criterion's story req ID — taken from the linked user story. |
-| **DR-358 Story Status** | An acceptance criterion's story status — taken from the linked user story. |
-| **DR-359 Story is Done** | An acceptance criterion's story is done is true when the acceptance criterion's user story is a done. |
-| **DR-360 Story Criterion Count** | An acceptance criterion's story criterion count — taken from the linked user story. |
-| **DR-361 Is Inconsistent With Story** | An acceptance criterion is considered an inconsistent with story if all of the following hold: the story is done (a missing value counts as false) and the met flag is not set. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-362 Share of Story** | The acceptance criterion's share of story is determined by the following priority:<br>1. 0, if the story criterion count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the story criterion count rounded to 0 decimal place(s). |
-| **DR-363 Story Derived Progress** | An acceptance criterion's story derived progress is the derived progress percent of the acceptance criterion's user story. |
-| **DR-364 Criterion State** | The acceptance criterion's criterion state is determined by the following priority:<br>1. “contradicts-story”, if the inconsistent with story flag is set;<br>2. “met”, if the met flag is set;<br>3. in all other cases, “pending”. |
-| **DR-365 Needs Review** | An acceptance criterion is considered to need a review if the criterion state is “contradicts-story”. |
-| **DR-366 Story is Ahead of Criterion** | An acceptance criterion is flagged story is ahead of criterion if all of the following hold: the met flag is not set and the story derived progress (a missing value counts as 0) is at least 50. |
-| **DR-367 Name** | A consistency rule's name is the same as its rule code. |
-| **DR-368 Finding Count** | A consistency rule's finding count is the number of consistency findings related to the consistency rule. |
-| **DR-369 Is Critical** | A consistency rule is considered critical if the severity is “critical”. |
-| **DR-370 Is Repo Scope** | A consistency rule is considered a repo scope if the scope is not “demo”. |
-| **DR-371 Open Finding Count** | A consistency rule's open finding count is the total open flag across the consistency findings related to the consistency rule. |
-| **DR-372 Has Findings** | A consistency rule is considered to have a findings if the finding count is greater than 0. |
-| **DR-373 Is Satisfied** | A consistency rule is considered satisfied if the open finding count is 0. |
-| **DR-374 Satisfied Flag** | The consistency rule's satisfied flag is determined by the following priority:<br>1. 1, if the open finding count is 0;<br>2. in all other cases, 0. |
-| **DR-375 Accepted or Fixed Count** | A consistency rule's accepted or fixed count is computed as the finding count minus the open finding count. |
-| **DR-376 Open Critical Flag** | The consistency rule's open critical flag is determined by the following priority:<br>1. 1, if all of the following hold: the critical flag is set and the open finding count is greater than 0;<br>2. in all other cases, 0. |
-| **DR-377 Rule State** | The consistency rule's rule state is determined by the following priority:<br>1. “satisfied”, if the satisfied flag is set;<br>2. “critical-open”, if the open critical flag is 1;<br>3. in all other cases, “open”. |
-| **DR-378 Resolution Percent** | The consistency rule's resolution percent is determined by the following priority:<br>1. 100, if the finding count is 0;<br>2. in all other cases, 100 times the accepted or fixed count divided by the finding count rounded to 0 decimal place(s). |
-| **DR-379 Rule Label** | A consistency rule's rule label is computed as the rule code, followed by “ [”, followed by the rule state, followed by “]”. |
-| **DR-380 Is Sweep Priority** | A consistency rule is considered sweep-priority if all of the following hold: the rule state is not “satisfied” and the resolution percent is less than 50. |
-| **DR-381 Name** | A consistency finding's name is computed as the domain (a missing value counts as “repo”), followed by “ x ”, followed by the rule. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-382 Is Open** | A consistency finding is considered open if the status is “open”. |
-| **DR-383 Open Flag** | The consistency finding's open flag is determined by the following priority:<br>1. 1, if the status is “open”;<br>2. in all other cases, 0. |
-| **DR-384 Is Repo Scope** | A consistency finding is considered a repo scope if the domain is blank. |
-| **DR-385 Rule Severity** | A consistency finding's rule severity — taken from the linked rule. |
-| **DR-386 Rule is Scanner Derived** | A consistency finding's rule is scanner derived when the linked rule is scanner derived. |
-| **DR-387 Rule Code** | A consistency finding's rule code — taken from the linked rule. |
-| **DR-388 Domain Name** | A consistency finding's domain name — taken from the linked domain. |
-| **DR-389 Is Open Critical** | A consistency finding is considered open-critical if all of the following hold: the open flag is set and the rule severity is “critical”. |
-| **DR-390 Is Hand Closable** | A consistency finding is considered hand-closable if all of the following hold: the open flag is set and the rule is scanner derived flag is not set. |
-| **DR-391 Domain Finding Count** | A consistency finding's domain finding count — taken from the linked domain. |
-| **DR-392 Rule Finding Count** | A consistency finding's rule finding count — taken from the linked rule. |
-| **DR-393 Domain Open Finding Count** | A consistency finding's domain open finding count — taken from the linked domain. |
-| **DR-394 Rule Open Finding Count** | A consistency finding's rule open finding count — taken from the linked rule. |
-| **DR-395 Is Sole Finding on Domain** | A consistency finding is considered a sole finding on domain if the domain finding count (a missing value counts as 0) is 1. |
-| **DR-396 Is Sole Blocker** | A consistency finding is considered a sole blocker if all of the following hold: the open flag is set and the domain open finding count (a missing value counts as 0) is 1. |
-| **DR-397 Rule is Satisfied** | A consistency finding's rule is satisfied when the linked rule is satisfied. |
-| **DR-398 Domain Grade** | A consistency finding's domain grade is the consistency grade of the consistency finding's domain. |
-| **DR-399 Priority** | The consistency finding's priority is determined by the following priority:<br>1. “P1”, if the open critical flag is set;<br>2. “P2”, if the sole blocker flag is set;<br>3. “P3”, if the open flag is set;<br>4. in all other cases, “closed”. |
-| **DR-400 Is Last Mile** | A consistency finding is considered a last mile if all of the following hold: the sole blocker flag is set and the domain grade (a missing value counts as an empty string) is “minor”. |
-| **DR-401 Name** | A mobile nav tab's name is the same as its label. |
-| **DR-402 Route Count** | A mobile nav tab's route count is the number of mobile routes related to the mobile nav tab. |
-| **DR-403 Unbuilt Route Count** | A mobile nav tab's unbuilt route count is the total unbuilt flag across the mobile routes related to the mobile nav tab. |
-| **DR-404 Has Routes** | A mobile nav tab is considered to have a routes if the route count is greater than 0. |
-| **DR-405 Build Coverage Percent** | The mobile nav tab's build coverage percent is determined by the following priority:<br>1. 0, if the route count is 0;<br>2. in all other cases, 100 times the route count minus the unbuilt route count divided by the route count rounded to 0 decimal place(s). |
-| **DR-406 Is Plan Only** | A mobile nav tab is considered a plan only if all of the following hold: the routes flag is set and the unbuilt route count is the route count. |
-| **DR-407 Is Shippable** | A mobile nav tab is considered shippable if the build coverage percent is 100. |
-| **DR-408 Shippable Flag** | The mobile nav tab's shippable flag is determined by the following priority:<br>1. 1, if the build coverage percent is 100;<br>2. in all other cases, 0. |
-| **DR-409 Tab State** | The mobile nav tab's tab state is determined by the following priority:<br>1. “shippable”, if the shippable flag is set;<br>2. “plan-only”, if the plan only flag is set;<br>3. in all other cases, “partial”. |
-| **DR-410 Name** | A mobile route's name is the same as its path. |
-| **DR-411 Depth** | The mobile route's depth is determined by the following priority:<br>1. 0, if the path is a slash;<br>2. in all other cases, the length of the path minus the length of the path with every a slash replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-412 Is Detail** | A mobile route is considered a detail if the length of the path is not the length of the path with every “:” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-413 Has Screen** | A mobile route is considered to have a screen if the screen has a value. |
-| **DR-414 Unbuilt Flag** | The mobile route's unbuilt flag is determined by the following priority:<br>1. 1, if the screen is blank;<br>2. in all other cases, 0. |
-| **DR-415 Child Route Count** | A mobile route's child route count is the number of mobile routes related to the mobile route. |
-| **DR-416 Tab Label** | A mobile route's tab label — taken from the linked tab. |
-| **DR-417 Entity Count** | The mobile route's entity count is determined by the following priority:<br>1. 0, if the reads entities is blank;<br>2. in all other cases, the length of the reads entities minus the length of the reads entities with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-418 Parent Depth** | A mobile route's parent depth — taken from the linked parent route. |
-| **DR-419 Is Leaf Route** | A mobile route is considered a leaf route if the child route count is 0. |
-| **DR-420 Tab Route Count** | A mobile route's tab route count — taken from the linked tab. |
-| **DR-421 Is Depth Consistent** | A mobile route is considered depth-consistent if the depth is at most 1 if the parent route is blank, in all other cases the depth is the parent depth plus 1. |
-| **DR-422 Tab Unbuilt Count** | A mobile route's tab unbuilt count is the unbuilt route count of the mobile route's tab. |
-| **DR-423 Share of Tab** | The mobile route's share of tab is determined by the following priority:<br>1. 0, if the tab route count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the tab route count rounded to 0 decimal place(s). |
-| **DR-424 Tab Coverage Percent** | A mobile route's tab coverage percent is the build coverage percent of the mobile route's tab. |
-| **DR-425 Route State** | The mobile route's route state is determined by the following priority:<br>1. “misparented”, if the depth consistent flag is not set;<br>2. “built”, if the screen flag is set;<br>3. in all other cases, “planned”. |
-| **DR-426 Is on Shippable Tab** | A mobile route is considered on-shippable-tab if the tab coverage percent (a missing value counts as 0) is 100. |
-| **DR-427 Route Label** | A mobile route's route label is computed as the path, followed by “ [”, followed by the route state, followed by “]”. |
-| **DR-428 Name** | A skill route's name is computed as the from skill, followed by “ -> ”, followed by the to skill. |
-| **DR-429 From Status** | A skill route's from status — taken from the linked from skill. |
-| **DR-430 To Status** | A skill route's to status — taken from the linked to skill. |
-| **DR-431 Is Orchestrator Route** | A skill route is considered an orchestrator route if the from skill is “effortless-orchestrator”. |
-| **DR-432 Is Deprecated Target** | A skill route is considered a deprecated target if the to status is “deprecated”. |
-| **DR-433 To Inbound Count** | A skill route's to inbound count is the inbound route count of the skill route's to skill. |
-| **DR-434 From Outbound Count** | A skill route's from outbound count is the outbound route count of the skill route's from skill. |
-| **DR-435 Is Hub Edge** | A skill route is considered a hub edge if the from outbound count (a missing value counts as 0) is at least 5. |
-| **DR-436 Is Into Leaf** | A skill route is considered an into leaf if the to inbound count (a missing value counts as 0) is 1. |
-| **DR-437 Is Stale** | A skill route is considered a stale if at least one of the following holds: the deprecated target flag is set or the from status is “deprecated”. |
-| **DR-438 Edge Class** | The skill route's edge class is determined by the following priority:<br>1. “stale”, if the stale flag is set;<br>2. “hub-to-leaf” if the into leaf flag is set, in all other cases “hub-fanout”, if the hub edge flag is set;<br>3. in all other cases, “peer”. |
-| **DR-439 Route Label** | A skill route's route label is computed as the from skill, followed by “ -> ”, followed by the to skill, followed by “ [”, followed by the edge class, followed by “]”. |
-| **DR-440 Name** | A project layout slot's name is the same as its title. |
-| **DR-441 Witness Count** | A project layout slot's witness count is the number of project slot witnesses related to the project layout slot. |
-| **DR-442 Present Count** | A project layout slot's present count is the total present flag across the project slot witnesses related to the project layout slot. |
-| **DR-443 Implementation Gap Count** | A project layout slot's implementation gap count is the total implementation gap flag across the project slot witnesses related to the project layout slot. |
-| **DR-444 Coverage Percent** | The project layout slot's coverage percent is determined by the following priority:<br>1. 0, if the witness count is 0;<br>2. in all other cases, 100 times the present count divided by the witness count rounded to 0 decimal place(s). |
-| **DR-445 Is Universally Filled** | A project layout slot is considered universally-filled if the coverage percent is 100. |
-| **DR-446 Slot Health** | The project layout slot's slot health is determined by the following priority:<br>1. “clean”, if the implementation gap count is 0;<br>2. “few-gaps”, if the implementation gap count is at most 3;<br>3. in all other cases, “widespread”. |
-| **DR-447 Slot Label** | A project layout slot's slot label is computed as the title, followed by “ [”, followed by the slot health, followed by “]”. |
-| **DR-448 Name** | A project slot witness's name is the same as its project slot witness ID. |
-| **DR-449 Present Flag** | The project slot witness's present flag is determined by the following priority:<br>1. 1, if the present flag is set;<br>2. in all other cases, 0. |
-| **DR-450 Slot Required for Root** | A project slot witness's slot required for root when the linked slot is required for root. |
-| **DR-451 Slot Required for Example** | A project slot witness's slot required for example when the linked slot is required for example. |
-| **DR-452 Slot Required for Toy** | A project slot witness's slot required for toy when the linked slot is required for toy. |
-| **DR-453 Domain Area** | A project slot witness's domain area — taken from the linked domain. |
-| **DR-454 Domain Kind** | A project slot witness's domain kind — taken from the linked domain. |
-| **DR-455 Domain is Exception** | A project slot witness's domain is exception is true when the project slot witness's domain is an intentional exception. |
-| **DR-456 Is Required Here** | A project slot witness is considered a required here if all of the following hold: it is not the case that the domain is exception (a missing value counts as false) and at least one of the following holds: all of the following hold: the domain kind is “root” and the slot required for root (a missing value counts as false); all of the following hold: the domain kind is “example” and the slot required for example (a missing value counts as false); or all of the following hold: the domain kind is “toy” and the slot required for toy (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-457 Implementation Gap Flag** | The project slot witness's implementation gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set; it is not the case that the domain is exception (a missing value counts as false); and at least one of the following holds: all of the following hold: the domain kind is “root” and the slot required for root (a missing value counts as false) or all of the following hold: the domain kind is not “root” and the slot required for example (a missing value counts as false);<br>2. in all other cases, 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-458 Universal Gap Flag** | The project slot witness's universal gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set; it is not the case that the domain is exception (a missing value counts as false); and the slot required for toy (a missing value counts as false);<br>2. in all other cases, 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-459 Is Gap** | A project slot witness is considered a gap if all of the following hold: the present flag is not set and the required here flag is set. |
-| **DR-460 Gap Flag** | The project slot witness's gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set and the required here flag is set;<br>2. in all other cases, 0. |
-| **DR-461 Required Here Flag** | The project slot witness's required here flag is determined by the following priority:<br>1. 1, if the required here flag is set;<br>2. in all other cases, 0. |
-| **DR-462 Required Present Flag** | The project slot witness's required present flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is set and the required here flag is set;<br>2. in all other cases, 0. |
-| **DR-463 Witness State** | The project slot witness's witness state is determined by the following priority:<br>1. “gap”, if the gap flag is set;<br>2. “filled”, if the present flag is set;<br>3. in all other cases, “optional-empty”. |
-| **DR-464 Is Blocking Gap** | A project slot witness is considered a blocking gap if the witness state is “gap”. |
-| **DR-465 Description Length** | A CMCC summary's description length is computed as the length of the description. |
-| **DR-466 Is Substantive** | A CMCC summary is considered substantive if the description length is at least 200. |
-| **DR-467 Narrative State** | The CMCC summary's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-468 Is Ready** | A CMCC summary is considered ready if the narrative state is “ready”. |
-| **DR-469 Section Label** | The CMCC summary's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-470 Description Length** | A project goal's description length is computed as the length of the description. |
-| **DR-471 Is Substantive** | A project goal is considered substantive if the description length is at least 200. |
-| **DR-472 Narrative State** | The project goal's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-473 Is Ready** | A project goal is considered ready if the narrative state is “ready”. |
-| **DR-474 Section Label** | The project goal's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-475 Description Length** | An architectural highlight's description length is computed as the length of the description. |
-| **DR-476 Is Substantive** | An architectural highlight is considered substantive if the description length is at least 200. |
-| **DR-477 Narrative State** | The architectural highlight's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-478 Is Ready** | An architectural highlight is considered ready if the narrative state is “ready”. |
-| **DR-479 Section Label** | The architectural highlight's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-480 Is Fully Expressive** | An execution substrate is considered fully-expressive if the expressive completeness is “full”. |
-| **DR-481 Fully Expressive Flag** | The execution substrate's fully expressive flag is determined by the following priority:<br>1. 1, if the expressive completeness is “full”;<br>2. in all other cases, 0. |
-| **DR-482 Is Reference Quality** | An execution substrate is considered reference-quality if the maturity is “reference-quality”. |
-| **DR-483 Tradeoff Count** | An execution substrate's tradeoff count is the number of substrate tradeoffs related to the execution substrate. |
-| **DR-484 Proxy Route Count** | An execution substrate's proxy route count is the number of local tool routes related to the execution substrate. |
-| **DR-485 Catalog Tool Count** | An execution substrate's catalog tool count is the number of add tool catalog related to the execution substrate. |
-| **DR-486 Is Peer Complete** | An execution substrate is considered a peer complete if all of the following hold: the fully expressive flag is set and the can be answer key flag is set. |
-| **DR-487 Peer Complete Flag** | The execution substrate's peer complete flag is determined by the following priority:<br>1. 1, if all of the following hold: the fully expressive flag is set and the can be answer key flag is set;<br>2. in all other cases, 0. |
-| **DR-488 Has Proxy Route** | An execution substrate is considered to have a proxy route if the proxy route count is greater than 0. |
-| **DR-489 Is Cataloged** | An execution substrate is considered cataloged if the catalog tool count is greater than 0. |
-| **DR-490 Is Bus Reachable Peer** | An execution substrate is considered a bus reachable peer if all of the following hold: the peer complete flag is set and the proxy route flag is set. |
-| **DR-491 Is Installable Peer** | An execution substrate is considered an installable peer if all of the following hold: the peer complete flag is set and the cataloged flag is set. |
-| **DR-492 Readiness Score** | An execution substrate's readiness score is computed as the count of the following that hold: the peer complete flag is set; the proxy route flag is set; and the cataloged flag is set. |
-| **DR-493 Readiness Band** | The execution substrate's readiness band is determined by the following priority:<br>1. “ready”, if the readiness score is 3;<br>2. “partial”, if the readiness score is at least 1;<br>3. in all other cases, “absent”. |
-| **DR-494 Ready Flag** | The execution substrate's ready flag is determined by the following priority:<br>1. 1, if the readiness score is 3;<br>2. in all other cases, 0. |
-| **DR-495 Is Showcase Substrate** | An execution substrate is considered a showcase substrate if all of the following hold: the readiness band is “ready” and the reference quality flag is set. |
-| **DR-496 Dependency Count** | The orchestration component's dependency count is determined by the following priority:<br>1. 0, if the dependencies is blank;<br>2. in all other cases, the length of the dependencies minus the length of the dependencies with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-497 Is Shell Script** | An orchestration component is considered a shell script if the language is “Bash”. |
-| **DR-498 Dependency Band** | The orchestration component's dependency band is determined by the following priority:<br>1. “leaf”, if the dependency count is 0;<br>2. “light”, if the dependency count is at most 2;<br>3. in all other cases, “heavy”. |
-| **DR-499 Is Heavy Shell** | An orchestration component is considered a heavy shell if all of the following hold: the shell script flag is set and the dependency band is “heavy”. |
-| **DR-500 Review Priority** | The orchestration component's review priority is determined by the following priority:<br>1. “review”, if the heavy shell flag is set;<br>2. “watch”, if the dependency band is “heavy”;<br>3. in all other cases, “ok”. |
-| **DR-501 Needs Review** | An orchestration component is considered to need a review if the review priority is “review”. |
-| **DR-502 Name** | A local tool route's name is the same as its route. |
-| **DR-503 Http Method** | A local tool route's http method is computed as the first the position of a space within the route minus 1 character(s) of the route. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-504 Route Path** | A local tool route's route path is computed as the position of a space within the route plus 1 character(s) of the route starting at position 200. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-505 Has Substrate** | A local tool route is considered to have a substrate if the substrate ID has a value. |
-| **DR-506 Is Post** | A local tool route is considered a post if the http method is “POST”. |
-| **DR-507 Route Slug** | A local tool route's route slug is computed as the route path with every a slash replaced by an empty string. |
-| **DR-508 Substrate is Fully Expressive** | A local tool route's substrate is fully expressive when the linked substrate ID is fully expressive. |
-| **DR-509 Is Full Bus Route** | A local tool route is considered a full bus route if all of the following hold: the substrate flag is set and the substrate is fully expressive (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-510 Is Post Spoke** | A local tool route is considered a post spoke if all of the following hold: the post flag is set and the substrate flag is not set. |
-| **DR-511 Route Class** | The local tool route's route class is determined by the following priority:<br>1. “full-substrate”, if the full bus route flag is set;<br>2. “partial-substrate”, if the substrate flag is set;<br>3. “spoke”, if the post spoke flag is set;<br>4. in all other cases, “other”. |
-| **DR-512 Is Bus Headline** | A local tool route is considered a bus headline if the route class is “full-substrate”. |
-| **DR-513 Is Global** | A testing framework is considered global if the scope is “global”. |
-| **DR-514 Is Glob Pattern** | A testing framework is considered a glob pattern if the length of the file path (a missing value counts as an empty string) is not the length of the file path (a missing value counts as an empty string) with every “*” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-515 Is Global Glob** | A testing framework is considered a global glob if all of the following hold: the global flag is set and the glob pattern flag is set. |
-| **DR-516 Scope Label** | The testing framework's scope label is determined by the following priority:<br>1. “global-glob”, if the global glob flag is set;<br>2. “global-file”, if the global flag is set;<br>3. in all other cases, “domain”. |
-| **DR-517 Is Domain Agnostic** | A testing framework is considered domain-agnostic if the scope label is not “domain”. |
-| **DR-518 Agnostic Label** | The testing framework's agnostic label is determined by the following priority:<br>1. “domain-agnostic”, if the domain agnostic flag is set;<br>2. in all other cases, “domain-bound”. |
-| **DR-519 Step Count** | The core data flow's step count is determined by the following priority:<br>1. 0, if the steps is blank;<br>2. in all other cases, the length of the steps minus the length of the steps with every “|” replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-520 Has Invariant** | A core data flow is considered to have invariant if the invariant has a value. |
-| **DR-521 Is Multi Step** | A core data flow is considered a multi step if the step count is greater than 1. |
-| **DR-522 Is Invariant Backed** | A core data flow is considered invariant-backed if all of the following hold: the invariant flag is set and the step count is greater than 0. |
-| **DR-523 Flow Maturity** | The core data flow's flow maturity is determined by the following priority:<br>1. “pipeline” if the multi step flag is set, in all other cases “atomic”, if the invariant backed flag is set;<br>2. in all other cases, “undocumented”. |
-| **DR-524 Is Pipeline** | A core data flow is considered a pipeline if the flow maturity is “pipeline”. |
-| **DR-525 Flow Label** | The core data flow's flow label is determined by the following priority:<br>1. the name, followed by “ [pipeline]”, if the pipeline flag is set;<br>2. in all other cases, the name. |
-| **DR-526 Is Language** | A dependency is considered a language if the type is “Language”. |
-| **DR-527 Required Flag** | The dependency's required flag is determined by the following priority:<br>1. 1, if the required flag is set;<br>2. in all other cases, 0. |
-| **DR-528 Is Required Language** | A dependency is considered a required language if all of the following hold: the language flag is set and the required flag is set. |
-| **DR-529 Criticality** | The dependency's criticality is determined by the following priority:<br>1. “core”, if the required language flag is set;<br>2. “required”, if the required flag is set;<br>3. in all other cases, “optional”. |
-| **DR-530 Is Core** | A dependency is considered a core if the criticality is “core”. |
-| **DR-531 Bootstrap Tier** | The dependency's bootstrap tier is determined by the following priority:<br>1. “tier-0”, if the core flag is set;<br>2. “tier-1”, if the required flag is set;<br>3. in all other cases, “tier-2”. |
-| **DR-532 Is Local Proxy** | An add tool catalog is considered local-proxy if the source is “local-proxy”. |
-| **DR-533 Substrate Name** | An add tool catalog's substrate name — taken from the linked substrate ID. |
-| **DR-534 Substrate Maturity** | An add tool catalog's substrate maturity — taken from the linked substrate ID. |
-| **DR-535 Is Proxy Backed Reference** | An add tool catalog is considered a proxy backed reference if all of the following hold: the local proxy flag is set and the substrate maturity is “reference-quality”. |
-| **DR-536 Substrate is Fully Expressive** | An add tool catalog's substrate is fully expressive when the linked substrate ID is fully expressive. |
-| **DR-537 Substrate is Peer Complete** | An add tool catalog's substrate is peer complete when the linked substrate ID is a peer complete. |
-| **DR-538 Is Peer Complete Tool** | An add tool catalog is considered a peer complete tool if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the proxy backed reference flag is set. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-539 Tool Tier** | The add tool catalog's tool tier is determined by the following priority:<br>1. “tier-1”, if the peer complete tool flag is set;<br>2. “tier-2”, if the substrate is peer complete (a missing value counts as false);<br>3. in all other cases, “tier-3”. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-540 Is Recommended Install** | An add tool catalog is considered a recommended install if all of the following hold: the tool tier is “tier-1” and the local proxy flag is set. |
-| **DR-541 Step Count** | A substrate contract phase's step count is the number of evaluation steps related to the substrate contract phase. |
-| **DR-542 Produced Artifact Count** | A substrate contract phase's produced artifact count is the number of evaluation artifacts related to the substrate contract phase. |
-| **DR-543 Consumed Artifact Count** | A substrate contract phase's consumed artifact count is the number of evaluation artifacts related to the substrate contract phase. |
-| **DR-544 Is First Phase** | A substrate contract phase is considered a first phase if the order is 1. |
-| **DR-545 Is Productive** | A substrate contract phase is considered productive if the produced artifact count is greater than 0. |
-| **DR-546 Artifact Throughput** | A substrate contract phase's artifact throughput is computed as the produced artifact count plus the consumed artifact count. |
-| **DR-547 Has Steps** | A substrate contract phase is considered to have a steps if the step count is greater than 0. |
-| **DR-548 Is Fully Modeled** | A substrate contract phase is considered fully-modeled if all of the following hold: the productive flag is set and the steps flag is set. |
-| **DR-549 Throughput Per Step** | The substrate contract phase's throughput per step is determined by the following priority:<br>1. 0, if the step count is 0;<br>2. in all other cases, the artifact throughput divided by the step count rounded to 2 decimal place(s). |
-| **DR-550 Phase Health** | The substrate contract phase's phase health is determined by the following priority:<br>1. “dense” if the throughput per step is at least 1, in all other cases “modeled”, if the fully modeled flag is set;<br>2. in all other cases, “sparse”. |
-| **DR-551 Is Dense Phase** | A substrate contract phase is considered a dense phase if the phase health is “dense”. |
-| **DR-552 Phase Name** | An evaluation step's phase name — taken from the linked phase ID. |
-| **DR-553 Phase Order** | An evaluation step's phase order — taken from the linked phase ID. |
-| **DR-554 Is First Step** | An evaluation step is considered a first step if the order is 1. |
-| **DR-555 Phase Step Count** | An evaluation step's phase step count — taken from the linked phase ID. |
-| **DR-556 Is in First Phase** | An evaluation step is considered in-first-phase if the phase order is 1. |
-| **DR-557 Is Last Step** | An evaluation step is considered a last step if the order is the phase step count (a missing value counts as 0). |
-| **DR-558 Position Percent** | The evaluation step's position percent is determined by the following priority:<br>1. 0, if the phase step count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 times the order divided by the phase step count rounded to 0 decimal place(s). |
-| **DR-559 Step Role** | The evaluation step's step role is determined by the following priority:<br>1. “entry”, if the first step flag is set;<br>2. “exit”, if the last step flag is set;<br>3. in all other cases, “middle”. |
-| **DR-560 Is Boundary Step** | An evaluation step is considered a boundary step if the step role is not “middle”. |
-| **DR-561 Is Source Artifact** | An evaluation artifact is considered a source artifact if the produced by phase ID is blank. |
-| **DR-562 Is JSON** | An evaluation artifact is considered a JSON if the format is “json”. |
-| **DR-563 Producer Phase Name** | An evaluation artifact's producer phase name — taken from the linked produced by phase ID. |
-| **DR-564 Consumer Phase Name** | An evaluation artifact's consumer phase name — taken from the linked consumed by phase ID. |
-| **DR-565 Producer Step Count** | An evaluation artifact's producer step count — taken from the linked produced by phase ID. |
-| **DR-566 Is JSON Source** | An evaluation artifact is considered a JSON source if all of the following hold: the source artifact flag is set and the JSON flag is set. |
-| **DR-567 Producer is Productive** | An evaluation artifact's producer is productive when the linked produced by phase ID is productive. |
-| **DR-568 Is Pipeline Handoff** | An evaluation artifact is considered a pipeline handoff if all of the following hold: the JSON source flag is not set and the producer step count (a missing value counts as 0) is greater than 0. |
-| **DR-569 Artifact Role** | The evaluation artifact's artifact role is determined by the following priority:<br>1. “seed”, if the JSON source flag is set;<br>2. “handoff”, if the pipeline handoff flag is set;<br>3. in all other cases, “terminal”. |
-| **DR-570 Is Seed Artifact** | An evaluation artifact is considered a seed artifact if the artifact role is “seed”. |
-| **DR-571 Tradeoff Count** | A substrate tradeoff dimension's tradeoff count is the number of substrate tradeoffs related to the substrate tradeoff dimension. |
-| **DR-572 Has Tradeoffs** | A substrate tradeoff dimension is considered to have a tradeoffs if the tradeoff count is greater than 0. |
-| **DR-573 Fully Expressive Tradeoff Count** | A substrate tradeoff dimension's fully expressive tradeoff count is the total substrate full flag across the substrate tradeoffs related to the substrate tradeoff dimension. |
-| **DR-574 Full Coverage Percent** | The substrate tradeoff dimension's full coverage percent is determined by the following priority:<br>1. 0, if the tradeoff count is 0;<br>2. in all other cases, 100 times the fully expressive tradeoff count divided by the tradeoff count rounded to 0 decimal place(s). |
-| **DR-575 Is Fully Covered** | A substrate tradeoff dimension is considered fully-covered if the full coverage percent is 100. |
-| **DR-576 Name** | A substrate tradeoff's name is computed as the substrate ID, followed by “:”, followed by the dimension ID. |
-| **DR-577 Substrate Name** | A substrate tradeoff's substrate name — taken from the linked substrate ID. |
-| **DR-578 Dimension Name** | A substrate tradeoff's dimension name — taken from the linked dimension ID. |
-| **DR-579 Dimension Order** | A substrate tradeoff's dimension order — taken from the linked dimension ID. |
-| **DR-580 Has Note** | A substrate tradeoff is considered to have a note if the note has a value. |
-| **DR-581 Substrate is Fully Expressive** | A substrate tradeoff's substrate is fully expressive when the linked substrate ID is fully expressive. |
-| **DR-582 Substrate Full Flag** | A substrate tradeoff's substrate full flag is the fully expressive flag of the substrate tradeoff's substrate ID. |
-| **DR-583 Dimension Tradeoff Count** | A substrate tradeoff's dimension tradeoff count — taken from the linked dimension ID. |
-| **DR-584 Is Full Substrate Noted** | A substrate tradeoff is considered full-substrate-noted if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the note flag is set. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-585 Dimension Full Count** | A substrate tradeoff's dimension full count is the fully expressive tradeoff count of the substrate tradeoff's dimension ID. |
-| **DR-586 Is Dominant Dimension Entry** | A substrate tradeoff is considered dominant-dimension-entry if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the dimension full count (a missing value counts as 0) is at least 5. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-587 Is Deterministic** | A fuzzy grading provider is considered deterministic if the determinism is “deterministic”. |
-| **DR-588 Requires API Key** | A fuzzy grading provider is considered to require an API key if the env var has a value. |
-| **DR-589 Is Local Deterministic** | A fuzzy grading provider is considered local-deterministic if all of the following hold: the local runtime flag is set and the deterministic flag is set. |
-| **DR-590 Is Cloud Keyed** | A fuzzy grading provider is considered cloud-keyed if all of the following hold: the local runtime flag is not set and the requires API key flag is set. |
-| **DR-591 Provider Class** | The fuzzy grading provider's provider class is determined by the following priority:<br>1. “local-deterministic”, if the local deterministic flag is set;<br>2. “cloud-llm”, if the cloud keyed flag is set;<br>3. in all other cases, “other”. |
-| **DR-592 Is Preferred Provider** | A fuzzy grading provider is considered a preferred provider if the provider class is “local-deterministic”. |
-| **DR-593 Provider Label** | The fuzzy grading provider's provider label is determined by the following priority:<br>1. the name, followed by “ (preferred)”, if the preferred provider flag is set;<br>2. in all other cases, the name. |
-| **DR-594 Name** | A project configuration's name is the same as its file name. |
-| **DR-595 Is Human Maintained** | A project configuration is considered human-maintained if the maintained by is “human”. |
-| **DR-596 Is JSON** | A project configuration is considered a JSON if the format is “JSON”. |
-| **DR-597 Is Human JSON** | A project configuration is considered a human JSON if all of the following hold: the human maintained flag is set and the JSON flag is set. |
-| **DR-598 Drift Risk** | The project configuration's drift risk is determined by the following priority:<br>1. “high”, if the human JSON flag is set;<br>2. “medium”, if the human maintained flag is set;<br>3. in all other cases, “low”. |
-| **DR-599 Needs Guard** | A project configuration is considered to need a guard if the drift risk is “high”. |
-| **DR-600 Guard Label** | The project configuration's guard label is determined by the following priority:<br>1. “guard: validate on build”, if the needs guard flag is set;<br>2. in all other cases, “no guard needed”. |
-| **DR-601 Name** | A build pipeline's name is the same as its aspect. |
-| **DR-602 Has Cli Equivalent** | A build pipeline is considered to have cli equivalent if the cli equivalent has a value. |
-| **DR-603 Is Project Scoped** | A build pipeline is considered project-scoped if the length of the authority (a missing value counts as an empty string) is not the length of the authority (a missing value counts as an empty string) with every “{active-project}” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
-| **DR-604 Is Cli Parity Gap** | A build pipeline is considered a cli parity gap if the cli equivalent flag is not set. |
-| **DR-605 Is Scoped With Cli** | A build pipeline is considered a scoped with cli if all of the following hold: the project scoped flag is set and the cli equivalent flag is set. |
-| **DR-606 Parity State** | The build pipeline's parity state is determined by the following priority:<br>1. “portal-only”, if the cli parity gap flag is set;<br>2. “scoped-parity”, if the scoped with cli flag is set;<br>3. in all other cases, “global-parity”. |
-| **DR-607 Is Parity Violation** | A build pipeline is considered a parity violation if the parity state is “portal-only”. |
-| **DR-608 Parity Flag** | The build pipeline's parity flag is determined by the following priority:<br>1. 0, if the parity violation flag is set;<br>2. in all other cases, 1. |
-| **DR-609 Description Length** | A portal cli parity's description length is computed as the length of the description. |
-| **DR-610 Is Substantive** | A portal cli parity is considered substantive if the description length is at least 200. |
-| **DR-611 Narrative State** | The portal cli parity's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-612 Is Ready** | A portal cli parity is considered ready if the narrative state is “ready”. |
-| **DR-613 Section Label** | The portal cli parity's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-614 Description Length** | A write through invariant's description length is computed as the length of the description. |
-| **DR-615 Is Substantive** | A write through invariant is considered substantive if the description length is at least 200. |
-| **DR-616 Narrative State** | The write through invariant's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-617 Is Ready** | A write through invariant is considered ready if the narrative state is “ready”. |
-| **DR-618 Section Label** | The write through invariant's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-619 Description Length** | A bootstrap story's description length is computed as the length of the description. |
-| **DR-620 Is Substantive** | A bootstrap story is considered substantive if the description length is at least 200. |
-| **DR-621 Narrative State** | The bootstrap story's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-622 Is Ready** | A bootstrap story is considered ready if the narrative state is “ready”. |
-| **DR-623 Section Label** | The bootstrap story's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-624 Description Length** | A developer journey's description length is computed as the length of the description. |
-| **DR-625 Is Substantive** | A developer journey is considered substantive if the description length is at least 200. |
-| **DR-626 Narrative State** | The developer journey's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-627 Is Ready** | A developer journey is considered ready if the narrative state is “ready”. |
-| **DR-628 Section Label** | The developer journey's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
-| **DR-629 Description Length** | A resilience claim's description length is computed as the length of the description. |
-| **DR-630 Is Substantive** | A resilience claim is considered substantive if the description length is at least 200. |
-| **DR-631 Narrative State** | The resilience claim's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
-| **DR-632 Is Ready** | A resilience claim is considered ready if the narrative state is “ready”. |
-| **DR-633 Section Label** | The resilience claim's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-145 Name** | An outside judgement's name is the same as its outside judgement ID. |
+| **DR-146 Values Judged** | An outside judgement's values judged is computed as the values agreed plus the values disagreed. |
+| **DR-147 Name** | A test suite's name is the same as its test suite ID. |
+| **DR-148 Domain Name** | A test suite's domain name — taken from the linked domain. |
+| **DR-149 Domain Kind** | A test suite's domain kind — taken from the linked domain. |
+| **DR-150 Has Answer Keys** | A test suite is considered to have an answer keys if the answer key count is greater than 0. |
+| **DR-151 Is Runnable** | A test suite is considered runnable if all of the following hold: the registered flag is set and at least one of the following holds: all of the following hold: the suite kind is “pytest” and the test file count is greater than 0 or all of the following hold: the suite kind is not “pytest” and the effortless JSON flag is set. |
+| **DR-152 Runnable Flag** | The test suite's runnable flag is determined by the following priority:<br>1. 1, if all of the following hold: the registered flag is set and at least one of the following holds: all of the following hold: the suite kind is “pytest” and the test file count is greater than 0 or all of the following hold: the suite kind is not “pytest” and the effortless JSON flag is set;<br>2. in all other cases, 0. |
+| **DR-153 Is Gradable** | A test suite is considered gradable if all of the following hold: the registered flag is set and at least one of the following holds: the suite kind is “pytest” or all of the following hold: the effortless JSON flag is set and the answer key count is greater than 0. |
+| **DR-154 Gradable Flag** | The test suite's gradable flag is determined by the following priority:<br>1. 1, if all of the following hold: the registered flag is set and at least one of the following holds: the suite kind is “pytest” or all of the following hold: the effortless JSON flag is set and the answer key count is greater than 0;<br>2. in all other cases, 0. |
+| **DR-155 Registration State** | The test suite's registration state is determined by the following priority:<br>1. “unregistered”, if the registered flag is not set;<br>2. “no-test-files” if the test file count is 0, in all other cases “ready”, if the suite kind is “pytest”;<br>3. “no-effortless-json”, if the effortless JSON flag is not set;<br>4. “never-exercised”, if the answer key count is 0;<br>5. in all other cases, “ready”. |
+| **DR-156 Corpus Domain Run Count** | A test suite's corpus domain run count is the number of corpus domain runs related to the test suite. |
+| **DR-157 Has Been Exercised** | A test suite is considered to have been exercised if at least one of the following holds: the answer key count is greater than 0 or the postgres bootstrap flag is set. |
+| **DR-158 Name** | A corpus run's name is the same as its corpus run ID. |
+| **DR-159 Domain Run Count** | A corpus run's domain run count is the number of corpus domain runs related to the corpus run. |
+| **DR-160 Green Domain Count** | A corpus run's green domain count is the total green flag across the corpus domain runs related to the corpus run. |
+| **DR-161 Fully Green Domain Count** | A corpus run's fully green domain count is the total fully green flag across the corpus domain runs related to the corpus run. |
+| **DR-162 Build Failure Count** | A corpus run's build failure count is the total build failed flag across the corpus domain runs related to the corpus run. |
+| **DR-163 Db Failure Count** | A corpus run's db failure count is the total db failed flag across the corpus domain runs related to the corpus run. |
+| **DR-164 Conformance Failure Count** | A corpus run's conformance failure count is the total conformance failed flag across the corpus domain runs related to the corpus run. |
+| **DR-165 Total Duration Seconds** | A corpus run's total duration seconds is the total duration seconds across the corpus domain runs related to the corpus run. |
+| **DR-166 Red Domain Count** | A corpus run's red domain count is computed as the domain run count minus the green domain count. |
+| **DR-167 Green Percent** | The corpus run's green percent is determined by the following priority:<br>1. 0, if the domain run count is 0;<br>2. in all other cases, 100 times the green domain count divided by the domain run count rounded to 1 decimal place(s). |
+| **DR-168 Fully Green Percent** | The corpus run's fully green percent is determined by the following priority:<br>1. 0, if the domain run count is 0;<br>2. in all other cases, 100 times the fully green domain count divided by the domain run count rounded to 1 decimal place(s). |
+| **DR-169 Is Complete** | A corpus run is considered a complete if the finished on has a value. |
+| **DR-170 Is Corpus Green** | A corpus run is considered a corpus green if all of the following hold: the domain run count is greater than 0 and the red domain count is 0. |
+| **DR-171 Overall Status** | The corpus run's overall status is determined by the following priority:<br>1. “running”, if the finished on is blank;<br>2. “no-targets”, if the domain run count is 0;<br>3. “green”, if the red domain count is 0;<br>4. in all other cases, “red”. |
+| **DR-172 Name** | A corpus domain run's name is the same as its corpus domain run ID. |
+| **DR-173 Domain Name** | A corpus domain run's domain name — taken from the linked domain. |
+| **DR-174 Domain Kind** | A corpus domain run's domain kind — taken from the linked domain. |
+| **DR-175 Corpus Run Mode** | A corpus domain run's corpus run mode — taken from the linked corpus run. |
+| **DR-176 Corpus Run is Latest** | A corpus domain run's corpus run is latest when the linked corpus run is a latest. |
+| **DR-177 Is Green** | A corpus domain run is considered a green if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”. |
+| **DR-178 Green Flag** | The corpus domain run's green flag is determined by the following priority:<br>1. 1, if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”;<br>2. in all other cases, 0. |
+| **DR-179 Is Fully Green** | A corpus domain run is considered a fully green if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”. |
+| **DR-180 Fully Green Flag** | The corpus domain run's fully green flag is determined by the following priority:<br>1. 1, if all of the following hold: the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”;<br>2. in all other cases, 0. |
+| **DR-181 Build Failed Flag** | The corpus domain run's build failed flag is determined by the following priority:<br>1. 1, if the build status is “fail”;<br>2. in all other cases, 0. |
+| **DR-182 Db Failed Flag** | The corpus domain run's db failed flag is determined by the following priority:<br>1. 1, if the db status is “fail”;<br>2. in all other cases, 0. |
+| **DR-183 Conformance Failed Flag** | The corpus domain run's conformance failed flag is determined by the following priority:<br>1. 1, if the conformance status is “fail”;<br>2. in all other cases, 0. |
+| **DR-184 Failing Phase** | The corpus domain run's failing phase is determined by the following priority:<br>1. “build”, if the build status is “fail”;<br>2. “db”, if the db status is “fail”;<br>3. “conformance”, if the conformance status is “fail”;<br>4. in all other cases, an empty string. |
+| **DR-185 Latest Green Flag** | The corpus domain run's latest green flag is determined by the following priority:<br>1. 1, if all of the following hold: the corpus run is latest flag is set; the build status is not “fail”; the db status is not “fail”; and the conformance status is not “fail”;<br>2. in all other cases, 0. |
+| **DR-186 Latest Fully Green Flag** | The corpus domain run's latest fully green flag is determined by the following priority:<br>1. 1, if all of the following hold: the corpus run is latest flag is set; the build status is not “fail”; the db status is not “fail”; and the conformance status is “pass”;<br>2. in all other cases, 0. |
+| **DR-187 Latest Attempt Flag** | The corpus domain run's latest attempt flag is determined by the following priority:<br>1. 1, if the corpus run is latest flag is set;<br>2. in all other cases, 0. |
+| **DR-188 Name** | A rulebook flavor's name is the same as its display name. |
+| **DR-189 Derived Field Count** | A rulebook flavor's derived field count is computed as the calculated count plus the aggregation count plus the lookup count. |
+| **DR-190 Has Domain** | A rulebook flavor is considered to have a domain if the domain has a value. |
+| **DR-191 Tag Count** | A rulebook flavor's tag count is the number of flavor tags related to the rulebook flavor. |
+| **DR-192 Answer Key Target Count** | The rulebook flavor's answer key target count is determined by the following priority:<br>1. 0, if the good answer key for is blank;<br>2. in all other cases, the length of the good answer key for minus the length of the good answer key for with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-193 Domain Area** | A rulebook flavor's domain area — taken from the linked domain. |
+| **DR-194 Derived Ratio** | The rulebook flavor's derived ratio is determined by the following priority:<br>1. 0, if the entity count is 0;<br>2. in all other cases, the derived field count divided by the entity count rounded to 2 decimal place(s). |
+| **DR-195 Is Tagged** | A rulebook flavor is considered tagged if the tag count is greater than 0. |
+| **DR-196 Is Toy Flavor** | A rulebook flavor is considered a toy flavor if the domain area is “toy-rulebooks”. |
+| **DR-197 Domain Finding Count** | A rulebook flavor's domain finding count — taken from the linked domain. |
+| **DR-198 Domain Open Finding Count** | A rulebook flavor's domain open finding count — taken from the linked domain. |
+| **DR-199 Is Dense Derivation** | A rulebook flavor is considered a dense derivation if the derived ratio is at least 1. |
+| **DR-200 Is Catalog Complete** | A rulebook flavor is considered a catalog complete if all of the following hold: the domain flag is set and the tagged flag is set. |
+| **DR-201 Domain is Consistent** | A rulebook flavor's domain is consistent is true when the rulebook flavor's domain is fully consistent. |
+| **DR-202 Domain is Standard Layout** | A rulebook flavor's domain is standard layout when the linked domain is a standard layout. |
+| **DR-203 Is Showcase Card** | A rulebook flavor is considered a showcase card if all of the following hold: the catalog complete flag is set and the domain open finding count (a missing value counts as 1) is 0. |
+| **DR-204 Is Catalog Ready** | A rulebook flavor is considered catalog-ready if all of the following hold: the showcase card flag is set and the domain is consistent (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-205 Domain Conformance Score** | A rulebook flavor's domain conformance score — taken from the linked domain. |
+| **DR-206 Name** | A field type taxonomy's name is the same as its type name. |
+| **DR-207 Is Stored** | A field type taxonomy is considered stored if the storage mode is “stored”. |
+| **DR-208 Is Fully Expressive Tier** | A field type taxonomy is considered a fully expressive tier if the expressive tier is “full”. |
+| **DR-209 Is Stored and Editable** | A field type taxonomy is considered stored-and-editable if all of the following hold: the stored flag is set and the read only in ui flag is not set. |
+| **DR-210 Tier Label** | The field type taxonomy's tier label is determined by the following priority:<br>1. “input”, if the stored and editable flag is set;<br>2. “derived-full”, if the fully expressive tier flag is set;<br>3. in all other cases, “derived-partial”. |
+| **DR-211 Is Input Tier** | A field type taxonomy is considered an input tier if the tier label is “input”. |
+| **DR-212 Ui Hint** | The field type taxonomy's ui hint is determined by the following priority:<br>1. “editable”, if the input tier flag is set;<br>2. in all other cases, “read-only”. |
+| **DR-213 Is Active** | A formula dialect is considered active if the status is “active”. |
+| **DR-214 Primary Substrate Count** | The formula dialect's primary substrate count is determined by the following priority:<br>1. 0, if the primary substrates is blank;<br>2. in all other cases, the length of the primary substrates minus the length of the primary substrates with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-215 Is Active Multi Substrate** | A formula dialect is considered an active multi substrate if all of the following hold: the active flag is set and the primary substrate count is greater than 1. |
+| **DR-216 Dialect Role** | The formula dialect's dialect role is determined by the following priority:<br>1. “primary”, if the active multi substrate flag is set;<br>2. “niche”, if the active flag is set;<br>3. in all other cases, “retired”. |
+| **DR-217 Is Primary Dialect** | A formula dialect is considered a primary dialect if the dialect role is “primary”. |
+| **DR-218 Dialect Label** | The formula dialect's dialect label is determined by the following priority:<br>1. the name, followed by “ (primary)”, if the primary dialect flag is set;<br>2. in all other cases, the name. |
+| **DR-219 Name** | A demo narrative's name is computed as the narrative name, followed by “ / ”, followed by the step name. |
+| **DR-220 Is Deprecated** | A demo narrative is considered deprecated if the status is “deprecated”. |
+| **DR-221 Is Superseded** | A demo narrative is considered superseded if the superseded by has a value. |
+| **DR-222 Domain Name** | A demo narrative's domain name — taken from the linked related domain ID. |
+| **DR-223 Is Retired** | A demo narrative is considered retired if at least one of the following holds: the deprecated flag is set or the superseded flag is set. |
+| **DR-224 Domain is Toy** | A demo narrative's domain is toy when the linked related domain ID is a toy. |
+| **DR-225 Is Retired Toy Story** | A demo narrative is considered a retired toy story if all of the following hold: the retired flag is set and the domain is toy (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-226 Is Live Story** | A demo narrative is considered a live story if all of the following hold: the retired flag is not set and the related domain ID has a value. |
+| **DR-227 Story State** | The demo narrative's story state is determined by the following priority:<br>1. “live”, if the live story flag is set;<br>2. “retired-toy”, if the retired toy story flag is set;<br>3. in all other cases, “retired”. |
+| **DR-228 Is Current Story** | A demo narrative is considered a current story if the story state is “live”. |
+| **DR-229 Name** | A glossary's name is the same as its term. |
+| **DR-230 Alias Count** | The glossary's alias count is determined by the following priority:<br>1. 0, if the aliases is blank;<br>2. in all other cases, the length of the aliases minus the length of the aliases with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-231 Has Implementation** | A glossary is considered to have an implementation if the implemented as has a value. |
+| **DR-232 Implementation Kind** | The glossary's implementation kind is determined by the following priority:<br>1. an empty string, if the length of the implemented as (a missing value counts as an empty string) is the length of the implemented as (a missing value counts as an empty string) with every “:” replaced by an empty string;<br>2. in all other cases, the first the position of “:” within the implemented as minus 1 character(s) of the implemented as. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-233 Is File Backed** | A glossary is considered file-backed if the implementation kind is “file”. |
+| **DR-234 Is Rich Term** | A glossary is considered a rich term if all of the following hold: the alias count is greater than 0 and the implementation flag is set. |
+| **DR-235 Term Quality** | The glossary's term quality is determined by the following priority:<br>1. “anchored” if the file backed flag is set, in all other cases “rich”, if the rich term flag is set;<br>2. “implemented”, if the implementation flag is set;<br>3. in all other cases, “definition-only”. |
+| **DR-236 Is Anchored** | A glossary is considered anchored if the term quality is “anchored”. |
+| **DR-237 Glossary Tier** | The glossary's glossary tier is determined by the following priority:<br>1. “tier-1”, if the anchored flag is set;<br>2. “tier-2”, if the term quality is “rich”;<br>3. in all other cases, “tier-3”. |
+| **DR-238 Name** | A rulebook tag's name is the same as its label. |
+| **DR-239 Usage Count** | A rulebook tag's usage count is the number of flavor tags related to the rulebook tag. |
+| **DR-240 Is Source Tag** | A rulebook tag is considered a source tag if the category is “source”. |
+| **DR-241 Is Unused** | A rulebook tag is considered unused if the usage count is 0. |
+| **DR-242 Unused Flag** | The rulebook tag's unused flag is determined by the following priority:<br>1. 1, if the usage count is 0;<br>2. in all other cases, 0. |
+| **DR-243 Tag Health** | The rulebook tag's tag health is determined by the following priority:<br>1. “unused”, if the unused flag is set;<br>2. “common”, if the usage count is at least 5;<br>3. in all other cases, “rare”. |
+| **DR-244 Is Retirement Candidate** | A rulebook tag is considered a retirement candidate if the tag health is “unused”. |
+| **DR-245 Tag Action** | The rulebook tag's tag action is determined by the following priority:<br>1. “retire”, if the retirement candidate flag is set;<br>2. in all other cases, “keep”. |
+| **DR-246 Name** | A flavor tag's name is computed as the flavor, followed by “:”, followed by the tag. |
+| **DR-247 Tag Label** | A flavor tag's tag label — taken from the linked tag. |
+| **DR-248 Tag Category** | A flavor tag's tag category — taken from the linked tag. |
+| **DR-249 Flavor Display Name** | A flavor tag's flavor display name — taken from the linked flavor. |
+| **DR-250 Is Source Tagging** | A flavor tag is considered source-tagging if the tag category is “source”. |
+| **DR-251 Flavor Tag Count** | A flavor tag's flavor tag count — taken from the linked flavor. |
+| **DR-252 Is Sole Tag** | A flavor tag is considered a sole tag if the flavor tag count (a missing value counts as 0) is 1. |
+| **DR-253 Tag Share** | The flavor tag's tag share is determined by the following priority:<br>1. 0, if the flavor tag count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the flavor tag count rounded to 0 decimal place(s). |
+| **DR-254 Is Defining Tag** | A flavor tag is considered a defining tag if all of the following hold: the sole tag flag is set and the source tagging flag is set. |
+| **DR-255 Tag Weight** | The flavor tag's tag weight is determined by the following priority:<br>1. 2, if the defining tag flag is set;<br>2. in all other cases, 1. |
+| **DR-256 Slash Command** | A claude skill's slash command is computed as a slash, followed by the name. |
+| **DR-257 Local Mirror Path** | A claude skill's local mirror path is computed as “docs/skills/”, followed by the name, followed by “/SKILL.md”. |
+| **DR-258 Is Deprecated** | A claude skill is considered deprecated if the status is “deprecated”. |
+| **DR-259 Deprecated Flag** | The claude skill's deprecated flag is determined by the following priority:<br>1. 1, if the status is “deprecated”;<br>2. in all other cases, 0. |
+| **DR-260 Outbound Route Count** | A claude skill's outbound route count is the number of skill routes related to the claude skill. |
+| **DR-261 Inbound Route Count** | A claude skill's inbound route count is the number of skill routes related to the claude skill. |
+| **DR-262 Is Customer Facing** | A claude skill is considered customer-facing if the audience is “customer”. |
+| **DR-263 Is Isolated** | A claude skill is considered isolated if all of the following hold: the outbound route count is 0 and the inbound route count is 0. |
+| **DR-264 Isolated Flag** | The claude skill's isolated flag is determined by the following priority:<br>1. 1, if all of the following hold: the outbound route count is 0 and the inbound route count is 0;<br>2. in all other cases, 0. |
+| **DR-265 Is Hub** | A claude skill is considered a hub if the outbound route count is at least 5. |
+| **DR-266 Route Degree** | A claude skill's route degree is computed as the outbound route count plus the inbound route count. |
+| **DR-267 Skill Role** | The claude skill's skill role is determined by the following priority:<br>1. “isolated”, if the isolated flag is set;<br>2. “hub”, if the hub flag is set;<br>3. “leaf”, if the inbound route count is greater than 0;<br>4. in all other cases, “source”. |
+| **DR-268 Is Live Hub** | A claude skill is considered a live hub if all of the following hold: the hub flag is set and the deprecated flag is not set. |
+| **DR-269 Is Deprecated But Routed** | A claude skill is considered deprecated-but-routed if all of the following hold: the deprecated flag is set and the route degree is greater than 0. |
+| **DR-270 Catalog State** | The claude skill's catalog state is determined by the following priority:<br>1. “deprecated-routed”, if the deprecated but routed flag is set;<br>2. “hub”, if the live hub flag is set;<br>3. in all other cases, the skill role. |
+| **DR-271 Healthy Flag** | The claude skill's healthy flag is determined by the following priority:<br>1. 0, if at least one of the following holds: the deprecated but routed flag is set or the isolated flag is set;<br>2. in all other cases, 1. |
+| **DR-272 Needs Catalog Action** | A claude skill is considered to need a catalog action if the healthy flag is 0. |
+| **DR-273 Catalog Label** | A claude skill's catalog label is computed as the name, followed by “ [”, followed by the catalog state, followed by “]”. |
+| **DR-274 Name** | A build phase's name is the same as its title. |
+| **DR-275 Story Count** | A build phase's story count is the number of user stories related to the build phase. |
+| **DR-276 Package Count** | A build phase's package count is the number of ERB packages related to the build phase. |
+| **DR-277 Is Priced** | A build phase is considered priced if the quoted price (a missing value counts as 0) is greater than 0. |
+| **DR-278 Priced Flag** | The build phase's priced flag is determined by the following priority:<br>1. 1, if the quoted price (a missing value counts as 0) is greater than 0;<br>2. in all other cases, 0. |
+| **DR-279 Is Fixed Price** | A build phase is considered a fixed price if the phase kind is “fixed-price”. |
+| **DR-280 Done Story Count** | A build phase's done story count is the total done flag across the user stories related to the build phase. |
+| **DR-281 Effort Weight Sum** | A build phase's effort weight sum is the total effort weight across the user stories related to the build phase. |
+| **DR-282 Has Stories** | A build phase is considered to have a stories if the story count is greater than 0. |
+| **DR-283 Done Percent** | The build phase's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
+| **DR-284 Weighted Done Sum** | A build phase's weighted done sum is the total weighted done across the user stories related to the build phase. |
+| **DR-285 Is Priced With Stories** | A build phase is considered a priced with stories if all of the following hold: the priced flag is set and the stories flag is set. |
+| **DR-286 Weighted Done Percent** | The build phase's weighted done percent is determined by the following priority:<br>1. 0, if the effort weight sum is 0;<br>2. in all other cases, 100 times the weighted done sum divided by the effort weight sum rounded to 0 decimal place(s). |
+| **DR-287 Avg Story Progress** | A build phase's avg story progress is the average derived progress percent across the user stories related to the build phase. |
+| **DR-288 Is Contract Safe** | A build phase is considered a contract safe if at least one of the following holds: the priced flag is not set or the priced with stories flag is set. |
+| **DR-289 Phase State** | The build phase's phase state is determined by the following priority:<br>1. “complete”, if the weighted done percent is 100;<br>2. “in-progress”, if the weighted done percent is greater than 0;<br>3. “bid”, if the current bid flag is set;<br>4. in all other cases, “planned”. |
+| **DR-290 Is Report Safe** | A build phase is considered a report safe if all of the following hold: the contract safe flag is set and the stories flag is set. |
+| **DR-291 Name** | An effort class's name is the same as its title. |
+| **DR-292 Story Count** | An effort class's story count is the number of user stories related to the effort class. |
+| **DR-293 Weighted Story Load** | An effort class's weighted story load is computed as the story count times the complexity weight. |
+| **DR-294 Is Heavy Load** | An effort class is considered a heavy load if the weighted story load is at least 20. |
+| **DR-295 Load Band** | The effort class's load band is determined by the following priority:<br>1. “heavy”, if the heavy load flag is set;<br>2. in all other cases, “light”. |
+| **DR-296 Class Label** | An effort class's class label is computed as the title, followed by “ (”, followed by the load band, followed by “)”. |
+| **DR-297 Name** | A delivery discipline's name is the same as its title. |
+| **DR-298 Visible Share** | The delivery discipline's visible share is determined by the following priority:<br>1. the share percent, if the client visible flag is set;<br>2. in all other cases, 0. |
+| **DR-299 Is Major Discipline** | A delivery discipline is considered a major discipline if the share percent is at least 20. |
+| **DR-300 Is Visible Major** | A delivery discipline is considered a visible major if all of the following hold: the client visible flag is set and the major discipline flag is set. |
+| **DR-301 Discipline Tier** | The delivery discipline's discipline tier is determined by the following priority:<br>1. “major”, if the visible major flag is set;<br>2. “minor”, if the client visible flag is set;<br>3. in all other cases, “internal”. |
+| **DR-302 Is Client Headline** | A delivery discipline is considered a client headline if the discipline tier is “major”. |
+| **DR-303 Discipline Label** | The delivery discipline's discipline label is determined by the following priority:<br>1. the title, followed by “ *”, if the client headline flag is set;<br>2. in all other cases, the title. |
+| **DR-304 Name** | An ERB package's name is the same as its title. |
+| **DR-305 Category Count** | An ERB package's category count is the number of ERB feature categories related to the ERB package. |
+| **DR-306 Feature Count** | An ERB package's feature count is the number of ERB features related to the ERB package. |
+| **DR-307 Phase Title** | An ERB package's phase title — taken from the linked primary phase. |
+| **DR-308 Phase Number** | An ERB package's phase number — taken from the linked primary phase. |
+| **DR-309 Story Count** | An ERB package's story count is the total story count across the ERB features related to the ERB package. |
+| **DR-310 Phase is Priced** | An ERB package's phase is priced when the linked primary phase is priced. |
+| **DR-311 Done Story Count** | An ERB package's done story count is the total done story count across the ERB features related to the ERB package. |
+| **DR-312 Is Priced Package** | An ERB package is considered a priced package if all of the following hold: the phase is priced (a missing value counts as false) and the story count is greater than 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-313 Done Percent** | The ERB package's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
+| **DR-314 Avg Feature Done Percent** | An ERB package's avg feature done percent is the average done percent across the ERB features related to the ERB package. |
+| **DR-315 Is Complete** | An ERB package is considered a complete if the done percent is 100. |
+| **DR-316 Package State** | The ERB package's package state is determined by the following priority:<br>1. “complete”, if the done percent is 100;<br>2. “in-progress”, if the avg feature done percent (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
+| **DR-317 Name** | An ERB feature category's name is the same as its title. |
+| **DR-318 Feature Count** | An ERB feature category's feature count is the number of ERB features related to the ERB feature category. |
+| **DR-319 Story Count** | An ERB feature category's story count is the number of user stories related to the ERB feature category. |
+| **DR-320 Package Title** | An ERB feature category's package title — taken from the linked ERB package. |
+| **DR-321 Has Stories** | An ERB feature category is considered to have a stories if the story count is greater than 0. |
+| **DR-322 Package Feature Count** | An ERB feature category's package feature count — taken from the linked ERB package. |
+| **DR-323 Feature Done Story Count** | An ERB feature category's feature done story count is the total done story count across the ERB features related to the ERB feature category. |
+| **DR-324 Share of Package Features** | The ERB feature category's share of package features is determined by the following priority:<br>1. 0, if the package feature count is 0;<br>2. in all other cases, 100 times the feature count divided by the package feature count rounded to 0 decimal place(s). |
+| **DR-325 Done Percent** | The ERB feature category's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the feature done story count divided by the story count rounded to 0 decimal place(s). |
+| **DR-326 Avg Story Progress** | An ERB feature category's avg story progress is the average derived progress percent across the user stories related to the ERB feature category. |
+| **DR-327 Epic State** | The ERB feature category's epic state is determined by the following priority:<br>1. “complete”, if the done percent is 100;<br>2. “in-progress”, if the avg story progress (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
+| **DR-328 Name** | An ERB feature's name is the same as its title. |
+| **DR-329 Story Count** | An ERB feature's story count is the number of user stories related to the ERB feature. |
+| **DR-330 Category Title** | An ERB feature's category title — taken from the linked category. |
+| **DR-331 Package Title** | An ERB feature's package title — taken from the linked ERB package. |
+| **DR-332 Done Story Count** | An ERB feature's done story count is the total done flag across the user stories related to the ERB feature. |
+| **DR-333 Has Stories** | An ERB feature is considered to have a stories if the story count is greater than 0. |
+| **DR-334 Category Story Count** | An ERB feature's category story count — taken from the linked category. |
+| **DR-335 Done Percent** | The ERB feature's done percent is determined by the following priority:<br>1. 0, if the story count is 0;<br>2. in all other cases, 100 times the done story count divided by the story count rounded to 0 decimal place(s). |
+| **DR-336 Share of Epic Stories** | The ERB feature's share of epic stories is determined by the following priority:<br>1. 0, if the category story count is 0;<br>2. in all other cases, 100 times the story count divided by the category story count rounded to 0 decimal place(s). |
+| **DR-337 Avg Story Progress** | An ERB feature's avg story progress is the average derived progress percent across the user stories related to the ERB feature. |
+| **DR-338 Is Complete** | An ERB feature is considered a complete if the done percent is 100. |
+| **DR-339 Feature State** | The ERB feature's feature state is determined by the following priority:<br>1. “complete”, if the complete flag is set;<br>2. “in-progress”, if the avg story progress (a missing value counts as 0) is greater than 0;<br>3. in all other cases, “planned”. |
+| **DR-340 Name** | A user story's name is the same as its req ID. |
+| **DR-341 Criterion Count** | A user story's criterion count is the number of acceptance criteria related to the user story. |
+| **DR-342 Is Done** | A user story is considered done if the status is “done”. |
+| **DR-343 Done Flag** | The user story's done flag is determined by the following priority:<br>1. 1, if the status is “done”;<br>2. in all other cases, 0. |
+| **DR-344 Effort Weight** | A user story's effort weight is the complexity weight of the user story's effort class. |
+| **DR-345 Phase Number** | A user story's phase number — taken from the linked build phase. |
+| **DR-346 Feature Title** | A user story's feature title — taken from the linked feature. |
+| **DR-347 Met Criterion Count** | A user story's met criterion count is the total met flag across the acceptance criteria related to the user story. |
+| **DR-348 Has Criteria** | A user story is considered to have a criteria if the criterion count is greater than 0. |
+| **DR-349 Weighted Done** | A user story's weighted done is computed as the done flag times the effort weight. |
+| **DR-350 Derived Progress Percent** | The user story's derived progress percent is determined by the following priority:<br>1. 100 times the met criterion count divided by the criterion count rounded to 0 decimal place(s), if the criteria flag is set;<br>2. in all other cases, the dev progress percent. |
+| **DR-351 Is Acceptance Complete** | A user story is considered an acceptance complete if all of the following hold: the criteria flag is set and the met criterion count is the criterion count. |
+| **DR-352 Has Status Drift** | A user story is considered to have a status drift if all of the following hold: the done flag is set and the met criterion count is not the criterion count. |
+| **DR-353 Weighted Progress** | A user story's weighted progress is computed as the derived progress percent times the effort weight (a missing value counts as 0). |
+| **DR-354 Progress State** | The user story's progress state is determined by the following priority:<br>1. “drift”, if the status drift flag is set;<br>2. “accepted”, if the acceptance complete flag is set;<br>3. “in-flight”, if the derived progress percent is greater than 0;<br>4. in all other cases, “not-started”. |
+| **DR-355 Priority Band** | The user story's priority band is determined by the following priority:<br>1. “fix-first”, if the progress state is “drift”;<br>2. “continue”, if the progress state is “in-flight”;<br>3. in all other cases, “queue”. |
+| **DR-356 Report Label** | A user story's report label is computed as the req ID, followed by a space, followed by the progress state. |
+| **DR-357 Name** | An acceptance criterion's name is the same as its acceptance criterion ID. |
+| **DR-358 Met Flag** | The acceptance criterion's met flag is determined by the following priority:<br>1. 1, if the met flag is set;<br>2. in all other cases, 0. |
+| **DR-359 Story Req ID** | An acceptance criterion's story req ID — taken from the linked user story. |
+| **DR-360 Story Status** | An acceptance criterion's story status — taken from the linked user story. |
+| **DR-361 Story is Done** | An acceptance criterion's story is done when the linked user story is done. |
+| **DR-362 Story Criterion Count** | An acceptance criterion's story criterion count — taken from the linked user story. |
+| **DR-363 Is Inconsistent With Story** | An acceptance criterion is considered an inconsistent with story if all of the following hold: the story is done (a missing value counts as false) and the met flag is not set. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-364 Share of Story** | The acceptance criterion's share of story is determined by the following priority:<br>1. 0, if the story criterion count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the story criterion count rounded to 0 decimal place(s). |
+| **DR-365 Story Derived Progress** | An acceptance criterion's story derived progress is the derived progress percent of the acceptance criterion's user story. |
+| **DR-366 Criterion State** | The acceptance criterion's criterion state is determined by the following priority:<br>1. “contradicts-story”, if the inconsistent with story flag is set;<br>2. “met”, if the met flag is set;<br>3. in all other cases, “pending”. |
+| **DR-367 Needs Review** | An acceptance criterion is considered to need a review if the criterion state is “contradicts-story”. |
+| **DR-368 Story is Ahead of Criterion** | An acceptance criterion is flagged story is ahead of criterion if all of the following hold: the met flag is not set and the story derived progress (a missing value counts as 0) is at least 50. |
+| **DR-369 Name** | A consistency rule's name is the same as its rule code. |
+| **DR-370 Finding Count** | A consistency rule's finding count is the number of consistency findings related to the consistency rule. |
+| **DR-371 Is Critical** | A consistency rule is considered critical if the severity is “critical”. |
+| **DR-372 Is Repo Scope** | A consistency rule is considered a repo scope if the scope is not “demo”. |
+| **DR-373 Open Finding Count** | A consistency rule's open finding count is the total open flag across the consistency findings related to the consistency rule. |
+| **DR-374 Has Findings** | A consistency rule is considered to have a findings if the finding count is greater than 0. |
+| **DR-375 Is Satisfied** | A consistency rule is considered satisfied if the open finding count is 0. |
+| **DR-376 Satisfied Flag** | The consistency rule's satisfied flag is determined by the following priority:<br>1. 1, if the open finding count is 0;<br>2. in all other cases, 0. |
+| **DR-377 Accepted or Fixed Count** | A consistency rule's accepted or fixed count is computed as the finding count minus the open finding count. |
+| **DR-378 Open Critical Flag** | The consistency rule's open critical flag is determined by the following priority:<br>1. 1, if all of the following hold: the critical flag is set and the open finding count is greater than 0;<br>2. in all other cases, 0. |
+| **DR-379 Rule State** | The consistency rule's rule state is determined by the following priority:<br>1. “satisfied”, if the satisfied flag is set;<br>2. “critical-open”, if the open critical flag is 1;<br>3. in all other cases, “open”. |
+| **DR-380 Resolution Percent** | The consistency rule's resolution percent is determined by the following priority:<br>1. 100, if the finding count is 0;<br>2. in all other cases, 100 times the accepted or fixed count divided by the finding count rounded to 0 decimal place(s). |
+| **DR-381 Rule Label** | A consistency rule's rule label is computed as the rule code, followed by “ [”, followed by the rule state, followed by “]”. |
+| **DR-382 Is Sweep Priority** | A consistency rule is considered sweep-priority if all of the following hold: the rule state is not “satisfied” and the resolution percent is less than 50. |
+| **DR-383 Name** | A consistency finding's name is computed as the domain (a missing value counts as “repo”), followed by “ x ”, followed by the rule. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-384 Is Open** | A consistency finding is considered open if the status is “open”. |
+| **DR-385 Open Flag** | The consistency finding's open flag is determined by the following priority:<br>1. 1, if the status is “open”;<br>2. in all other cases, 0. |
+| **DR-386 Is Repo Scope** | A consistency finding is considered a repo scope if the domain is blank. |
+| **DR-387 Rule Severity** | A consistency finding's rule severity — taken from the linked rule. |
+| **DR-388 Rule is Scanner Derived** | A consistency finding's rule is scanner derived when the linked rule is scanner derived. |
+| **DR-389 Rule Code** | A consistency finding's rule code — taken from the linked rule. |
+| **DR-390 Domain Name** | A consistency finding's domain name — taken from the linked domain. |
+| **DR-391 Is Open Critical** | A consistency finding is considered open-critical if all of the following hold: the open flag is set and the rule severity is “critical”. |
+| **DR-392 Is Hand Closable** | A consistency finding is considered hand-closable if all of the following hold: the open flag is set and the rule is scanner derived flag is not set. |
+| **DR-393 Domain Finding Count** | A consistency finding's domain finding count — taken from the linked domain. |
+| **DR-394 Rule Finding Count** | A consistency finding's rule finding count — taken from the linked rule. |
+| **DR-395 Domain Open Finding Count** | A consistency finding's domain open finding count — taken from the linked domain. |
+| **DR-396 Rule Open Finding Count** | A consistency finding's rule open finding count — taken from the linked rule. |
+| **DR-397 Is Sole Finding on Domain** | A consistency finding is considered a sole finding on domain if the domain finding count (a missing value counts as 0) is 1. |
+| **DR-398 Is Sole Blocker** | A consistency finding is considered a sole blocker if all of the following hold: the open flag is set and the domain open finding count (a missing value counts as 0) is 1. |
+| **DR-399 Rule is Satisfied** | A consistency finding's rule is satisfied when the linked rule is satisfied. |
+| **DR-400 Domain Grade** | A consistency finding's domain grade is the consistency grade of the consistency finding's domain. |
+| **DR-401 Priority** | The consistency finding's priority is determined by the following priority:<br>1. “P1”, if the open critical flag is set;<br>2. “P2”, if the sole blocker flag is set;<br>3. “P3”, if the open flag is set;<br>4. in all other cases, “closed”. |
+| **DR-402 Is Last Mile** | A consistency finding is considered a last mile if all of the following hold: the sole blocker flag is set and the domain grade (a missing value counts as an empty string) is “minor”. |
+| **DR-403 Name** | A mobile nav tab's name is the same as its label. |
+| **DR-404 Route Count** | A mobile nav tab's route count is the number of mobile routes related to the mobile nav tab. |
+| **DR-405 Unbuilt Route Count** | A mobile nav tab's unbuilt route count is the total unbuilt flag across the mobile routes related to the mobile nav tab. |
+| **DR-406 Has Routes** | A mobile nav tab is considered to have a routes if the route count is greater than 0. |
+| **DR-407 Build Coverage Percent** | The mobile nav tab's build coverage percent is determined by the following priority:<br>1. 0, if the route count is 0;<br>2. in all other cases, 100 times the route count minus the unbuilt route count divided by the route count rounded to 0 decimal place(s). |
+| **DR-408 Is Plan Only** | A mobile nav tab is considered a plan only if all of the following hold: the routes flag is set and the unbuilt route count is the route count. |
+| **DR-409 Is Shippable** | A mobile nav tab is considered shippable if the build coverage percent is 100. |
+| **DR-410 Shippable Flag** | The mobile nav tab's shippable flag is determined by the following priority:<br>1. 1, if the build coverage percent is 100;<br>2. in all other cases, 0. |
+| **DR-411 Tab State** | The mobile nav tab's tab state is determined by the following priority:<br>1. “shippable”, if the shippable flag is set;<br>2. “plan-only”, if the plan only flag is set;<br>3. in all other cases, “partial”. |
+| **DR-412 Name** | A mobile route's name is the same as its path. |
+| **DR-413 Depth** | The mobile route's depth is determined by the following priority:<br>1. 0, if the path is a slash;<br>2. in all other cases, the length of the path minus the length of the path with every a slash replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-414 Is Detail** | A mobile route is considered a detail if the length of the path is not the length of the path with every “:” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-415 Has Screen** | A mobile route is considered to have a screen if the screen has a value. |
+| **DR-416 Unbuilt Flag** | The mobile route's unbuilt flag is determined by the following priority:<br>1. 1, if the screen is blank;<br>2. in all other cases, 0. |
+| **DR-417 Child Route Count** | A mobile route's child route count is the number of mobile routes related to the mobile route. |
+| **DR-418 Tab Label** | A mobile route's tab label — taken from the linked tab. |
+| **DR-419 Entity Count** | The mobile route's entity count is determined by the following priority:<br>1. 0, if the reads entities is blank;<br>2. in all other cases, the length of the reads entities minus the length of the reads entities with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-420 Parent Depth** | A mobile route's parent depth — taken from the linked parent route. |
+| **DR-421 Is Leaf Route** | A mobile route is considered a leaf route if the child route count is 0. |
+| **DR-422 Tab Route Count** | A mobile route's tab route count — taken from the linked tab. |
+| **DR-423 Is Depth Consistent** | A mobile route is considered depth-consistent if the depth is at most 1 if the parent route is blank, in all other cases the depth is the parent depth plus 1. |
+| **DR-424 Tab Unbuilt Count** | A mobile route's tab unbuilt count is the unbuilt route count of the mobile route's tab. |
+| **DR-425 Share of Tab** | The mobile route's share of tab is determined by the following priority:<br>1. 0, if the tab route count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 divided by the tab route count rounded to 0 decimal place(s). |
+| **DR-426 Tab Coverage Percent** | A mobile route's tab coverage percent is the build coverage percent of the mobile route's tab. |
+| **DR-427 Route State** | The mobile route's route state is determined by the following priority:<br>1. “misparented”, if the depth consistent flag is not set;<br>2. “built”, if the screen flag is set;<br>3. in all other cases, “planned”. |
+| **DR-428 Is on Shippable Tab** | A mobile route is considered on-shippable-tab if the tab coverage percent (a missing value counts as 0) is 100. |
+| **DR-429 Route Label** | A mobile route's route label is computed as the path, followed by “ [”, followed by the route state, followed by “]”. |
+| **DR-430 Name** | A skill route's name is computed as the from skill, followed by “ -> ”, followed by the to skill. |
+| **DR-431 From Status** | A skill route's from status — taken from the linked from skill. |
+| **DR-432 To Status** | A skill route's to status — taken from the linked to skill. |
+| **DR-433 Is Orchestrator Route** | A skill route is considered an orchestrator route if the from skill is “effortless-orchestrator”. |
+| **DR-434 Is Deprecated Target** | A skill route is considered a deprecated target if the to status is “deprecated”. |
+| **DR-435 To Inbound Count** | A skill route's to inbound count is the inbound route count of the skill route's to skill. |
+| **DR-436 From Outbound Count** | A skill route's from outbound count is the outbound route count of the skill route's from skill. |
+| **DR-437 Is Hub Edge** | A skill route is considered a hub edge if the from outbound count (a missing value counts as 0) is at least 5. |
+| **DR-438 Is Into Leaf** | A skill route is considered an into leaf if the to inbound count (a missing value counts as 0) is 1. |
+| **DR-439 Is Stale** | A skill route is considered a stale if at least one of the following holds: the deprecated target flag is set or the from status is “deprecated”. |
+| **DR-440 Edge Class** | The skill route's edge class is determined by the following priority:<br>1. “stale”, if the stale flag is set;<br>2. “hub-to-leaf” if the into leaf flag is set, in all other cases “hub-fanout”, if the hub edge flag is set;<br>3. in all other cases, “peer”. |
+| **DR-441 Route Label** | A skill route's route label is computed as the from skill, followed by “ -> ”, followed by the to skill, followed by “ [”, followed by the edge class, followed by “]”. |
+| **DR-442 Name** | A project layout slot's name is the same as its title. |
+| **DR-443 Witness Count** | A project layout slot's witness count is the number of project slot witnesses related to the project layout slot. |
+| **DR-444 Present Count** | A project layout slot's present count is the total present flag across the project slot witnesses related to the project layout slot. |
+| **DR-445 Implementation Gap Count** | A project layout slot's implementation gap count is the total implementation gap flag across the project slot witnesses related to the project layout slot. |
+| **DR-446 Coverage Percent** | The project layout slot's coverage percent is determined by the following priority:<br>1. 0, if the witness count is 0;<br>2. in all other cases, 100 times the present count divided by the witness count rounded to 0 decimal place(s). |
+| **DR-447 Is Universally Filled** | A project layout slot is considered universally-filled if the coverage percent is 100. |
+| **DR-448 Slot Health** | The project layout slot's slot health is determined by the following priority:<br>1. “clean”, if the implementation gap count is 0;<br>2. “few-gaps”, if the implementation gap count is at most 3;<br>3. in all other cases, “widespread”. |
+| **DR-449 Slot Label** | A project layout slot's slot label is computed as the title, followed by “ [”, followed by the slot health, followed by “]”. |
+| **DR-450 Name** | A project slot witness's name is the same as its project slot witness ID. |
+| **DR-451 Present Flag** | The project slot witness's present flag is determined by the following priority:<br>1. 1, if the present flag is set;<br>2. in all other cases, 0. |
+| **DR-452 Slot Required for Root** | A project slot witness's slot required for root when the linked slot is required for root. |
+| **DR-453 Slot Required for Example** | A project slot witness's slot required for example when the linked slot is required for example. |
+| **DR-454 Slot Required for Toy** | A project slot witness's slot required for toy when the linked slot is required for toy. |
+| **DR-455 Domain Area** | A project slot witness's domain area — taken from the linked domain. |
+| **DR-456 Domain Kind** | A project slot witness's domain kind — taken from the linked domain. |
+| **DR-457 Domain is Exception** | A project slot witness's domain is exception is true when the project slot witness's domain is an intentional exception. |
+| **DR-458 Is Required Here** | A project slot witness is considered a required here if all of the following hold: it is not the case that the domain is exception (a missing value counts as false) and at least one of the following holds: all of the following hold: the domain kind is “root” and the slot required for root (a missing value counts as false); all of the following hold: the domain kind is “example” and the slot required for example (a missing value counts as false); or all of the following hold: the domain kind is “toy” and the slot required for toy (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-459 Implementation Gap Flag** | The project slot witness's implementation gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set; it is not the case that the domain is exception (a missing value counts as false); and at least one of the following holds: all of the following hold: the domain kind is “root” and the slot required for root (a missing value counts as false) or all of the following hold: the domain kind is not “root” and the slot required for example (a missing value counts as false);<br>2. in all other cases, 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-460 Universal Gap Flag** | The project slot witness's universal gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set; it is not the case that the domain is exception (a missing value counts as false); and the slot required for toy (a missing value counts as false);<br>2. in all other cases, 0. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-461 Is Gap** | A project slot witness is considered a gap if all of the following hold: the present flag is not set and the required here flag is set. |
+| **DR-462 Gap Flag** | The project slot witness's gap flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is not set and the required here flag is set;<br>2. in all other cases, 0. |
+| **DR-463 Required Here Flag** | The project slot witness's required here flag is determined by the following priority:<br>1. 1, if the required here flag is set;<br>2. in all other cases, 0. |
+| **DR-464 Required Present Flag** | The project slot witness's required present flag is determined by the following priority:<br>1. 1, if all of the following hold: the present flag is set and the required here flag is set;<br>2. in all other cases, 0. |
+| **DR-465 Witness State** | The project slot witness's witness state is determined by the following priority:<br>1. “gap”, if the gap flag is set;<br>2. “filled”, if the present flag is set;<br>3. in all other cases, “optional-empty”. |
+| **DR-466 Is Blocking Gap** | A project slot witness is considered a blocking gap if the witness state is “gap”. |
+| **DR-467 Description Length** | A CMCC summary's description length is computed as the length of the description. |
+| **DR-468 Is Substantive** | A CMCC summary is considered substantive if the description length is at least 200. |
+| **DR-469 Narrative State** | The CMCC summary's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-470 Is Ready** | A CMCC summary is considered ready if the narrative state is “ready”. |
+| **DR-471 Section Label** | The CMCC summary's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-472 Description Length** | A project goal's description length is computed as the length of the description. |
+| **DR-473 Is Substantive** | A project goal is considered substantive if the description length is at least 200. |
+| **DR-474 Narrative State** | The project goal's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-475 Is Ready** | A project goal is considered ready if the narrative state is “ready”. |
+| **DR-476 Section Label** | The project goal's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-477 Description Length** | An architectural highlight's description length is computed as the length of the description. |
+| **DR-478 Is Substantive** | An architectural highlight is considered substantive if the description length is at least 200. |
+| **DR-479 Narrative State** | The architectural highlight's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-480 Is Ready** | An architectural highlight is considered ready if the narrative state is “ready”. |
+| **DR-481 Section Label** | The architectural highlight's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-482 Is Fully Expressive** | An execution substrate is considered fully-expressive if the expressive completeness is “full”. |
+| **DR-483 Fully Expressive Flag** | The execution substrate's fully expressive flag is determined by the following priority:<br>1. 1, if the expressive completeness is “full”;<br>2. in all other cases, 0. |
+| **DR-484 Is Reference Quality** | An execution substrate is considered reference-quality if the maturity is “reference-quality”. |
+| **DR-485 Tradeoff Count** | An execution substrate's tradeoff count is the number of substrate tradeoffs related to the execution substrate. |
+| **DR-486 Proxy Route Count** | An execution substrate's proxy route count is the number of local tool routes related to the execution substrate. |
+| **DR-487 Catalog Tool Count** | An execution substrate's catalog tool count is the number of add tool catalog related to the execution substrate. |
+| **DR-488 Is Peer Complete** | An execution substrate is considered a peer complete if all of the following hold: the fully expressive flag is set and the can be answer key flag is set. |
+| **DR-489 Peer Complete Flag** | The execution substrate's peer complete flag is determined by the following priority:<br>1. 1, if all of the following hold: the fully expressive flag is set and the can be answer key flag is set;<br>2. in all other cases, 0. |
+| **DR-490 Has Proxy Route** | An execution substrate is considered to have a proxy route if the proxy route count is greater than 0. |
+| **DR-491 Is Cataloged** | An execution substrate is considered cataloged if the catalog tool count is greater than 0. |
+| **DR-492 Is Bus Reachable Peer** | An execution substrate is considered a bus reachable peer if all of the following hold: the peer complete flag is set and the proxy route flag is set. |
+| **DR-493 Is Installable Peer** | An execution substrate is considered an installable peer if all of the following hold: the peer complete flag is set and the cataloged flag is set. |
+| **DR-494 Readiness Score** | An execution substrate's readiness score is computed as the count of the following that hold: the peer complete flag is set; the proxy route flag is set; and the cataloged flag is set. |
+| **DR-495 Readiness Band** | The execution substrate's readiness band is determined by the following priority:<br>1. “ready”, if the readiness score is 3;<br>2. “partial”, if the readiness score is at least 1;<br>3. in all other cases, “absent”. |
+| **DR-496 Ready Flag** | The execution substrate's ready flag is determined by the following priority:<br>1. 1, if the readiness score is 3;<br>2. in all other cases, 0. |
+| **DR-497 Is Showcase Substrate** | An execution substrate is considered a showcase substrate if all of the following hold: the readiness band is “ready” and the reference quality flag is set. |
+| **DR-498 Dependency Count** | The orchestration component's dependency count is determined by the following priority:<br>1. 0, if the dependencies is blank;<br>2. in all other cases, the length of the dependencies minus the length of the dependencies with every a comma replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-499 Is Shell Script** | An orchestration component is considered a shell script if the language is “Bash”. |
+| **DR-500 Dependency Band** | The orchestration component's dependency band is determined by the following priority:<br>1. “leaf”, if the dependency count is 0;<br>2. “light”, if the dependency count is at most 2;<br>3. in all other cases, “heavy”. |
+| **DR-501 Is Heavy Shell** | An orchestration component is considered a heavy shell if all of the following hold: the shell script flag is set and the dependency band is “heavy”. |
+| **DR-502 Review Priority** | The orchestration component's review priority is determined by the following priority:<br>1. “review”, if the heavy shell flag is set;<br>2. “watch”, if the dependency band is “heavy”;<br>3. in all other cases, “ok”. |
+| **DR-503 Needs Review** | An orchestration component is considered to need a review if the review priority is “review”. |
+| **DR-504 Name** | A local tool route's name is the same as its route. |
+| **DR-505 Http Method** | A local tool route's http method is computed as the first the position of a space within the route minus 1 character(s) of the route. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-506 Route Path** | A local tool route's route path is computed as the position of a space within the route plus 1 character(s) of the route starting at position 200. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-507 Has Substrate** | A local tool route is considered to have a substrate if the substrate ID has a value. |
+| **DR-508 Is Post** | A local tool route is considered a post if the http method is “POST”. |
+| **DR-509 Route Slug** | A local tool route's route slug is computed as the route path with every a slash replaced by an empty string. |
+| **DR-510 Substrate is Fully Expressive** | A local tool route's substrate is fully expressive when the linked substrate ID is fully expressive. |
+| **DR-511 Is Full Bus Route** | A local tool route is considered a full bus route if all of the following hold: the substrate flag is set and the substrate is fully expressive (a missing value counts as false). ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-512 Is Post Spoke** | A local tool route is considered a post spoke if all of the following hold: the post flag is set and the substrate flag is not set. |
+| **DR-513 Route Class** | The local tool route's route class is determined by the following priority:<br>1. “full-substrate”, if the full bus route flag is set;<br>2. “partial-substrate”, if the substrate flag is set;<br>3. “spoke”, if the post spoke flag is set;<br>4. in all other cases, “other”. |
+| **DR-514 Is Bus Headline** | A local tool route is considered a bus headline if the route class is “full-substrate”. |
+| **DR-515 Is Global** | A testing framework is considered global if the scope is “global”. |
+| **DR-516 Is Glob Pattern** | A testing framework is considered a glob pattern if the length of the file path (a missing value counts as an empty string) is not the length of the file path (a missing value counts as an empty string) with every “*” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-517 Is Global Glob** | A testing framework is considered a global glob if all of the following hold: the global flag is set and the glob pattern flag is set. |
+| **DR-518 Scope Label** | The testing framework's scope label is determined by the following priority:<br>1. “global-glob”, if the global glob flag is set;<br>2. “global-file”, if the global flag is set;<br>3. in all other cases, “domain”. |
+| **DR-519 Is Domain Agnostic** | A testing framework is considered domain-agnostic if the scope label is not “domain”. |
+| **DR-520 Agnostic Label** | The testing framework's agnostic label is determined by the following priority:<br>1. “domain-agnostic”, if the domain agnostic flag is set;<br>2. in all other cases, “domain-bound”. |
+| **DR-521 Step Count** | The core data flow's step count is determined by the following priority:<br>1. 0, if the steps is blank;<br>2. in all other cases, the length of the steps minus the length of the steps with every “|” replaced by an empty string plus 1. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-522 Has Invariant** | A core data flow is considered to have invariant if the invariant has a value. |
+| **DR-523 Is Multi Step** | A core data flow is considered a multi step if the step count is greater than 1. |
+| **DR-524 Is Invariant Backed** | A core data flow is considered invariant-backed if all of the following hold: the invariant flag is set and the step count is greater than 0. |
+| **DR-525 Flow Maturity** | The core data flow's flow maturity is determined by the following priority:<br>1. “pipeline” if the multi step flag is set, in all other cases “atomic”, if the invariant backed flag is set;<br>2. in all other cases, “undocumented”. |
+| **DR-526 Is Pipeline** | A core data flow is considered a pipeline if the flow maturity is “pipeline”. |
+| **DR-527 Flow Label** | The core data flow's flow label is determined by the following priority:<br>1. the name, followed by “ [pipeline]”, if the pipeline flag is set;<br>2. in all other cases, the name. |
+| **DR-528 Is Language** | A dependency is considered a language if the type is “Language”. |
+| **DR-529 Required Flag** | The dependency's required flag is determined by the following priority:<br>1. 1, if the required flag is set;<br>2. in all other cases, 0. |
+| **DR-530 Is Required Language** | A dependency is considered a required language if all of the following hold: the language flag is set and the required flag is set. |
+| **DR-531 Criticality** | The dependency's criticality is determined by the following priority:<br>1. “core”, if the required language flag is set;<br>2. “required”, if the required flag is set;<br>3. in all other cases, “optional”. |
+| **DR-532 Is Core** | A dependency is considered a core if the criticality is “core”. |
+| **DR-533 Bootstrap Tier** | The dependency's bootstrap tier is determined by the following priority:<br>1. “tier-0”, if the core flag is set;<br>2. “tier-1”, if the required flag is set;<br>3. in all other cases, “tier-2”. |
+| **DR-534 Is Local Proxy** | An add tool catalog is considered local-proxy if the source is “local-proxy”. |
+| **DR-535 Substrate Name** | An add tool catalog's substrate name — taken from the linked substrate ID. |
+| **DR-536 Substrate Maturity** | An add tool catalog's substrate maturity — taken from the linked substrate ID. |
+| **DR-537 Is Proxy Backed Reference** | An add tool catalog is considered a proxy backed reference if all of the following hold: the local proxy flag is set and the substrate maturity is “reference-quality”. |
+| **DR-538 Substrate is Fully Expressive** | An add tool catalog's substrate is fully expressive when the linked substrate ID is fully expressive. |
+| **DR-539 Substrate is Peer Complete** | An add tool catalog's substrate is peer complete when the linked substrate ID is a peer complete. |
+| **DR-540 Is Peer Complete Tool** | An add tool catalog is considered a peer complete tool if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the proxy backed reference flag is set. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-541 Tool Tier** | The add tool catalog's tool tier is determined by the following priority:<br>1. “tier-1”, if the peer complete tool flag is set;<br>2. “tier-2”, if the substrate is peer complete (a missing value counts as false);<br>3. in all other cases, “tier-3”. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-542 Is Recommended Install** | An add tool catalog is considered a recommended install if all of the following hold: the tool tier is “tier-1” and the local proxy flag is set. |
+| **DR-543 Step Count** | A substrate contract phase's step count is the number of evaluation steps related to the substrate contract phase. |
+| **DR-544 Produced Artifact Count** | A substrate contract phase's produced artifact count is the number of evaluation artifacts related to the substrate contract phase. |
+| **DR-545 Consumed Artifact Count** | A substrate contract phase's consumed artifact count is the number of evaluation artifacts related to the substrate contract phase. |
+| **DR-546 Is First Phase** | A substrate contract phase is considered a first phase if the order is 1. |
+| **DR-547 Is Productive** | A substrate contract phase is considered productive if the produced artifact count is greater than 0. |
+| **DR-548 Artifact Throughput** | A substrate contract phase's artifact throughput is computed as the produced artifact count plus the consumed artifact count. |
+| **DR-549 Has Steps** | A substrate contract phase is considered to have a steps if the step count is greater than 0. |
+| **DR-550 Is Fully Modeled** | A substrate contract phase is considered fully-modeled if all of the following hold: the productive flag is set and the steps flag is set. |
+| **DR-551 Throughput Per Step** | The substrate contract phase's throughput per step is determined by the following priority:<br>1. 0, if the step count is 0;<br>2. in all other cases, the artifact throughput divided by the step count rounded to 2 decimal place(s). |
+| **DR-552 Phase Health** | The substrate contract phase's phase health is determined by the following priority:<br>1. “dense” if the throughput per step is at least 1, in all other cases “modeled”, if the fully modeled flag is set;<br>2. in all other cases, “sparse”. |
+| **DR-553 Is Dense Phase** | A substrate contract phase is considered a dense phase if the phase health is “dense”. |
+| **DR-554 Phase Name** | An evaluation step's phase name — taken from the linked phase ID. |
+| **DR-555 Phase Order** | An evaluation step's phase order — taken from the linked phase ID. |
+| **DR-556 Is First Step** | An evaluation step is considered a first step if the order is 1. |
+| **DR-557 Phase Step Count** | An evaluation step's phase step count — taken from the linked phase ID. |
+| **DR-558 Is in First Phase** | An evaluation step is considered in-first-phase if the phase order is 1. |
+| **DR-559 Is Last Step** | An evaluation step is considered a last step if the order is the phase step count (a missing value counts as 0). |
+| **DR-560 Position Percent** | The evaluation step's position percent is determined by the following priority:<br>1. 0, if the phase step count (a missing value counts as 0) is 0;<br>2. in all other cases, 100 times the order divided by the phase step count rounded to 0 decimal place(s). |
+| **DR-561 Step Role** | The evaluation step's step role is determined by the following priority:<br>1. “entry”, if the first step flag is set;<br>2. “exit”, if the last step flag is set;<br>3. in all other cases, “middle”. |
+| **DR-562 Is Boundary Step** | An evaluation step is considered a boundary step if the step role is not “middle”. |
+| **DR-563 Is Source Artifact** | An evaluation artifact is considered a source artifact if the produced by phase ID is blank. |
+| **DR-564 Is JSON** | An evaluation artifact is considered a JSON if the format is “json”. |
+| **DR-565 Producer Phase Name** | An evaluation artifact's producer phase name — taken from the linked produced by phase ID. |
+| **DR-566 Consumer Phase Name** | An evaluation artifact's consumer phase name — taken from the linked consumed by phase ID. |
+| **DR-567 Producer Step Count** | An evaluation artifact's producer step count — taken from the linked produced by phase ID. |
+| **DR-568 Is JSON Source** | An evaluation artifact is considered a JSON source if all of the following hold: the source artifact flag is set and the JSON flag is set. |
+| **DR-569 Producer is Productive** | An evaluation artifact's producer is productive when the linked produced by phase ID is productive. |
+| **DR-570 Is Pipeline Handoff** | An evaluation artifact is considered a pipeline handoff if all of the following hold: the JSON source flag is not set and the producer step count (a missing value counts as 0) is greater than 0. |
+| **DR-571 Artifact Role** | The evaluation artifact's artifact role is determined by the following priority:<br>1. “seed”, if the JSON source flag is set;<br>2. “handoff”, if the pipeline handoff flag is set;<br>3. in all other cases, “terminal”. |
+| **DR-572 Is Seed Artifact** | An evaluation artifact is considered a seed artifact if the artifact role is “seed”. |
+| **DR-573 Tradeoff Count** | A substrate tradeoff dimension's tradeoff count is the number of substrate tradeoffs related to the substrate tradeoff dimension. |
+| **DR-574 Has Tradeoffs** | A substrate tradeoff dimension is considered to have a tradeoffs if the tradeoff count is greater than 0. |
+| **DR-575 Fully Expressive Tradeoff Count** | A substrate tradeoff dimension's fully expressive tradeoff count is the total substrate full flag across the substrate tradeoffs related to the substrate tradeoff dimension. |
+| **DR-576 Full Coverage Percent** | The substrate tradeoff dimension's full coverage percent is determined by the following priority:<br>1. 0, if the tradeoff count is 0;<br>2. in all other cases, 100 times the fully expressive tradeoff count divided by the tradeoff count rounded to 0 decimal place(s). |
+| **DR-577 Is Fully Covered** | A substrate tradeoff dimension is considered fully-covered if the full coverage percent is 100. |
+| **DR-578 Name** | A substrate tradeoff's name is computed as the substrate ID, followed by “:”, followed by the dimension ID. |
+| **DR-579 Substrate Name** | A substrate tradeoff's substrate name — taken from the linked substrate ID. |
+| **DR-580 Dimension Name** | A substrate tradeoff's dimension name — taken from the linked dimension ID. |
+| **DR-581 Dimension Order** | A substrate tradeoff's dimension order — taken from the linked dimension ID. |
+| **DR-582 Has Note** | A substrate tradeoff is considered to have a note if the note has a value. |
+| **DR-583 Substrate is Fully Expressive** | A substrate tradeoff's substrate is fully expressive when the linked substrate ID is fully expressive. |
+| **DR-584 Substrate Full Flag** | A substrate tradeoff's substrate full flag is the fully expressive flag of the substrate tradeoff's substrate ID. |
+| **DR-585 Dimension Tradeoff Count** | A substrate tradeoff's dimension tradeoff count — taken from the linked dimension ID. |
+| **DR-586 Is Full Substrate Noted** | A substrate tradeoff is considered full-substrate-noted if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the note flag is set. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-587 Dimension Full Count** | A substrate tradeoff's dimension full count is the fully expressive tradeoff count of the substrate tradeoff's dimension ID. |
+| **DR-588 Is Dominant Dimension Entry** | A substrate tradeoff is considered dominant-dimension-entry if all of the following hold: the substrate is fully expressive (a missing value counts as false) and the dimension full count (a missing value counts as 0) is at least 5. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-589 Is Deterministic** | A fuzzy grading provider is considered deterministic if the determinism is “deterministic”. |
+| **DR-590 Requires API Key** | A fuzzy grading provider is considered to require an API key if the env var has a value. |
+| **DR-591 Is Local Deterministic** | A fuzzy grading provider is considered local-deterministic if all of the following hold: the local runtime flag is set and the deterministic flag is set. |
+| **DR-592 Is Cloud Keyed** | A fuzzy grading provider is considered cloud-keyed if all of the following hold: the local runtime flag is not set and the requires API key flag is set. |
+| **DR-593 Provider Class** | The fuzzy grading provider's provider class is determined by the following priority:<br>1. “local-deterministic”, if the local deterministic flag is set;<br>2. “cloud-llm”, if the cloud keyed flag is set;<br>3. in all other cases, “other”. |
+| **DR-594 Is Preferred Provider** | A fuzzy grading provider is considered a preferred provider if the provider class is “local-deterministic”. |
+| **DR-595 Provider Label** | The fuzzy grading provider's provider label is determined by the following priority:<br>1. the name, followed by “ (preferred)”, if the preferred provider flag is set;<br>2. in all other cases, the name. |
+| **DR-596 Name** | A project configuration's name is the same as its file name. |
+| **DR-597 Is Human Maintained** | A project configuration is considered human-maintained if the maintained by is “human”. |
+| **DR-598 Is JSON** | A project configuration is considered a JSON if the format is “JSON”. |
+| **DR-599 Is Human JSON** | A project configuration is considered a human JSON if all of the following hold: the human maintained flag is set and the JSON flag is set. |
+| **DR-600 Drift Risk** | The project configuration's drift risk is determined by the following priority:<br>1. “high”, if the human JSON flag is set;<br>2. “medium”, if the human maintained flag is set;<br>3. in all other cases, “low”. |
+| **DR-601 Needs Guard** | A project configuration is considered to need a guard if the drift risk is “high”. |
+| **DR-602 Guard Label** | The project configuration's guard label is determined by the following priority:<br>1. “guard: validate on build”, if the needs guard flag is set;<br>2. in all other cases, “no guard needed”. |
+| **DR-603 Name** | A build pipeline's name is the same as its aspect. |
+| **DR-604 Has Cli Equivalent** | A build pipeline is considered to have cli equivalent if the cli equivalent has a value. |
+| **DR-605 Is Project Scoped** | A build pipeline is considered project-scoped if the length of the authority (a missing value counts as an empty string) is not the length of the authority (a missing value counts as an empty string) with every “{active-project}” replaced by an empty string. ⚠︎ mechanical <!-- rulespeak:reword --> |
+| **DR-606 Is Cli Parity Gap** | A build pipeline is considered a cli parity gap if the cli equivalent flag is not set. |
+| **DR-607 Is Scoped With Cli** | A build pipeline is considered a scoped with cli if all of the following hold: the project scoped flag is set and the cli equivalent flag is set. |
+| **DR-608 Parity State** | The build pipeline's parity state is determined by the following priority:<br>1. “portal-only”, if the cli parity gap flag is set;<br>2. “scoped-parity”, if the scoped with cli flag is set;<br>3. in all other cases, “global-parity”. |
+| **DR-609 Is Parity Violation** | A build pipeline is considered a parity violation if the parity state is “portal-only”. |
+| **DR-610 Parity Flag** | The build pipeline's parity flag is determined by the following priority:<br>1. 0, if the parity violation flag is set;<br>2. in all other cases, 1. |
+| **DR-611 Description Length** | A portal cli parity's description length is computed as the length of the description. |
+| **DR-612 Is Substantive** | A portal cli parity is considered substantive if the description length is at least 200. |
+| **DR-613 Narrative State** | The portal cli parity's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-614 Is Ready** | A portal cli parity is considered ready if the narrative state is “ready”. |
+| **DR-615 Section Label** | The portal cli parity's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-616 Description Length** | A write through invariant's description length is computed as the length of the description. |
+| **DR-617 Is Substantive** | A write through invariant is considered substantive if the description length is at least 200. |
+| **DR-618 Narrative State** | The write through invariant's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-619 Is Ready** | A write through invariant is considered ready if the narrative state is “ready”. |
+| **DR-620 Section Label** | The write through invariant's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-621 Description Length** | A bootstrap story's description length is computed as the length of the description. |
+| **DR-622 Is Substantive** | A bootstrap story is considered substantive if the description length is at least 200. |
+| **DR-623 Narrative State** | The bootstrap story's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-624 Is Ready** | A bootstrap story is considered ready if the narrative state is “ready”. |
+| **DR-625 Section Label** | The bootstrap story's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-626 Description Length** | A developer journey's description length is computed as the length of the description. |
+| **DR-627 Is Substantive** | A developer journey is considered substantive if the description length is at least 200. |
+| **DR-628 Narrative State** | The developer journey's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-629 Is Ready** | A developer journey is considered ready if the narrative state is “ready”. |
+| **DR-630 Section Label** | The developer journey's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
+| **DR-631 Description Length** | A resilience claim's description length is computed as the length of the description. |
+| **DR-632 Is Substantive** | A resilience claim is considered substantive if the description length is at least 200. |
+| **DR-633 Narrative State** | The resilience claim's narrative state is determined by the following priority:<br>1. “ready”, if the substantive flag is set;<br>2. in all other cases, “stub”. |
+| **DR-634 Is Ready** | A resilience claim is considered ready if the narrative state is “ready”. |
+| **DR-635 Section Label** | The resilience claim's section label is determined by the following priority:<br>1. the name, followed by “ (ready)”, if the ready flag is set;<br>2. in all other cases, the name, followed by “ (stub)”. |
 
 ## 5 Traceability to Schema
 
@@ -3224,6 +3256,8 @@ the same logic the rulebook stores, written for a business reader._
 | **ConformanceResults.IsPassing** | formula | `And(Status = "success", Score >= 100)` |
 | **ConformanceResults.IsPassingFlag** | formula | `If(And(Status = "success", Score >= 100), 1, 0)` |
 | **ConformanceResults.RunDomainName** | lookup | `Lookup(ConformanceRuns.DomainName via Run)` |
+| **OutsideJudgements.Name** | formula | `OutsideJudgementId` |
+| **OutsideJudgements.ValuesJudged** | formula | `ValuesAgreed + ValuesDisagreed` |
 | **TestSuites.Name** | formula | `TestSuiteId` |
 | **TestSuites.DomainName** | lookup | `Lookup(RulebookDomains.DomainName via Domain)` |
 | **TestSuites.DomainKind** | lookup | `Lookup(RulebookDomains.Kind via Domain)` |

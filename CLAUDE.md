@@ -410,6 +410,9 @@ whichever project was injected there last. `test-orchestrator.run_substrate_test
 alone, and acme-llc's python, golang and owl scored 0/6 against another project's code.
 Two sessions grading at once still share those copies: grade one project at a time.
 Test: `scripts/tests/test_substrate_graded_on_this_project.py`.
+A hosted grader proves its tool ran through `execution-substrates/regenerate.sh`: the file is new, or the CLI's record of the answer
+(`.effortless/<folder>/<address>.zfs`) is (2026-12-31). The file's time alone called a tool that answered with the same content "did not run",
+on the first build after that tool was published. Test: `scripts/tests/test_regenerated_output_may_be_the_same.py`.
 
 **Builds are sequential and must stay that way.** Every `effortless build` goes
 through the local transpiler host on `:4242`; concurrent builds corrupt each other. The
@@ -446,7 +449,7 @@ yes/no rule OWL 2 DL can state as the class of the rows it is TRUE of and the cl
 (`owl_reasoner.reason`) and writes `testing/outside-judge/hermit.json`: `agreed`, `disagreed` (each named) and `outside`
 (`outsideBecause` counts the reasons).
 - Never add `outside` to `agreed`, and never change a rule's translation to make a disagreement go away: find out which side is
-  wrong. A disagreement does not change the run's exit code.
+  wrong. A disagreement does not change the run's exit code. Neither does a judge that stops on an error: the reason is recorded.
 - No derived value may be in the file HermiT reads; the test holds that.
 - It reads yes/no fields only. A looked-up text or a label chosen by `IF` could be asked value by value, and is not: it is counted
   outside. So are arithmetic, joined text, the clock, and two values compared with each other.
@@ -456,7 +459,10 @@ yes/no rule OWL 2 DL can state as the class of the rows it is TRUE of and the cl
   minutes. Leaving out the cells no rule reads, or the facts that rows differ, did not bring it under the limit.
 - By hand: `python3 orchestration/outside_judge.py <project>` (`--file out.ttl` writes what HermiT is handed).
   Test: `scripts/tests/test_outside_judge.py`.
-The counts are not rows of the root rulebook yet, so the README's tables do not have them: that needs a table there.
+- **The counts are rows (owner, 2026-12-31): `OutsideJudgements`**, one for each run `scripts/run-conformance.py` records, for a project with
+  one engine or several, with a WasRun of FALSE and the Reason where HermiT was not put to it. An answer an earlier run left in `hermit.json`
+  is never recorded as this run's. The README's tables show them beside the engines' scores.
+  Test: `scripts/tests/test_outside_judgements.py`.
 
 **A run that is not green fails (2026-12-01).** `orchestration/test-orchestrator.py` and `scripts/run-conformance.py`
 exit 2 when the run was made and at least one substrate did not score 100: after the run is recorded, and with the
@@ -507,11 +513,14 @@ project's own database, and never hand-write the row: run the refresh. Test: `sc
 
 **The README states results only from the rulebook's rows (2026-12-17).** A reader found its results table with 16 rows under "17 of 17
 substrates conformant", the headline resting on six values of one toy, and Postgres-only projects read as agreement between engines. The section
-"What has been checked" is written by `python3 scripts/readme-results.py --write` from `ConformanceRuns`, `ConformanceResults` and
-`RulebookDomains`: each project's most recent recorded run with how many values it compared, the projects graded on Postgres alone named as "the
-build runs, and nothing more is claimed" (the answer key is Postgres's own), the breadth toy engine by engine, and every project and engine whose
-most recent result was not 100. Run it after a conformance or corpus run is recorded; never type a score, a count of engines or a count of projects
+"What has been checked" is written by `python3 scripts/readme-results.py --write` from `ConformanceRuns`, `ConformanceResults`,
+`OutsideJudgements` and `RulebookDomains`: each project's most recent recorded run with its engines at 100% and what HermiT judged, agreed and
+disagreed with, ACME engine by engine, and a table of the most recent scores under 100. Run it after a conformance or corpus run is recorded; never type a score, a count of engines or a count of projects
 into the README. Test: `scripts/tests/test_readme_results.py`.
+**The README does not grade itself (owner, 2026-12-31: "I'm fine with reporting accurate results, but narrative apologies and hedging are driving
+me bonkers").** Its prose says "dozens of examples" and "over a dozen substrates", with no exact count of either; other measured figures (values
+graded, what HermiT agreed on, dates, scores) may stand in it. A score, a low one
+too, is a row of a table with its date. No sentence, heading or list says what a result fails to show, and no selling language takes its place.
 
 `orchestration/corpus-runs/<run-id>/status.json` is the live artifact, rewritten
 atomically after every phase transition; the explorer's `/corpus` page launches

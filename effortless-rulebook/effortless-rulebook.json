@@ -4642,7 +4642,7 @@
         "RelativePath": "./",
         "RulebookPath": "./effortless-rulebook/effortless-rulebook.json",
         "ComplexityLevel": "platform",
-        "TableCount": 75,
+        "TableCount": 76,
         "KeyFeatures": "governing rulebook, generated editor, root explorer, CLI orchestrator menu (default ./start.sh), CLI-hosted local transpiler bus, execution substrates, conformance harness, repository consistency programme",
         "Purpose": "The repository's governing Effortless project and its restored root identity: the CLI orchestrator (default `./start.sh`), the CLI-hosted local transpiler bus, the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here and are governed by this one rulebook.",
         "ParentDomainId": null,
@@ -7710,6 +7710,16 @@
         "InverseField": "Run"
       },
       {
+        "name": "OutsideJudgements",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": true,
+        "Description": "Reverse relationship: what the outside reasoner concluded about this run's Postgres answers.",
+        "RelatedTo": "OutsideJudgements",
+        "isReversed": true,
+        "InverseField": "Run"
+      },
+      {
         "name": "TotalSubstrates",
         "datatype": "number",
         "type": "aggregation",
@@ -9959,6 +9969,228 @@
         "Domain": "domain-effortless-open-worlds",
         "RanOn": "2026-12-18T22:59:00",
         "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 18.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 18.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 9.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 9.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 53.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 53.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 140304, \"fields_passed\": 140304, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-crm-20261231-164314",
+        "Domain": "domain-customer-crm",
+        "RanOn": "2026-12-31T16:43:14",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 391, \"fields_passed\": 391, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v1-20261231-164332",
+        "Domain": "domain-nakedclaude-v1",
+        "RanOn": "2026-12-31T16:43:32",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 5, \"fields_passed\": 5, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 5, \"fields_passed\": 5, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-expense-approval-20261231-164340",
+        "Domain": "domain-expense-approval",
+        "RanOn": "2026-12-31T16:43:40",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 22, \"fields_passed\": 22, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 22, \"fields_passed\": 22, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v2-20261231-164349",
+        "Domain": "domain-nakedclaude-v2",
+        "RanOn": "2026-12-31T16:43:49",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 40, \"fields_passed\": 40, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 40, \"fields_passed\": 40, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-acme-corporation-20261231-164356",
+        "Domain": "domain-acme-corporation",
+        "RanOn": "2026-12-31T16:43:56",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 43, \"fields_passed\": 43, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 43, \"fields_passed\": 43, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-product-inventory-20261231-164402",
+        "Domain": "domain-product-inventory",
+        "RanOn": "2026-12-31T16:44:02",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 69, \"fields_passed\": 69, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 69, \"fields_passed\": 69, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-guessing-game-20261231-164408",
+        "Domain": "domain-guessing-game",
+        "RanOn": "2026-12-31T16:44:08",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 81, \"fields_passed\": 81, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 81, \"fields_passed\": 81, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-volunteer-shift-scheduler-20261231-164415",
+        "Domain": "domain-volunteer-shift-scheduler",
+        "RanOn": "2026-12-31T16:44:15",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 88, \"fields_passed\": 88, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 88, \"fields_passed\": 88, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-ross-style-business-rules-20261231-164421",
+        "Domain": "domain-ross-style-business-rules",
+        "RanOn": "2026-12-31T16:44:21",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 110, \"fields_passed\": 110, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 110, \"fields_passed\": 110, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-intelligence-taxonomy-20261231-164428",
+        "Domain": "domain-intelligence-taxonomy",
+        "RanOn": "2026-12-31T16:44:28",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 116, \"fields_passed\": 116, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 116, \"fields_passed\": 116, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-community-event-planner-20261231-164435",
+        "Domain": "domain-community-event-planner",
+        "RanOn": "2026-12-31T16:44:35",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 182, \"fields_passed\": 182, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 182, \"fields_passed\": 182, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-gym-trainer-invoicing-20261231-164441",
+        "Domain": "domain-gym-trainer-invoicing",
+        "RanOn": "2026-12-31T16:44:41",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 204, \"fields_passed\": 204, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 204, \"fields_passed\": 204, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-naive-set-theory-20261231-164449",
+        "Domain": "domain-naive-set-theory",
+        "RanOn": "2026-12-31T16:44:49",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 207, \"fields_passed\": 207, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 207, \"fields_passed\": 207, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-therapist-helper-portal-20261231-164455",
+        "Domain": "domain-therapist-helper-portal",
+        "RanOn": "2026-12-31T16:44:55",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276, \"fields_passed\": 276, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276, \"fields_passed\": 276, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-lazr-coulombs-law-20261231-164501",
+        "Domain": "domain-lazr-coulombs-law",
+        "RanOn": "2026-12-31T16:45:01",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 300, \"fields_passed\": 300, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 300, \"fields_passed\": 300, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v3-20261231-164513",
+        "Domain": "domain-nakedclaude-v3",
+        "RanOn": "2026-12-31T16:45:13",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 309, \"fields_passed\": 309, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 309, \"fields_passed\": 309, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-tiling-the-plane-20261231-164521",
+        "Domain": "domain-tiling-the-plane",
+        "RanOn": "2026-12-31T16:45:21",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 399, \"fields_passed\": 399, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 399, \"fields_passed\": 399, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-fantasy-football-20261231-164528",
+        "Domain": "domain-fantasy-football",
+        "RanOn": "2026-12-31T16:45:28",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 471, \"fields_passed\": 471, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 471, \"fields_passed\": 471, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-wedding-seating-optimizer-20261231-164534",
+        "Domain": "domain-wedding-seating-optimizer",
+        "RanOn": "2026-12-31T16:45:34",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 523, \"fields_passed\": 523, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 523, \"fields_passed\": 523, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-mechanical-kitchen-timer-20261231-164544",
+        "Domain": "domain-mechanical-kitchen-timer",
+        "RanOn": "2026-12-31T16:45:44",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 698, \"fields_passed\": 698, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 698, \"fields_passed\": 698, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-nakedclaude-v4-20261231-164555",
+        "Domain": "domain-nakedclaude-v4",
+        "RanOn": "2026-12-31T16:45:55",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 734, \"fields_passed\": 734, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 734, \"fields_passed\": 734, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-is-everything-a-language-20261231-164609",
+        "Domain": "domain-is-everything-a-language",
+        "RanOn": "2026-12-31T16:46:09",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 747, \"fields_passed\": 747, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 747, \"fields_passed\": 747, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-planar-unit-discovery-20261231-164637",
+        "Domain": "domain-planar-unit-discovery",
+        "RanOn": "2026-12-31T16:46:37",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 1476, \"fields_passed\": 1476, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 1476, \"fields_passed\": 1476, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-veritasium-power-laws-and-fractals-20261231-164644",
+        "Domain": "domain-veritasium-power-laws-and-fractals",
+        "RanOn": "2026-12-31T16:46:44",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 2084, \"fields_passed\": 2084, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 2084, \"fields_passed\": 2084, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-customer-fullname-20261231-164654",
+        "Domain": "domain-customer-fullname",
+        "RanOn": "2026-12-31T16:46:54",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 8, \"fields_passed\": 8, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-job-search-rag-20261231-164704",
+        "Domain": "domain-job-search-rag",
+        "RanOn": "2026-12-31T16:47:04",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 90, \"fields_passed\": 90, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 90, \"fields_passed\": 90, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 90, \"fields_passed\": 90, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 90, \"fields_passed\": 90, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-a1-effortless-init-sample-20261231-164832",
+        "Domain": "domain-a1-effortless-init-sample",
+        "RanOn": "2026-12-31T16:48:32",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 4.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 4.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"failure\", \"duration_seconds\": 4.83428692817688, \"exit_code\": 1, \"score\": 0.0, \"error_message\": \"Script failed: FATAL: /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/owl/src/rules.shacl.ttl was not regenerated by this build. |   rulebook-to-owl did not run; refusing to grade stale output.\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 0, \"fields_failed\": 3, \"score\": 0.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-rulebook-compiler-20261231-164857",
+        "Domain": "domain-rulebook-compiler",
+        "RanOn": "2026-12-31T16:48:57",
+        "RawResultsJson": "{\"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 7, \"fields_passed\": 7, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-effortless-banking-20261231-164937",
+        "Domain": "domain-effortless-banking",
+        "RanOn": "2026-12-31T16:49:37",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-cobol\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 390, \"fields_passed\": 390, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-effortless-math-20261231-164951",
+        "Domain": "domain-effortless-math",
+        "RanOn": "2026-12-31T16:49:51",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"failure\", \"duration_seconds\": 5.82695198059082, \"exit_code\": 1, \"score\": 0.0, \"error_message\": \"Script failed: FATAL: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/effortless-math/owl/src/rules.shacl.ttl was not regenerated by this build. |   rulebook-to-owl did not run; refusing to grade stale output.\", \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 0, \"fields_failed\": 1210, \"score\": 0.0}}, \"last_successful_run\": {\"duration_seconds\": 13.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-star-trek-20261231-165001",
+        "Domain": "domain-star-trek",
+        "RanOn": "2026-12-31T16:50:01",
+        "RawResultsJson": "{\"xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3961, \"fields_passed\": 3961, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-a1-effortless-init-sample-20261231-165319",
+        "Domain": "domain-a1-effortless-init-sample",
+        "RanOn": "2026-12-31T16:53:19",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 3, \"fields_passed\": 3, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-effortless-math-20261231-165331",
+        "Domain": "domain-effortless-math",
+        "RanOn": "2026-12-31T16:53:31",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 1210, \"fields_passed\": 1210, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-talismans-special-solutions-20261231-170034",
+        "Domain": "domain-talismans-special-solutions",
+        "RanOn": "2026-12-31T17:00:34",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}, \"owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 0.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 0, \"fields_failed\": 691, \"score\": 0.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 3.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 3.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 691, \"fields_passed\": 691, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-traffic-ticket-contest-20261231-170547",
+        "Domain": "domain-traffic-ticket-contest",
+        "RanOn": "2026-12-31T17:05:47",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 23685, \"fields_passed\": 23685, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-causal-autoimmune-architecture-20261231-170731",
+        "Domain": "domain-causal-autoimmune-architecture",
+        "RanOn": "2026-12-31T17:07:31",
+        "RawResultsJson": "{\"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 1.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 1.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 4.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 4.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 0.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 0.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 4731, \"fields_passed\": 4731, \"fields_failed\": 0, \"score\": 100.0}}}}"
+      },
+      {
+        "ConformanceRunId": "run-procedural-knowledge-ontology-20261231-171224",
+        "Domain": "domain-procedural-knowledge-ontology",
+        "RanOn": "2026-12-31T17:12:24",
+        "RawResultsJson": "{\"effortless-python\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 18.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 18.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-golang\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 13.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 13.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-typescript\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 2.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 2.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-postgres\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 17.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 17.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-xlsx\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 54.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 54.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-owl\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 15.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 15.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}, \"effortless-entity-framework\": {\"last_run\": {\"status\": \"success\", \"duration_seconds\": 20.0, \"exit_code\": 0, \"score\": 100.0, \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}, \"last_successful_run\": {\"duration_seconds\": 20.0, \"status\": \"success\", \"test_results\": {\"total_fields_tested\": 276656, \"fields_passed\": 276656, \"fields_failed\": 0, \"score\": 100.0}}}}"
       }
     ]
   },
@@ -19899,6 +20131,1229 @@
         "FieldsPassed": 140304,
         "FieldsFailed": 0,
         "DurationSeconds": 18.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261231-164314:effortless-postgres",
+        "Run": "run-customer-crm-20261231-164314",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 391,
+        "FieldsPassed": 391,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-crm-20261231-164314:effortless-xlsx",
+        "Run": "run-customer-crm-20261231-164314",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 391,
+        "FieldsPassed": 391,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v1-20261231-164332:effortless-postgres",
+        "Run": "run-nakedclaude-v1-20261231-164332",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 5,
+        "FieldsPassed": 5,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-expense-approval-20261231-164340:effortless-postgres",
+        "Run": "run-expense-approval-20261231-164340",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 22,
+        "FieldsPassed": 22,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v2-20261231-164349:effortless-postgres",
+        "Run": "run-nakedclaude-v2-20261231-164349",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 40,
+        "FieldsPassed": 40,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-acme-corporation-20261231-164356:effortless-postgres",
+        "Run": "run-acme-corporation-20261231-164356",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 43,
+        "FieldsPassed": 43,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-product-inventory-20261231-164402:effortless-postgres",
+        "Run": "run-product-inventory-20261231-164402",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 69,
+        "FieldsPassed": 69,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-guessing-game-20261231-164408:effortless-postgres",
+        "Run": "run-guessing-game-20261231-164408",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 81,
+        "FieldsPassed": 81,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-volunteer-shift-scheduler-20261231-164415:effortless-postgres",
+        "Run": "run-volunteer-shift-scheduler-20261231-164415",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 88,
+        "FieldsPassed": 88,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-ross-style-business-rules-20261231-164421:effortless-postgres",
+        "Run": "run-ross-style-business-rules-20261231-164421",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 110,
+        "FieldsPassed": 110,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-intelligence-taxonomy-20261231-164428:effortless-postgres",
+        "Run": "run-intelligence-taxonomy-20261231-164428",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 116,
+        "FieldsPassed": 116,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-community-event-planner-20261231-164435:effortless-postgres",
+        "Run": "run-community-event-planner-20261231-164435",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 182,
+        "FieldsPassed": 182,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-gym-trainer-invoicing-20261231-164441:effortless-postgres",
+        "Run": "run-gym-trainer-invoicing-20261231-164441",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 204,
+        "FieldsPassed": 204,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-naive-set-theory-20261231-164449:effortless-postgres",
+        "Run": "run-naive-set-theory-20261231-164449",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 207,
+        "FieldsPassed": 207,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-therapist-helper-portal-20261231-164455:effortless-postgres",
+        "Run": "run-therapist-helper-portal-20261231-164455",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276,
+        "FieldsPassed": 276,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-lazr-coulombs-law-20261231-164501:effortless-postgres",
+        "Run": "run-lazr-coulombs-law-20261231-164501",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 300,
+        "FieldsPassed": 300,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v3-20261231-164513:effortless-postgres",
+        "Run": "run-nakedclaude-v3-20261231-164513",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 309,
+        "FieldsPassed": 309,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-tiling-the-plane-20261231-164521:effortless-postgres",
+        "Run": "run-tiling-the-plane-20261231-164521",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 399,
+        "FieldsPassed": 399,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-fantasy-football-20261231-164528:effortless-postgres",
+        "Run": "run-fantasy-football-20261231-164528",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 471,
+        "FieldsPassed": 471,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-wedding-seating-optimizer-20261231-164534:effortless-postgres",
+        "Run": "run-wedding-seating-optimizer-20261231-164534",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 523,
+        "FieldsPassed": 523,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-mechanical-kitchen-timer-20261231-164544:effortless-postgres",
+        "Run": "run-mechanical-kitchen-timer-20261231-164544",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 698,
+        "FieldsPassed": 698,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-nakedclaude-v4-20261231-164555:effortless-postgres",
+        "Run": "run-nakedclaude-v4-20261231-164555",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 734,
+        "FieldsPassed": 734,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-is-everything-a-language-20261231-164609:effortless-postgres",
+        "Run": "run-is-everything-a-language-20261231-164609",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 747,
+        "FieldsPassed": 747,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-planar-unit-discovery-20261231-164637:effortless-postgres",
+        "Run": "run-planar-unit-discovery-20261231-164637",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 1476,
+        "FieldsPassed": 1476,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-veritasium-power-laws-and-fractals-20261231-164644:effortless-postgres",
+        "Run": "run-veritasium-power-laws-and-fractals-20261231-164644",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 2084,
+        "FieldsPassed": 2084,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261231-164654:effortless-postgres",
+        "Run": "run-customer-fullname-20261231-164654",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-customer-fullname-20261231-164654:xlsx",
+        "Run": "run-customer-fullname-20261231-164654",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 8,
+        "FieldsPassed": 8,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261231-164704:effortless-postgres",
+        "Run": "run-job-search-rag-20261231-164704",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 90,
+        "FieldsPassed": 90,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-job-search-rag-20261231-164704:effortless-xlsx",
+        "Run": "run-job-search-rag-20261231-164704",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 90,
+        "FieldsPassed": 90,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-entity-framework",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-entity-framework",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-golang",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-golang",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 4.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-owl",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-owl",
+        "Status": "failure",
+        "Score": 0.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 0,
+        "FieldsFailed": 3,
+        "DurationSeconds": 4.83428692817688
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-postgres",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-python",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-typescript",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-typescript",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-164832:effortless-xlsx",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-rulebook-compiler-20261231-164857:effortless-xlsx",
+        "Run": "run-rulebook-compiler-20261231-164857",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 7,
+        "FieldsPassed": 7,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-banking-20261231-164937:effortless-cobol",
+        "Run": "run-effortless-banking-20261231-164937",
+        "SubstrateName": "effortless-cobol",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 390,
+        "FieldsPassed": 390,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-banking-20261231-164937:effortless-postgres",
+        "Run": "run-effortless-banking-20261231-164937",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 390,
+        "FieldsPassed": 390,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-math-20261231-164951:effortless-owl",
+        "Run": "run-effortless-math-20261231-164951",
+        "SubstrateName": "effortless-owl",
+        "Status": "failure",
+        "Score": 0.0,
+        "FieldsTested": 1210,
+        "FieldsPassed": 0,
+        "FieldsFailed": 1210,
+        "DurationSeconds": 5.82695198059082
+      },
+      {
+        "ConformanceResultId": "run-effortless-math-20261231-164951:effortless-postgres",
+        "Run": "run-effortless-math-20261231-164951",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 1210,
+        "FieldsPassed": 1210,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261231-165001:effortless-postgres",
+        "Run": "run-star-trek-20261231-165001",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3961,
+        "FieldsPassed": 3961,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-star-trek-20261231-165001:xlsx",
+        "Run": "run-star-trek-20261231-165001",
+        "SubstrateName": "xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3961,
+        "FieldsPassed": 3961,
+        "FieldsFailed": 0,
+        "DurationSeconds": 3.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-entity-framework",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-entity-framework",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-golang",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-golang",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-owl",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-postgres",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-python",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-typescript",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-typescript",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-a1-effortless-init-sample-20261231-165319:effortless-xlsx",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 3,
+        "FieldsPassed": 3,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-math-20261231-165331:effortless-owl",
+        "Run": "run-effortless-math-20261231-165331",
+        "SubstrateName": "effortless-owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 1210,
+        "FieldsPassed": 1210,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-effortless-math-20261231-165331:effortless-postgres",
+        "Run": "run-effortless-math-20261231-165331",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 1210,
+        "FieldsPassed": 1210,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:effortless-entity-framework",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "effortless-entity-framework",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 691,
+        "FieldsFailed": 0,
+        "DurationSeconds": 3.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:effortless-golang",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "effortless-golang",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 691,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:effortless-postgres",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 691,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:effortless-python",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 691,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:effortless-typescript",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "effortless-typescript",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 691,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-talismans-special-solutions-20261231-170034:owl",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "SubstrateName": "owl",
+        "Status": "success",
+        "Score": 0.0,
+        "FieldsTested": 691,
+        "FieldsPassed": 0,
+        "FieldsFailed": 691,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261231-170547:effortless-postgres",
+        "Run": "run-traffic-ticket-contest-20261231-170547",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 23685,
+        "FieldsPassed": 23685,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-traffic-ticket-contest-20261231-170547:effortless-python",
+        "Run": "run-traffic-ticket-contest-20261231-170547",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 23685,
+        "FieldsPassed": 23685,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261231-170731:effortless-owl",
+        "Run": "run-causal-autoimmune-architecture-20261231-170731",
+        "SubstrateName": "effortless-owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 4731,
+        "FieldsPassed": 4731,
+        "FieldsFailed": 0,
+        "DurationSeconds": 0.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261231-170731:effortless-postgres",
+        "Run": "run-causal-autoimmune-architecture-20261231-170731",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 4731,
+        "FieldsPassed": 4731,
+        "FieldsFailed": 0,
+        "DurationSeconds": 1.0
+      },
+      {
+        "ConformanceResultId": "run-causal-autoimmune-architecture-20261231-170731:effortless-xlsx",
+        "Run": "run-causal-autoimmune-architecture-20261231-170731",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 4731,
+        "FieldsPassed": 4731,
+        "FieldsFailed": 0,
+        "DurationSeconds": 4.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-entity-framework",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-entity-framework",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 20.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-golang",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-golang",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 13.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-owl",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-owl",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 15.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-postgres",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-postgres",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 17.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-python",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-python",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 18.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-typescript",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-typescript",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 2.0
+      },
+      {
+        "ConformanceResultId": "run-procedural-knowledge-ontology-20261231-171224:effortless-xlsx",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "SubstrateName": "effortless-xlsx",
+        "Status": "success",
+        "Score": 100.0,
+        "FieldsTested": 276656,
+        "FieldsPassed": 276656,
+        "FieldsFailed": 0,
+        "DurationSeconds": 54.0
+      }
+    ]
+  },
+  "OutsideJudgements": {
+    "Description": "One row per recorded conformance run: what a reasoner this project did not write concluded about the values Postgres gave in that run (orchestration/outside_judge.py, recorded by scripts/run-conformance.py from the project's testing/outside-judge/hermit.json). Inside, a run compares engines built by different tools with each other through the answer key; this is the check from outside. WasRun FALSE carries the reason and no counts.",
+    "schema": [
+      {
+        "name": "OutsideJudgementId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "PK: <ConformanceRunId>:<Judge>."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "Order 1. Display alias (calculated).",
+        "formula": "={{OutsideJudgementId}}"
+      },
+      {
+        "name": "Run",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "FK to the conformance run whose Postgres answers were judged.",
+        "RelatedTo": "ConformanceRuns",
+        "isReversed": false,
+        "prefersSingleRecordLink": true,
+        "InverseField": "OutsideJudgements"
+      },
+      {
+        "name": "Judge",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The outside reasoner that was asked: HermiT, an OWL 2 DL reasoner, through ROBOT."
+      },
+      {
+        "name": "WasRun",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "True when the judge read the project's stored rows and rules and gave its conclusions. A run in which it could judge no value was still run: its counts say so."
+      },
+      {
+        "name": "Reason",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Why it was not run, when WasRun is FALSE: Postgres was not graded, the rulebook cannot be written as OWL, or the judge did not finish. Blank when it was run."
+      },
+      {
+        "name": "ValuesAgreed",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Derived values the judge concluded as Postgres did. Blank when it was not run."
+      },
+      {
+        "name": "ValuesDisagreed",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Derived values the judge concluded otherwise than Postgres. Each one is named in the project's testing/outside-judge/hermit.json. Blank when it was not run."
+      },
+      {
+        "name": "ValuesOutside",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Derived values the judge was not asked about or left open, with a count for each reason in hermit.json. Not part of ValuesAgreed. Blank when it was not run."
+      },
+      {
+        "name": "ValuesJudged",
+        "datatype": "integer",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "Order 1. ValuesAgreed plus ValuesDisagreed: the values the judge reached a conclusion on.",
+        "formula": "={{ValuesAgreed}} + {{ValuesDisagreed}}"
+      }
+    ],
+    "data": [
+      {
+        "OutsideJudgementId": "run-customer-crm-20261231-164314:HermiT",
+        "Run": "run-customer-crm-20261231-164314",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 31,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 360
+      },
+      {
+        "OutsideJudgementId": "run-nakedclaude-v1-20261231-164332:HermiT",
+        "Run": "run-nakedclaude-v1-20261231-164332",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 5,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 0
+      },
+      {
+        "OutsideJudgementId": "run-expense-approval-20261231-164340:HermiT",
+        "Run": "run-expense-approval-20261231-164340",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 3,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 19
+      },
+      {
+        "OutsideJudgementId": "run-nakedclaude-v2-20261231-164349:HermiT",
+        "Run": "run-nakedclaude-v2-20261231-164349",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 10,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 30
+      },
+      {
+        "OutsideJudgementId": "run-acme-corporation-20261231-164356:HermiT",
+        "Run": "run-acme-corporation-20261231-164356",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 12,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 31
+      },
+      {
+        "OutsideJudgementId": "run-product-inventory-20261231-164402:HermiT",
+        "Run": "run-product-inventory-20261231-164402",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 69
+      },
+      {
+        "OutsideJudgementId": "run-guessing-game-20261231-164408:HermiT",
+        "Run": "run-guessing-game-20261231-164408",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 81
+      },
+      {
+        "OutsideJudgementId": "run-volunteer-shift-scheduler-20261231-164415:HermiT",
+        "Run": "run-volunteer-shift-scheduler-20261231-164415",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 88
+      },
+      {
+        "OutsideJudgementId": "run-ross-style-business-rules-20261231-164421:HermiT",
+        "Run": "run-ross-style-business-rules-20261231-164421",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 45,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 65
+      },
+      {
+        "OutsideJudgementId": "run-intelligence-taxonomy-20261231-164428:HermiT",
+        "Run": "run-intelligence-taxonomy-20261231-164428",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 116
+      },
+      {
+        "OutsideJudgementId": "run-community-event-planner-20261231-164435:HermiT",
+        "Run": "run-community-event-planner-20261231-164435",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 9,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 173
+      },
+      {
+        "OutsideJudgementId": "run-gym-trainer-invoicing-20261231-164441:HermiT",
+        "Run": "run-gym-trainer-invoicing-20261231-164441",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 13,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 191
+      },
+      {
+        "OutsideJudgementId": "run-naive-set-theory-20261231-164449:HermiT",
+        "Run": "run-naive-set-theory-20261231-164449",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 68,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 139
+      },
+      {
+        "OutsideJudgementId": "run-therapist-helper-portal-20261231-164455:HermiT",
+        "Run": "run-therapist-helper-portal-20261231-164455",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 276
+      },
+      {
+        "OutsideJudgementId": "run-lazr-coulombs-law-20261231-164501:HermiT",
+        "Run": "run-lazr-coulombs-law-20261231-164501",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 300
+      },
+      {
+        "OutsideJudgementId": "run-nakedclaude-v3-20261231-164513:HermiT",
+        "Run": "run-nakedclaude-v3-20261231-164513",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 31,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 278
+      },
+      {
+        "OutsideJudgementId": "run-tiling-the-plane-20261231-164521:HermiT",
+        "Run": "run-tiling-the-plane-20261231-164521",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 25,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 374
+      },
+      {
+        "OutsideJudgementId": "run-fantasy-football-20261231-164528:HermiT",
+        "Run": "run-fantasy-football-20261231-164528",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 471
+      },
+      {
+        "OutsideJudgementId": "run-wedding-seating-optimizer-20261231-164534:HermiT",
+        "Run": "run-wedding-seating-optimizer-20261231-164534",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 523
+      },
+      {
+        "OutsideJudgementId": "run-mechanical-kitchen-timer-20261231-164544:HermiT",
+        "Run": "run-mechanical-kitchen-timer-20261231-164544",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 32,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 666
+      },
+      {
+        "OutsideJudgementId": "run-nakedclaude-v4-20261231-164555:HermiT",
+        "Run": "run-nakedclaude-v4-20261231-164555",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 29,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 705
+      },
+      {
+        "OutsideJudgementId": "run-is-everything-a-language-20261231-164609:HermiT",
+        "Run": "run-is-everything-a-language-20261231-164609",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 175,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 572
+      },
+      {
+        "OutsideJudgementId": "run-planar-unit-discovery-20261231-164637:HermiT",
+        "Run": "run-planar-unit-discovery-20261231-164637",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 269,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 1207
+      },
+      {
+        "OutsideJudgementId": "run-veritasium-power-laws-and-fractals-20261231-164644:HermiT",
+        "Run": "run-veritasium-power-laws-and-fractals-20261231-164644",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 2084
+      },
+      {
+        "OutsideJudgementId": "run-customer-fullname-20261231-164654:HermiT",
+        "Run": "run-customer-fullname-20261231-164654",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 8
+      },
+      {
+        "OutsideJudgementId": "run-job-search-rag-20261231-164704:HermiT",
+        "Run": "run-job-search-rag-20261231-164704",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 3,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 87
+      },
+      {
+        "OutsideJudgementId": "run-a1-effortless-init-sample-20261231-164832:HermiT",
+        "Run": "run-a1-effortless-init-sample-20261231-164832",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 3
+      },
+      {
+        "OutsideJudgementId": "run-rulebook-compiler-20261231-164857:HermiT",
+        "Run": "run-rulebook-compiler-20261231-164857",
+        "Judge": "HermiT",
+        "WasRun": false,
+        "Reason": "effortless-postgres was not graded in this run, and its conclusions are what HermiT is asked about",
+        "ValuesAgreed": null,
+        "ValuesDisagreed": null,
+        "ValuesOutside": null
+      },
+      {
+        "OutsideJudgementId": "run-effortless-banking-20261231-164937:HermiT",
+        "Run": "run-effortless-banking-20261231-164937",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 94,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 296
+      },
+      {
+        "OutsideJudgementId": "run-effortless-math-20261231-164951:HermiT",
+        "Run": "run-effortless-math-20261231-164951",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 1210
+      },
+      {
+        "OutsideJudgementId": "run-star-trek-20261231-165001:HermiT",
+        "Run": "run-star-trek-20261231-165001",
+        "Judge": "HermiT",
+        "WasRun": false,
+        "Reason": "rulebook-to-ontology does not write this rulebook as OWL: Fact Series/3-ds9|Series.FinaleDate|: '' is not a valid xsd:dateTime",
+        "ValuesAgreed": null,
+        "ValuesDisagreed": null,
+        "ValuesOutside": null
+      },
+      {
+        "OutsideJudgementId": "run-a1-effortless-init-sample-20261231-165319:HermiT",
+        "Run": "run-a1-effortless-init-sample-20261231-165319",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 3
+      },
+      {
+        "OutsideJudgementId": "run-effortless-math-20261231-165331:HermiT",
+        "Run": "run-effortless-math-20261231-165331",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 0,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 1210
+      },
+      {
+        "OutsideJudgementId": "run-talismans-special-solutions-20261231-170034:HermiT",
+        "Run": "run-talismans-special-solutions-20261231-170034",
+        "Judge": "HermiT",
+        "WasRun": true,
+        "Reason": null,
+        "ValuesAgreed": 77,
+        "ValuesDisagreed": 0,
+        "ValuesOutside": 614
+      },
+      {
+        "OutsideJudgementId": "run-traffic-ticket-contest-20261231-170547:HermiT",
+        "Run": "run-traffic-ticket-contest-20261231-170547",
+        "Judge": "HermiT",
+        "WasRun": false,
+        "Reason": "validate-profile did not finish within 300 seconds (ROBOT_TIMEOUT sets the limit, in seconds)",
+        "ValuesAgreed": null,
+        "ValuesDisagreed": null,
+        "ValuesOutside": null
+      },
+      {
+        "OutsideJudgementId": "run-causal-autoimmune-architecture-20261231-170731:HermiT",
+        "Run": "run-causal-autoimmune-architecture-20261231-170731",
+        "Judge": "HermiT",
+        "WasRun": false,
+        "Reason": "rulebook-to-ontology does not write this rulebook as OWL: Property IndividualPredictions.IndividualProgressionStateKey holds values of the datatype 'erb:lookup'; this writes xsd:string, xsd:integer, xsd:decimal, xsd:double, xsd:float, xsd:boolean, xsd:date, xsd:dateTime",
+        "ValuesAgreed": null,
+        "ValuesDisagreed": null,
+        "ValuesOutside": null
+      },
+      {
+        "OutsideJudgementId": "run-procedural-knowledge-ontology-20261231-171224:HermiT",
+        "Run": "run-procedural-knowledge-ontology-20261231-171224",
+        "Judge": "HermiT",
+        "WasRun": false,
+        "Reason": "rulebook-to-ontology does not write this rulebook as OWL: rulebook-to-owl's formula translation failed: ERROR: SemanticMappings OntologyProfiles -> urn:effortless:pko-native-procedural-knowledge-rulebook#OntologyProfiles: the rulebook has no table 'OntologyProfiles'",
+        "ValuesAgreed": null,
+        "ValuesDisagreed": null,
+        "ValuesOutside": null
       }
     ]
   },
@@ -85897,6 +87352,16 @@
         "SortOrder": 42
       },
       {
+        "ERBTableId": "OutsideJudgements",
+        "TableName": "OutsideJudgements",
+        "Description": "One row per recorded conformance run: what a reasoner this project did not write concluded about the values Postgres gave in that run (orchestration/outside_judge.py, recorded by scripts/run-conformance.py from the project's testing/outside-judge/hermit.json). Inside, a run compares engines built by different tools with each other through the answer key; this is the check from outside. WasRun FALSE carries the reason and no counts.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 75
+      },
+      {
         "ERBTableId": "PlatformFeatures",
         "TableName": "PlatformFeatures",
         "Description": "The catalog of distinctive features the ERB platform offers. The rulebook is the formal SSoT for this list; the repo's README and per-feature README files MUST conform to these rows. Each feature has a one-line summary (the elevator pitch), a Tier (headline vs additional), a Priority (sort order within tier), and a ReadmeFilePath (where the long-form explanation lives — even if it's still a stub). IsReadmeStub is calculated so 'which READMEs are still missing' is a queryable fact, not a tribal one. Many features reference an OntologyAxiom — that's the axiom the feature operationalizes.",
@@ -87550,6 +89015,15 @@
         "Datatype": "number",
         "IsPrimaryKey": false,
         "Description": "Order 1. Substrates graded in this run."
+      },
+      {
+        "ERBFieldId": "ConformanceRuns.OutsideJudgements",
+        "ERBTable": "ConformanceRuns",
+        "FieldName": "OutsideJudgements",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Reverse relationship: what the outside reasoner concluded about this run's Postgres answers."
       },
       {
         "ERBFieldId": "ConsistencyFindings.ConsistencyFindingId",
@@ -92833,6 +94307,96 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "Order 4. review / watch / ok."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.Judge",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "Judge",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "The outside reasoner that was asked: HermiT, an OWL 2 DL reasoner, through ROBOT."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.Name",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "Name",
+        "FieldType": "calculated",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Order 1. Display alias (calculated)."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.OutsideJudgementId",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "OutsideJudgementId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "PK: <ConformanceRunId>:<Judge>."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.Reason",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "Reason",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Why it was not run, when WasRun is FALSE: Postgres was not graded, the rulebook cannot be written as OWL, or the judge did not finish. Blank when it was run."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.Run",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "Run",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "FK to the conformance run whose Postgres answers were judged."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.ValuesAgreed",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "ValuesAgreed",
+        "FieldType": "raw",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "Derived values the judge concluded as Postgres did. Blank when it was not run."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.ValuesDisagreed",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "ValuesDisagreed",
+        "FieldType": "raw",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "Derived values the judge concluded otherwise than Postgres. Each one is named in the project's testing/outside-judge/hermit.json. Blank when it was not run."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.ValuesJudged",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "ValuesJudged",
+        "FieldType": "calculated",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "Order 1. ValuesAgreed plus ValuesDisagreed: the values the judge reached a conclusion on."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.ValuesOutside",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "ValuesOutside",
+        "FieldType": "raw",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "Derived values the judge was not asked about or left open, with a count for each reason in hermit.json. Not part of ValuesAgreed. Blank when it was not run."
+      },
+      {
+        "ERBFieldId": "OutsideJudgements.WasRun",
+        "ERBTable": "OutsideJudgements",
+        "FieldName": "WasRun",
+        "FieldType": "raw",
+        "Datatype": "boolean",
+        "IsPrimaryKey": false,
+        "Description": "True when the judge read the project's stored rows and rules and gave its conclusions. A run in which it could judge no value was still run: its counts say so."
       },
       {
         "ERBFieldId": "PlatformFeatures.AxiomInvariantCount",

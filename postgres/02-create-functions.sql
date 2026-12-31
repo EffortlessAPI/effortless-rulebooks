@@ -2879,6 +2879,60 @@ RETURNS NUMERIC AS $$
   SELECT (SELECT duration_seconds FROM conformance_results WHERE conformance_result_id = p_conformance_result_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_outside_judgements_judge
+-- Helper function: Get Judge from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_judge(p_outside_judgement_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT judge FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_outside_judgements_was_run
+-- Helper function: Get WasRun from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_was_run(p_outside_judgement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT was_run FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_outside_judgements_reason
+-- Helper function: Get Reason from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_reason(p_outside_judgement_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT reason FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_outside_judgements_values_agreed
+-- Helper function: Get ValuesAgreed from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_values_agreed(p_outside_judgement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT values_agreed FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_outside_judgements_values_disagreed
+-- Helper function: Get ValuesDisagreed from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_values_disagreed(p_outside_judgement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT values_disagreed FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_outside_judgements_values_outside
+-- Helper function: Get ValuesOutside from OutsideJudgements by OutsideJudgementId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_outside_judgements_values_outside(p_outside_judgement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT values_outside FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_conformance_runs_name
 -- Field: ConformanceRuns.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2978,6 +3032,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_conformance_results_is_passing_flag(p_conformance_result_id TEXT)
 RETURNS NUMERIC AS $$
   SELECT (CASE WHEN (COALESCE(COALESCE((SELECT NULLIF(status, '') FROM conformance_results WHERE conformance_result_id = p_conformance_result_id), '') = 'success', FALSE) AND COALESCE(COALESCE(((SELECT score FROM conformance_results WHERE conformance_result_id = p_conformance_result_id))::NUMERIC, 0) >= 100, FALSE)) THEN (1)::text ELSE (0)::text END)::numeric;
+$$ LANGUAGE sql STABLE;
+
+-- calc_outside_judgements_name
+-- Field: OutsideJudgements.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_outside_judgements_name(p_outside_judgement_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(outside_judgement_id, '') FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_outside_judgements_values_judged
+-- Field: OutsideJudgements.ValuesJudged
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_outside_judgements_values_judged(p_outside_judgement_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT values_agreed FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT values_disagreed FROM outside_judgements WHERE outside_judgement_id = p_outside_judgement_id)) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_test_suites_domain_name
@@ -3572,7 +3646,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_flavors_answer_key_target_count(p_flavor_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id)) IS NULL OR ((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id)) IS NULL OR ((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(good_answer_key_for, '') FROM rulebook_flavors WHERE flavor_id = p_flavor_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_flavors_derived_ratio
@@ -3732,7 +3806,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_formula_dialects_primary_substrate_count(p_dialect_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id)) IS NULL OR ((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id)) IS NULL OR ((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(primary_substrates, '') FROM formula_dialects WHERE dialect_id = p_dialect_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_formula_dialects_is_active_multi_substrate
@@ -3894,7 +3968,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_glossary_alias_count(p_term_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id)) IS NULL OR ((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id)) IS NULL OR ((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(aliases, '') FROM glossary WHERE term_id = p_term_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_glossary_has_implementation
@@ -6070,7 +6144,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_depth__compute(p_mobile_route_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), '') = '/' THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), '/', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), '') = '/' THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(path, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), '/', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_is_detail
@@ -6120,7 +6194,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mobile_routes_entity_count(p_mobile_route_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id)) IS NULL OR ((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id)) IS NULL OR ((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(reads_entities, '') FROM mobile_routes WHERE mobile_route_id = p_mobile_route_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_mobile_routes_is_leaf_route
@@ -6985,7 +7059,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_orchestration_components_dependency_count(p_component_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id)) IS NULL OR ((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id)) IS NULL OR ((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(dependencies, '') FROM orchestration_components WHERE component_id = p_component_id), ',', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_orchestration_components_is_shell_script
@@ -7333,7 +7407,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_core_data_flows_step_count(p_flow_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id)) IS NULL OR ((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id), '|', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id)) IS NULL OR ((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id))::text = '') THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(steps, '') FROM core_data_flows WHERE flow_id = p_flow_id), '|', ''))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_core_data_flows_has_invariant
@@ -9609,6 +9683,19 @@ RETURNS TEXT AS $$
   );
 $$ LANGUAGE sql STABLE;
 
+-- calc_conformance_runs_outside_judgements
+-- Field: ConformanceRuns.OutsideJudgements
+-- Type: Inverse relationship (reverse FK lookup from OutsideJudgements.Run)
+
+CREATE OR REPLACE FUNCTION calc_conformance_runs_outside_judgements(p_conformance_run_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (
+    SELECT STRING_AGG(outside_judgement_id::TEXT, ', ' ORDER BY outside_judgement_id)
+    FROM outside_judgements
+    WHERE run = p_conformance_run_id
+  );
+$$ LANGUAGE sql STABLE;
+
 -- calc_conformance_runs_corpus_domain_runs
 -- Field: ConformanceRuns.CorpusDomainRuns
 -- Type: Inverse relationship (reverse FK lookup from CorpusDomainRuns.ConformanceRun)
@@ -9674,15 +9761,17 @@ $$ LANGUAGE sql STABLE;
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_mobile_routes_depth (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_mobile_routes_depth(p_mobile_route_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_mobile_routes_depth WHERE id = p_mobile_route_id::text)
-              THEN (SELECT val FROM erb_memo_mobile_routes_depth WHERE id = p_mobile_route_id::text)
-              ELSE calc_mobile_routes_depth__compute(p_mobile_route_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_mobile_routes_depth WHERE id = p_mobile_route_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_mobile_routes_depth__compute(p_mobile_route_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_mobile_routes_depth) THEN DELETE FROM erb_memo_mobile_routes_depth; END IF;
-  IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
   RETURN NULL;
 END $$;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON project_metadata;
@@ -9696,6 +9785,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON project_local_services;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON legacy_runner_capabilities;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON conformance_runs;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON conformance_results;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON outside_judgements;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON test_suites;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON corpus_runs;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON corpus_domain_runs;

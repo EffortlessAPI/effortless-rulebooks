@@ -55,6 +55,11 @@ ALTER TABLE conformance_results DROP CONSTRAINT IF EXISTS fk_conformance_results
 ALTER TABLE conformance_results ADD CONSTRAINT fk_conformance_results_run
   FOREIGN KEY (run) REFERENCES conformance_runs (conformance_run_id);
 
+-- OutsideJudgements
+ALTER TABLE outside_judgements DROP CONSTRAINT IF EXISTS fk_outside_judgements_run;
+ALTER TABLE outside_judgements ADD CONSTRAINT fk_outside_judgements_run
+  FOREIGN KEY (run) REFERENCES conformance_runs (conformance_run_id);
+
 -- TestSuites
 ALTER TABLE test_suites DROP CONSTRAINT IF EXISTS fk_test_suites_domain;
 ALTER TABLE test_suites ADD CONSTRAINT fk_test_suites_domain
@@ -289,4 +294,4 @@ ALTER TABLE erb_acceptance_criteria DROP CONSTRAINT IF EXISTS fk_erb_acceptance_
 ALTER TABLE erb_acceptance_criteria ADD CONSTRAINT fk_erb_acceptance_criteria_depends_on_criterion
   FOREIGN KEY (depends_on_criterion) REFERENCES erb_acceptance_criteria (erb_acceptance_criterion_id);
 
--- 65 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 66 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

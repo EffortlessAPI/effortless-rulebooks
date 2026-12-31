@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the cross-substrate conformance harness for one project and record the
-result as first-class rows in the root rulebook (ConformanceRuns / ConformanceResults).
+result as first-class rows in the root rulebook (ConformanceRuns / ConformanceResults, and one OutsideJudgements
+row: what HermiT, asked by the harness, concluded about the values Postgres gave).
 
 This does NOT reimplement the harness. It shells out to the existing
 orchestration/test-orchestrator.py (its DOMAIN_DIR resolution checks
@@ -265,13 +266,62 @@ def build_rows(domain_id: str, slug: str, results: dict, ran_on: str) -> tuple[d
     return run_row, result_rows
 
 
-def record_rows(rulebook_path: Path, run_row: dict, result_rows: list[dict]) -> None:
+JUDGE = "HermiT"
+
+
+def outside_judge():
+    """orchestration/outside_judge.py, which the harness calls: it says where the answer is written and which engine is judged.
+    Loaded when a run is recorded, since it brings the ontology runtime with it."""
+    if str(ORCHESTRATOR_DIR) not in sys.path:
+        sys.path.insert(0, str(ORCHESTRATOR_DIR))
+    import outside_judge as module
+    return module
+
+
+def judgement_path(domain_dir: Path) -> Path:
+    return outside_judge().report_path(domain_dir / "testing")
+
+
+def judgement_stamp(domain_dir: Path) -> int | None:
+    """When the judge's file was last written, taken before a run to tell that run's answer from an earlier one."""
+    path = judgement_path(domain_dir)
+    return path.stat().st_mtime_ns if path.is_file() else None
+
+
+def judgement_of_this_run(domain_dir: Path, before: int | None) -> dict:
+    """What the judge said in the run just made. The file is committed, so an earlier run's answer is usually there:
+    unless this run wrote it again, this run has no answer."""
+    if judgement_stamp(domain_dir) == before:
+        return {"ran": False, "reason": f"the harness wrote no answer of {JUDGE} in this run ({judgement_path(domain_dir).name} is an earlier run's, or is not there)"}
+    return json.loads(judgement_path(domain_dir).read_text(encoding="utf-8"))
+
+
+def build_judgement_row(run_id: str, results: dict, said: dict | None) -> dict:
+    """The run's OutsideJudgements row: HermiT's three counts, or that it was not run and why."""
+    postgres = outside_judge().POSTGRES
+    if postgres not in results:
+        said = {"ran": False, "reason": f"{postgres} was not graded in this run, and its conclusions are what {JUDGE} is asked about"}
+    ran = said["ran"]
+    return {
+        "OutsideJudgementId": f"{run_id}:{JUDGE}",
+        "Run": run_id,
+        "Judge": JUDGE,
+        "WasRun": ran,
+        "Reason": None if ran else said["reason"],
+        "ValuesAgreed": said["agreed"] if ran else None,
+        "ValuesDisagreed": said["disagreed"] if ran else None,
+        "ValuesOutside": said["outside"] if ran else None,
+    }
+
+
+def record_rows(rulebook_path: Path, run_row: dict, result_rows: list[dict], judgement_row: dict) -> None:
     rulebook = json.loads(rulebook_path.read_text(encoding="utf-8"))
     existing_run_ids = {r["ConformanceRunId"] for r in rulebook["ConformanceRuns"]["data"]}
     if run_row["ConformanceRunId"] in existing_run_ids:
         raise SystemExit(f"ConformanceRunId {run_row['ConformanceRunId']!r} already recorded")
     rulebook["ConformanceRuns"]["data"].append(run_row)
     rulebook["ConformanceResults"]["data"].extend(result_rows)
+    rulebook["OutsideJudgements"]["data"].append(judgement_row)
     rulebook_path.write_text(json.dumps(rulebook, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
@@ -312,6 +362,7 @@ def main() -> None:
     if args.reset_db:
         reset_db(args.slug, domain_dir, log)
 
+    judged_before = judgement_stamp(domain_dir)
     results_path = run_harness(args.slug, domain_dir, args.allow_no_substrates)
     if results_path is NOTHING_TO_GRADE:
         # The rulebook has no derived field: nothing was graded, nothing could have been, and a run that
@@ -338,8 +389,12 @@ def main() -> None:
 
     ran_on = dt.datetime.now().isoformat(timespec="seconds")
     run_row, result_rows = build_rows(domain_id, args.slug, results, ran_on)
-    record_rows(RULEBOOK_PATH, run_row, result_rows)
+    judgement = build_judgement_row(run_row["ConformanceRunId"], results, judgement_of_this_run(domain_dir, judged_before))
+    record_rows(RULEBOOK_PATH, run_row, result_rows, judgement)
     print(f"[run-conformance] recorded {run_row['ConformanceRunId']} with {len(result_rows)} substrate results")
+    print(f"[run-conformance] {JUDGE} on what Postgres concluded: " + (
+        f"{judgement['ValuesAgreed']} agreed, {judgement['ValuesDisagreed']} disagreed, {judgement['ValuesOutside']} outside what it can judge"
+        if judgement["WasRun"] else f"not run: {judgement['Reason']}"), flush=True)
 
     aggregate_report = run_report_generator(args.slug, domain_dir)
     print_curated_report_list(domain_dir, aggregate_report)
