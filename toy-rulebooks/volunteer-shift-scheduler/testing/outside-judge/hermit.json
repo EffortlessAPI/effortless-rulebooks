@@ -1,0 +1,83 @@
+{
+ "ran": true,
+ "reasoner": null,
+ "agreed": 0,
+ "disagreed": 0,
+ "outside": 88,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 88
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Events.ShiftCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.TotalSlotsNeeded": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.TotalSlotsFilled": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.CoveragePercent": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.StaffingGrade": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Volunteers.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Volunteers.AssignmentCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Volunteers.AssignedHours": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Volunteers.LoadStatus": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Shifts.EventName": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Shifts.FilledCount": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Shifts.CoverageStatus": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.VolunteerName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.ShiftName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.ShiftDurationHours": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

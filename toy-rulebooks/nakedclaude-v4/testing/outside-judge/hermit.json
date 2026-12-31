@@ -1,0 +1,363 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 29,
+ "disagreed": 0,
+ "outside": 705,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 606,
+  "AVERAGEIFS(...)": 38,
+  "DATEADD(...)": 30,
+  "ROUND(...)": 16,
+  "arithmetic": 8,
+  "SUMIFS(...)": 7
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "AppUsers.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.CategoryName": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.CategoryDiscount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.IsStopped": {
+   "agreed": 5
+  },
+  "Clients.StatusDisplayName": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.StatusDescription": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.CountOfBigInvoices": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.BillingAddressStateTaxRate": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.BillingAddress": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.ShippingAddress": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.AverageOrderValue": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.IsVIP": {
+   "outside": 5,
+   "because": "AVERAGEIFS(...)"
+  },
+  "Clients.HasRecentInvoices": {
+   "outside": 5,
+   "because": "DATEADD(...)"
+  },
+  "Clients.LastInvoice": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Clients.CustomerSinceDays": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ApprovedByContactName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ApprovedByEmailAddress": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ApprovedByPhoneNumber": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ApprovedByRole": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.IsApproved": {
+   "agreed": 3
+  },
+  "ClientApprovals.ClientName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ClientEmail": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ClientPhone": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientApprovals.ClientCategory": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ClientCategories.CountOfClients": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Statuses.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Statuses.CountOfClients": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.Profit": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.Margin": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.IsHighMargin": {
+   "outside": 8,
+   "because": "arithmetic"
+  },
+  "Products.StockQuantity": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.COGS": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.CountOfVIPOrders": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.HasBeenOrderedByVIPCustomers": {
+   "outside": 8,
+   "because": "AVERAGEIFS(...)"
+  },
+  "Invoices.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ClientIsVIP": {
+   "outside": 7,
+   "because": "AVERAGEIFS(...)"
+  },
+  "Invoices.ClientHastRecentInvoices": {
+   "outside": 7,
+   "because": "DATEADD(...)"
+  },
+  "Invoices.ClientEmail": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ClientPhone": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ClientCompanyName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ClientCategoryName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ClientCategoryDiscount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.ItemCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.TotalQuantity": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.SubTotal": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.IsBigOrder": {
+   "outside": 7,
+   "because": "SUMIFS(...)"
+  },
+  "Invoices.TaxRate": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.TaxAmount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.InvoiceTotal": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.TotalPaid": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.AmountDue": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.IsPaidInFull": {
+   "outside": 7,
+   "because": "ROUND(...)"
+  },
+  "Invoices.PaymentCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.LastPaymentDate": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Invoices.PaymentStatusLabel": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.Name": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.ClientIsVIP": {
+   "outside": 18,
+   "because": "AVERAGEIFS(...)"
+  },
+  "InvoiceLineItems.ClientHastRecentInvoices": {
+   "outside": 18,
+   "because": "DATEADD(...)"
+  },
+  "InvoiceLineItems.invoiceNumber": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.InvoiceTotal": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.InvoiceTotalPaid": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.ProductSKU": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.ProductDisplayName": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.UnitPrice": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.PreDiscount": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.DiscountPercent": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.DiscountAmount": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvoiceLineItems.SubTotal": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InventoryAdjustments.Adjustment_Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.InvoiceDate": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.InvoiceNumber": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.InvoiceStatus": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.InvoiceTotal": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.IsCompleted": {
+   "agreed": 9
+  },
+  "Payments.CompletedAmount": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderAmountDue": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderIsPaidInFull": {
+   "outside": 9,
+   "because": "ROUND(...)"
+  },
+  "Addresses.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Addresses.TypeOfAddressIsShippingAddress": {
+   "agreed": 6
+  },
+  "Addresses.TypeOfAddressIsBillingAddress": {
+   "agreed": 6
+  },
+  "Addresses.StateCode": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Addresses.StateTaxRate": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "States.Name": {
+   "outside": 50,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 1,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

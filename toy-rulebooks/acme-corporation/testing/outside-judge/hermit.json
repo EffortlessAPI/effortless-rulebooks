@@ -1,0 +1,71 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 12,
+ "disagreed": 0,
+ "outside": 31,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 31
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Client.FullName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Projects.ProjectTypeName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Projects.ProjectTypeDescription": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Projects.ProjectTypeRequiresManagerApproval": {
+   "agreed": 3
+  },
+  "Projects.IsApproved": {
+   "agreed": 3
+  },
+  "Projects.ApprovedByRoleIsManager": {
+   "agreed": 3
+  },
+  "Projects.ApprovedByName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Projects.ApprovedByEmailAddress": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Projects.ApprovedByPhoneNumber": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Employees.RoleName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Employees.RoleDescription": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Employees.RoleIsManager": {
+   "agreed": 3
+  },
+  "Roles.CountOfEmployees": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TypesOfProject.CountOfProjects": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

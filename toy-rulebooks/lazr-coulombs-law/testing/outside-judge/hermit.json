@@ -1,0 +1,266 @@
+{
+ "ran": true,
+ "reasoner": null,
+ "agreed": 0,
+ "disagreed": 0,
+ "outside": 300,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 275,
+  "arithmetic": 13,
+  "its formula is not read by rulebook-to-owl's parser": 6,
+  "compares two values with each other": 6
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Loops.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Particles.ChargeSign": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Charges.ChargeSign": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Charges.ChargeMagnitude": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Charges.SystemName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Charges.ParticleName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Charges.InteractionCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.ChargeCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.InteractionCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.AttractiveCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.RepulsiveCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.TotalCharge": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Systems.IsNeutral": {
+   "outside": 3,
+   "because": "its formula is not read by rulebook-to-owl's parser"
+  },
+  "Systems.MaxForceMagnitude": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DeltaX": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DeltaY": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DeltaZ": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DistanceSquared": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DistanceMeters": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.DistancePicometers": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.ChargeProduct": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.ForceMagnitude": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.IsAttractive": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "ChargeInteractions.IsRepulsive": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "ChargeInteractions.InteractionType": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChargeInteractions.ForceInAttoNewtons": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.UnitX": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.UnitY": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.UnitZ": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.SignFactor": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.FX": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.FY": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.FZ": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ForceVectors.ForceDirDescription": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.dX": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.dY": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.dZ": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.DistanceSquared": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.Distance": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.EFieldMagnitude": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.QSign": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.EX": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.EY": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ElectricFieldPoints.EZ": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvariantChecks.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.SystemName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.ChargeCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.InteractionCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.AttractiveCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.RepulsiveCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.TotalCharge": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.IsNeutral": {
+   "outside": 3,
+   "because": "its formula is not read by rulebook-to-owl's parser"
+  },
+  "SystemSummary.MaxForceMagnitude": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.MinDistanceMeters": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SystemSummary.AllAttractive": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "SystemSummary.AllRepulsive": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "SystemSummary.HasMixedInteractions": {
+   "outside": 3,
+   "because": "arithmetic"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 5
+ }
+}

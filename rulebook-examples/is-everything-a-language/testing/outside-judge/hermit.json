@@ -1,0 +1,92 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 175,
+ "disagreed": 0,
+ "outside": 572,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 572
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "LanguageCandidates.HasGrammar": {
+   "agreed": 35
+  },
+  "LanguageCandidates.Question": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.PredictedAnswer": {
+   "agreed": 35
+  },
+  "LanguageCandidates.PredictionPredicates": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.PredictionFail": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.IsDescriptionOf": {
+   "agreed": 35
+  },
+  "LanguageCandidates.IsOpenClosedWorldConflicted": {
+   "agreed": 35
+  },
+  "LanguageCandidates.RelationshipToConcept": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.HockettAssessedCount": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.HockettYesCount": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.IsHockettAssessed": {
+   "agreed": 35
+  },
+  "LanguageCandidates.HockettScore": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LanguageCandidates.HockettVsGate": {
+   "outside": 35,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettFeatures.AssessmentCount": {
+   "outside": 16,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettFeatures.YesCount": {
+   "outside": 16,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettAssessments.Name": {
+   "outside": 65,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettAssessments.LanguageCandidateName": {
+   "outside": 65,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettAssessments.HockettFeatureName": {
+   "outside": 65,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HockettAssessments.IsYesFlag": {
+   "outside": 65,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [
+   "HockettAssessments"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "ran": true,
+ "reasoner": null,
+ "agreed": 0,
+ "disagreed": 0,
+ "outside": 69,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 65,
+  "compares two values with each other": 4
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "TransactionTypes.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.CurrentQuantity": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Products.IsLowStock": {
+   "outside": 4,
+   "because": "compares two values with each other"
+  },
+  "Products.ReorderStatus": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Transactions.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Transactions.ProductName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Transactions.ProductUnitPrice": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Transactions.TransactionTypeName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Transactions.Amount": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

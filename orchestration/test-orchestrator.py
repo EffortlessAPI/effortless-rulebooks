@@ -1432,6 +1432,22 @@ def grade_substrate(substrate_name: str, all_answer_keys: dict, rulebook: dict) 
     return results
 
 
+def ask_the_outside_judge(all_grades: dict, rulebook: dict) -> None:
+    """HermiT's conclusions beside the ones Postgres gave in this run (orchestration/outside_judge.py), written to
+    testing/outside-judge/hermit.json and said in the log. It grades no substrate and changes no exit code: a
+    disagreement is printed and recorded for whoever reads the run. A check that could not be made says why, there
+    and here, and is never read as agreement. (scripts/tests/test_outside_judge.py)"""
+    import outside_judge
+    grades = all_grades.get(outside_judge.POSTGRES)
+    if grades is None:
+        return
+    if grades.get("error"):
+        said = outside_judge.record(TESTING_DIR, {"ran": False, "reason": f"Postgres gave no answers in this run: {grades['error']}"})
+    else:
+        said = outside_judge.judge_project(ACTIVE_DOMAIN, rulebook, TESTING_DIR, BLANK_LOGIC)
+    print(outside_judge.in_words(ACTIVE_DOMAIN, said), flush=True)
+
+
 # Exit code of a run that graded every substrate and found at least one not green. 1 stays what it
 # was: the harness itself could not run. (scripts/run-conformance.py records a run that exits 0 or 2.)
 EXIT_NOT_GREEN = 2
@@ -2430,6 +2446,10 @@ def main():
 
     # Step 5: Print final summary table
     print_final_summary_table(all_grades, rulebook)
+
+    # Step 5b: Postgres made the answer key, so its own grade cannot say it is right. An outsider is asked.
+    ask_the_outside_judge(all_grades, rulebook)
+    print(flush=True)
 
     # Step 6: Clean up files with no real changes
     cleanup_unchanged_files()

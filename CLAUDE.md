@@ -423,6 +423,25 @@ score from `last_successful_run` to describe a run: it is the last green run, ke
 `python3 scripts/replay-conformance-results.py` lists stored rows that are not their own run's (finding `cr-23-05`:
 38 were recorded green for runs that were not, and were corrected from each run's own record on 2026-12-01).
 
+**Postgres is also held to an outsider, HermiT (2026-12-31).** The answer key is Postgres's own output, so a grade on
+`effortless-postgres` alone cannot say Postgres is right. `orchestration/outside_judge.py`, which `test-orchestrator.py`
+calls in each run that grades `effortless-postgres`, takes the OWL `rulebook-to-ontology` writes of the stored rows, adds each
+yes/no rule OWL 2 DL can state as the class of the rows it is TRUE of and the class it is FALSE of, asks HermiT
+(`owl_reasoner.reason`) and writes `testing/outside-judge/hermit.json`: `agreed`, `disagreed` (each named) and `outside`
+(`outsideBecause` counts the reasons).
+- Never add `outside` to `agreed`, and never change a rule's translation to make a disagreement go away: find out which side is
+  wrong. A disagreement does not change the run's exit code.
+- No derived value may be in the file HermiT reads; the test holds that.
+- It reads yes/no fields only. A looked-up text or a label chosen by `IF` could be asked value by value, and is not: it is counted
+  outside. So are arithmetic, joined text, the clock, and two values compared with each other.
+- Not run, with the reason in the file: a project set to `propagate`, a rulebook that is an ontology itself (`owl_reasoner.compare`
+  is its check), one `rulebook-to-ontology` refuses to write (star-trek, for a blank date kept as `""`),
+  and one HermiT does not finish in 300 seconds (`owl_reasoner.TIMEOUT`). traffic-ticket-contest is that last kind: its run waits the five
+  minutes. Leaving out the cells no rule reads, or the facts that rows differ, did not bring it under the limit.
+- By hand: `python3 orchestration/outside_judge.py <project>` (`--file out.ttl` writes what HermiT is handed).
+  Test: `scripts/tests/test_outside_judge.py`.
+The counts are not rows of the root rulebook yet, so the README's tables do not have them: that needs a table there.
+
 **A run that is not green fails (2026-12-01).** `orchestration/test-orchestrator.py` and `scripts/run-conformance.py`
 exit 2 when the run was made and at least one substrate did not score 100: after the run is recorded, and with the
 JSON summary still the last line (it names them under `not_green`). 1 stays "the run could not be made". The corpus

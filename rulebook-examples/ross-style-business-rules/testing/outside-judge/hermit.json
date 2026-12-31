@@ -1,0 +1,100 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 45,
+ "disagreed": 0,
+ "outside": 65,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 65
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Policies.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Policies.CountOfCoveredClaimants": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claimants.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claimants.CountOfIncidents": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claimants.IsHighRisk": {
+   "agreed": 5
+  },
+  "Claimants.PolicyIsActive": {
+   "agreed": 5
+  },
+  "Incidents.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Incidents.IncidentClaimantName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.ReferencesIncident": {
+   "agreed": 5
+  },
+  "Claims.HasAdditionalClaimant": {
+   "agreed": 5
+  },
+  "Claims.IncidentClaimant": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.ClaimantOfRecord": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.IncidentClaimantPolicyActive": {
+   "agreed": 5
+  },
+  "Claims.AdditionalClaimantPolicyActive": {
+   "agreed": 5
+  },
+  "Claims.AdditionalClaimantFavoriteColor": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.ClaimantOfRecordIncidentCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.ClaimantOfRecordIsHighRisk": {
+   "agreed": 5
+  },
+  "Claims.IsValid": {
+   "agreed": 5
+  },
+  "Claims.ValidityDecidingFactor": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Claims.IsApprovable": {
+   "agreed": 5
+  },
+  "Claims.ApprovabilityDecidingFactor": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [
+   "Incidents"
+  ],
+  "linksReadFromTextColumns": 19
+ }
+}

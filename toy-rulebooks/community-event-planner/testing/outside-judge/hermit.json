@@ -1,0 +1,151 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 9,
+ "disagreed": 0,
+ "outside": 173,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 147,
+  "compares two values with each other": 10,
+  "arithmetic": 8,
+  "finds a row by a column that does not name one row": 4,
+  "the clock": 4
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Venues.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Speakers.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Speakers.AssignmentCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Speakers.IsOverbooked": {
+   "agreed": 5
+  },
+  "Events.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.VenueName": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.VenueCapacity": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.EventEnd": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.TotalSpeakersAssigned": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.HasSpeakers": {
+   "agreed": 4
+  },
+  "Events.BookedCapacity": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.AvailableCapacity": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.AtCapacity": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "Events.VenueConflictCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.HasVenueConflict": {
+   "outside": 4,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Events.EventStatus": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.RegistrationDeadline": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.IsRegistrationOpen": {
+   "outside": 4,
+   "because": "the clock"
+  },
+  "Events.CapacityHeadroom": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Events.HasHeadroomForOverbooking": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "Events.RecommendedOverbookingFactor": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.EventName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.SpeakerName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.EventDate": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.SpeakerAvailStart": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.SpeakerAvailEnd": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Assignments.IsAvailable": {
+   "outside": 10,
+   "because": "compares two values with each other"
+  },
+  "Attendees.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RSVPs.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RSVPs.EventName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RSVPs.AttendeeName": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [
+   "Assignments"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}

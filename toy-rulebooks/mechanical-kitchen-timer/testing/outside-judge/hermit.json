@@ -1,0 +1,409 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 32,
+ "disagreed": 0,
+ "outside": 666,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 562,
+  "arithmetic": 85,
+  "compares two values with each other": 19
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Users.WindCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.CookCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.CompletedCookCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.ActivityLevel": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.TotalRecipeMinutesAttempted": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.AvgRecipeMinutesAttempted": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.CookingStyle": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.WindFraction": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.StoredTorqueNm": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.RemainingMinutes": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.WindState": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.IsArmed": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "Timers.HasRung": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "Timers.TickCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.RingCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.CookCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.TotalRecipeMinutesUsed": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.AvgRecipeMinutesUsed": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.WindDurationMinutes": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.ExpectedTicksPerMinute": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.ExpectedTotalTicks": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.TicksElapsedExpected": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.TickEfficiencyPercent": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Timers.HasSparseTickRecord": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "Timers.MechanicalPhase": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Bells.TimesRung": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Bells.HasEverRung": {
+   "agreed": 4
+  },
+  "WindingKnobs.TimerWindAngle": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WindingKnobs.TimerMaxWind": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WindingKnobs.ScaleReading": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GearTrains.TimerEscapementHz": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GearTrains.OutputShaftRPM": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GearTrains.GearCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GearTrains.TotalTeeth": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GearTrains.AverageToothCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Gears.IsFirstInChain": {
+   "agreed": 12
+  },
+  "Gears.IsLastInChain": {
+   "agreed": 12
+  },
+  "Gears.SizeClass": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Gears.OnTimer": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OutputShafts.CurrentRPM": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Escapements.TickCount": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Escapements.HasTicked": {
+   "agreed": 4
+  },
+  "BellHammers.TimerHasRung": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "BellHammers.ReleaseState": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HammerCatches.HammerReleaseState": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HammerCatches.IsEngaged": {
+   "outside": 4,
+   "because": "arithmetic"
+  },
+  "WindActions.AppliedToTimer": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WindActions.ResultedInRing": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "TickEvents.TimerLabel": {
+   "outside": 23,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TickEvents.OnTimerThatHasRung": {
+   "outside": 23,
+   "because": "arithmetic"
+  },
+  "TickEvents.OnTimerInPhase": {
+   "outside": 23,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.TimerHasRung": {
+   "outside": 18,
+   "because": "arithmetic"
+  },
+  "Cooks.TimerIsArmed": {
+   "outside": 18,
+   "because": "arithmetic"
+  },
+  "Cooks.TimerRemainingMin": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.Status": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.RecommendedMinutes": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.TimerWindDuration": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.TimerCanCoverRecipe": {
+   "outside": 18,
+   "because": "compares two values with each other"
+  },
+  "Cooks.SuitabilityVerdict": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.PreparedByName": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.PreparedByActivityLevel": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.RecipeDurationCategory": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.RecipeTempProfile": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Cooks.TimerMechanicalPhase": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.TimesUsedToday": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.DurationCategory": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.CookingTempProfile": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.AvgTimerCapacity": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.TotalTimerCapacity": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Recipes.AssignmentVerdict": {
+   "outside": 19,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalTimers": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalCases": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalBells": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalUsers": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalCooks": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalRecipes": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalWindActions": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalTickEvents": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalRingEvents": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TimersFreshlyWound": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TimersMidRun": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TimersNearlyDone": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TimersRung": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.CooksDone": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.CooksCooking": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.RecipesUnused": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.RecipesUnderProvisioned": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.RecipesWellMatched": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.BusyUsers": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.IdleUsers": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.TotalRecipeMinutes": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.AvgRecipeMinutes": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.MinRecipeMinutes": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.MaxRecipeMinutes": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Kitchens.HasAnyTimerRung": {
+   "outside": 1,
+   "because": "arithmetic"
+  },
+  "Kitchens.HasMisprovisionedRecipe": {
+   "outside": 1,
+   "because": "compares two values with each other"
+  },
+  "Kitchens.OperationalStatus": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [
+   "Cooks",
+   "RingEvents",
+   "TickEvents"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}

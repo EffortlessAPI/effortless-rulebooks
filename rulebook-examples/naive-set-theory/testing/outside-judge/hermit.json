@@ -1,0 +1,112 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 68,
+ "disagreed": 0,
+ "outside": 139,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 136,
+  "compares two values with each other": 3
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "TruthValues.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TruthValues.IsClassical": {
+   "agreed": 3
+  },
+  "TruthValues.IsUndefined": {
+   "agreed": 3
+  },
+  "TruthValues.CountOfFacts": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Connectives.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Connectives.CountOfTruthTableRows": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TruthTableRows.OutputSymbol": {
+   "outside": 21,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TruthTableRows.Name": {
+   "outside": 21,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SetRules.Name": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SetRules.IsClassical": {
+   "agreed": 12
+  },
+  "SetRules.IsTheMissingRule": {
+   "agreed": 12
+  },
+  "Sets.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Sets.IsRussellSet": {
+   "agreed": 8
+  },
+  "Sets.CountOfMemberships": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Sets.CountOfNullMemberships": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MembershipFacts.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MembershipFacts.ContainerLabel": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MembershipFacts.MembershipValueSymbol": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MembershipFacts.IsBivalent": {
+   "agreed": 10
+  },
+  "MembershipFacts.IsNull": {
+   "agreed": 10
+  },
+  "MembershipFacts.IsGrounded": {
+   "agreed": 10
+  },
+  "MembershipFacts.CountOfEvaluationSteps": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "EvaluationSteps.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "EvaluationSteps.IsStable": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "EvaluationSteps.Outcome": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

@@ -1,0 +1,761 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 269,
+ "disagreed": 0,
+ "outside": 1207,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 991,
+  "compares two values with each other": 178,
+  "ABS(...)": 31,
+  "arithmetic": 7
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Domains.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Contexts.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Points.Name": {
+   "outside": 15,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.PointCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.UnitDistancePairCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.MaxPossibleEdges": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.EdgeDensity": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSets.DensityExponentEstimate": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointSetMembers.Name": {
+   "outside": 15,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.Name": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.PointAX": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.PointAY": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.PointBX": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.PointBY": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DeltaX": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DeltaY": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DeltaXSquared": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DeltaYSquared": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DistanceSquared": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.Distance": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.DistanceFromUnit": {
+   "outside": 18,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PointPairs.IsUnitDistance": {
+   "outside": 18,
+   "because": "compares two values with each other"
+  },
+  "UnitDistanceGraphs.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "UnitDistanceGraphs.VertexCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "UnitDistanceGraphs.EdgeCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "UnitDistanceGraphs.MaxPossibleEdges": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "UnitDistanceGraphs.EdgeDensity": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "UnitDistanceGraphs.DensityExponentEstimate": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.AmbientLatticeDimension": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.IsTotallyReal": {
+   "agreed": 2
+  },
+  "NumberFields.IsTotallyComplex": {
+   "agreed": 2
+  },
+  "NumberFields.IsPID": {
+   "agreed": 2
+  },
+  "NumberFields.SmallNormPrimeIdealCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.GolodShafarevichPassingCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.SatisfiesGolodShafarevich": {
+   "outside": 2,
+   "because": "compares two values with each other"
+  },
+  "NumberFields.IsAlgebraicSourceCandidate": {
+   "outside": 2,
+   "because": "compares two values with each other"
+  },
+  "NumberFields.FieldEmbeddingCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "NumberFields.FieldEmbeddingCountMatchesSignature": {
+   "outside": 2,
+   "because": "arithmetic"
+  },
+  "PrimeIdeals.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PrimeIdeals.IsSmallNorm": {
+   "outside": 8,
+   "because": "compares two values with each other"
+  },
+  "MinkowskiLattices.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.Dimension": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.FieldDiscriminant": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.DeterminantSquared": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.AbsoluteFieldDiscriminant": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.DeterminantSquaredEqualsDiscriminant": {
+   "outside": 2,
+   "because": "ABS(...)"
+  },
+  "MinkowskiLattices.ShortVectorCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.SourceFieldDegree": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.SourceFieldSatisfiesGolodShafarevich": {
+   "outside": 2,
+   "because": "compares two values with each other"
+  },
+  "MinkowskiLattices.SourceFieldIsAlgebraicSourceCandidate": {
+   "outside": 2,
+   "because": "compares two values with each other"
+  },
+  "MinkowskiLattices.ProjectionCount": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiLattices.HasAnyPlanarProjection": {
+   "agreed": 2
+  },
+  "MinkowskiLattices.IsLoadBearingForUnitDistanceConstruction": {
+   "outside": 2,
+   "because": "compares two values with each other"
+  },
+  "ShortVectors.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ShortVectors.ThresholdSquared": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ShortVectors.IsShort": {
+   "outside": 10,
+   "because": "compares two values with each other"
+  },
+  "ConstructionFamilies.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionFamilies.InstanceCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionFamilies.SourceFieldSatisfiesGolodShafarevich": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "ConstructionFamilies.SourceLatticeIsLoadBearing": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "ConstructionFamilies.IsAlgebraicConstruction": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "ConstructionInstances.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionInstances.PointCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionInstances.EdgeCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionInstances.DensityExponentEstimate": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConstructionInstances.ParamNMatchesPointCount": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "ConstructionInstances.FamilyIsAlgebraic": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "ConstructionInstances.IsExplicitSuperlinear": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "ConstructionInstances.IsAlgebraicSuperlinearWitness": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "GrowthSequences.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GrowthSequences.ObservedInstanceCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GrowthSequences.MaxParamN": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GrowthSequences.MaxEdgeCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GrowthSequences.MaxObservedDensityExponentEstimate": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.Name": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.LowerBoundCount": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.BestKnownLowerBoundExponent": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.BestKnownCurrentLowerBoundExponent": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.RetractedLowerBoundCount": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticFunctions.MaxOverclaimedExponent": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.IsSuperlinear": {
+   "agreed": 5
+  },
+  "AsymptoticLowerBounds.ExceedsTrivialLinearBound": {
+   "agreed": 5
+  },
+  "AsymptoticLowerBounds.WitnessedByMaxDensityExponent": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.WitnessConsistent": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "AsymptoticLowerBounds.WitnessSourceFamily": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.WitnessFamilyIsAlgebraic": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "AsymptoticLowerBounds.IsAlgebraicallyAnchored": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "AsymptoticLowerBounds.ObligationCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.SatisfiedObligationCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.OpenObligationCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AsymptoticLowerBounds.AllObligationsSatisfied": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "AsymptoticLowerBounds.IsAlgebraicTowerProof": {
+   "agreed": 5
+  },
+  "AsymptoticLowerBounds.IsCombinatorialProof": {
+   "agreed": 5
+  },
+  "AsymptoticLowerBounds.IsAuditableViaItsPathway": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "Theorems.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Theorems.AnchoredBoundExponent": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Theorems.AnchoredBoundIsSuperlinear": {
+   "agreed": 6
+  },
+  "Theorems.AnchorMatchesBoundExponent": {
+   "outside": 6,
+   "because": "ABS(...)"
+  },
+  "Theorems.AnchoredBoundWitnessConsistent": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "Theorems.AnchoredBoundIsAlgebraicallyAnchored": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "Theorems.AlgebraicChainClosed": {
+   "outside": 6,
+   "because": "ABS(...)"
+  },
+  "Theorems.AppliesToFunction": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Theorems.IsUnitDistanceTheorem": {
+   "agreed": 6
+  },
+  "Theorems.AnchoredBoundAllObligationsSatisfied": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "Theorems.AnchoredBoundOpenObligationCount": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Theorems.FullyAuditedAndClosed": {
+   "outside": 6,
+   "because": "ABS(...)"
+  },
+  "Theorems.AnchoredBoundIsCurrentlyValid": {
+   "agreed": 6
+  },
+  "Theorems.IsHistoricallyAnchored": {
+   "agreed": 6
+  },
+  "Theorems.AnchoredBoundIsAuditableViaItsPathway": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "Theorems.IsAuditedAndClosed": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "Metrics.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Metrics.IsEuclidean": {
+   "agreed": 5
+  },
+  "Metrics.IsLatticeGram": {
+   "agreed": 5
+  },
+  "FieldEmbeddings.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FieldEmbeddings.IsRealEmbedding": {
+   "agreed": 6
+  },
+  "FieldEmbeddings.IsComplexEmbedding": {
+   "agreed": 6
+  },
+  "MinkowskiEmbeddings.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiEmbeddings.AmbientDimension": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiEmbeddings.TargetLatticeDimension": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MinkowskiEmbeddings.DimensionMatch": {
+   "outside": 4,
+   "because": "compares two values with each other"
+  },
+  "GramMatrices.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GramMatrices.Dimension": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GramMatrices.LatticeDeterminant": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GramMatrices.EncodesValidLatticeMetric": {
+   "agreed": 5
+  },
+  "PlanarProjections.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PlanarProjections.IsScalingPreserving": {
+   "agreed": 5
+  },
+  "PlanarProjections.ProjectedShortVectorCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PlanarProjections.UnitDistanceVectorCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PlanarProjections.UnitDistanceVectorYield": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "PlanarProjections.SourceLatticeIsLoadBearing": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "ProjectedShortVectors.Name": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.ProjectedXSquared": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.ProjectedYSquared": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.ProjectedNormSquared": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.SourceNormSquared": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.SourceIsShort": {
+   "outside": 11,
+   "because": "compares two values with each other"
+  },
+  "ProjectedShortVectors.DistanceSquaredFromUnit": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectedShortVectors.ProjectsToUnitDistanceVector": {
+   "outside": 11,
+   "because": "compares two values with each other"
+  },
+  "ProjectedShortVectors.IsValidWitness": {
+   "outside": 11,
+   "because": "compares two values with each other"
+  },
+  "ProjectedShortVectors.NormPreservedUnderProjection": {
+   "outside": 11,
+   "because": "ABS(...)"
+  },
+  "GolodShafarevichCriteria.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GolodShafarevichCriteria.FieldDegree": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GolodShafarevichCriteria.CriterionThreshold": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GolodShafarevichCriteria.RelationCountExceedsThreshold": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "GolodShafarevichCriteria.SatisfiesGolodShafarevichTower": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "SemanticBridges.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SemanticBridges.IsAnalogy": {
+   "agreed": 8
+  },
+  "SemanticRoutes.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SemanticRoutes.StepCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SemanticRoutes.ValidatedStepCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SemanticRoutes.AllStepsValidated": {
+   "outside": 5,
+   "because": "compares two values with each other"
+  },
+  "SemanticRouteSteps.Name": {
+   "outside": 15,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SemanticRouteSteps.BridgeIsLoadBearing": {
+   "agreed": 15
+  },
+  "SourceReferences.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SourceReferences.LemmaCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SourceReferences.OutboundCitationCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SourceReferences.InboundCitationCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Lemmas.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Lemmas.ObligationCount": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MirrorContract.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MirrorContract.IsRejectionRule": {
+   "agreed": 7
+  },
+  "Conjectures.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Conjectures.IsStillOpen": {
+   "agreed": 5
+  },
+  "ProofObligations.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProofObligations.IsNecessary": {
+   "agreed": 9
+  },
+  "ProofObligations.IsLemmaLoaded": {
+   "agreed": 9
+  },
+  "ProofObligations.IsLemmaLoadBearing": {
+   "agreed": 9
+  },
+  "ProofObligations.BoundClaimedExponent": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProofObligations.IsCurrentlyOpen": {
+   "agreed": 9
+  },
+  "CitationLinks.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "CitationLinks.IsDependency": {
+   "agreed": 10
+  },
+  "CitationLinks.IsImprovement": {
+   "agreed": 10
+  },
+  "CitationLinks.CitingYear": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "CitationLinks.CitedYear": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AnswerKey.Name": {
+   "outside": 14,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AnswerKey.IsBlocking": {
+   "agreed": 14
+  },
+  "TemporalSnapshots.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TemporalSnapshots.ValidLowerBoundCountAtThisMoment": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TemporalSnapshots.BestKnownLowerBoundExponentAtThisMoment": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TemporalSnapshots.CuratorConfirmedBestKnownLowerBoundExponentAtThisMoment": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TemporalSnapshots.PendingButValidByDateCount": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TemporalSnapshots.BoundsValidatedOrRetractedThisMoment": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.Name": {
+   "outside": 40,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.BoundExponent": {
+   "outside": 40,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.BoundValidFrom": {
+   "outside": 40,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.BoundValidTo": {
+   "outside": 40,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.SnapshotDate": {
+   "outside": 40,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LowerBoundValidityAtSnapshot.BoundIsCurrentlyValid": {
+   "agreed": 40
+  },
+  "LowerBoundValidityAtSnapshot.IsCuratorConfirmedAtThisSnapshot": {
+   "agreed": 40
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 22,
+  "tablesWhoseRowsAreAllThereAre": [
+   "PlanarProjections"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}

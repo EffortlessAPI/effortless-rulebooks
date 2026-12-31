@@ -1,0 +1,47 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 3,
+ "disagreed": 0,
+ "outside": 19,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 13,
+  "compares two values with each other": 6
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Employees.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ExpenseReports.EmployeeName": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ExpenseReports.EmployeeBudgetLimit": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ExpenseReports.TotalAmount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ExpenseReports.IsOverBudget": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "ExpenseReports.IsApproved": {
+   "agreed": 3
+  },
+  "ExpenseReports.RequiresEscalation": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 2,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

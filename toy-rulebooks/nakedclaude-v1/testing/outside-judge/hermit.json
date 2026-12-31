@@ -1,0 +1,20 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 5,
+ "disagreed": 0,
+ "outside": 0,
+ "outsideBecause": {},
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Customers.IsApproved": {
+   "agreed": 5
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

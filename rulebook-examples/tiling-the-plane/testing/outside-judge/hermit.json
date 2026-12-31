@@ -1,0 +1,216 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 25,
+ "disagreed": 0,
+ "outside": 374,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 320,
+  "compares two values with each other": 34,
+  "ABS(...)": 14,
+  "arithmetic": 6
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "SymmetryGroups.Name": {
+   "outside": 17,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SymmetryGroups.TilingCount": {
+   "outside": 17,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "SymmetryGroups.WallpaperDesignCount": {
+   "outside": 17,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Prototiles.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Prototiles.Area": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Prototiles.InteriorAngleDeg": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Prototiles.VertexAngleTurns": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Prototiles.IsRegular": {
+   "agreed": 6
+  },
+  "Prototiles.IsTriangle": {
+   "agreed": 6
+  },
+  "Prototiles.IsSquare": {
+   "agreed": 6
+  },
+  "Prototiles.UsedInTilingsCount": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.SymmetryNotation": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.DistinctPrototileCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.VertexFigureCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.ValidVertexFigureCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.IsRegularTiling": {
+   "agreed": 7
+  },
+  "Tilings.AllVerticesValid": {
+   "outside": 7,
+   "because": "compares two values with each other"
+  },
+  "Tilings.LatticeDeterminant": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.FundamentalDomainArea": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Tilings.HasLattice": {
+   "outside": 7,
+   "because": "ABS(...)"
+  },
+  "Tilings.DoesTilePlane": {
+   "outside": 7,
+   "because": "compares two values with each other"
+  },
+  "TilingPrototiles.Name": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TilingPrototiles.PrototileSides": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TilingPrototiles.PrototileInteriorAngle": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VertexFigures.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VertexFigures.TurnsAtVertex": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VertexFigures.AngleGapDeg": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VertexFigures.IsValid": {
+   "outside": 7,
+   "because": "ABS(...)"
+  },
+  "Regions.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.Area": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.PlacementCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.CoveredArea": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.OverlapCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.CoveragePct": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Regions.IsFullyCovered": {
+   "outside": 3,
+   "because": "arithmetic"
+  },
+  "Regions.IsCleanTiling": {
+   "outside": 3,
+   "because": "arithmetic"
+  },
+  "Placements.Name": {
+   "outside": 20,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Placements.TileArea": {
+   "outside": 20,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Placements.TileSides": {
+   "outside": 20,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Placements.RegionWidth": {
+   "outside": 20,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Placements.RegionHeight": {
+   "outside": 20,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Placements.IsInsideRegion": {
+   "outside": 20,
+   "because": "compares two values with each other"
+  },
+  "WallpaperDesigns.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WallpaperDesigns.GroupNotation": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WallpaperDesigns.GroupOrbifold": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WallpaperDesigns.GroupLatticeType": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WallpaperDesigns.GroupRotationOrder": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WallpaperDesigns.GroupOperationCount": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [
+   "TilingPrototiles"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}
