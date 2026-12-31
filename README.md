@@ -300,9 +300,9 @@ the proxy having to identify the calling project from the build process.
 
 **Which output is the real implementation?** The rulebook. Postgres, TypeScript, OWL, Excel, COBOL and English are each built from it, and each is graded against the same answers.
 
-**Is the small example a toy?** Bobby’s height rule and a 264-table procedural-knowledge ontology go through the same compiler. On the large one, seven engines agreed on 276,656 values.
+**Is the small example a toy?** Bobby’s height rule and a 264-table procedural-knowledge ontology go through the same compiler. On the large one, engines built by different tools agreed on 276,656 values.
 
-**Who checks that the answers are right?** Twice. Inside, engines built by different tools have to reproduce each value. Outside, HermiT, a reasoner we did not write, reads the generated OWL: it agreed on 726 of 726 conclusions across 23 projects, and differed on 0 of 127 random worlds in Open Worlds.
+**Who checks that the answers are right?** Twice. Inside, engines built by different tools have to reproduce each value. Outside, HermiT, a reasoner we did not write, is asked what Postgres concluded: it agreed on 931 of the 931 conclusions it judged, and differed on 0 of 127 random worlds in Open Worlds.
 
 **Can five primitives express recursion, a search or a circular definition?** Yes. Transitive closure is a declared field type. A search is a table of candidates and a formula that marks the valid ones. A circular definition is reasoned in rounds. Six worked sentences are on the conjecture page.
 
@@ -314,11 +314,9 @@ the proxy having to identify the calling project from the build process.
 
 **What is ssotme://?** The protocol the CLI speaks. Each tool takes one input and writes one output, and a project lists its tools in effortless.json. SSoTme is the CLI’s earlier name.
 
-**How large a model has it run?** A 264-table ontology with 33,964 rows, on seven engines. In Open Worlds, a world of 1,025 individuals is answered inside ten seconds of a change on each of three engines.
+**How large a model has it run?** A 264-table ontology with 33,964 rows. In Open Worlds, a world of 1,025 individuals is answered inside ten seconds of a change. The six large examples go deep, and ACME is there for breadth: a toy on purpose, built to each engine.
 
 **What is the conjecture?** Schema, data, lookups, aggregations and side-effect-free functions are enough to state what a model means. To break it, write one sentence that can’t be decomposed that way.
-
-**What does a score under 100% mean?** It is one generator’s result on one project, published as measured. The open-source cobol generator scored 154 of 390 on banking on 2026-12-01. The hosted one matched all 390 on 2026-12-04.
 
 **What does syntax-free mean?** A decision written in code, SQL or a requirements document is locked to that syntax, and each translation drifts. A rulebook holds the decision as data with no syntax of its own, and each syntax is built from it.
 

@@ -612,3 +612,16 @@ The sibling producer's shared brand rulebook owns the reusable series themes:
 Toy videos use `gen-hero-thumbnail.py --theme toy`; full rulebook-example videos
 use `--theme rulebook`. Publish first and use the returned ID. Never insert a
 placeholder URL or use `img.youtube.com` in the README.
+
+## Prose about the product: two numbers go loose, and nothing hedges (owner, 2026-12-31)
+
+This covers page copy, READMEs, FAQ answers, film narration, and a session's own replies and reviews.
+
+- A count of example and toy projects becomes "dozens of examples". A count of execution substrates becomes "over a
+  dozen substrates". Those two and no others: other measured figures (values graded, scores, dates) stay.
+- No sentence says what a result does not show, prove, claim or certify, and none grades our own product ("kept as a
+  demonstration", "this narrow comparison", "the build runs, and nothing more is claimed"). A result is a row in a
+  results table, with its date.
+- The six large examples are the ones that go deep. ACME is there for breadth: a toy on purpose, built to each engine.
+- No selling language either. In a review or a reply, do not report the difference between a loose count and an exact
+  one as a finding, and do not praise candour.
