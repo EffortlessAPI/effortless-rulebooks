@@ -126,10 +126,15 @@ def from_turtle(turtle: str) -> dict:
     for t in declared:
         counts[split(str(t))[0]] = counts.get(split(str(t))[0], 0) + 1
     if not counts:
-        raise OntologyFormError("The file declares no class, property or individual: there is nothing to read")
-    namespace = max(counts, key=lambda ns: (counts[ns], ns))
-    if onto_iri is not None and str(onto_iri).rstrip("#/") + "#" in counts:
+        # An ontology that declares nothing yet (a world started from scratch, 2026-12-31) is still an ontology: its
+        # terms, once there are any, are in the namespace of its own IRI. A file with no header either has nothing to say.
+        if onto_iri is None:
+            raise OntologyFormError("The file has no ontology header and no class, property or individual: there is nothing to read")
         namespace = str(onto_iri).rstrip("#/") + "#"
+    else:
+        namespace = max(counts, key=lambda ns: (counts[ns], ns))
+        if onto_iri is not None and str(onto_iri).rstrip("#/") + "#" in counts:
+            namespace = str(onto_iri).rstrip("#/") + "#"
     meta.insert(0, ("model_namespace", namespace))
     prefixes = {str(ns): p for p, ns in g.namespaces()}
     if prefixes.get(namespace):
