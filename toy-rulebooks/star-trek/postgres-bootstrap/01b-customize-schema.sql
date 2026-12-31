@@ -1,6 +1,20 @@
 -- ============================================================================
--- SOURCE: ERBCustomizations table, record: 03a-customize-schema.sql
--- If you see SQL errors below, check this customization in Airtable
+-- SEEDED FROM: rulebook table ERBCustomizations, row "03a-customize-schema.sql" (SQLCode).
+-- A COPY OF THE ROW. Do not edit. Dev's reset runs this file; a stage runs the
+-- row (update-effortless-schema.sql), so an edit made here never reaches one.
+-- Edit the row, then delete this file: it is written once and never
+-- overwritten, so Dev keeps running the old copy until it is reseeded.
+-- ============================================================================
+-- SCOPE: indexes, and rarely FK constraints. THAT IS ALL.
+--
+-- Do NOT define tables here. Do NOT add columns here. Those belong in
+-- effortless-rulebook.json. A table defined here gets NO view, NO
+-- calculated fields, NO RuleSpeak and NO Explainer DAG — it opts out of
+-- everything ERB does, on exactly the data that most needs it.
+--
+-- Not even deployment plumbing (sessions, API tokens, sync logs): this
+-- row has no section in update-effortless-schema.sql, so nothing here
+-- reaches a stage. A table a stage needs is a rulebook table.
 -- ============================================================================
 
 -- ============================================================================

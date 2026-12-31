@@ -1,0 +1,79 @@
+{
+ "ran": true,
+ "reasoner": null,
+ "agreed": 0,
+ "disagreed": 0,
+ "outside": 1210,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 1210
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Domains.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProofStatuses.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Theorems.Name": {
+   "outside": 13,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TheoremDependencies.Name": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FoundationKernels.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProofFacts.Name": {
+   "outside": 135,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loops.Name": {
+   "outside": 575,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "InvariantChecks.Name": {
+   "outside": 313,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Sources.Name": {
+   "outside": 84,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "TrustBoundaries.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ArtifactRegistry.Name": {
+   "outside": 11,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "MigrationMappings.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ProjectRoadmap.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Conclusions.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "LegacyParentAudits.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}

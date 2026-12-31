@@ -25985,5 +25985,9 @@
       "toField": "ToStep",
       "property": "https://example.org/pko-native-procedural-knowledge-rulebook#handoff"
     }
-  ]
+  ],
+  "now": {
+    "pinnedAt": null,
+    "timezone": "UTC"
+  }
 }

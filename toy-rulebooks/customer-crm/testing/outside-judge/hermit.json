@@ -1,0 +1,225 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 31,
+ "disagreed": 0,
+ "outside": 360,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 326,
+  "arithmetic": 19,
+  "DATEDIFF(...)": 10,
+  "SUMIFS(...)": 5
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Users.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.FullName": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.FullName": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.LifetimeSales": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.UnpaidOrderCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.LargeOrderCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Customers.IsVIP": {
+   "outside": 5,
+   "because": "SUMIFS(...)"
+  },
+  "Orders.Name": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.CustomerFirstName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.CustomerLastName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.CustomerFullName": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.CustomerEmail": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.AmountPaid": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.Balance": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.IsPaid": {
+   "outside": 10,
+   "because": "arithmetic"
+  },
+  "Orders.UnpaidFlag": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.IsRecent": {
+   "outside": 10,
+   "because": "DATEDIFF(...)"
+  },
+  "Orders.RecentTotal": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.FCSSubtotal": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Orders.FCSUnitCount": {
+   "outside": 10,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderNumber": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderDate": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderTotal": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderAmountPaid": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderBalance": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.OrderIsPaid": {
+   "outside": 9,
+   "because": "arithmetic"
+  },
+  "Payments.OrderCustomer": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.CustomerFullName": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Payments.CustomerEmail": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "JetModels.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "JetModels.IsFifthGen": {
+   "agreed": 5
+  },
+  "JetModels.FCSVariantCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "JetModels.TotalUnitsOrdered": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "JetModels.TotalRevenue": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FlightControlSystems.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FlightControlSystems.JetManufacturer": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FlightControlSystems.JetGeneration": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FlightControlSystems.IsTripleRedundant": {
+   "agreed": 6
+  },
+  "FlightControlSystems.IsQuadRedundant": {
+   "agreed": 6
+  },
+  "FlightControlSystems.MeetsFifthGenSpec": {
+   "agreed": 6
+  },
+  "FlightControlSystems.TotalUnitsOrdered": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "FlightControlSystems.TotalRevenue": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.FCSUnitPrice": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.FCSArchitecture": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.FCSJetModel": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.FCSMeetsFifthGenSpec": {
+   "agreed": 8
+  },
+  "OrderLines.OrderNumber": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.OrderCustomer": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "OrderLines.LineTotal": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 0,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 14
+ }
+}

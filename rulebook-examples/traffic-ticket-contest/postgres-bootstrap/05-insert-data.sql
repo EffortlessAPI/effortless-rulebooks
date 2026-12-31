@@ -1,3 +1,6 @@
+-- Memoised fields: refill once at the end of the seed, not after every row.
+SET erb.memo_seeding = 'on';
+
 -- ============================================================================
 -- INSERT DATA - Load data from rulebook
 -- ============================================================================
@@ -8385,3 +8388,7 @@ VALUES ('phase-4', 4, 'Analytics & Assistant', 'Work queue, cost telemetry, and 
 INSERT INTO build_phases (build_phase_id, phase_number, title, description, created_at, created_by, modified_at, modified_by)
 VALUES ('phase-5', 5, 'Conformance & Polish', 'Test surface, screen hints, and the deadline/points dashboards.', '2026-06-07T20:15:00Z', 'admin-example', '2026-06-07T20:15:00Z', 'admin-example') ON CONFLICT (build_phase_id) DO UPDATE SET phase_number = EXCLUDED.phase_number, title = EXCLUDED.title, description = EXCLUDED.description, created_at = EXCLUDED.created_at, created_by = EXCLUDED.created_by, modified_at = EXCLUDED.modified_at, modified_by = EXCLUDED.modified_by;
 
+
+-- The seed is done: refill the memos once.
+RESET erb.memo_seeding;
+DO $$ BEGIN IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF; END $$;

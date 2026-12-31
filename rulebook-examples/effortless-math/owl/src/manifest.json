@@ -265,5 +265,9 @@
     "tablesDeclaredComplete": [],
     "fields": []
   },
-  "closures": []
+  "closures": [],
+  "now": {
+    "pinnedAt": null,
+    "timezone": "UTC"
+  }
 }

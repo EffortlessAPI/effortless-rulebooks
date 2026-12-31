@@ -1,0 +1,4 @@
+{
+ "ran": false,
+ "reason": "rulebook-to-ontology does not write this rulebook as OWL: Property IndividualPredictions.IndividualProgressionStateKey holds values of the datatype 'erb:lookup'; this writes xsd:string, xsd:integer, xsd:decimal, xsd:double, xsd:float, xsd:boolean, xsd:date, xsd:dateTime"
+}

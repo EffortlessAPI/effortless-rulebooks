@@ -605,7 +605,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_customers_customer_since_days(p_customer_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (SELECT created_at::timestamptz FROM customers WHERE customer_id = p_customer_id) IS NOT NULL THEN ((((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz, CURRENT_TIMESTAMP))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT created_at::timestamptz FROM customers WHERE customer_id = p_customer_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (NULL)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (SELECT created_at::timestamptz FROM customers WHERE customer_id = p_customer_id) IS NOT NULL THEN ((((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz, CURRENT_TIMESTAMP))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT created_at::timestamptz FROM customers WHERE customer_id = p_customer_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (NULL)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_customers_days_since_last_order

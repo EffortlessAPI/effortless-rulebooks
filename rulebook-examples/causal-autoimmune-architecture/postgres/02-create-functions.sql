@@ -2727,7 +2727,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_individual_confirmed_node_count(p_individual_prediction_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id)) IS NULL OR ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text = '') THEN (0)::text ELSE (((SELECT calc_individuals_count_confirmed_causal_nodes(individual_id) FROM individuals WHERE individual_id = ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id)) IS NULL OR ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text = '') THEN (0)::text ELSE (((SELECT calc_individuals_count_confirmed_causal_nodes(individual_id) FROM individuals WHERE individual_id = ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individual_predictions_individual_cross_ancestry_node_count
@@ -2737,7 +2737,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individual_predictions_individual_cross_ancestry_node_count(p_individual_prediction_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id)) IS NULL OR ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text = '') THEN (0)::text ELSE (((SELECT calc_individuals_count_cross_ancestry_confirmed_nodes(individual_id) FROM individuals WHERE individual_id = ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id)) IS NULL OR ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text = '') THEN (0)::text ELSE (((SELECT calc_individuals_count_cross_ancestry_confirmed_nodes(individual_id) FROM individuals WHERE individual_id = ((SELECT NULLIF(individual, '') FROM individual_predictions WHERE individual_prediction_id = p_individual_prediction_id))::text)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individual_predictions_individual_has_cryptic_relatedness
@@ -3530,7 +3530,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_routing_and_navigation_depth(p_routing_and_navigation_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (SELECT NULLIF(parent_route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id) IS NULL THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id), '.', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (SELECT NULLIF(parent_route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id) IS NULL THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(route_key, '') FROM routing_and_navigation WHERE routing_and_navigation_id = p_routing_and_navigation_id), '.', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_routing_and_navigation_full_path

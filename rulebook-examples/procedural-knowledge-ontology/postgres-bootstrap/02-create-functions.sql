@@ -595,7 +595,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_expected_major(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_rulebook_releases_prev_major(p_rulebook_release_id) AS val) SELECT (CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Major' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE ((SELECT val FROM __erb_dedup_v1))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_rulebook_releases_prev_major(p_rulebook_release_id) AS val) SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Major' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE ((SELECT val FROM __erb_dedup_v1))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_releases_expected_minor
@@ -605,7 +605,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_expected_minor(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_rulebook_releases_prev_minor(p_rulebook_release_id) AS val) SELECT (CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Major' THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Minor' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE ((SELECT val FROM __erb_dedup_v1))::text END)::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_rulebook_releases_prev_minor(p_rulebook_release_id) AS val) SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Major' THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Minor' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE ((SELECT val FROM __erb_dedup_v1))::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_releases_expected_patch
@@ -615,7 +615,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_expected_patch(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Patch' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_rulebook_releases_prev_patch(p_rulebook_release_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(declared_scale, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id), '') = 'Patch' THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_rulebook_releases_prev_patch(p_rulebook_release_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE(1, 0)))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_releases_is_increment_inconsistent_with_scale
@@ -635,7 +635,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_days_since_previous_release(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT NULLIF(previous_release, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id)) IS NULL OR ((SELECT NULLIF(previous_release, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id))::text = '') THEN (0)::text ELSE (((((SELECT issued_at::timestamptz FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_rulebook_releases_prev_issued_at(p_rulebook_release_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT NULLIF(previous_release, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id)) IS NULL OR ((SELECT NULLIF(previous_release, '') FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id))::text = '') THEN (0)::text ELSE (((((SELECT issued_at::timestamptz FROM rulebook_releases WHERE rulebook_release_id = p_rulebook_release_id))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_rulebook_releases_prev_issued_at(p_rulebook_release_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_rulebook_releases_is_long_release_cycle
@@ -1416,7 +1416,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ontology_profiles_days_since_last_revision(p_ontology_profile_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_revised_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ontology_profiles_days_since_major_revision
@@ -1426,7 +1426,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ontology_profiles_days_since_major_revision(p_ontology_profile_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_major_revision_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ontology_profiles_days_since_dependency_reviewed
@@ -1436,7 +1436,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ontology_profiles_days_since_dependency_reviewed(p_ontology_profile_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id)) IS NULL OR ((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::text = '') THEN (0)::text ELSE ((((calc_ontology_profiles_as_of_instant(p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT dependency_reviewed_at::timestamptz FROM ontology_profiles WHERE ontology_profile_id = p_ontology_profile_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ontology_profiles_recent_deprecation_count
@@ -2462,7 +2462,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_agents_artifact_blast_radius_step_count(p_agent_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(agent_kind, '') FROM agents WHERE agent_id = p_agent_id), '') = 'AIAgent' THEN (calc_agents_downstream_of_held_steps_count(p_agent_id))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(agent_kind, '') FROM agents WHERE agent_id = p_agent_id), '') = 'AIAgent' THEN (calc_agents_downstream_of_held_steps_count(p_agent_id))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_roles_current_agent_kind
@@ -3541,7 +3541,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_role_assignments_days_since_authorization_review(p_role_assignment_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_role_assignments_as_of_instant(p_role_assignment_id) AS val) SELECT (CASE WHEN (((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id)) IS NOT NULL AND ((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::text <> '') THEN (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_role_assignments_as_of_instant(p_role_assignment_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id)) IS NOT NULL AND ((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::text <> '') THEN (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT authorization_reviewed_at::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM role_assignments WHERE role_assignment_id = p_role_assignment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_role_assignments_authorization_is_overdue_for_review
@@ -4115,7 +4115,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_mentorships_days_since_started(p_mentorship_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id)) IS NULL OR ((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id))::text = '') THEN (99999)::text ELSE ((((calc_mentorships_as_of_instant(p_mentorship_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id)) IS NULL OR ((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id))::text = '') THEN (99999)::text ELSE ((((calc_mentorships_as_of_instant(p_mentorship_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM mentorships WHERE mentorship_id = p_mentorship_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_mentorships_is_recent_apprenticeship
@@ -4943,7 +4943,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedures_days_with_capture_total(p_procedure_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(((erb_r1.started_at::timestamptz) IS NULL OR (erb_r1.started_at::timestamptz)::text = ''), FALSE) OR COALESCE(((erb_r1.proficient_at::timestamptz) IS NULL OR (erb_r1.proficient_at::timestamptz)::text = ''), FALSE)) THEN (0)::text ELSE ((((erb_r1.proficient_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.started_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer))::integer)::numeric), 0) FROM onboarding_records erb_r1 WHERE procedure = p_procedure_id AND ((SELECT (((erb_r1.proficient_at::timestamptz) IS NOT NULL AND (erb_r1.proficient_at::timestamptz)::text <> ''))::boolean))::boolean = TRUE AND used_captured_knowledge = TRUE))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (COALESCE(((erb_r1.started_at::timestamptz) IS NULL OR (erb_r1.started_at::timestamptz)::text = ''), FALSE) OR COALESCE(((erb_r1.proficient_at::timestamptz) IS NULL OR (erb_r1.proficient_at::timestamptz)::text = ''), FALSE)) THEN (0)::text ELSE ((((erb_r1.proficient_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.started_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM onboarding_records erb_r1 WHERE procedure = p_procedure_id AND ((SELECT (((erb_r1.proficient_at::timestamptz) IS NOT NULL AND (erb_r1.proficient_at::timestamptz)::text <> ''))::boolean))::boolean = TRUE AND used_captured_knowledge = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedures_days_without_capture_total
@@ -4953,7 +4953,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedures_days_without_capture_total(p_procedure_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(((erb_r1.started_at::timestamptz) IS NULL OR (erb_r1.started_at::timestamptz)::text = ''), FALSE) OR COALESCE(((erb_r1.proficient_at::timestamptz) IS NULL OR (erb_r1.proficient_at::timestamptz)::text = ''), FALSE)) THEN (0)::text ELSE ((((erb_r1.proficient_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.started_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer))::integer)::numeric), 0) FROM onboarding_records erb_r1 WHERE procedure = p_procedure_id AND ((SELECT (((erb_r1.proficient_at::timestamptz) IS NOT NULL AND (erb_r1.proficient_at::timestamptz)::text <> ''))::boolean))::boolean = TRUE AND used_captured_knowledge = FALSE))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (COALESCE(((erb_r1.started_at::timestamptz) IS NULL OR (erb_r1.started_at::timestamptz)::text = ''), FALSE) OR COALESCE(((erb_r1.proficient_at::timestamptz) IS NULL OR (erb_r1.proficient_at::timestamptz)::text = ''), FALSE)) THEN (0)::text ELSE ((((erb_r1.proficient_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.started_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM onboarding_records erb_r1 WHERE procedure = p_procedure_id AND ((SELECT (((erb_r1.proficient_at::timestamptz) IS NOT NULL AND (erb_r1.proficient_at::timestamptz)::text <> ''))::boolean))::boolean = TRUE AND used_captured_knowledge = FALSE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedures_avg_days_to_proficiency_with_capture
@@ -5943,7 +5943,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_versions_days_document_trails_version(p_procedure_version_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_procedure_versions_latest_source_document_modified_at(p_procedure_version_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE (((((SELECT modified_at::timestamptz FROM procedure_versions WHERE procedure_version_id = p_procedure_version_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_procedure_versions_latest_source_document_modified_at(p_procedure_version_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE (((((SELECT modified_at::timestamptz FROM procedure_versions WHERE procedure_version_id = p_procedure_version_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_versions_document_lags_practice
@@ -10444,7 +10444,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_evidence_expiry_days(p_knowledge_fragment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_knowledge_fragments_is_from_single_witness(p_knowledge_fragment_id) THEN (180)::text ELSE (365)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_knowledge_fragments_is_from_single_witness(p_knowledge_fragment_id) THEN (180)::text ELSE (365)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_evidence_has_expired
@@ -10704,7 +10704,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_days_since_actual_review(p_knowledge_fragment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_knowledge_fragments_has_review_record(p_knowledge_fragment_id) THEN ((((calc_knowledge_fragments_as_of_instant(p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_reviewed_at::timestamptz FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_knowledge_fragments_has_review_record(p_knowledge_fragment_id) THEN ((((calc_knowledge_fragments_as_of_instant(p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_reviewed_at::timestamptz FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_is_unreviewed_since_authoring
@@ -10784,7 +10784,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_fragments_days_awaiting_my_approval(p_knowledge_fragment_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_knowledge_fragments_is_my_unfinished_approval(p_knowledge_fragment_id) THEN ((((calc_knowledge_fragments_as_of_instant(p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_knowledge_fragments_is_my_unfinished_approval(p_knowledge_fragment_id) THEN ((((calc_knowledge_fragments_as_of_instant(p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM knowledge_fragments WHERE knowledge_fragment_id = p_knowledge_fragment_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_fragments_is_high_blast_radius_unapproved
@@ -11280,7 +11280,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_gaps_days_open(p_knowledge_gap_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_knowledge_gaps_is_open(p_knowledge_gap_id) THEN ((((calc_knowledge_gaps_as_of_instant(p_knowledge_gap_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT identified_at::timestamptz FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_knowledge_gaps_is_open(p_knowledge_gap_id) THEN ((((calc_knowledge_gaps_as_of_instant(p_knowledge_gap_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT identified_at::timestamptz FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_gaps_tolerance_days
@@ -11290,7 +11290,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_gaps_tolerance_days(p_knowledge_gap_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(severity, '') FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id), '') = 'High' THEN (30)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(severity, '') FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id), '') = 'Medium' THEN (90)::text ELSE (180)::text END)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(severity, '') FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id), '') = 'High' THEN (30)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(severity, '') FROM knowledge_gaps WHERE knowledge_gap_id = p_knowledge_gap_id), '') = 'Medium' THEN (90)::text ELSE (180)::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_gaps_is_overdue_gap
@@ -12868,7 +12868,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_step_executions_actual_duration_minutes(p_step_execution_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id)) IS NULL OR ((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::text = '') THEN (0)::text ELSE ((EXTRACT(EPOCH FROM (((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::timestamptz - ((SELECT started_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::timestamptz)) / 60))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id)) IS NULL OR ((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::text = '') THEN (0)::text ELSE ((EXTRACT(EPOCH FROM (((SELECT ended_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::timestamptz - ((SELECT started_at::timestamptz FROM step_executions WHERE step_execution_id = p_step_execution_id))::timestamptz)) / 60))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_step_executions_is_late
@@ -14616,7 +14616,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_days_pending(p_change_request_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN (((((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE ((((calc_change_requests_as_of_instant(p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN (((((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE ((((calc_change_requests_as_of_instant(p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_is_still_pending
@@ -14756,7 +14756,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_decision_latency_days(p_change_request_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN (((((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN (((((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT requested_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_implementation_latency_days
@@ -14766,7 +14766,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_implementation_latency_days(p_change_request_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_change_requests_is_implemented(p_change_request_id) THEN (((((SELECT implemented_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_change_requests_is_implemented(p_change_request_id) THEN (((((SELECT implemented_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_delay_is_downstream_of_me
@@ -14806,7 +14806,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_change_requests_days_since_approval(p_change_request_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN ((((calc_change_requests_as_of_instant(p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_change_requests_is_decided(p_change_request_id) THEN ((((calc_change_requests_as_of_instant(p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT decided_at::timestamptz FROM change_requests WHERE change_request_id = p_change_request_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_change_requests_is_stalled_implementation
@@ -17016,7 +17016,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_segment_count(p_message_delivery_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_message_deliveries_rendered_body_length(p_message_delivery_id) AS val), __erb_dedup_v2 AS (SELECT calc_message_deliveries_policy_max_message_length_at_send(p_message_delivery_id) AS val) SELECT (CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) = 0 THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT val FROM __erb_dedup_v1), 0) <= COALESCE((SELECT val FROM __erb_dedup_v2), 0) THEN (1)::text ELSE (CEIL(((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) / NULLIF(COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v2)) AS v OFFSET 0) __safe_numeric), 0), 0)))::NUMERIC * POWER(10, (0)::INTEGER)) / POWER(10, (0)::INTEGER))::text END)::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_message_deliveries_rendered_body_length(p_message_delivery_id) AS val), __erb_dedup_v2 AS (SELECT calc_message_deliveries_policy_max_message_length_at_send(p_message_delivery_id) AS val) SELECT (NULLIF((CASE WHEN COALESCE(((SELECT val FROM __erb_dedup_v1))::NUMERIC, 0) = 0 THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT val FROM __erb_dedup_v1), 0) <= COALESCE((SELECT val FROM __erb_dedup_v2), 0) THEN (1)::text ELSE (CEIL(((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) / NULLIF(COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v2)) AS v OFFSET 0) __safe_numeric), 0), 0)))::NUMERIC * POWER(10, (0)::INTEGER)) / POWER(10, (0)::INTEGER))::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_is_over_segment_limit
@@ -17316,7 +17316,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_message_deliveries_outstanding_age_days(p_message_delivery_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_message_deliveries_acknowledgement_is_outstanding(p_message_delivery_id) THEN ((((calc_message_deliveries_as_of_instant(p_message_delivery_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT sent_at::timestamptz FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN calc_message_deliveries_acknowledgement_is_outstanding(p_message_delivery_id) THEN ((((calc_message_deliveries_as_of_instant(p_message_delivery_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT sent_at::timestamptz FROM message_deliveries WHERE message_delivery_id = p_message_delivery_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_message_deliveries_is_unchased_acknowledgement
@@ -17976,7 +17976,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_send_intents_hours_until_window_opens(p_send_intent_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_send_intents_intent_quiet_end_hour(p_send_intent_id) AS val) SELECT (CASE WHEN calc_send_intents_timing_gate_passed(p_send_intent_id) THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id), 0) < COALESCE((SELECT val FROM __erb_dedup_v1), 0) THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id)) AS v OFFSET 0) __safe_numeric), 0)))::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE(24, 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0)))::text END)::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_send_intents_intent_quiet_end_hour(p_send_intent_id) AS val) SELECT (NULLIF((CASE WHEN calc_send_intents_timing_gate_passed(p_send_intent_id) THEN (0)::text ELSE (CASE WHEN COALESCE((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id), 0) < COALESCE((SELECT val FROM __erb_dedup_v1), 0) THEN ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id)) AS v OFFSET 0) __safe_numeric), 0)))::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE(24, 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT proposed_send_at_local_hour FROM send_intents WHERE send_intent_id = p_send_intent_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((SELECT val FROM __erb_dedup_v1)) AS v OFFSET 0) __safe_numeric), 0)))::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_send_intents_length_gate_passed
@@ -20772,7 +20772,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_vocabulary_terms_structural_shift_count(p_vocabulary_term_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM term_meaning_changes erb_r1 WHERE vocabulary_term = (SELECT (SELECT NULLIF(vocabulary_term_id, '') FROM vocabulary_terms WHERE vocabulary_term_id = p_vocabulary_term_id)) AND is_structural_change = TRUE AND (((SELECT (CASE WHEN ((erb_r1.prior_meaning_since::timestamptz) IS NULL OR (erb_r1.prior_meaning_since::timestamptz)::text = '') THEN (0)::text ELSE ((((erb_r1.changed_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.prior_meaning_since::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer))::integer)::numeric >= (700)::numeric))::integer;
+  SELECT ((SELECT COUNT(*) FROM term_meaning_changes erb_r1 WHERE vocabulary_term = (SELECT (SELECT NULLIF(vocabulary_term_id, '') FROM vocabulary_terms WHERE vocabulary_term_id = p_vocabulary_term_id)) AND is_structural_change = TRUE AND (((SELECT (NULLIF((CASE WHEN ((erb_r1.prior_meaning_since::timestamptz) IS NULL OR (erb_r1.prior_meaning_since::timestamptz)::text = '') THEN (0)::text ELSE ((((erb_r1.changed_at::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date - ((erb_r1.prior_meaning_since::timestamptz)::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer))::integer)::numeric >= (700)::numeric))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_vocabulary_terms_has_structural_sense_shift_across_years
@@ -24323,7 +24323,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_stakeholder_lenses_granularity_rank(p_stakeholder_lens_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Step' THEN (3)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Stage' THEN (2)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Category' THEN (1)::text ELSE (0)::text END)::text END)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Step' THEN (3)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Stage' THEN (2)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(required_granularity, '') FROM stakeholder_lenses WHERE stakeholder_lens_id = p_stakeholder_lens_id), '') = 'Category' THEN (1)::text ELSE (0)::text END)::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_lens_views_procedure_current_version
@@ -24446,7 +24446,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_procedure_lens_views_view_granularity_rank(p_procedure_lens_view_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Step' THEN (3)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Stage' THEN (2)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Category' THEN (1)::text ELSE (0)::text END)::text END)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Step' THEN (3)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Stage' THEN (2)::text ELSE (CASE WHEN COALESCE((SELECT NULLIF(granularity, '') FROM procedure_lens_views WHERE procedure_lens_view_id = p_procedure_lens_view_id), '') = 'Category' THEN (1)::text ELSE (0)::text END)::text END)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_procedure_lens_views_is_granularity_misfit
@@ -25384,7 +25384,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_term_meaning_changes_span_days(p_term_meaning_change_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id)) IS NULL OR ((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::text = '') THEN (0)::text ELSE (((((SELECT changed_at::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id)) IS NULL OR ((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::text = '') THEN (0)::text ELSE (((((SELECT changed_at::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT prior_meaning_since::timestamptz FROM term_meaning_changes WHERE term_meaning_change_id = p_term_meaning_change_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_external_standard_terms_as_of_instant
@@ -25459,7 +25459,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_external_standard_terms_days_since_deprecated(p_external_standard_term_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id)) IS NULL OR ((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id))::text = '') THEN (0)::text ELSE ((((calc_external_standard_terms_as_of_instant(p_external_standard_term_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id)) IS NULL OR ((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id))::text = '') THEN (0)::text ELSE ((((calc_external_standard_terms_as_of_instant(p_external_standard_term_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT deprecated_at::timestamptz FROM external_standard_terms WHERE external_standard_term_id = p_external_standard_term_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_external_standard_terms_is_recent_deprecation
@@ -28136,7 +28136,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_days_since_outcome_measured(p_ai_adoption_initiative_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_ai_adoption_initiatives_last_outcome_measured_at(p_ai_adoption_initiative_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE ((((calc_ai_adoption_initiatives_as_of_instant(p_ai_adoption_initiative_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_ai_adoption_initiatives_last_outcome_measured_at(p_ai_adoption_initiative_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE ((((calc_ai_adoption_initiatives_as_of_instant(p_ai_adoption_initiative_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ai_adoption_initiatives_ai_insight_count
@@ -28818,7 +28818,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_governed_models_days_since_steward_activity(p_governed_model_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_governed_models_last_steward_activity_at(p_governed_model_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (calc_governed_models_days_since_registered(p_governed_model_id))::text ELSE ((((calc_governed_models_as_of_instant(p_governed_model_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_governed_models_last_steward_activity_at(p_governed_model_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (calc_governed_models_days_since_registered(p_governed_model_id))::text ELSE ((((calc_governed_models_as_of_instant(p_governed_model_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_governed_models_is_unmaintained
@@ -28918,7 +28918,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_governed_models_days_since_cq_review(p_governed_model_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_governed_models_last_cq_review_at(p_governed_model_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (calc_governed_models_days_since_registered(p_governed_model_id))::text ELSE ((((calc_governed_models_as_of_instant(p_governed_model_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_governed_models_last_cq_review_at(p_governed_model_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (calc_governed_models_days_since_registered(p_governed_model_id))::text ELSE ((((calc_governed_models_as_of_instant(p_governed_model_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_governed_models_cq_review_overdue
@@ -29347,7 +29347,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_model_charters_days_since_drift_watch(p_model_charter_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_model_charters_last_drift_watch_at(p_model_charter_id) AS val), __erb_dedup_v2 AS (SELECT calc_model_charters_as_of_instant(p_model_charter_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM model_charters WHERE model_charter_id = p_model_charter_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_model_charters_last_drift_watch_at(p_model_charter_id) AS val), __erb_dedup_v2 AS (SELECT calc_model_charters_as_of_instant(p_model_charter_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT valid_from::timestamptz FROM model_charters WHERE model_charter_id = p_model_charter_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_model_charters_is_drift_watch_lapsed
@@ -30563,7 +30563,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_stakeholder_questions_days_open(p_stakeholder_question_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id)) IS NULL OR ((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::text = '') THEN ((((calc_stakeholder_questions_as_of_instant(p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT asked_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT asked_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id)) IS NULL OR ((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::text = '') THEN ((((calc_stakeholder_questions_as_of_instant(p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT asked_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (((((SELECT answered_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT asked_at::timestamptz FROM stakeholder_questions WHERE stakeholder_question_id = p_stakeholder_question_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_stakeholder_questions_is_unanswered_past_due
@@ -33889,7 +33889,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_know_how_carriers_days_until_holder_departure(p_know_how_carrier_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_departure_at(p_know_how_carrier_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (99999)::text ELSE (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_know_how_carriers_as_of_instant(p_know_how_carrier_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_departure_at(p_know_how_carrier_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (99999)::text ELSE (((((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_know_how_carriers_as_of_instant(p_know_how_carrier_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_know_how_carriers_days_served_to_as_of
@@ -33899,7 +33899,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_know_how_carriers_days_served_to_as_of(p_know_how_carrier_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_service_started_at(p_know_how_carrier_id) AS val) SELECT (CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE ((((calc_know_how_carriers_as_of_instant(p_know_how_carrier_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_service_started_at(p_know_how_carrier_id) AS val) SELECT (NULLIF((CASE WHEN (((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = '') THEN (0)::text ELSE ((((calc_know_how_carriers_as_of_instant(p_know_how_carrier_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_know_how_carriers_days_served_to_departure
@@ -33909,7 +33909,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_know_how_carriers_days_served_to_departure(p_know_how_carrier_id TEXT)
 RETURNS INTEGER AS $$
-  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_service_started_at(p_know_how_carrier_id) AS val), __erb_dedup_v2 AS (SELECT calc_know_how_carriers_holder_departure_at(p_know_how_carrier_id) AS val) SELECT (CASE WHEN (COALESCE((((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = ''), FALSE) OR COALESCE((((SELECT val FROM __erb_dedup_v2)) IS NULL OR ((SELECT val FROM __erb_dedup_v2))::text = ''), FALSE)) THEN (0)::text ELSE (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  WITH __erb_dedup_v1 AS (SELECT calc_know_how_carriers_holder_service_started_at(p_know_how_carrier_id) AS val), __erb_dedup_v2 AS (SELECT calc_know_how_carriers_holder_departure_at(p_know_how_carrier_id) AS val) SELECT (NULLIF((CASE WHEN (COALESCE((((SELECT val FROM __erb_dedup_v1)) IS NULL OR ((SELECT val FROM __erb_dedup_v1))::text = ''), FALSE) OR COALESCE((((SELECT val FROM __erb_dedup_v2)) IS NULL OR ((SELECT val FROM __erb_dedup_v2))::text = ''), FALSE)) THEN (0)::text ELSE (((((SELECT val FROM __erb_dedup_v2))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT val FROM __erb_dedup_v1))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_know_how_carriers_holder_tenure_years
@@ -34236,7 +34236,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_knowledge_repository_entries_days_since_updated(p_knowledge_repository_entry_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id)) IS NULL OR ((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id))::text = '') THEN (0)::text ELSE ((((calc_knowledge_repository_entries_as_of_instant(p_knowledge_repository_entry_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id)) IS NULL OR ((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id))::text = '') THEN (0)::text ELSE ((((calc_knowledge_repository_entries_as_of_instant(p_knowledge_repository_entry_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_updated_at::timestamptz FROM knowledge_repository_entries WHERE knowledge_repository_entry_id = p_knowledge_repository_entry_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_knowledge_repository_entries_is_stale
@@ -34759,7 +34759,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_onboarding_records_days_to_proficiency(p_onboarding_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE((((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = ''), FALSE) OR COALESCE((((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = ''), FALSE)) THEN (0)::text ELSE (((((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (COALESCE((((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = ''), FALSE) OR COALESCE((((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = ''), FALSE)) THEN (0)::text ELSE (((((SELECT proficient_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_onboarding_records_days_since_start
@@ -34769,7 +34769,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_onboarding_records_days_since_start(p_onboarding_record_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = '') THEN (99999)::text ELSE ((((calc_onboarding_records_as_of_instant(p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id)) IS NULL OR ((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::text = '') THEN (99999)::text ELSE ((((calc_onboarding_records_as_of_instant(p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT started_at::timestamptz FROM onboarding_records WHERE onboarding_record_id = p_onboarding_record_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_onboarding_records_is_recent_start
@@ -35220,7 +35220,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_collection_occasions_days_since_held(p_collection_occasion_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id)) IS NULL OR ((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id))::text = '') THEN (0)::text ELSE ((((calc_collection_occasions_as_of_instant(p_collection_occasion_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id)) IS NULL OR ((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id))::text = '') THEN (0)::text ELSE ((((calc_collection_occasions_as_of_instant(p_collection_occasion_id))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT last_held_at::timestamptz FROM collection_occasions WHERE collection_occasion_id = p_collection_occasion_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_collection_occasions_is_lapsed
@@ -35640,7 +35640,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_ontology_support_programmes_days_until_programme_ends(p_ontology_support_programme_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id)) IS NULL OR ((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id))::text = '') THEN (0)::text ELSE (((((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_ontology_support_programmes_as_of_instant(p_ontology_support_programme_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id)) IS NULL OR ((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id))::text = '') THEN (0)::text ELSE (((((SELECT ends_on::timestamptz FROM ontology_support_programmes WHERE ontology_support_programme_id = p_ontology_support_programme_id))::timestamptz AT TIME ZONE 'UTC')::date - ((calc_ontology_support_programmes_as_of_instant(p_ontology_support_programme_id))::timestamptz AT TIME ZONE 'UTC')::date))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_ontology_support_programmes_is_ended_with_no_steward_named
@@ -35686,82 +35686,102 @@ $$ LANGUAGE sql STABLE;
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_rulebook_releases_cq_coverage_percent (id TEXT PRIMARY KEY, val NUMERIC);
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_cq_coverage_percent(p_rulebook_release_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_rulebook_releases_cq_coverage_percent WHERE id = p_rulebook_release_id::text)
-              THEN (SELECT val FROM erb_memo_rulebook_releases_cq_coverage_percent WHERE id = p_rulebook_release_id::text)
-              ELSE calc_rulebook_releases_cq_coverage_percent__compute(p_rulebook_release_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached NUMERIC;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_rulebook_releases_cq_coverage_percent WHERE id = p_rulebook_release_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_rulebook_releases_cq_coverage_percent__compute(p_rulebook_release_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_rulebook_releases_cq_run_count (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_rulebook_releases_cq_run_count(p_rulebook_release_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_rulebook_releases_cq_run_count WHERE id = p_rulebook_release_id::text)
-              THEN (SELECT val FROM erb_memo_rulebook_releases_cq_run_count WHERE id = p_rulebook_release_id::text)
-              ELSE calc_rulebook_releases_cq_run_count__compute(p_rulebook_release_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_rulebook_releases_cq_run_count WHERE id = p_rulebook_release_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_rulebook_releases_cq_run_count__compute(p_rulebook_release_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_role_assignments_agent_kind (id TEXT PRIMARY KEY, val TEXT);
 CREATE OR REPLACE FUNCTION calc_role_assignments_agent_kind(p_role_assignment_id TEXT)
 RETURNS TEXT AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_role_assignments_agent_kind WHERE id = p_role_assignment_id::text)
-              THEN (SELECT val FROM erb_memo_role_assignments_agent_kind WHERE id = p_role_assignment_id::text)
-              ELSE calc_role_assignments_agent_kind__compute(p_role_assignment_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached TEXT;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_role_assignments_agent_kind WHERE id = p_role_assignment_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_role_assignments_agent_kind__compute(p_role_assignment_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_role_assignments_override_rate_percent (id TEXT PRIMARY KEY, val NUMERIC);
 CREATE OR REPLACE FUNCTION calc_role_assignments_override_rate_percent(p_role_assignment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_role_assignments_override_rate_percent WHERE id = p_role_assignment_id::text)
-              THEN (SELECT val FROM erb_memo_role_assignments_override_rate_percent WHERE id = p_role_assignment_id::text)
-              ELSE calc_role_assignments_override_rate_percent__compute(p_role_assignment_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached NUMERIC;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_role_assignments_override_rate_percent WHERE id = p_role_assignment_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_role_assignments_override_rate_percent__compute(p_role_assignment_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_role_assignments_decision_count (id TEXT PRIMARY KEY, val NUMERIC);
 CREATE OR REPLACE FUNCTION calc_role_assignments_decision_count(p_role_assignment_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_role_assignments_decision_count WHERE id = p_role_assignment_id::text)
-              THEN (SELECT val FROM erb_memo_role_assignments_decision_count WHERE id = p_role_assignment_id::text)
-              ELSE calc_role_assignments_decision_count__compute(p_role_assignment_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached NUMERIC;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_role_assignments_decision_count WHERE id = p_role_assignment_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_role_assignments_decision_count__compute(p_role_assignment_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_procedure_types_is_detached_from_taxonomy (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_procedure_types_is_detached_from_taxonomy(p_procedure_type_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_procedure_types_is_detached_from_taxonomy WHERE id = p_procedure_type_id::text)
-              THEN (SELECT val FROM erb_memo_procedure_types_is_detached_from_taxonomy WHERE id = p_procedure_type_id::text)
-              ELSE calc_procedure_types_is_detached_from_taxonomy__compute(p_procedure_type_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_procedure_types_is_detached_from_taxonomy WHERE id = p_procedure_type_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_procedure_types_is_detached_from_taxonomy__compute(p_procedure_type_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_send_intents_is_cleared_to_send (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_send_intents_is_cleared_to_send(p_send_intent_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_send_intents_is_cleared_to_send WHERE id = p_send_intent_id::text)
-              THEN (SELECT val FROM erb_memo_send_intents_is_cleared_to_send WHERE id = p_send_intent_id::text)
-              ELSE calc_send_intents_is_cleared_to_send__compute(p_send_intent_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_send_intents_is_cleared_to_send WHERE id = p_send_intent_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_send_intents_is_cleared_to_send__compute(p_send_intent_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_ai_adoption_initiatives_reviewed_output_count (id TEXT PRIMARY KEY, val INTEGER);
 CREATE OR REPLACE FUNCTION calc_ai_adoption_initiatives_reviewed_output_count(p_ai_adoption_initiative_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_ai_adoption_initiatives_reviewed_output_count WHERE id = p_ai_adoption_initiative_id::text)
-              THEN (SELECT val FROM erb_memo_ai_adoption_initiatives_reviewed_output_count WHERE id = p_ai_adoption_initiative_id::text)
-              ELSE calc_ai_adoption_initiatives_reviewed_output_count__compute(p_ai_adoption_initiative_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached INTEGER;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_ai_adoption_initiatives_reviewed_output_count WHERE id = p_ai_adoption_initiative_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_ai_adoption_initiatives_reviewed_output_count__compute(p_ai_adoption_initiative_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_problem_occurrences_is_solved (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_problem_occurrences_is_solved(p_problem_occurrence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_problem_occurrences_is_solved WHERE id = p_problem_occurrence_id::text)
-              THEN (SELECT val FROM erb_memo_problem_occurrences_is_solved WHERE id = p_problem_occurrence_id::text)
-              ELSE calc_problem_occurrences_is_solved__compute(p_problem_occurrence_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_problem_occurrences_is_solved WHERE id = p_problem_occurrence_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_problem_occurrences_is_solved__compute(p_problem_occurrence_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_problem_occurrences_solver_is_still_engaged (id TEXT PRIMARY KEY, val BOOLEAN);
 CREATE OR REPLACE FUNCTION calc_problem_occurrences_solver_is_still_engaged(p_problem_occurrence_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT CASE WHEN EXISTS (SELECT 1 FROM erb_memo_problem_occurrences_solver_is_still_engaged WHERE id = p_problem_occurrence_id::text)
-              THEN (SELECT val FROM erb_memo_problem_occurrences_solver_is_still_engaged WHERE id = p_problem_occurrence_id::text)
-              ELSE calc_problem_occurrences_solver_is_still_engaged__compute(p_problem_occurrence_id) END;
-$$ LANGUAGE sql STABLE;
+DECLARE erb_cached BOOLEAN;
+BEGIN
+  SELECT val INTO erb_cached FROM erb_memo_problem_occurrences_solver_is_still_engaged WHERE id = p_problem_occurrence_id::text;
+  IF FOUND THEN RETURN erb_cached; END IF;
+  RETURN calc_problem_occurrences_solver_is_still_engaged__compute(p_problem_occurrence_id);
+END $$ LANGUAGE plpgsql STABLE;
 
 CREATE OR REPLACE FUNCTION erb_memo_invalidate() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
@@ -35775,7 +35795,7 @@ BEGIN
   IF EXISTS (SELECT 1 FROM erb_memo_ai_adoption_initiatives_reviewed_output_count) THEN DELETE FROM erb_memo_ai_adoption_initiatives_reviewed_output_count; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_problem_occurrences_is_solved) THEN DELETE FROM erb_memo_problem_occurrences_is_solved; END IF;
   IF EXISTS (SELECT 1 FROM erb_memo_problem_occurrences_solver_is_still_engaged) THEN DELETE FROM erb_memo_problem_occurrences_solver_is_still_engaged; END IF;
-  IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
+  IF current_setting('erb.memo_seeding', true) IS DISTINCT FROM 'on' AND to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF;
   RETURN NULL;
 END $$;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_releases;

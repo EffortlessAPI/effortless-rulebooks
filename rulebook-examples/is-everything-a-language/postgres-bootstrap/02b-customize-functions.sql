@@ -1,6 +1,9 @@
 -- ============================================================================
--- SOURCE: ERBCustomizations table, record: 02b-customize-functions.sql
--- If you see SQL errors below, check this customization in Airtable
+-- SEEDED FROM: rulebook table ERBCustomizations, row "02b-customize-functions.sql" (SQLCode).
+-- A COPY OF THE ROW. Do not edit. Dev's reset runs this file; a stage runs the
+-- row (update-effortless-schema.sql), so an edit made here never reaches one.
+-- Edit the row, then delete this file: it is written once and never
+-- overwritten, so Dev keeps running the old copy until it is reseeded.
 -- ============================================================================
 
 -- Prediction Fail: Returns TRUE when predicted_answer doesn't match is_language

@@ -1,0 +1,4 @@
+{
+ "ran": false,
+ "reason": "rulebook-to-ontology does not write this rulebook as OWL: Fact Series/3-ds9|Series.FinaleDate|: '' is not a valid xsd:dateTime"
+}

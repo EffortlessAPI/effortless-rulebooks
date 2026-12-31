@@ -1,3 +1,6 @@
+-- Memoised fields: refill once at the end of the seed, not after every row.
+SET erb.memo_seeding = 'on';
+
 -- ============================================================================
 -- INSERT DATA - Load data from rulebook
 -- ============================================================================
@@ -102612,3 +102615,7 @@ VALUES ('perks', 'Eliciting and Exploiting Procedural Knowledge in Industry 5.0'
 INSERT INTO ontology_support_programmes (ontology_support_programme_id, label, acronym, funder, grant_reference, programme_iri, coordinator, started_on, ends_on, is_industry_focused, our_successor_steward, why_recorded, evaluation_context, semantic_type_iri)
 VALUES ('ontocommons', 'Ontology-driven data documentation for Industry Commons', 'OntoCommons', 'European Union, Horizon 2020', '958371', 'https://cordis.europa.eu/project/id/958371', 'Technische Universitaet Wien', '2020-11-01T00:00:00+00:00', '2023-10-31T00:00:00+00:00', TRUE, '', 'Evaluated by the ontology authority as a source of reusable industrial vocabulary. Nothing has been adopted from it, which is why its supported-profile count is zero; it is kept on the register because a programme that has already closed is the case this organization most needs to reason about before it adopts anything.', 'eval-current', 'https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OntologySupportProgramme') ON CONFLICT (ontology_support_programme_id) DO UPDATE SET label = EXCLUDED.label, acronym = EXCLUDED.acronym, funder = EXCLUDED.funder, grant_reference = EXCLUDED.grant_reference, programme_iri = EXCLUDED.programme_iri, coordinator = EXCLUDED.coordinator, started_on = EXCLUDED.started_on, ends_on = EXCLUDED.ends_on, is_industry_focused = EXCLUDED.is_industry_focused, our_successor_steward = EXCLUDED.our_successor_steward, why_recorded = EXCLUDED.why_recorded, evaluation_context = EXCLUDED.evaluation_context, semantic_type_iri = EXCLUDED.semantic_type_iri;
 
+
+-- The seed is done: refill the memos once.
+RESET erb.memo_seeding;
+DO $$ BEGIN IF to_regproc('erb_refresh_memos') IS NOT NULL THEN PERFORM erb_refresh_memos(); END IF; END $$;

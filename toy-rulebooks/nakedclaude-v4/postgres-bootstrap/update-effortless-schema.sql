@@ -842,7 +842,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_clients_customer_since_days(p_client_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (SELECT created_at::timestamptz FROM clients WHERE client_id = p_client_id) IS NOT NULL THEN ((((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz, CURRENT_TIMESTAMP))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT created_at::timestamptz FROM clients WHERE client_id = p_client_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (NULL)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (SELECT created_at::timestamptz FROM clients WHERE client_id = p_client_id) IS NOT NULL THEN ((((COALESCE(NULLIF(current_setting('erb.now', true), '')::timestamptz, CURRENT_TIMESTAMP))::timestamptz AT TIME ZONE 'UTC')::date - (((SELECT created_at::timestamptz FROM clients WHERE client_id = p_client_id))::timestamptz AT TIME ZONE 'UTC')::date))::text ELSE (NULL)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_client_approvals_approved_by_contact_name

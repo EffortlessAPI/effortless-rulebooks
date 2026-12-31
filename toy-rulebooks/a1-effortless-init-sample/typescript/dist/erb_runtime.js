@@ -393,6 +393,18 @@ export function erbRoundup(v, digits) {
     return vF(decimalRound(n.n, roundDigits(digits), true));
 }
 /** The oracle's ::integer cast on a field declared integer. */
+// VALUE(text): (text)::NUMERIC, as the Python oracle (erb_value) and Postgres read it: a blank is blank, a number is its value, and
+// text that is no number is an error.
+export function erbValue(v) {
+    if (v.k === KNull)
+        return v;
+    if (v.k === KStr && v.s.trim() === "")
+        return Null;
+    const n = toNumber(v);
+    if (n === null)
+        fail(`VALUE: ${pyStr(v)} is not a number`);
+    return n;
+}
 export function erbInteger(v) {
     if (v.k === KNull || v.k === KBool)
         return v;
@@ -979,6 +991,43 @@ export function erbDatetimeDiff(end, start, unitValue) {
         }
     }
     return fail(`DATETIME_DIFF: unsupported unit ${JSON.stringify(unit)}`);
+}
+const DATEADD_UNITS = ["second", "minute", "hour", "day", "week", "month", "year"];
+/** DATEADD(x, n, unit): (x)::timestamptz + n * INTERVAL '1 unit', as the oracle computes it. The unit is second, minute,
+ *  hour, day, week, month or year (or the plural). Seconds, minutes and hours move the instant; days and weeks the wall
+ *  clock in erbTimezone, as an interval of days does in the session's zone; months and years the calendar, a day past
+ *  the month's end landing on its last day. A blank date or count is a blank. */
+export function erbDateadd(value, count, unitValue) {
+    let unit = pyStr(unitValue).trim().toLowerCase();
+    if (unit.endsWith("s") && DATEADD_UNITS.includes(unit.slice(0, -1)))
+        unit = unit.slice(0, -1);
+    if (!DATEADD_UNITS.includes(unit))
+        return fail(`DATEADD: unit ${pyRepr(unitValue)} is not a valid interval unit (expected: ${DATEADD_UNITS.join(", ")})`);
+    if (isBlank(value) || isBlank(count))
+        return Null;
+    const n = toNumber(count);
+    if (n === null)
+        return fail(`DATEADD: the count ${pyRepr(count)} is not a number`);
+    const t = inZone(value);
+    if (unit === "month" || unit === "year") {
+        if (!Number.isInteger(n.n))
+            return fail(`DATEADD: a fractional ${unit} count (${pyRepr(count)}) is not supported`);
+        const wall = new Date(t.sec * 1000);
+        const months = wall.getUTCFullYear() * 12 + wall.getUTCMonth() + n.n * (unit === "year" ? 12 : 1);
+        const y = Math.floor(months / 12), mo = months - y * 12 + 1;
+        const last = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+        const moved = makeTime(y, mo, Math.min(wall.getUTCDate(), last), wall.getUTCHours(), wall.getUTCMinutes(), wall.getUTCSeconds(), t.nsec, 0);
+        return vTZ({ sec: moved.sec, nsec: t.nsec, offset: zoneOffsetAt(moved.sec - t.offset) });
+    }
+    const seconds = { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800 }[unit];
+    const nanos = n.n * seconds * 1e9;
+    if (unit === "day" || unit === "week") {
+        const wall = addNanos({ sec: t.sec, nsec: t.nsec, offset: 0 }, nanos);
+        return vTZ({ ...wall, offset: zoneOffsetAt(wall.sec - t.offset) });
+    }
+    const moved = addNanos({ sec: t.sec - t.offset, nsec: t.nsec, offset: 0 }, nanos); // the instant, in UTC
+    const offset = zoneOffsetAt(moved.sec);
+    return vTZ({ sec: moved.sec + offset, nsec: moved.nsec, offset });
 }
 /** NOW()/TODAY(), an instant in erbTimezone. FORMULA_NOW pins it. */
 export function erbNow() {

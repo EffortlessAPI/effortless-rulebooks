@@ -1,0 +1,544 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 77,
+ "disagreed": 0,
+ "outside": 614,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 586,
+  "compares two values with each other": 9,
+  "arithmetic": 9,
+  "orders texts or dates": 6,
+  "counts the rows of a table, not the ones linked to a row": 2,
+  "reads a field of type relationship": 2
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Workflows.RelativePath": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.Iri": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.Name": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountOfNonProposedSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.HasMoreThan1Step": {
+   "agreed": 1
+  },
+  "Workflows.CountAISteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountHumanSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountHumanRequiredSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountApprovalConsistencyViolations": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.HasConsistencyViolation": {
+   "agreed": 1
+  },
+  "Workflows.HasAIAgentStep": {
+   "agreed": 1
+  },
+  "Workflows.MonthsSinceModified": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.IsStale": {
+   "outside": 1,
+   "because": "compares two values with each other"
+  },
+  "Workflows.IsStaleAndHasAIAgent": {
+   "outside": 1,
+   "because": "compares two values with each other"
+  },
+  "Workflows.CountDerivationLinks": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountLegalOwnedSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountEngineeringOwnedSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.InvolvesEngineeringAndLegal": {
+   "agreed": 1
+  },
+  "Workflows.CountInferredPrecedencePairs": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountAssertedPrecedencePairs": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountOfPrecedenceClosurePairs": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountRolesWithBadFillerCardinality": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountAgentTypeChanges": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountComplianceAuditChanges": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountApprovalGateSteps": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountGatesWithoutHumanApprover": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountWorkflowArtifacts": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountRolesWithEscalationViolation": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.CountUnconsumedDatasets": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Workflows.Cq1Satisfied": {
+   "outside": 1,
+   "because": "arithmetic"
+  },
+  "Workflows.Cq2Satisfied": {
+   "outside": 1,
+   "because": "counts the rows of a table, not the ones linked to a row"
+  },
+  "Workflows.Cq3Satisfied": {
+   "agreed": 1
+  },
+  "Workflows.Cq4Satisfied": {
+   "outside": 1,
+   "because": "arithmetic"
+  },
+  "Workflows.Cq5Satisfied": {
+   "outside": 1,
+   "because": "compares two values with each other"
+  },
+  "Workflows.Cq6Satisfied": {
+   "outside": 1,
+   "because": "counts the rows of a table, not the ones linked to a row"
+  },
+  "Workflows.Cq7Satisfied": {
+   "agreed": 1
+  },
+  "Workflows.Cq8Satisfied": {
+   "outside": 1,
+   "because": "reads a field of type relationship"
+  },
+  "WorkflowSteps.ParentPath": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.RelativePath": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.Iri": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.PrecedingStepCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.InferredSequencePosition": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.SequencePosition": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.ExecutingHumanAgent": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.ExecutingAIAgent": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.ExecutingAutomatedPipeline": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.ExecutingAgentType": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.IsExecutedByAI": {
+   "agreed": 5
+  },
+  "WorkflowSteps.IsExecutedByHuman": {
+   "agreed": 5
+  },
+  "WorkflowSteps.IsApprovalGate": {
+   "agreed": 5
+  },
+  "WorkflowSteps.ApprovalConsistencyViolation": {
+   "agreed": 5
+  },
+  "WorkflowSteps.ApprovalIsHumanFilled": {
+   "agreed": 5
+  },
+  "WorkflowSteps.OwningDepartment": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowSteps.IsLegalOwned": {
+   "agreed": 5
+  },
+  "WorkflowSteps.IsEngineeringOwned": {
+   "agreed": 5
+  },
+  "ApprovalGates.ParentPath": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.RelativePath": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.Iri": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.Name": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.GateRole": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.GateApproverHuman": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ApprovalGates.HasHumanApprover": {
+   "agreed": 1
+  },
+  "StepPrecedence.ParentPath": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "StepPrecedence.RelativePath": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "StepPrecedence.Iri": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "StepPrecedence.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.RelativePath": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.Iri": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.Name": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.FilledByArmCount": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.HasExactlyOneFiller": {
+   "outside": 7,
+   "because": "arithmetic"
+  },
+  "Roles.FillerType": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.FillsApprovalGate": {
+   "outside": 7,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Roles.EscalationViolation": {
+   "agreed": 7
+  },
+  "RoleAssignments.ParentPath": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RoleAssignments.RelativePath": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RoleAssignments.Iri": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RoleAssignments.Name": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RoleAssignments.FillerType": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RoleAssignments.IsCurrent": {
+   "agreed": 6
+  },
+  "RoleAssignments.WasActiveAsOfAuditDate": {
+   "outside": 6,
+   "because": "orders texts or dates"
+  },
+  "RoleAssignments.IsAgentTypeChange": {
+   "outside": 6,
+   "because": "compares two values with each other"
+  },
+  "RoleAssignments.RequiresComplianceAudit": {
+   "agreed": 6
+  },
+  "Departments.RelativePath": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Departments.Iri": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Departments.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HumanAgents.RelativePath": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "HumanAgents.Iri": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AIAgents.RelativePath": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AIAgents.Iri": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AIAgents.CountAttributedArtifacts": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AIAgents.CountImpactedWorkflows": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AutomatedPipelines.RelativePath": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AutomatedPipelines.Iri": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowStatusConcepts.RelativePath": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowStatusConcepts.Iri": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AgentCapabilityConcepts.RelativePath": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "AgentCapabilityConcepts.Iri": {
+   "outside": 6,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ArtifactTypeConcepts.RelativePath": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ArtifactTypeConcepts.Iri": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Datasets.RelativePath": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Datasets.Iri": {
+   "outside": 1,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Datasets.IsConsumed": {
+   "outside": 1,
+   "because": "reads a field of type relationship"
+  },
+  "WorkflowArtifacts.ParentPath": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowArtifacts.RelativePath": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowArtifacts.Iri": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowArtifacts.ProducingAgentType": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowArtifacts.HasDerivationParent": {
+   "agreed": 5
+  },
+  "WorkflowArtifacts.ProducedByWorkflow": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "WorkflowArtifacts.HasProducingWorkflow": {
+   "agreed": 5
+  },
+  "GovernanceRoles.RelativePath": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GovernanceRoles.Iri": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GovernanceRoles.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "GovernanceRoles.CanApproveChanges": {
+   "agreed": 2
+  },
+  "ChangeLog.RelativePath": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChangeLog.Iri": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChangeLog.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ChangeLog.IsBreakingChange": {
+   "agreed": 2
+  },
+  "ChangeLog.IsBackwardCompatible": {
+   "agreed": 2
+  },
+  "VocabularyReconciliations.RelativePath": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VocabularyReconciliations.Iri": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "VocabularyReconciliations.Name": {
+   "outside": 2,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Scenarios.RelativePath": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Scenarios.Iri": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Scenarios.Name": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "CompetencyQuestions.RelativePath": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "CompetencyQuestions.Iri": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "CompetencyQuestions.Name": {
+   "outside": 8,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ScenarioCQEffects.RelativePath": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ScenarioCQEffects.Iri": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ScenarioCQEffects.Name": {
+   "outside": 12,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConformanceTests.RelativePath": {
+   "outside": 72,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConformanceTests.Iri": {
+   "outside": 72,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "ConformanceTests.Name": {
+   "outside": 72,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 33,
+  "tablesWhoseRowsAreAllThereAre": [
+   "WorkflowSteps"
+  ],
+  "linksReadFromTextColumns": 0
+ }
+}

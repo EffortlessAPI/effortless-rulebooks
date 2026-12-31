@@ -1,0 +1,4 @@
+{
+ "ran": false,
+ "reason": "rulebook-to-ontology does not write this rulebook as OWL: rulebook-to-owl's formula translation failed: ERROR: SemanticMappings OntologyProfiles -> urn:effortless:pko-native-procedural-knowledge-rulebook#OntologyProfiles: the rulebook has no table 'OntologyProfiles'"
+}

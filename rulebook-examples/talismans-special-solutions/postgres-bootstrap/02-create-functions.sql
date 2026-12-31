@@ -869,7 +869,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_workflow_steps_sequence_position(p_workflow_step_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id)) IS NOT NULL AND ((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id))::text <> '') THEN ((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id))::text ELSE (calc_workflow_steps_inferred_sequence_position(p_workflow_step_id))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id)) IS NOT NULL AND ((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id))::text <> '') THEN ((SELECT sequence_position_override FROM workflow_steps WHERE workflow_step_id = p_workflow_step_id))::text ELSE (calc_workflow_steps_inferred_sequence_position(p_workflow_step_id))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_workflow_steps_executing_agent_type

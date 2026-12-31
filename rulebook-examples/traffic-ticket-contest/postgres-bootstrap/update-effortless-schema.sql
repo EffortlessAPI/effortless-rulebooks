@@ -3098,7 +3098,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_platform_naviation_depth(p_platform_naviation_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (SELECT NULLIF(parent_route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id) IS NULL THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id), '.', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (SELECT NULLIF(parent_route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id) IS NULL THEN (0)::text ELSE ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH((SELECT NULLIF(route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id))) AS v OFFSET 0) __safe_numeric), 0) - COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (LENGTH(REPLACE((SELECT NULLIF(route_key, '') FROM platform_naviation WHERE platform_naviation_id = p_platform_naviation_id), '.', ''))) AS v OFFSET 0) __safe_numeric), 0)))::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_platform_naviation_full_path
@@ -6591,7 +6591,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_drivers_active_points(p_driver_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_citations_is_guilty(erb_r1.citation_id), FALSE) AND COALESCE(NOT (COALESCE(calc_citations_is_dismissed(erb_r1.citation_id), FALSE)), FALSE)) THEN (calc_citations_violation_points(erb_r1.citation_id))::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM citations erb_r1 WHERE driver = (SELECT calc_drivers_name(p_driver_id))))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (COALESCE(calc_citations_is_guilty(erb_r1.citation_id), FALSE) AND COALESCE(NOT (COALESCE(calc_citations_is_dismissed(erb_r1.citation_id), FALSE)), FALSE)) THEN (calc_citations_violation_points(erb_r1.citation_id))::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM citations erb_r1 WHERE driver = (SELECT calc_drivers_name(p_driver_id))))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_drivers_license_status
@@ -7328,7 +7328,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_citations_effective_points(p_citation_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_citations_is_guilty(p_citation_id), FALSE) AND COALESCE(NOT (COALESCE(calc_citations_is_dismissed(p_citation_id), FALSE)), FALSE)) THEN (calc_citations_violation_points(p_citation_id))::text ELSE (0)::text END)::integer;
+  SELECT (NULLIF((CASE WHEN (COALESCE(calc_citations_is_guilty(p_citation_id), FALSE) AND COALESCE(NOT (COALESCE(calc_citations_is_dismissed(p_citation_id), FALSE)), FALSE)) THEN (calc_citations_violation_points(p_citation_id))::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_citations_citation_status

@@ -1,0 +1,330 @@
+{
+ "ran": true,
+ "reasoner": "HermiT, through ROBOT",
+ "agreed": 94,
+ "disagreed": 0,
+ "outside": 296,
+ "outsideBecause": {
+  "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of": 234,
+  "COALESCE(...)": 21,
+  "finds a row by a column that does not name one row": 19,
+  "arithmetic": 10,
+  "IFERROR(...)": 9,
+  "compares two values with each other": 3
+ },
+ "disagreements": [],
+ "selfLinks": [],
+ "fields": {
+  "Users.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.IsRM": {
+   "agreed": 5
+  },
+  "Users.IsUnderwriter": {
+   "agreed": 5
+  },
+  "Users.IsBranchBanker": {
+   "agreed": 5
+  },
+  "Users.IsAdmin": {
+   "agreed": 5
+  },
+  "Users.CountOfPortfolioBusinesses": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.CountOfOriginatedLoans": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Users.CountOfUnderwrittenLoans": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.RelationshipManagerLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.IsCustomer": {
+   "agreed": 5
+  },
+  "Businesses.IsProspect": {
+   "agreed": 5
+  },
+  "Businesses.WasReferred": {
+   "outside": 5,
+   "because": "COALESCE(...)"
+  },
+  "Businesses.CountOfBeneficialOwners": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfContacts": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfAccounts": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfLoans": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfInteractions": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfDocuments": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.TotalDepositBalanceUsd": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.TotalLoanPrincipalUsd": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.CountOfClassifiedLoans": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.HasClassifiedLoan": {
+   "outside": 5,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Businesses.BeneficialOwnersAtCddThreshold": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Businesses.MeetsCddRule": {
+   "outside": 5,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Businesses.PortfolioPriority": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "BeneficialOwners.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "BeneficialOwners.BusinessLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "BeneficialOwners.Meets25PercentThreshold": {
+   "agreed": 5
+  },
+  "BeneficialOwners.MeetsCddThreshold": {
+   "agreed": 5
+  },
+  "Contacts.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Contacts.BusinessLabel": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Contacts.IsOfficer": {
+   "agreed": 4
+  },
+  "Contacts.IsApClerk": {
+   "agreed": 4
+  },
+  "Accounts.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Accounts.BusinessLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Accounts.TreasuryServiceCount": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Accounts.HasAnyTreasuryService": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "Loans.Name": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.BusinessLabel": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.BusinessNaicsCode": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.OriginatingRmLabel": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.UnderwriterIsAdmin": {
+   "outside": 3,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Loans.IsFunded": {
+   "agreed": 3
+  },
+  "Loans.IsClassifiedAsset": {
+   "agreed": 3
+  },
+  "Loans.DscrInBand": {
+   "outside": 3,
+   "because": "COALESCE(...)"
+  },
+  "Loans.LtvInBand": {
+   "outside": 3,
+   "because": "COALESCE(...)"
+  },
+  "Loans.SegregationOfDutiesOk": {
+   "outside": 3,
+   "because": "compares two values with each other"
+  },
+  "Loans.CountOfCovenants": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.CountOfBreachedCovenants": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.CountOfRiskRatingHistory": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.CountOfDocuments": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Loans.HasBreachedCovenant": {
+   "outside": 3,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Loans.OnWatchlist": {
+   "outside": 3,
+   "because": "finds a row by a column that does not name one row"
+  },
+  "Loans.HealthScore": {
+   "outside": 3,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Covenants.Name": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Covenants.LoanLabel": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Covenants.LoanBusiness": {
+   "outside": 4,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Covenants.IsBreached": {
+   "agreed": 4
+  },
+  "Covenants.HasActiveWaiver": {
+   "agreed": 4
+  },
+  "RiskRatingHistory.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RiskRatingHistory.LoanLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RiskRatingHistory.ChangedByUserLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RiskRatingHistory.GradeDelta": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "RiskRatingHistory.IsDowngrade": {
+   "outside": 5,
+   "because": "arithmetic"
+  },
+  "RiskRatingHistory.IsInitialRating": {
+   "outside": 5,
+   "because": "COALESCE(...)"
+  },
+  "RiskRatingHistory.CrossedClassifiedThreshold": {
+   "outside": 5,
+   "because": "COALESCE(...)"
+  },
+  "Documents.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Documents.BusinessLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Documents.LoanLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Documents.UploadedByUserLabel": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Documents.AttachedTo": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Documents.FromCustomerPortal": {
+   "agreed": 5
+  },
+  "Interactions.Name": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Interactions.BusinessLabel": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Interactions.UserLabel": {
+   "outside": 9,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  },
+  "Interactions.IsSystemEvent": {
+   "agreed": 9
+  },
+  "Interactions.IsTask": {
+   "agreed": 9
+  },
+  "Interactions.FromCustomer": {
+   "agreed": 9
+  },
+  "Interactions.IsCovenantEvent": {
+   "outside": 9,
+   "because": "IFERROR(...)"
+  },
+  "Constraints.Name": {
+   "outside": 5,
+   "because": "a text, a number or a date, not a yes/no: HermiT is asked which rows a rule holds of"
+  }
+ },
+ "statedForHermiT": {
+  "blankCells": 3,
+  "tablesWhoseRowsAreAllThereAre": [],
+  "linksReadFromTextColumns": 0
+ }
+}
