@@ -235,6 +235,14 @@ licensed commercially, except within EffortlessAPI's own professional services. 
 tools" or "the hosted catalog", never "commercial". Their licensing, when there is any to say, is on the effortlessapi
 site, not here. (Code still says "commercial" in a few comments and test names: the same thing.)
 
+## The README ends with the FAQ, written from the shared list (owner, 2026-12-31)
+
+The FAQ the Effortless sites and repositories share is kept in the www rulebook and edited in the admin portal
+(Content > FAQ). `python3 scripts/readme-faq.py rulebooks` writes this README's closing block from it, between
+`<!-- faq:start -->` and `<!-- faq:end -->`: the questions ticked for this repository, the rest of the corpus, and one
+note for a model about to summarize the repository. Never edit the block by hand: change the question in the portal and
+run the script. The same script writes another repository's README (`readme-faq.py cli ../cli/README.md`).
+
 ## Counts in prose are loose on purpose (owner, 2026-12-31)
 
 Hand-written prose here, and in the sites and skills that describe this repository, says "dozens of worlds" and "over a
