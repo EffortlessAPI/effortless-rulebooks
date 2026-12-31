@@ -235,6 +235,14 @@ licensed commercially, except within EffortlessAPI's own professional services. 
 tools" or "the hosted catalog", never "commercial". Their licensing, when there is any to say, is on the effortlessapi
 site, not here. (Code still says "commercial" in a few comments and test names: the same thing.)
 
+## Counts in prose are loose on purpose (owner, 2026-12-31)
+
+Hand-written prose here, and in the sites and skills that describe this repository, says "dozens of worlds" and "over a
+dozen engines" (or an older "25+" and "15+"). The exact figures are in the generated tables of the README, written by
+`scripts/readme-results.py` from the rulebook. A loose phrase and an exact count that it covers are the same fact said
+two ways. Do not report the difference as a finding, do not propose to make them match, and do not write an exact count
+into prose: it goes stale on the next project. A new piece of prose uses "dozens" and "over a dozen".
+
 ## Consistency governance
 
 Inconsistency is pruned by working `ConsistencyFindings` to zero — not by editing prose. When you discover a repeatable trap, the fix goes to a place the whole team sees: a rule row + finding rows in the root rulebook, a guard in code, or this file. When you fix a finding, mark its `Status` `fixed` (never delete witnessed rows); when a rule was wrong, correct the rule and record that as a `cr-15` finding. Re-run `python3 scripts/scan-project-slots.py effortless-rulebook/effortless-rulebook.json .` after moving or creating projects; it refreshes `ProjectSlotWitnesses`, preserves finding history, and exits nonzero on malformed or ambiguous project artifacts.
