@@ -341,6 +341,15 @@ def from_turtle(turtle: str) -> dict:
                     node = g.value(node, RDF.rest)
         return row
 
+    def value_column(pid: str) -> str:
+        """The column of a value: its name, with "Value" after it where a column already has that name (Label; or the class
+        OnHold's IsOnHold beside the value isOnHold)."""
+        taken = {f["name"] for f in schema}
+        column = f"{pid[:1].upper()}{pid[1:]}"
+        while column in taken:
+            column += "Value"
+        return column
+
     # ---- Datatype properties: a column, or a records table when an individual has several values.
     for p in data_props:
         pid = ids[p]
@@ -371,12 +380,12 @@ def from_turtle(turtle: str) -> dict:
             if facts:
                 raise OntologyFormError(f"<{p}> is a derived value (erb:valueFormula) and the file states {len(facts)} value(s) of it: "
                                         "a derived value is computed, never stated")
-            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            column = value_column(pid)
             schema.append(_field(column, datatype, description=f"{pid}: a derived value ({derived_by})."))
             erb_fields.append(("Individuals", column, "property", pid, None, {**axioms, "ValueFormula": str(derived_by)}))
             continue
         if not several:
-            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            column = value_column(pid)
             if (p, erb("formula"), None) in g:
                 schema.append(_field(column, datatype, description=f"{pid}: derived.", **derived_column(p)))
             else:

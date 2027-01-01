@@ -761,9 +761,11 @@ def _quotient(left: str, right: str) -> str:
     precision REFUSES the next product instead of rounding it: in Oxigraph
     (1.0 / 3.0) * 0.1 is an error, so a field multiplying a ratio came out blank.
     A double never does that, is the same in every engine, and is what the
-    reference runtime computes in. The cast is on the quotient, not an operand,
-    so dividing by zero is still an error (a blank), never INF."""
-    return f'xsd:double({left} / {right})'
+    reference runtime computes in. A divisor of 0 is asked about first: two
+    decimals divided by 0 are an error, but a double divided by 0 is INF or NaN,
+    which an app cannot read as JSON. The unbound variable is an error, so the
+    quotient is blank."""
+    return f'IF(({right}) = 0, ?erb__no_quotient, xsd:double({left} / {right}))'
 
 
 def _jdn_sparql(d: str) -> str:
